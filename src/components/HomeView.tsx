@@ -25,42 +25,44 @@ export const HomeView: React.FC<{
       </button>
     </div>
 
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-8 py-4 text-center">
+    <main className="home mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-8 py-4 text-center">
       <div>
         <Pic e="🏮" size={150} className="swing mx-auto !block" />
         <h1 className="mt-2 text-6xl font-extrabold leading-tight">ليالي الشام</h1>
         <p className="mt-1 text-xl font-medium text-white/85">فريقين، أسئلة، ومين بيفوز؟</p>
       </div>
 
-      <div className="grid w-full gap-4">
-        <button type="button" className="key key-lamp key-big !min-h-[76px] !text-3xl" onClick={() => onGo('new')}>
-          ابدأ اللعب
-        </button>
-        {lastGame && (
-          <button type="button" className="key key-blue" onClick={() => onResume(lastGame)}>
-            <span className="min-w-0 truncate">كمّل آخر لعبة ({lastGame.teams[0].score} – {lastGame.teams[1].score})</span>
+      <div className="home-keys grid w-full gap-8">
+        <div className="grid w-full gap-4">
+          <button type="button" className="key key-lamp key-big !min-h-[76px] !text-3xl" onClick={() => onGo('new')}>
+            ابدأ اللعب
           </button>
-        )}
-      </div>
+          {lastGame && (
+            <button type="button" className="key key-blue" onClick={() => onResume(lastGame)}>
+              <span className="min-w-0 truncate">كمّل آخر لعبة ({lastGame.teams[0].score} – {lastGame.teams[1].score})</span>
+            </button>
+          )}
+        </div>
 
-      <div className="grid w-full grid-cols-3 gap-3">
-        {(
-          [
-            ['kids', '🧸', 'للصغار'],
-            ['ready', '🎁', 'جاهزة'],
-            ['tournament', '🏆', 'بطولة'],
-          ] as const
-        ).map(([route, e, label]) => (
-          <button
-            key={route}
-            type="button"
-            onClick={() => onGo(route)}
-            className="key !flex-col !gap-1 !px-2 !py-3"
-            style={{ '--face': '#2b3f96', '--edge': '#0f1a4b', color: '#fff' } as React.CSSProperties}
-          >
-            <Pic e={e} size={58} /> {label}
-          </button>
-        ))}
+        <div className="grid w-full grid-cols-3 gap-3">
+          {(
+            [
+              ['kids', '🧸', 'للصغار'],
+              ['ready', '🎁', 'جاهزة'],
+              ['tournament', '🏆', 'بطولة'],
+            ] as const
+          ).map(([route, e, label]) => (
+            <button
+              key={route}
+              type="button"
+              onClick={() => onGo(route)}
+              className="key !flex-col !gap-1 !px-2 !py-3"
+              style={{ '--face': '#2b3f96', '--edge': '#0f1a4b', color: '#fff' } as React.CSSProperties}
+            >
+              <Pic e={e} size={58} /> {label}
+            </button>
+          ))}
+        </div>
       </div>
     </main>
 

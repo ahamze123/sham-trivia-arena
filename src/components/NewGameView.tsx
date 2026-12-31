@@ -106,7 +106,7 @@ export const TeamsSheet: React.FC<{
 
   return (
     <Sheet title={title} onClose={onClose}>
-      <div className="grid gap-4">
+      <div className="teams-grid grid gap-4">
         {([0, 1] as const).map((i) => (
           <label key={i} className="block">
             <span className={`mb-1 inline-block rounded-xl px-3 py-0.5 text-base font-bold text-white ${i === 0 ? 'bg-[var(--t1)]' : 'bg-[var(--t2)]'}`}>
@@ -130,7 +130,7 @@ export const TeamsSheet: React.FC<{
           </div>
         )}
 
-        <div role="group" aria-label="وقت السؤال" className="flex items-center gap-2">
+        <div role="group" aria-label="وقت السؤال" className={`flex items-center gap-2 ${withLevel ? '' : 'wide'}`}>
           <span className="w-14 text-base font-bold">الوقت</span>
           <div className="grid flex-1 grid-cols-3 gap-2">
             {SECONDS.map((n) => (
@@ -141,9 +141,9 @@ export const TeamsSheet: React.FC<{
           </div>
         </div>
 
-        <button type="button" className="key key-lamp key-big" onClick={start}>يلا نبدأ</button>
+        <button type="button" className="wide key key-lamp key-big" onClick={start}>يلا نبدأ</button>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="wide grid grid-cols-2 gap-3">
           {([['helps', 'المساعدات'], ['players', 'قسّم اللاعبين']] as const).map(([id, label]) => (
             <button key={id} type="button" aria-expanded={open === id} onClick={() => setOpen(open === id ? null : id)} className="flex min-h-11 items-center justify-center gap-1 text-base font-bold text-[var(--soft)]">
               {label} <ChevronDown className={`h-5 w-5 transition-transform ${open === id ? 'rotate-180' : ''}`} />
@@ -152,7 +152,7 @@ export const TeamsSheet: React.FC<{
         </div>
 
         {open === 'helps' && (
-          <div className="grid gap-3">
+          <div className="wide grid gap-3">
             <p className="text-base">كل فريق إله 3 مساعدات:</p>
             {LIFELINES.map((l) => (
               <div key={l.id} className="card flex items-center gap-3 p-3">
@@ -184,7 +184,7 @@ export const TeamsSheet: React.FC<{
         )}
 
         {open === 'players' && (
-          <div className="grid gap-3">
+          <div className="wide grid gap-3">
             <textarea className="field" rows={3} value={players} onChange={(e) => setPlayers(e.target.value)} placeholder="اكتب الأسماء وبينها فاصلة: عمر، ليلى، سامي، رنا" aria-label="أسماء اللاعبين" />
             <button type="button" className="key" onClick={splitPlayers}><Pic e="🎲" size={28} /> قسّمنا فريقين</button>
           </div>
@@ -287,7 +287,7 @@ export const NewGameView: React.FC<{
         <button type="button" aria-pressed={short} onClick={() => changeLength(true)}>قصيرة: 18 سؤال</button>
       </div>
 
-      <div className="sticky top-0 z-20 bg-[var(--bg)] pb-3 pt-1">
+      <div className="pick-top sticky top-0 z-20 bg-[var(--bg)] pb-3 pt-1">
         <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 px-4">
           {(short ? [0 as const] : [0 as const, 1 as const]).map((t) => (
             <div

@@ -23,7 +23,7 @@ function offlinePlugin(): Plugin {
     closeBundle() {
       const files = walk(outDir)
         .map((path) => relative(outDir, path).split('\\').join('/'))
-        .filter((f) => f !== 'sw.js')
+        .filter((f) => f !== 'sw.js' && f !== 'share.jpg')
         .sort()
       const isMedia = (f: string) => /^(images|sounds|e3d)\//.test(f)
       const hash = (list: string[]) => {

@@ -22,7 +22,7 @@ export const VisualChallengeCard: React.FC<{
   const grey = spec.mode === 'colorize' && !revealed;
 
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-4">
+    <div className="q-pic q-photo flex w-full max-w-md flex-col items-center gap-4">
       <div className="w-full overflow-hidden rounded-3xl bg-[var(--card)]" style={{ aspectRatio: '4 / 3', maxHeight: '34dvh' }}>
         <img
           src={`${import.meta.env.BASE_URL}images/clues/${spec.artId}.jpg`}
@@ -50,7 +50,7 @@ export const VisualGridCard: React.FC<{ spec: VisualGridSpec; revealed: boolean 
   return (
     <div
       dir="ltr"
-      className="card grid w-full max-w-md gap-1 p-3 sm:max-w-[min(28rem,40dvh)]"
+      className="q-pic q-grid card grid w-full max-w-md gap-1 p-3 sm:max-w-[min(28rem,40dvh)]"
       style={{ gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))` }}
     >
       {spec.cells.map((cell, i) => (
@@ -59,7 +59,7 @@ export const VisualGridCard: React.FC<{ spec: VisualGridSpec; revealed: boolean 
           className={`grid aspect-square place-items-center rounded-lg font-bold leading-none ${
             revealed && right.has(i) ? 'pop bg-[var(--lamp)] text-[#14213d]' : revealed ? 'opacity-35' : ''
           }`}
-          style={{ fontSize: `min(${Math.round(250 / spec.cols)}px, ${Math.round(66 / spec.cols)}vw)` }}
+          style={{ fontSize: `min(${Math.round(250 / spec.cols)}px, ${Math.round(66 / spec.cols)}vw, ${Math.round(44 / spec.cols)}dvh)` }}
         >
           {cell}
         </span>
@@ -77,7 +77,7 @@ export const WordBoxes: React.FC<{
   /** The English words and their open letters, in the same order */
   english?: Array<[string, number[]]>;
 }> = ({ words, revealed, english }) => (
-  <div dir={english ? 'ltr' : 'rtl'} className="grid w-full max-w-lg gap-5">
+  <div dir={english ? 'ltr' : 'rtl'} className="q-words grid w-full max-w-lg gap-5">
     {words.map(({ kind, word: arabic, show }, at) => {
       const word = english?.[at]?.[0] || arabic;
       const letters = [...word];

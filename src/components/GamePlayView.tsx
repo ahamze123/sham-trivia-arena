@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { Check, Menu, MoreHorizontal, Pause, Play, Square, Undo2 } from 'lucide-react';
+import { Check, Menu, MoreHorizontal, Pause, Play, Share2, Square, Undo2 } from 'lucide-react';
 import type { ActiveGameSession, BoardTile, LifelineId, TeamState } from '../types/game';
 import { VisualChallengeCard, VisualGridCard, WordBoxes } from './VisualClueRenderer';
 import { getLifelineDef } from '../data/lifelines';
@@ -10,6 +10,8 @@ import { createDecider, pickReplacementQuestion } from '../data/catalog';
 import { markQuestionsPlayed, reportQuestion } from '../utils/storage';
 import { soundEngine } from '../utils/sound';
 import { LanguageSwitch, useEnglish } from '../utils/english';
+import { drawResult, shareResult, type ShareResult } from '../utils/share';
+import { useScreenOn } from '../utils/wakeLock';
 
 interface GamePlayViewProps {
   session: ActiveGameSession;
@@ -54,6 +56,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   onRematch,
   onTournamentComplete,
 }) => {
+  useScreenOn();
   const seconds = session.seconds || 60;
   const { english, textOf, nameOf } = useEnglish();
   const [elapsed, setElapsed] = useState(0);
@@ -184,6 +187,35 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
       confettiFired.current = false;
     }
   }, [stage]);
+
+  /* ---------- sending the result ---------- */
+
+  const [copied, setCopied] = useState(false);
+  const picture = useRef<File | null>(null);
+  const [scoreA, scoreB] = [teams[0].score, teams[1].score];
+  const [nameA, nameB] = [teams[0].name, teams[1].name];
+  const result = useMemo<ShareResult | null>(
+    () => (scoreA === scoreB ? null : { names: [nameA, nameB], scores: [scoreA, scoreB], winner: scoreA > scoreB ? 0 : 1 }),
+    [scoreA, scoreB, nameA, nameB]
+  );
+  // Drawn ahead of the tap: a phone only opens its share menu right after one
+  useEffect(() => {
+    picture.current = null;
+    setCopied(false);
+    if (stage !== 'results' || !result) return;
+    let gone = false;
+    drawResult(result).then((file) => {
+      if (!gone) picture.current = file;
+    });
+    return () => {
+      gone = true;
+    };
+  }, [stage, result]);
+  const share = () => {
+    if (!result) return;
+    soundEngine.playClick();
+    shareResult(result, picture.current).then((how) => setCopied(how === 'copied')).catch(() => {});
+  };
 
   /* ---------- game rules ---------- */
 
@@ -399,7 +431,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   const noticeBar = notice && (
     <div
       role="status"
-      className={`pop rounded-2xl px-4 py-2.5 text-center text-lg font-bold text-white ${
+      className={`notice pop rounded-2xl px-4 py-2.5 text-center text-lg font-bold text-white ${
         notice.team === undefined ? 'bg-[var(--blue)]' : TEAM_BG[notice.team]
       }`}
     >
@@ -468,18 +500,25 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     const lastWasDecider = session.tiles.some((t) => t.decider && t.tileId === session.undo?.tileId);
     const boardLeft = session.tiles.some((t) => !t.played && !t.decider);
     const big = 'key key-lamp key-big';
+    const shareButton = result && (
+      <button type="button" className="key !px-3" onClick={share}>
+        <Share2 className="h-5 w-5" /> {copied ? 'انتسخت، الصقها' : 'شارك النتيجة'}
+      </button>
+    );
     return (
-      <div className="app night flex flex-col items-center justify-center text-center p-5 safe-bottom" data-theme={theme}>
-        <Pic e={tie ? '🤝' : '🏆'} size={tie ? 110 : 150} className="pop" />
-        <h1 className="mt-3 text-4xl font-extrabold">{tie ? 'تعادل!' : `مبروك ${teams[win].name}!`}</h1>
-        <div className="mt-5 grid w-full max-w-md grid-cols-2 gap-4">
-          {([0, 1] as const).map((t) => (
-            <div key={t} className={`rounded-3xl p-4 ${TEAM_BG[t]} ${!tie && t !== win ? 'opacity-70' : ''}`}>
-              <p className="truncate text-lg font-bold">{teams[t].name}</p>
-              <p className="text-5xl font-extrabold tabular-nums">{teams[t].score}</p>
-              <p className="text-base">{teams[t].correctCount} جواب صح</p>
-            </div>
-          ))}
+      <div className="app night res flex flex-col items-center justify-center text-center p-5 safe-bottom" data-theme={theme}>
+        <div className="res-top flex w-full flex-col items-center">
+          <Pic e={tie ? '🤝' : '🏆'} size={tie ? 110 : 150} className="pop" />
+          <h1 className="mt-3 text-4xl font-extrabold">{tie ? 'تعادل!' : `مبروك ${teams[win].name}!`}</h1>
+          <div className="mt-5 grid w-full max-w-md grid-cols-2 gap-4">
+            {([0, 1] as const).map((t) => (
+              <div key={t} className={`rounded-3xl p-4 ${TEAM_BG[t]} ${!tie && t !== win ? 'opacity-70' : ''}`}>
+                <p className="truncate text-lg font-bold">{teams[t].name}</p>
+                <p className="text-5xl font-extrabold tabular-nums">{teams[t].score}</p>
+                <p className="text-base">{teams[t].correctCount} جواب صح</p>
+              </div>
+            ))}
+          </div>
         </div>
         <div className="mt-6 grid w-full max-w-md gap-3">
           {tie && (
@@ -490,9 +529,12 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           {session.tournamentMatchId && onTournamentComplete ? (
             // A tie has no winner to send to the next round, so the extra question comes first
             !tie && (
-              <button type="button" className={big} onClick={onTournamentComplete}>
-                اعتمد النتيجة وارجع للبطولة
-              </button>
+              <>
+                <button type="button" className={big} onClick={onTournamentComplete}>
+                  اعتمد النتيجة وارجع للبطولة
+                </button>
+                {shareButton}
+              </>
             )
           ) : (
             <>
@@ -501,9 +543,17 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                   نفس الفئات، أسئلة جديدة
                 </button>
               )}
-              <button type="button" className={onRematch || tie ? 'key' : big} onClick={() => { soundEngine.playClick(); onPlayAgain(); }}>
-                {onRematch ? 'فئات ثانية' : 'العب مرة ثانية'}
-              </button>
+              {onRematch ? (
+                <div className={`grid gap-3 ${shareButton ? 'grid-cols-2' : ''}`}>
+                  <button type="button" className="key !px-3" onClick={() => { soundEngine.playClick(); onPlayAgain(); }}>فئات ثانية</button>
+                  {shareButton}
+                </div>
+              ) : (
+                <>
+                  <button type="button" className={tie ? 'key' : big} onClick={() => { soundEngine.playClick(); onPlayAgain(); }}>العب مرة ثانية</button>
+                  {shareButton}
+                </>
+              )}
             </>
           )}
           <div className="flex justify-center gap-7">
@@ -549,7 +599,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     return (
       <div className="app flex flex-col" data-theme={theme}>
         {/* points, category, clock */}
-        <header className={`${decider ? 'bg-[var(--blue)]' : TEAM_BG[answering]} text-white safe-top`}>
+        <header className={`q-head ${decider ? 'bg-[var(--blue)]' : TEAM_BG[answering]} text-white safe-top`}>
           <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pb-3">
             <span className="rounded-xl bg-white/20 px-3 py-1 text-2xl font-extrabold tabular-nums">{decider ? <Pic e="⚡" size={30} /> : points}</span>
             <span className="min-w-0 flex-1 leading-tight">
@@ -621,7 +671,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             </>
           )}
           {pic && !(callState === 'ready' || callState === 'running') && (
-            <div key={showAnswer ? 'a' : 'q'} className="pop w-full">
+            <div key={showAnswer ? 'a' : 'q'} className="q-pic pop w-full">
               <PictureView picture={pic} big={showAnswer} />
             </div>
           )}
@@ -629,7 +679,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           {!showAnswer ? (
             <>
               {question.soundKey && (
-                <button type="button" onClick={playSound} className="key key-blue key-big flex-col !gap-2 !px-10 !py-6 rounded-[32px]">
+                <button type="button" onClick={playSound} className="q-pic q-sound key key-blue key-big flex-col !gap-2 !px-10 !py-6 rounded-[32px]">
                   {soundPlaying ? (
                     <span className="flex h-16 items-center gap-1.5" aria-hidden>
                       {[0, 1, 2, 3, 4].map((i) => (
@@ -849,7 +899,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
   return (
     <div className="app flex flex-col" data-theme={theme}>
-      <header className="mx-auto w-full max-w-5xl px-3 safe-top">
+      <header className="board-head mx-auto w-full max-w-5xl px-3 safe-top">
         <div className="flex items-stretch gap-2.5">
           {([0, 1] as const).map((t) => (
             <div
@@ -888,7 +938,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
       <main className="mx-auto w-full max-w-5xl flex-1 p-3 safe-bottom">
         {special ? (
-          <div className="card p-4">
+          <div className="special-board card p-4">
             <h2 className="mb-4 flex items-center justify-center gap-3 text-2xl font-extrabold">
               <CategoryPic category={session.categories[0]} size={48} /> {shortName(nameOf(session.categories[0]?.id || '', session.name))}
             </h2>
@@ -901,7 +951,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             </div>
           </div>
         ) : (
-          <div className={`grid gap-3 ${session.categories.length === 3 ? 'short-board sm:grid-cols-3' : 'grid-cols-2 lg:grid-cols-3'}`}>
+          <div className={`grid gap-3 ${session.categories.length === 3 ? 'short-board sm:grid-cols-3' : 'full-board grid-cols-2 lg:grid-cols-3'}`}>
             {session.categories.map((c) => {
               const tiles = session.tiles.filter((t) => t.categoryId === c.id && !t.decider);
               const right = tiles.filter((t) => t.side === 'right');

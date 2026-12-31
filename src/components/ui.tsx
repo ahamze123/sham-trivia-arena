@@ -70,7 +70,7 @@ export const PictureView: React.FC<{ picture: Picture; big?: boolean }> = ({ pic
     );
   }
   if (picture.kind === 'flag') {
-    return <div className="text-center leading-none" style={{ fontSize: 'min(150px, 38vw, 19dvh)' }}>{picture.flag}</div>;
+    return <div className="q-flag text-center leading-none" style={{ fontSize: 'min(150px, 38vw, 19dvh)' }}>{picture.flag}</div>;
   }
   if (picture.kind === 'letter') {
     return (
@@ -119,7 +119,7 @@ export const Sheet: React.FC<{
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className="rise w-full sm:max-w-md max-h-[88dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-[var(--bg)] text-[var(--ink)] p-5 safe-bottom outline-none"
+        className="sheet rise w-full sm:max-w-md max-h-[88dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-[var(--bg)] text-[var(--ink)] p-5 safe-bottom outline-none"
       >
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 className="text-2xl font-extrabold">{title}</h2>
