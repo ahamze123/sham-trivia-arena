@@ -28,14 +28,12 @@ import {
   generateArabicLanguageQuestions,
   generateEnglishBrainTeasersQuestions,
   generateEnglishLanguageQuestions,
-  generateJamadHayawanQuestions,
   generateKalimatArabiaQuestions,
   generateKalimatEnglishQuestions,
   generateNahouIrabQuestions,
 } from './generators/languageBrainEngine';
 import {
   generateIbhasShwayQuestions,
-  generateKhammenSotQuestions,
   generateLawenSuraQuestions,
   generateWaddehShwayQuestions,
   generateZoomQuestions,
@@ -93,6 +91,9 @@ import {
   boostKidsFood,
   boostKidsVehicles,
 } from './generators/boostEngine2';
+import { generateSoundQuestions } from './generators/soundGame';
+import { generateWordGameQuestions } from './generators/wordGame';
+import { tidyPrompt } from './tidyPrompts';
 import type {
   ActiveGameSession,
   BoardTile,
@@ -103,7 +104,7 @@ import type {
   QuestionItem,
   SpecialGameDefinition,
 } from '../types/game';
-import { loadPlayedQuestionIds } from '../utils/storage';
+import { loadPlayedQuestionIds, loadReportedQuestions } from '../utils/storage';
 
 /** Applies the editorial clean-up: drops repeated/unclear items, fixes wording, adds new items. */
 function curate(id: string, items: QuestionItem[]): QuestionItem[] {
@@ -129,12 +130,12 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'supermarket': expanded = generateSupermarketQuestions(q); break;
 
     // ألعاب الملاحظة والصوت والتحدي (6)
-    case 'khammen-sot': expanded = generateKhammenSotQuestions(q); break;
+    case 'khammen-sot': expanded = generateSoundQuestions(); break;
     case 'zoom-cat': expanded = generateZoomQuestions(q); break;
     case 'lawen-sura': expanded = generateLawenSuraQuestions(q); break;
     case 'waddeh-shway': expanded = generateWaddehShwayQuestions(q); break;
     case 'ibhas-shway': expanded = generateIbhasShwayQuestions(q); break;
-    case 'jamad-hayawan': expanded = generateJamadHayawanQuestions(q); break;
+    case 'jamad-hayawan': expanded = generateWordGameQuestions(); break;
 
     // أفلام ومسلسلات وفن (9)
     case 'lotr': expanded = generateLotrTheatricalQuestions(q); break;
@@ -198,7 +199,7 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
 
   // Namespace every question ID by category so played-question history is 100% collision-free
   const namespaced = curate(cat.id, expanded).map((item) => ({
-    ...item,
+    ...tidyPrompt(item),
     id: `${cat.id}:${item.id}`,
   }));
 
@@ -236,92 +237,13 @@ export const SHAM_CATEGORIES: CategoryDefinition[] = SHAM_MODE_IDS.map((id) =>
 
 export const SPECIAL_GAMES: SpecialGameDefinition[] = RAW_SPECIAL_GAMES.map((g) => ({
   ...g,
-  questions: curate(g.id, g.questions),
+  questions: curate(g.id, g.questions).map((q) => ({ ...q, id: `${g.id}:${q.id}` })),
 }));
 
 export const TOTAL_BANK_QUESTIONS: number =
   CLASSIC_CATEGORIES.reduce((sum, c) => sum + c.questions.length, 0) +
   KIDS_CATEGORIES.reduce((sum, c) => sum + c.questions.length, 0) +
   SPECIAL_GAMES.reduce((sum, g) => sum + g.questions.length, 0);
-
-/**
- * Computes exact unplayed question counts and how many complete fresh 6-question
- * games (2 Easy 200 + 2 Med 400 + 2 Hard 600) remain for a category.
- */
-export function getCategoryFreshStats(
-  cat: CategoryDefinition,
-  playedSet: Set<string>
-): { total: number; unplayed: number; freshRounds: number; maxRounds: number } {
-  let eTotal = 0, mTotal = 0, hTotal = 0;
-  let eLeft = 0, mLeft = 0, hLeft = 0;
-
-  for (const q of cat.questions) {
-    const isFresh = !playedSet.has(q.id);
-    if (q.points === 200) {
-      eTotal++;
-      if (isFresh) eLeft++;
-    } else if (q.points === 400) {
-      mTotal++;
-      if (isFresh) mLeft++;
-    } else {
-      hTotal++;
-      if (isFresh) hLeft++;
-    }
-  }
-
-  // Special rule for "وضّح شوي": every tile starts at 600 points (6 distinct blurred photos per round)
-  if (cat.id === 'waddeh-shway') {
-    const unplayed = cat.questions.filter((q) => !playedSet.has(q.id)).length;
-    return {
-      total: cat.questions.length,
-      unplayed,
-      freshRounds: Math.floor(unplayed / 6),
-      maxRounds: Math.floor(cat.questions.length / 6),
-    };
-  }
-
-  return {
-    total: cat.questions.length,
-    unplayed: eLeft + mLeft + hLeft,
-    freshRounds: Math.min(Math.floor(eLeft / 2), Math.floor(mLeft / 2), Math.floor(hLeft / 2)),
-    maxRounds: Math.min(Math.floor(eTotal / 2), Math.floor(mTotal / 2), Math.floor(hTotal / 2)),
-  };
-}
-
-export const FAQ_ITEMS = [
-  {
-    q: 'كم عدد الفئات والأسئلة في السهرة الكلاسيكية؟',
-    a: 'يختار كل فريق ٣ فئات بإجمالي ٦ فئات في السهرة الواحدة، وتحتوي كل فئة في اللوحة على ٦ أسئلة مقسمة إلى ٣ مستويات (سؤالان سهل بـ ٢٠٠ نقطة، سؤالان متوسط بـ ٤٠٠ نقطة، وسؤالان صعب بـ ٦٠٠ نقطة) بمجموع ٣٦ سؤالاً في السهرة الواحدة.',
-  },
-  {
-    q: 'هل تتكرر الأسئلة إذا أعدنا اختيار نفس الفئة مرة أخرى؟',
-    a: 'لا! يحفظ التطبيق سجل جميع الأسئلة التي لعبتموها سابقاً، ويختار لكم أسئلة جديدة تماماً في كل مرة تعيدون فيها نفس الفئة لتكرار اللعب عشرات المرات دون تكرار!',
-  },
-  {
-    q: 'هل يجب على الفريق اختيار أسئلة من فئاته فقط؟',
-    a: 'لا! في كل دور يحق للفريق اختيار أي سؤال وبأي مستوى صعوبة (٢٠٠ / ٤٠٠ / ٦٠٠) من أي فئة من الفئات الست الموجودة على اللوحة، سواء اختارها فريقه أو الفريق المنافس.',
-  },
-  {
-    q: 'كيف تعمل فئات الصوت والملاحظة التفاعلية (خمّن الصوت، زوم، لوّن الصورة، وضّح شوي، ابحث شوي)؟',
-    a: 'فئة "خمّن الصوت" تشغّل أصواتاً ونغمات حقيقية عبر زر الصوت؛ وفئة "زوم" تعرض صورة مقرّبة ترجع لحجمها الكامل عند الإجابة؛ وفئة "لوّن الصورة" تظهر بالأبيض والأسود ثم تتلوّن؛ وفئة "وضّح شوي" تتيح زراً لتوضيح الصورة تدريجياً؛ وفئة "ابحث شوي" تظلّل الخلية الصحيحة بالأخضر والذهبي!',
-  },
-  {
-    q: 'ما هو وضع "سهرة الشام" الجديد؟',
-    a: 'وضع خاص مجهز مباشرة بأمتع فئات بلاد الشام (بلاد الشام المدموجة لسوريا ولبنان والأردن وفلسطين، دراما شامية وعربية، لهجات وأمثال شامية، سوبر ماركت السعودية والشام، أكلات الشام والعالم، وجماد حيوان إنسان بلاد) لبدء السهرة بضغطة زر!',
-  },
-  {
-    q: 'كم مدة الوقت (التايمر) للإجابة على السؤال؟',
-    a: 'الفريق الذي عليه الدور لديه دقيقة واحدة كاملة (٦٠ ثانية) للإجابة، وبعدها يحصل الفريق المنافس على ١٠ ثوانٍ فقط في حال محاولة السرقة أو الإجابة.',
-  },
-  {
-    q: 'كيف تعمل وسيلة المساعدة "الحفرة" و"الفخ"؟',
-    a: 'الحفرة تُفعَّل من اللوحة الرئيسية قبل فتح السؤال: إذا جاوبت صح يُخصم نفس النقاط من المنافس! أما الفخ فيُفعَّل بعد رؤية السؤال لتحويله إلى المنافس، وإذا أخطأ يُخصم منه نفس النقاط!',
-  },
-  {
-    q: 'هل يمكنني إيقاف اللعبة والعودة لها لاحقاً أو إنشاء أسئلتي الخاصة؟',
-    a: 'نعم! جميع ألعابك تُحفظ تلقائياً في قسم "ألعابي" داخل جهازك للرجوع لها في أي وقت، كما يمكنك إنشاء فئات وأسئلة خاصة بك مع صور عبر قسم "صانع الأسئلة".',
-  },
-];
 
 function normalizeAnswer(answer: string): string {
   return answer
@@ -348,7 +270,8 @@ function repeatKeys(q: QuestionItem): string[] {
   if (subject) keys.push(`subject:${subject[1]}:${subject[2]}`);
   if (q.visualChallenge) keys.push(`art:${q.visualChallenge.artId}`);
   if (q.visualBadge && /^\p{RI}{2}$/u.test(q.visualBadge)) keys.push(`flag:${q.visualBadge}`);
-  if (!q.visualGrid && !/^(أمثلة|إنسان:)/.test(q.answer)) keys.push(`answer:${normalizeAnswer(q.answer)}`);
+  if (q.words) keys.push(...q.words.map((w) => `answer:${normalizeAnswer(w.word)}`));
+  else if (!q.visualGrid) keys.push(`answer:${normalizeAnswer(q.answer)}`);
   return keys;
 }
 
@@ -451,6 +374,55 @@ function pickDiverseTierQuestions(
   return picked;
 }
 
+/** Drops questions the player reported, unless that would leave the round without enough questions. */
+function withoutReported(pool: QuestionItem[]): QuestionItem[] {
+  const hidden = new Set(loadReportedQuestions().map((r) => r.id));
+  if (hidden.size === 0) return pool;
+  const visible = pool.filter((q) => !hidden.has(q.id));
+  const enough = ([200, 400, 600] as const).every((p) => {
+    const before = pool.filter((q) => q.points === p).length;
+    return visible.filter((q) => q.points === p).length >= Math.min(2, before);
+  });
+  return enough ? visible : pool;
+}
+
+/** Another question of the same category and difficulty that is not on this board, or null. */
+export function pickReplacementQuestion(session: ActiveGameSession, tile: BoardTile): QuestionItem | null {
+  const category =
+    [...CLASSIC_CATEGORIES, ...KIDS_CATEGORIES].find((c) => c.id === tile.categoryId) ||
+    session.categories.find((c) => c.id === tile.categoryId);
+  if (!category) return null;
+  const onBoard = new Set(session.tiles.map((t) => t.question.id));
+  const isBlur = tile.question.visualChallenge?.mode === 'blur';
+  const pool = withoutReported(category.questions).filter(
+    (q) => !onBoard.has(q.id) && (isBlur || q.points === tile.points)
+  );
+  if (pool.length === 0) return null;
+  const playedIds = new Set(loadPlayedQuestionIds());
+  const usedKeys = new Set(session.tiles.flatMap((t) => repeatKeys(t.question)));
+  const [q] = pickDiverseTierQuestions(pool, 'ANY', 1, playedIds, new Map(), collectSeenKeys(playedIds), usedKeys);
+  return q ? { ...q, points: tile.points } : null;
+}
+
+/**
+ * Games saved by an older version can hold questions whose sound no longer exists, or the old letter game.
+ * Those get a new question from the same category.
+ */
+export function repairSavedSession(session: ActiveGameSession): ActiveGameSession {
+  const { byId } = getBankIndex();
+  let fixed = session;
+  for (const tile of session.tiles) {
+    const { soundKey, id } = tile.question;
+    const outdated = Boolean(soundKey) || /^jamad-hayawan:jh-/.test(id);
+    if (tile.played || !outdated || byId.has(id)) continue;
+    const question = pickReplacementQuestion(fixed, tile);
+    if (question) {
+      fixed = { ...fixed, tiles: fixed.tiles.map((t) => (t.tileId === tile.tileId ? { ...t, question } : t)) };
+    }
+  }
+  return fixed;
+}
+
 export function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -478,7 +450,8 @@ export function createClassicGameSession(params: {
   const usedKeys = new Set<string>();
   const tiles: BoardTile[] = [];
 
-  params.categories.slice(0, 6).forEach((cat) => {
+  params.categories.slice(0, 6).forEach((rawCat) => {
+    const cat = { ...rawCat, questions: withoutReported(rawCat.questions) };
     const usedFamilies = new Map<string, number>();
 
     // Special scoring rule for "وضّح شوي": ALL 6 tiles start at 600 points and drop -200 per clarify click!

@@ -17,12 +17,6 @@ export const CATEGORIES_PART_4: CategoryDefinition[] = [
     artKey: 'khammen_sot',
     badge: 'تفاعلي 🔊',
     questions: [
-      { id: 'ksot-b-1', points: 200, soundKey: 'nokia_tune', question: 'استمع للنغمة الأسطورية! لأي شركة هواتف تعود هذه الرنة الشهيرة؟', answer: 'نغمة نوكيا (Nokia Tune)' },
-      { id: 'ksot-b-2', points: 200, soundKey: 'police_siren', question: 'استمع للصوت جيداً! صوت ماذا تسمع الآن؟', answer: 'صفارة سيارة الشرطة' },
-      { id: 'ksot-b-3', points: 400, soundKey: 'pink_panther', question: 'استمع للحن الجاسوسي الطريف! لأي كرتون وفيلم شهير يعود؟', answer: 'النمر الوردي (The Pink Panther)' },
-      { id: 'ksot-b-4', points: 400, soundKey: 'jaws_theme', question: 'استمع للموسيقى المرعبة المتسارعة! لأي فيلم عالمي عن القرش تعود؟', answer: 'فيلم الفك المفترس (Jaws)' },
-      { id: 'ksot-b-5', points: 600, soundKey: 'morse_sos', question: 'استمع لشفرة مورس (٣ قصيرة • ٣ طويلة • ٣ قصيرة)! ما هو هذا النداء العالمي؟', answer: 'نداء الاستغاثة SOS' },
-      { id: 'ksot-b-6', points: 600, soundKey: 'harry_potter', question: 'استمع للحن الساحر! لأي سلسلة أفلام خيالية شهيرة يعود؟', answer: 'هاري بوتر (Hedwig\'s Theme)' },
     ],
   },
   {
@@ -279,20 +273,14 @@ export const CATEGORIES_PART_4: CategoryDefinition[] = [
   },
   {
     id: 'jamad-hayawan',
-    name: 'جماد حيوان إنسان بلاد',
+    name: 'إنسان حيوان جماد نبات',
     group: 'ألعاب الملاحظة والصوت والتحدي',
-    description: 'اللعبة الشعبية الأشهر في كل السهرات بجميع الحروف الأبجدية الـ 28: إنسان • حيوان • نبات • جماد • بلاد!',
+    description: 'بيطلعلكم كم حرف من الكلمة، وأنتم بتكمّلوها. السهل كلمة، الوسط كلمتين، الصعب 3 كلمات.',
     country: 'CHALLENGE',
     flagEmoji: '📝',
     artKey: 'jamad',
     badge: '٢٨ حرفاً 📝',
     questions: [
-      { id: 'jh-b-1', points: 200, visualBadge: '🔤 م', question: 'تحدي حرف (م): اذكر (إنسان + حيوان + جماد) تبدأ بحرف الميم قبل انتهاء الوقت!', answer: 'أمثلة: محمد / ماعز / مفتاح' },
-      { id: 'jh-b-2', points: 200, visualBadge: '🔤 س', question: 'تحدي حرف (س): اذكر (إنسان + حيوان + جماد) تبدأ بحرف السين!', answer: 'أمثلة: سارة / سمكة / سيارة' },
-      { id: 'jh-b-3', points: 400, visualBadge: '📝 ش', question: 'تحدي الرباعية لحرف (ش): اذكر (إنسان + حيوان + جماد + بلاد) بحرف الشين!', answer: 'أمثلة: شادي / شاهين / شمعة / الشام' },
-      { id: 'jh-b-4', points: 400, visualBadge: '📝 غ', question: 'تحدي الرباعية لحرف (غ): اذكر (إنسان + حيوان + جماد + بلاد) بحرف الغين!', answer: 'أمثلة: غسان / غزال / غسالة / غزة' },
-      { id: 'jh-b-5', points: 600, visualBadge: '🔥 ض', question: 'التحدي الخماسي لحرف (ض): اذكر (إنسان + حيوان + نبات + جماد + بلاد) بحرف الضاد!', answer: 'أمثلة: ضحى / ضفدع / ضريع / ضمادة / الضفة الغربية' },
-      { id: 'jh-b-6', points: 600, visualBadge: '🔥 ذ', question: 'التحدي الخماسي لحرف (ذ): اذكر (إنسان + حيوان + نبات + جماد + بلاد) بحرف الذال!', answer: 'أمثلة: ذكرى / ذئب / ذرة / ذهب / ذيبان' },
     ],
   },
 

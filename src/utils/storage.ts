@@ -7,6 +7,8 @@ const KEYS = {
   PLAYED_QUESTIONS: 'seen_jeem_played_question_ids_v1',
   TOURNAMENTS: 'seen_jeem_tournaments_v1',
   PREFS: 'seen_jeem_prefs_v1',
+  REPORTED: 'sham_reported_questions_v1',
+  TEAM_NAMES: 'sham_team_names_v1',
 };
 
 export interface UserPrefs {
@@ -120,4 +122,40 @@ export function loadPrefs(): UserPrefs {
 
 export function savePrefs(prefs: UserPrefs): void {
   localStorage.setItem(KEYS.PREFS, JSON.stringify(prefs));
+}
+
+/** A question the player hid because something is wrong with it. */
+export interface ReportedQuestion {
+  id: string;
+  category: string;
+  points: number;
+  question: string;
+  answer: string;
+  at: number;
+}
+
+export function loadReportedQuestions(): ReportedQuestion[] {
+  return safeParse<ReportedQuestion[]>(localStorage.getItem(KEYS.REPORTED), []);
+}
+
+export function reportQuestion(item: ReportedQuestion): ReportedQuestion[] {
+  const next = [item, ...loadReportedQuestions().filter((r) => r.id !== item.id)];
+  localStorage.setItem(KEYS.REPORTED, JSON.stringify(next));
+  return next;
+}
+
+export function restoreReportedQuestion(id: string): ReportedQuestion[] {
+  const next = loadReportedQuestions().filter((r) => r.id !== id);
+  localStorage.setItem(KEYS.REPORTED, JSON.stringify(next));
+  return next;
+}
+
+/** Last team names, so a family does not type them again every night. */
+export function loadTeamNames(): [string, string] {
+  const names = safeParse<string[]>(localStorage.getItem(KEYS.TEAM_NAMES), []);
+  return [names[0] || '', names[1] || ''];
+}
+
+export function saveTeamNames(names: [string, string]): void {
+  localStorage.setItem(KEYS.TEAM_NAMES, JSON.stringify(names));
 }

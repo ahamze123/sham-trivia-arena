@@ -1,15 +1,9 @@
 import React, { useState } from 'react';
-import { Trophy, Play, Trash2, Plus, Crown } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import type { TournamentMatch, TournamentState } from '../types/game';
+import { PageTop, Pic, Sheet } from './ui';
 import { shuffle } from '../data/catalog';
 import { soundEngine } from '../utils/sound';
-
-interface TournamentViewProps {
-  tournaments: TournamentState[];
-  onCreateTournament: (t: TournamentState) => void;
-  onDeleteTournament: (id: string) => void;
-  onPlayMatch: (tournamentId: string, match: TournamentMatch) => void;
-}
 
 export function buildTournamentBracket(name: string, teamNames: string[], size: 4 | 8): TournamentState {
   const padded = shuffle(
@@ -52,7 +46,7 @@ export function buildTournamentBracket(name: string, teamNames: string[], size: 
 
   return {
     id: `tourn-${Date.now()}`,
-    name: name.trim() || 'بطولة ديوان الشام',
+    name: name.trim() || 'بطولتنا',
     size,
     teams: padded,
     matches,
@@ -60,214 +54,103 @@ export function buildTournamentBracket(name: string, teamNames: string[], size: 
   };
 }
 
-export const TournamentView: React.FC<TournamentViewProps> = ({
-  tournaments,
-  onCreateTournament,
-  onDeleteTournament,
-  onPlayMatch,
-}) => {
-  const [selectedTournId, setSelectedTournId] = useState<string | null>(tournaments[0]?.id || null);
-  const [tournName, setTournName] = useState('بطولة السهرة الكبرى');
+const roundName = (round: number, size: 4 | 8) => {
+  const last = size === 4 ? 1 : 2;
+  return round === last ? 'النهائي' : round === last - 1 ? 'نصف النهائي' : 'ربع النهائي';
+};
+
+export const TournamentView: React.FC<{
+  tournaments: TournamentState[];
+  onCreateTournament: (t: TournamentState) => void;
+  onDeleteTournament: (id: string) => void;
+  onPlayMatch: (tournamentId: string, match: TournamentMatch) => void;
+  onBack: () => void;
+}> = ({ tournaments, onCreateTournament, onDeleteTournament, onPlayMatch, onBack }) => {
+  const [openId, setOpenId] = useState<string | null>(tournaments[0]?.id || null);
+  const [creating, setCreating] = useState(tournaments.length === 0);
   const [size, setSize] = useState<4 | 8>(4);
-  const [teams, setTeams] = useState<string[]>([
-    'الصقور',
-    'الذئاب',
-    'النمور',
-    'الأسود',
-    'الفرسان',
-    'النجوم',
-    'العمالقة',
-    'الأبطال',
-  ]);
+  const [names, setNames] = useState<string[]>(Array(8).fill(''));
+  const [deleting, setDeleting] = useState(false);
 
-  const activeTourn = tournaments.find((t) => t.id === selectedTournId) || tournaments[0] || null;
+  const t = creating ? null : tournaments.find((x) => x.id === openId) || tournaments[0] || null;
+  const champion = t?.matches[t.matches.length - 1].winner;
 
-  const handleCreate = () => {
+  const create = () => {
     soundEngine.playAwardPoints();
-    const created = buildTournamentBracket(tournName, teams.slice(0, size), size);
-    onCreateTournament(created);
-    setSelectedTournId(created.id);
+    const made = buildTournamentBracket('', names.slice(0, size), size);
+    onCreateTournament(made);
+    setOpenId(made.id);
+    setCreating(false);
   };
-
-  const getRoundLabel = (round: number, totalSize: 4 | 8) => {
-    if (totalSize === 4) {
-      return round === 0 ? 'نصف النهائي' : 'المباراة النهائية 🏆';
-    }
-    if (round === 0) return 'ربع النهائي';
-    if (round === 1) return 'نصف النهائي';
-    return 'المباراة النهائية 🏆';
-  };
-
-  const finalMatch = activeTourn
-    ? activeTourn.matches[activeTourn.matches.length - 1]
-    : null;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20">
-      {/* Create New Tournament Card */}
-      <div className="bg-[#fffdf8] rounded-3xl p-6 sm:p-8 border-2 border-[#dfd1b4] shadow-sm mb-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div>
-            <h2 className="font-sham-display text-2xl sm:text-3xl font-bold text-[#0b3b28] flex items-center gap-2">
-              <Trophy className="w-7 h-7 text-[#c8922a]" />
-              <span>إنشاء بطولة جديدة في الديوان</span>
-            </h2>
-            <p className="text-sm text-[#5e5244] font-semibold mt-1">
-              قرعة عشوائية تلقائية — والعب كل مباراة مباشرة بلوحة ليالي الشام الكاملة!
-            </p>
-          </div>
-          <div className="flex items-center gap-2 bg-[#f2ead8] p-1 rounded-xl border border-[#dfd1b4]">
-            {([4, 8] as const).map((s) => (
-              <button
-                key={s}
-                onClick={() => setSize(s)}
-                className={`px-4 py-1.5 rounded-lg text-sm font-black cursor-pointer transition-colors ${
-                  size === s ? 'bg-[#0b3b28] text-[#f5d78e]' : 'text-[#5e5244] hover:bg-white'
-                }`}
-              >
-                {s} فرق
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
-          <div className="sm:col-span-2 lg:col-span-4">
-            <input
-              type="text"
-              value={tournName}
-              onChange={(e) => setTournName(e.target.value)}
-              placeholder="اسم البطولة"
-              className="w-full py-2.5 px-5 rounded-xl bg-[#faf6ee] border border-[#d6c299] font-extrabold text-sm sm:text-base focus:outline-none focus:border-[#0f5132]"
-            />
-          </div>
-          {Array.from({ length: size }, (_, i) => (
-            <input
-              key={i}
-              type="text"
-              value={teams[i] || ''}
-              onChange={(e) => {
-                const next = [...teams];
-                next[i] = e.target.value;
-                setTeams(next);
-              }}
-              placeholder={`اسم الفريق ${i + 1}`}
-              className="py-2.5 px-4 rounded-xl bg-white border border-[#d6c299] font-bold text-sm focus:outline-none focus:border-[#0f5132]"
-            />
-          ))}
-        </div>
-
-        <button
-          onClick={handleCreate}
-          className="px-8 py-3 rounded-2xl sham-cta-emerald text-[#f5d78e] font-black text-base shadow-md hover:scale-105 transition-all cursor-pointer inline-flex items-center gap-2"
-        >
-          <Plus className="w-5 h-5" />
-          <span>إجراء القرعة وإنشاء البطولة</span>
-        </button>
-      </div>
-
-      {/* Existing Tournaments Tabs & Active Bracket */}
-      {tournaments.length > 0 && activeTourn && (
-        <div>
-          <div className="flex flex-wrap items-center gap-2 mb-6">
-            {tournaments.map((t) => (
-              <div
-                key={t.id}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-black cursor-pointer transition-all ${
-                  activeTourn.id === t.id
-                    ? 'bg-[#0b3b28] text-[#f5d78e] border-[#c8922a]'
-                    : 'bg-[#fffdf8] text-[#1e1b18] border-[#dfd1b4] hover:border-[#c8922a]'
-                }`}
-                onClick={() => setSelectedTournId(t.id)}
-              >
-                <span>{t.name}</span>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onDeleteTournament(t.id);
-                  }}
-                  className="text-red-400 hover:text-red-600 cursor-pointer"
-                  title="حذف البطولة"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
+    <div>
+      <PageTop title="بطولة" onBack={onBack}>
+        {t && (
+          <>
+            <button type="button" className="key key-round" aria-label="احذف البطولة" onClick={() => setDeleting(true)}><Trash2 className="h-5 w-5" /></button>
+            <button type="button" className="key !min-h-12" onClick={() => setCreating(true)}>جديدة</button>
+          </>
+        )}
+      </PageTop>
+      <main className="mx-auto max-w-2xl px-4 py-3 safe-bottom">
+        {!t ? (
+          <div className="grid gap-4">
+            <div className="grid grid-cols-2 gap-3">
+              {([4, 8] as const).map((n) => (
+                <button key={n} type="button" aria-pressed={size === n} className={`key ${size === n ? 'key-blue' : ''}`} onClick={() => setSize(n)}>
+                  {n === 4 ? '4 فرق' : '8 فرق'}
                 </button>
+              ))}
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {Array.from({ length: size }, (_, i) => (
+                <input key={i} className="field" value={names[i]} maxLength={22} placeholder={`فريق ${i + 1}`} aria-label={`اسم الفريق ${i + 1}`}
+                  onChange={(e) => setNames((p) => p.map((v, j) => (j === i ? e.target.value : v)))} />
+              ))}
+            </div>
+            <button type="button" className="key key-lamp key-big" onClick={create}>اعمل القرعة</button>
+          </div>
+        ) : (
+          <div className="grid gap-6">
+            {champion && (
+              <div className="pop rounded-3xl bg-[var(--blue)] p-5 text-center text-white">
+                <Pic e="🏆" size={90} />
+                <p className="text-3xl font-extrabold">{champion} بطل البطولة!</p>
               </div>
+            )}
+            {Array.from({ length: t.size === 4 ? 2 : 3 }, (_, r) => (
+              <section key={r}>
+                <h2 className="mb-2 text-xl font-extrabold">{roundName(r, t.size)}</h2>
+                <div className="grid gap-3">
+                  {t.matches.filter((m) => m.round === r).map((m) => (
+                    <div key={m.id} className="card flex items-center gap-3 p-4">
+                      <div className="min-w-0 flex-1 text-lg font-bold">
+                        {([[m.teamA, m.scoreA], [m.teamB, m.scoreB]] as const).map(([name, score], i) => (
+                          <p key={i} className={`flex justify-between gap-2 ${m.winner && m.winner !== name ? 'opacity-50' : ''}`}>
+                            <span className="truncate">{name || 'بانتظار الفائز'}</span>
+                            {score !== null && <span className="tabular-nums">{score}</span>}
+                          </p>
+                        ))}
+                      </div>
+                      {m.teamA && m.teamB && !m.winner && (
+                        <button type="button" className="key key-lamp" onClick={() => onPlayMatch(t.id, m)}>العبوا</button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
-
-          {/* Champion Banner */}
-          {finalMatch?.winner && (
-            <div className="mb-8 p-6 rounded-3xl sham-hero-courtyard border-2 border-[#c8922a] text-[#faf6ee] text-center shadow-xl animate-sj-pop">
-              <Crown className="w-12 h-12 mx-auto mb-2 text-[#f5d78e]" />
-              <p className="text-sm font-bold text-[#f5d78e]">بطل {activeTourn.name}</p>
-              <h3 className="font-sham-display text-3xl sm:text-4xl font-bold mt-1">🏆 {finalMatch.winner} 🏆</h3>
-            </div>
-          )}
-
-          {/* Bracket Rounds Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Array.from(
-              { length: activeTourn.size === 4 ? 2 : 3 },
-              (_, roundIdx) => roundIdx
-            ).map((roundIdx) => {
-              const roundMatches = activeTourn.matches.filter((m) => m.round === roundIdx);
-              return (
-                <div key={roundIdx} className="space-y-4">
-                  <div className="text-center py-2 px-4 rounded-xl bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] font-black text-sm">
-                    {getRoundLabel(roundIdx, activeTourn.size)}
-                  </div>
-
-                  {roundMatches.map((m) => {
-                    const ready = Boolean(m.teamA && m.teamB && !m.winner);
-                    return (
-                      <div
-                        key={m.id}
-                        className="bg-[#fffdf8] rounded-2xl border-2 border-[#dfd1b4] p-4 shadow-sm"
-                      >
-                        <div className="space-y-2 mb-3">
-                          {[
-                            { name: m.teamA, score: m.scoreA },
-                            { name: m.teamB, score: m.scoreB },
-                          ].map((side, i) => {
-                            const isWinner = Boolean(side.name && m.winner === side.name);
-                            return (
-                              <div
-                                key={i}
-                                className={`flex items-center justify-between px-4 py-2.5 rounded-xl font-extrabold text-sm ${
-                                  isWinner
-                                    ? 'bg-[#eef7f1] border border-[#0f5132] text-[#0b3b28]'
-                                    : 'bg-[#f4eee0] text-[#1e1b18]'
-                                }`}
-                              >
-                                <span className="truncate">
-                                  {isWinner ? '👑 ' : ''}
-                                  {side.name || 'بانتظار المتأهل...'}
-                                </span>
-                                <span className="font-black text-base">
-                                  {side.score !== null ? side.score : '—'}
-                                </span>
-                              </div>
-                            );
-                          })}
-                        </div>
-
-                        {ready && (
-                          <button
-                            onClick={() => onPlayMatch(activeTourn.id, m)}
-                            className="w-full py-2 rounded-xl bg-[#0f5132] hover:bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a]/60 font-black text-sm flex items-center justify-center gap-1.5 cursor-pointer"
-                          >
-                            <Play className="w-4 h-4 fill-current" />
-                            <span>ابدأ المباراة</span>
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
+        )}
+      </main>
+      {deleting && t && (
+        <Sheet title="نحذف البطولة؟" onClose={() => setDeleting(false)}>
+          <div className="grid grid-cols-2 gap-3">
+            <button type="button" className="key" onClick={() => setDeleting(false)}>لا</button>
+            <button type="button" className="key key-t2" onClick={() => { onDeleteTournament(t.id); setDeleting(false); if (tournaments.length <= 1) setCreating(true); }}>احذفها</button>
           </div>
-        </div>
+        </Sheet>
       )}
     </div>
   );

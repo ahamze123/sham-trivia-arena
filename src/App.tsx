@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   ActiveGameSession,
   AppRoute,
@@ -16,6 +16,7 @@ import {
   SPECIAL_GAMES,
   createClassicGameSession,
   createSpecialGameSession,
+  repairSavedSession,
   shuffle,
 } from './data/catalog';
 import {
@@ -35,14 +36,12 @@ import {
   toggleFavoriteCategory,
 } from './utils/storage';
 import { soundEngine } from './utils/sound';
-import { Navbar } from './components/Navbar';
-import { HeroModeHeader } from './components/HeroModeHeader';
-import { CategorySetupView } from './components/CategorySetupView';
-import { SpecialModesView } from './components/SpecialModesView';
+import { HomeView } from './components/HomeView';
+import { NewGameView } from './components/NewGameView';
+import { ReadyGamesView } from './components/ReadyGamesView';
 import { TournamentView } from './components/TournamentView';
 import { GamePlayView } from './components/GamePlayView';
-import { CustomCreatorView, MyGamesView, RulesAndFaqView } from './components/SecondaryPages';
-import { ShamLogo } from './components/Icons';
+import { CustomCreatorView, MyGamesView, ReportsView, RulesView } from './components/SecondaryPages';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -51,7 +50,6 @@ interface BeforeInstallPromptEvent extends Event {
 
 export function App() {
   const [route, setRoute] = useState<AppRoute>('home');
-  const [modeTab, setModeTab] = useState<GameModeTab>('classic');
 
   const [savedGames, setSavedGames] = useState<ActiveGameSession[]>(() => loadSavedGames());
   const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
@@ -180,8 +178,7 @@ export function App() {
 
   const handleTournamentMatchComplete = (matchId: string, scoreA: number, scoreB: number) => {
     if (!activeTournamentId) {
-      setRoute('home');
-      setModeTab('tournament');
+      setRoute('tournament');
       return;
     }
     const tourn = tournaments.find((t) => t.id === activeTournamentId);
@@ -210,12 +207,42 @@ export function App() {
     const updatedTourn: TournamentState = { ...tourn, matches: updatedMatches };
     setTournaments(saveTournament(updatedTourn));
     setActiveSession(null);
-    setRoute('home');
-    setModeTab('tournament');
+    setRoute('tournament');
   };
 
-  // Full-screen Gameplay Route
+  const go = (r: AppRoute) => {
+    soundEngine.playClick();
+    setRoute(r);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+  const home = () => go('home');
+
+  // The phone's back button goes to the home screen instead of leaving the app
+  const pushed = useRef(false);
+  useEffect(() => {
+    const onPop = () => {
+      if (!pushed.current) return;
+      pushed.current = false;
+      setActiveSession(null);
+      setRoute('home');
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  useEffect(() => {
+    if (route !== 'home' && !pushed.current) {
+      window.history.pushState({ sham: true }, '');
+      pushed.current = true;
+    } else if (route === 'home' && pushed.current) {
+      pushed.current = false;
+      window.history.back();
+    }
+  }, [route]);
+
   if (route === 'play' && activeSession) {
+    const again: Record<string, AppRoute> = {
+      kids: 'kids', sham: 'sham', special: 'ready', ramadan: 'ready', tournament: 'tournament',
+    };
     return (
       <GamePlayView
         session={activeSession}
@@ -230,158 +257,85 @@ export function App() {
         }}
         onPlayAgain={() => {
           setActiveSession(null);
-          setRoute('home');
-          // The World Cup mode was removed; older saved games can still point to it
-          setModeTab((activeSession.modeSource as string) === 'worldcup' ? 'classic' : activeSession.modeSource);
+          setRoute(again[activeSession.modeSource] || 'new');
         }}
         onTournamentComplete={handleTournamentMatchComplete}
       />
     );
   }
 
+  const newGame = (mode: 'classic' | 'kids' | 'sham') => (
+    <NewGameView
+      key={mode}
+      mode={mode}
+      categories={mode === 'kids' ? KIDS_CATEGORIES : mode === 'sham' ? allShamModeCategories : allCategories}
+      initialSelectedIds={
+        mode === 'sham' ? ['bilad-al-sham', 'sham-drama', 'sham-slang', 'supermarket', 'food-world', 'jamad-hayawan'] : undefined
+      }
+      favorites={favorites}
+      onToggleFavorite={(id) => setFavorites(toggleFavoriteCategory(id))}
+      onStartGame={handleStartClassicGame}
+      onBack={home}
+    />
+  );
+
   return (
-    <div className="min-h-screen flex flex-col sham-pattern-bg text-[#1e1b18]">
-      <Navbar
-        route={route}
-        onNavigate={(r) => {
-          soundEngine.playClick();
-          setRoute(r);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        savedGamesCount={savedGames.length}
-        muted={muted}
-        onToggleMute={handleToggleMute}
-        canInstallPwa={Boolean(deferredPrompt)}
-        onInstallPwa={handleInstallPwa}
-      />
-
-      <div className="flex-1">
-        {route === 'home' && (
-          <>
-            <HeroModeHeader
-              activeTab={modeTab}
-              onSelectTab={(tab) => {
-                soundEngine.playClick();
-                setModeTab(tab);
-              }}
-            />
-
-            {modeTab === 'classic' && (
-              <CategorySetupView
-                key="classic"
-                mode="classic"
-                categories={allCategories}
-                favorites={favorites}
-                onToggleFavorite={(id) => setFavorites(toggleFavoriteCategory(id))}
-                onStartGame={handleStartClassicGame}
-              />
-            )}
-
-            {modeTab === 'kids' && (
-              <CategorySetupView
-                key="kids"
-                mode="kids"
-                categories={KIDS_CATEGORIES}
-                favorites={favorites}
-                onToggleFavorite={(id) => setFavorites(toggleFavoriteCategory(id))}
-                onStartGame={handleStartClassicGame}
-              />
-            )}
-
-            {modeTab === 'sham' && (
-              <CategorySetupView
-                key="sham"
-                mode="sham"
-                categories={allShamModeCategories}
-                initialSelectedIds={['bilad-al-sham', 'sham-drama', 'sham-slang', 'supermarket', 'food-world', 'jamad-hayawan']}
-                favorites={favorites}
-                onToggleFavorite={(id) => setFavorites(toggleFavoriteCategory(id))}
-                onStartGame={handleStartClassicGame}
-              />
-            )}
-
-            {(modeTab === 'special' || modeTab === 'ramadan') && (
-              <SpecialModesView
-                mode={modeTab}
-                games={SPECIAL_GAMES}
-                onStartSpecialGame={handleStartSpecialGame}
-              />
-            )}
-
-            {modeTab === 'tournament' && (
-              <TournamentView
-                tournaments={tournaments}
-                onCreateTournament={(t) => setTournaments(saveTournament(t))}
-                onDeleteTournament={(id) => setTournaments(deleteTournament(id))}
-                onPlayMatch={handlePlayTournamentMatch}
-              />
-            )}
-          </>
-        )}
-
-        {route === 'my-games' && (
-          <MyGamesView
-            games={savedGames}
-            onResumeGame={(g) => {
-              setActiveSession(g);
-              setRoute('play');
-            }}
-            onDeleteGame={(id) => setSavedGames(deleteSavedGame(id))}
-            onGoCreate={() => {
-              setRoute('home');
-              setModeTab('classic');
-            }}
-          />
-        )}
-
-        {route === 'creator' && (
-          <CustomCreatorView
-            customCategories={customCategories}
-            onSaveCategory={(cat) => setCustomCategories(saveCustomCategory(cat))}
-            onDeleteCategory={(id) => setCustomCategories(deleteCustomCategory(id))}
-          />
-        )}
-
-        {route === 'rules' && (
-          <RulesAndFaqView
-            onStartPlay={() => {
-              setRoute('home');
-              setModeTab('classic');
-            }}
-          />
-        )}
-      </div>
-
-      {/* Clean 4-Color Footer */}
-      <div className="sham-ablaq-strip w-full mt-auto" />
-      <footer className="bg-[#0F172A] text-white pt-6 pb-24 px-4 sm:px-8 border-t border-[#2563EB]/40">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <ShamLogo variant="gold" size="sm" />
-            <div className="text-right">
-              <p className="text-sm font-black text-[#FBBF24]">ليالي الشام — ديوان المسابقات والتحدّي</p>
-              <p className="text-xs text-slate-300 font-semibold">
-                تطبيق ويب تفاعلي (PWA) بملء الشاشة للجوال والآيباد والكمبيوتر
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4 text-xs font-bold text-[#FBBF24]">
-            <button onClick={() => setRoute('home')} className="hover:underline cursor-pointer">
-              الديوان
-            </button>
-            <button onClick={() => setRoute('my-games')} className="hover:underline cursor-pointer">
-              سهراتي
-            </button>
-            <button onClick={() => setRoute('creator')} className="hover:underline cursor-pointer">
-              صانع الفئات
-            </button>
-            <button onClick={() => setRoute('rules')} className="hover:underline cursor-pointer">
-              قوانين السهرة
-            </button>
-          </div>
-        </div>
-      </footer>
+    <div className="app" data-theme={darkMode ? 'dark' : 'light'}>
+      {(route === 'home' || route === 'play') && (
+        <HomeView
+          lastGame={savedGames.find((g) => !g.completed) || null}
+          muted={muted}
+          darkMode={darkMode}
+          onToggleMute={handleToggleMute}
+          onToggleDarkMode={handleToggleDarkMode}
+          onGo={go}
+          onResume={(g) => {
+            setActiveSession(repairSavedSession(g));
+            go('play');
+          }}
+          canInstall={Boolean(deferredPrompt)}
+          onInstall={handleInstallPwa}
+        />
+      )}
+      {route === 'new' && newGame('classic')}
+      {route === 'kids' && newGame('kids')}
+      {route === 'sham' && newGame('sham')}
+      {route === 'ready' && (
+        <ReadyGamesView games={SPECIAL_GAMES} onStart={handleStartSpecialGame} onSham={() => go('sham')} onBack={home} />
+      )}
+      {route === 'tournament' && (
+        <TournamentView
+          tournaments={tournaments}
+          onCreateTournament={(t) => setTournaments(saveTournament(t))}
+          onDeleteTournament={(id) => setTournaments(deleteTournament(id))}
+          onPlayMatch={handlePlayTournamentMatch}
+          onBack={home}
+        />
+      )}
+      {route === 'my-games' && (
+        <MyGamesView
+          games={savedGames}
+          onResumeGame={(g) => {
+            setActiveSession(repairSavedSession(g));
+            setRoute('play');
+          }}
+          onDeleteGame={(id) => setSavedGames(deleteSavedGame(id))}
+          onStart={() => go('new')}
+          onOpenReports={() => go('reports')}
+          onBack={home}
+        />
+      )}
+      {route === 'reports' && <ReportsView onBack={() => go('my-games')} />}
+      {route === 'creator' && (
+        <CustomCreatorView
+          customCategories={customCategories}
+          onSaveCategory={(cat) => setCustomCategories(saveCustomCategory(cat))}
+          onDeleteCategory={(id) => setCustomCategories(deleteCustomCategory(id))}
+          onPlay={() => go('new')}
+          onBack={home}
+        />
+      )}
+      {route === 'rules' && <RulesView onStart={() => go('new')} onBack={home} />}
     </div>
   );
 }

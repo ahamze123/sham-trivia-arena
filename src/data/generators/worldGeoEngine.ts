@@ -166,6 +166,20 @@ const COUNTRIES: CountryTuple[] = [
   ['PG', '🇵🇬', 'بابوا غينيا الجديدة', 'بورت مورسبي', 'أوقيانوسيا', 'الكينا', 3, false],
 ];
 
+/** Country name → flag, for showing a flag when the answer is a country. */
+export const COUNTRY_FLAGS: Map<string, string> = new Map([
+  ...COUNTRIES.map(([, flag, name]) => [name.replace(/\s*\(.*\)\s*/g, ' ').trim(), flag] as [string, string]),
+  ['السعودية', '🇸🇦'],
+  ['الإمارات', '🇦🇪'],
+  ['الكويت', '🇰🇼'],
+  ['قطر', '🇶🇦'],
+  ['البحرين', '🇧🇭'],
+  ['سلطنة عُمان', '🇴🇲'],
+  ['أمريكا', '🇺🇸'],
+  ['بريطانيا', '🇬🇧'],
+  ['إنجلترا', '🏴󠁧󠁢󠁥󠁮󠁧󠁿'],
+]);
+
 const tierToPoints = (tier: 1 | 2 | 3): PointValue => (tier === 1 ? 200 : tier === 2 ? 400 : 600);
 
 /**

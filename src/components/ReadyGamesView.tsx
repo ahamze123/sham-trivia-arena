@@ -1,0 +1,40 @@
+import React, { useState } from 'react';
+import type { SpecialGameDefinition } from '../types/game';
+import { PageTop, Pic } from './ui';
+import { TeamsSheet, type StartGameParams } from './NewGameView';
+import { shortName } from './GamePlayView';
+import { categoryEmoji } from '../utils/pictures';
+import { soundEngine } from '../utils/sound';
+
+export const ReadyGamesView: React.FC<{
+  games: SpecialGameDefinition[];
+  onStart: (p: { special: SpecialGameDefinition } & Pick<StartGameParams, 'team1Name' | 'team2Name' | 'team1Lifelines' | 'team2Lifelines'>) => void;
+  onSham: () => void;
+  onBack: () => void;
+}> = ({ games, onStart, onSham, onBack }) => {
+  const [chosen, setChosen] = useState<SpecialGameDefinition | null>(null);
+  return (
+    <div>
+      <PageTop title="ألعاب جاهزة" onBack={onBack} />
+      <main className="mx-auto grid max-w-2xl gap-4 px-4 py-3 safe-bottom">
+        <button type="button" className="key !justify-start !p-4 text-start" onClick={onSham}>
+          <Pic e="☕" size={64} />
+          <span>
+            <span className="block text-xl font-extrabold">سهرة الشام</span>
+            <span className="block text-base font-medium text-[var(--soft)]">6 فئات شامية، 36 سؤال</span>
+          </span>
+        </button>
+        {games.map((g) => (
+          <button key={g.id} type="button" className="key !justify-start !p-4 text-start" onClick={() => { soundEngine.playClick(); setChosen(g); }}>
+            <Pic e={categoryEmoji(g)} size={64} />
+            <span>
+              <span className="block text-xl font-extrabold">{shortName(g.title)}</span>
+              <span className="block text-base font-medium text-[var(--soft)]">لعبة قصيرة، 18 سؤال</span>
+            </span>
+          </button>
+        ))}
+      </main>
+      {chosen && <TeamsSheet title={shortName(chosen.title)} onClose={() => setChosen(null)} onStart={(p) => onStart({ special: chosen, ...p })} />}
+    </div>
+  );
+};

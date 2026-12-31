@@ -25,7 +25,18 @@ export type GameModeTab =
   | 'kids'
   | 'sham';
 
-export type AppRoute = 'home' | 'play' | 'my-games' | 'creator' | 'rules';
+export type AppRoute =
+  | 'home'
+  | 'new'
+  | 'kids'
+  | 'sham'
+  | 'ready'
+  | 'tournament'
+  | 'play'
+  | 'my-games'
+  | 'reports'
+  | 'creator'
+  | 'rules';
 
 export interface VisualChallengeSpec {
   mode: 'zoom' | 'colorize' | 'blur';
@@ -43,6 +54,15 @@ export interface VisualGridSpec {
   cells: string[];
   /** Indices highlighted on the Answer reveal screen */
   highlightIndices: number[];
+}
+
+export type WordKind = 'إنسان' | 'حيوان' | 'جماد' | 'نبات' | 'بلاد';
+
+export interface WordPuzzleItem {
+  kind: WordKind;
+  word: string;
+  /** Places of the letters that are visible before the answer */
+  show: number[];
 }
 
 export interface QuestionItem {
@@ -69,6 +89,8 @@ export interface QuestionItem {
   visualChallenge?: VisualChallengeSpec;
   /** Optional visual search grid for "ابحث شوي" */
   visualGrid?: VisualGridSpec;
+  /** Words to complete in "إنسان حيوان جماد نبات" */
+  words?: WordPuzzleItem[];
   /** Renders question/answer cleanly in LTR for English-only categories */
   isEnglish?: boolean;
 }

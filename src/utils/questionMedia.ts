@@ -227,41 +227,6 @@ const CATEGORY_ANSWER_FALLBACK: Record<string, { relPath: string; caption: strin
   custom: { relPath: 'celebration-bg.jpg', caption: 'فئة مخصصة' },
 };
 
-/** Direct mapping for "خمّن الصوت" soundKey -> realistic answer photograph */
-const SOUND_KEY_ANSWER_PHOTO: Record<string, { relPath: string; caption: string }> = {
-  lion: { relPath: 'cats/kids_animals.jpg', caption: 'زئير الأسد' },
-  cat: { relPath: 'cats/kids_animals.jpg', caption: 'مواء القطة' },
-  dog: { relPath: 'cats/kids_animals.jpg', caption: 'نباح الكلب' },
-  cow: { relPath: 'cats/kids_animals.jpg', caption: 'خوار البقرة' },
-  rooster: { relPath: 'cats/kids_animals.jpg', caption: 'صياح الديك' },
-  wolf: { relPath: 'cats/kids_animals.jpg', caption: 'عواء الذئب' },
-  bird: { relPath: 'cats/kids_garden.jpg', caption: 'تغريد العصفور' },
-  frog: { relPath: 'cats/kids_garden.jpg', caption: 'نقيق الضفدع' },
-  duck: { relPath: 'cats/kids_animals.jpg', caption: 'صوت البطة' },
-  owl: { relPath: 'cats/kids_garden.jpg', caption: 'صوت البومة' },
-  police: { relPath: 'clues/traffic_light.jpg', caption: 'صافرة الشرطة' },
-  ambulance: { relPath: 'clues/traffic_light.jpg', caption: 'سيارة الإسعاف' },
-  train: { relPath: 'cats/kids_vehicles.jpg', caption: 'صفارة القطار' },
-  car_horn: { relPath: 'clues/ferrari_car.jpg', caption: 'زمور السيارة' },
-  ship_horn: { relPath: 'cats/kids_vehicles.jpg', caption: 'بوق السفينة' },
-  airplane: { relPath: 'cats/kids_vehicles.jpg', caption: 'إقلاع الطائرة' },
-  piano: { relPath: 'clues/piano_keys.jpg', caption: 'عزف البيانو' },
-  oud: { relPath: 'cats/music.jpg', caption: 'عزف العود الشرقي' },
-  darbuka: { relPath: 'cats/music.jpg', caption: 'إيقاع الطبلة' },
-  violin: { relPath: 'cats/music.jpg', caption: 'عزف الكمان' },
-  whistle: { relPath: 'clues/soccer_ball.jpg', caption: 'صافرة الحكم' },
-  bell: { relPath: 'clues/fanous.jpg', caption: 'رنين الجرس' },
-  alarm: { relPath: 'clues/rubiks_cube.jpg', caption: 'صوت المنبّه' },
-  phone: { relPath: 'clues/google_g.jpg', caption: 'رنين الهاتف' },
-  thunder: { relPath: 'cats/kids_garden.jpg', caption: 'صوت الرعد' },
-  rain: { relPath: 'cats/kids_garden.jpg', caption: 'تساقط المطر' },
-  heartbeat: { relPath: 'cats/sports.jpg', caption: 'نبض القلب' },
-  camera: { relPath: 'clues/cinema.jpg', caption: 'غالق الكاميرا' },
-  coin: { relPath: 'clues/controller.jpg', caption: 'عملة ألعاب الفيديو' },
-  laser: { relPath: 'clues/rocket.jpg', caption: 'شعاع ليزر فضائي' },
-  applause: { relPath: 'celebration-bg.jpg', caption: 'تصفيق الجمهور' },
-  knock: { relPath: 'hero-courtyard.jpg', caption: 'طرق الباب' },
-};
 
 function safeCatArtKey(artKey?: string): string {
   if (!artKey) return 'bilad_sham';
@@ -380,12 +345,6 @@ export function resolveAnswerPhoto(
 ): ResolvedMedia {
   const rawKey = category?.artKey || '';
   const artKey = safeCatArtKey(rawKey);
-
-  // 1. Direct soundKey photo match for "خمّن الصوت"
-  if (question.soundKey && SOUND_KEY_ANSWER_PHOTO[question.soundKey]) {
-    const hit = SOUND_KEY_ANSWER_PHOTO[question.soundKey];
-    return { relPath: hit.relPath, caption: hit.caption, isSpecific: true };
-  }
 
   const aLower = normalize(question.answer);
 

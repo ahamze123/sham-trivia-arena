@@ -1,590 +1,295 @@
 import React, { useState } from 'react';
+import { ImagePlus, Trash2 } from 'lucide-react';
+import type { ActiveGameSession, CategoryDefinition, PointValue } from '../types/game';
+import { TOTAL_BANK_QUESTIONS } from '../data/catalog';
 import {
-  Play,
-  Trash2,
-  Plus,
-  ChevronDown,
-  ChevronUp,
-  Sparkles,
-  Image as ImageIcon,
-  CheckCircle2,
-  Clock,
-} from 'lucide-react';
-import type { ActiveGameSession, CategoryDefinition, PointValue, QuestionItem } from '../types/game';
-import { FAQ_ITEMS, TOTAL_BANK_QUESTIONS } from '../data/catalog';
-import { clearPlayedQuestions, loadPlayedQuestionIds } from '../utils/storage';
-import { LIFELINES, LifelineIconSvg } from './Icons';
-import { CategoryArt } from './CategoryArt';
+  clearPlayedQuestions,
+  loadPlayedQuestionIds,
+  loadReportedQuestions,
+  restoreReportedQuestion,
+} from '../utils/storage';
+import { LIFELINES } from '../data/lifelines';
+import { LIFELINE_PIC, SHORT_HELP } from './GamePlayView';
+import { PageTop, Pic, Sheet } from './ui';
 import { soundEngine } from '../utils/sound';
 
-/* ============================================================================
- * 1. ألعابي (MY SAVED GAMES & HISTORY)
- * ========================================================================== */
-interface MyGamesViewProps {
+/* ==================== MY GAMES ==================== */
+export const MyGamesView: React.FC<{
   games: ActiveGameSession[];
-  onResumeGame: (game: ActiveGameSession) => void;
-  onDeleteGame: (gameId: string) => void;
-  onGoCreate: () => void;
-}
-
-export const MyGamesView: React.FC<MyGamesViewProps> = ({
-  games,
-  onResumeGame,
-  onDeleteGame,
-  onGoCreate,
-}) => {
-  const [playedCount, setPlayedCount] = useState<number>(() => loadPlayedQuestionIds().length);
-
-  const handleResetHistory = () => {
-    soundEngine.playClick();
-    clearPlayedQuestions();
-    setPlayedCount(0);
-  };
+  onResumeGame: (g: ActiveGameSession) => void;
+  onDeleteGame: (id: string) => void;
+  onStart: () => void;
+  onOpenReports: () => void;
+  onBack: () => void;
+}> = ({ games, onResumeGame, onDeleteGame, onStart, onOpenReports, onBack }) => {
+  const [played, setPlayed] = useState(() => loadPlayedQuestionIds().length);
+  const [asking, setAsking] = useState(false);
+  const reported = loadReportedQuestions().length;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div>
-          <h1 className="font-sham-display text-3xl sm:text-4xl font-bold text-[#0b3b28]">سهراتي المحفوظة</h1>
-          <p className="text-sm text-[#5e5244] font-semibold mt-1">
-            كل سهراتك تُحفظ تلقائياً على جهازك للعودة وإكمال التحدي في أي وقت
-          </p>
-        </div>
-        <button
-          onClick={onGoCreate}
-          className="px-6 py-2.5 rounded-xl sham-cta-emerald text-[#f5d78e] font-black text-sm shadow-md flex items-center gap-2 cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          <span>سهرة جديدة</span>
-        </button>
-      </div>
-
-      {/* Non-Repeating Question Bank Stats Bar */}
-      <div className="mb-8 p-4 sm:p-5 rounded-3xl bg-[#0b3b28] border-2 border-[#c8922a] text-[#faf6ee] flex flex-wrap items-center justify-between gap-4 shadow-md">
-        <div>
-          <p className="text-xs font-bold text-[#f5d78e]">سجل منع تكرار الأسئلة التلقائي</p>
-          <p className="text-base sm:text-lg font-black mt-0.5">
-            تم لعب {playedCount.toLocaleString('ar-EG')} سؤال فريد من أصل{' '}
-            {TOTAL_BANK_QUESTIONS.toLocaleString('ar-EG')} سؤال في البنك
-          </p>
-        </div>
-        {playedCount > 0 && (
-          <button
-            onClick={handleResetHistory}
-            className="px-4 py-2 rounded-xl bg-white/15 hover:bg-[#b84a39] text-[#faf6ee] text-xs font-black cursor-pointer transition-colors"
-          >
-            تصفير سجل الأسئلة الملعوبة
-          </button>
-        )}
-      </div>
-
-      {games.length === 0 ? (
-        <div className="bg-[#fffdf8] rounded-3xl p-12 text-center border-2 border-[#dfd1b4] shadow-xs">
-          <div className="w-16 h-16 rounded-2xl bg-[#f2ead8] mx-auto mb-4 flex items-center justify-center shadow-sm text-3xl">
-            🌿
+    <div>
+      <PageTop title="ألعابي" onBack={onBack} />
+      <main className="mx-auto grid max-w-2xl gap-4 px-4 py-3 safe-bottom">
+        {games.length === 0 && (
+          <div className="card p-6 text-center">
+            <p className="mb-4 text-xl">ما في ألعاب محفوظة لسا.</p>
+            <button type="button" className="key key-lamp" onClick={onStart}>ابدأ اللعب</button>
           </div>
-          <h2 className="font-sham-display text-2xl font-bold text-[#0b3b28] mb-2">لا توجد سهرات محفوظة بعد</h2>
-          <p className="text-sm text-[#5e5244] font-semibold mb-6">
-            ابدأ أول سهرة لك الآن وستظهر هنا تلقائياً مع حفظ النقاط والفئات!
+        )}
+        {games.map((g) => (
+          <div key={g.id} className="card flex items-center gap-3 p-4">
+            <div className="min-w-0 flex-1 text-lg font-bold leading-snug">
+              {g.teams.map((t) => (
+                <p key={t.id} className="flex justify-between gap-2">
+                  <span className="truncate">{t.name}</span>
+                  <span className="tabular-nums">{t.score}</span>
+                </p>
+              ))}
+              <p className="text-base font-medium text-[var(--soft)]">
+                {new Date(g.updatedAt).toLocaleDateString('ar-u-nu-latn', { day: 'numeric', month: 'long' })}
+              </p>
+            </div>
+            <button type="button" className={`key ${g.completed ? '' : 'key-lamp'}`} onClick={() => { soundEngine.playClick(); onResumeGame(g); }}>
+              {g.completed ? 'النتيجة' : 'كمّل'}
+            </button>
+            <button type="button" aria-label="احذف اللعبة" className="grid h-11 w-11 place-items-center text-[var(--soft)]" onClick={() => onDeleteGame(g.id)}>
+              <Trash2 className="h-5 w-5" />
+            </button>
+          </div>
+        ))}
+
+        <section className="mt-2 grid gap-3">
+          <p className="text-lg">
+            لعبتوا <b className="tabular-nums">{played.toLocaleString('en')}</b> سؤال من {TOTAL_BANK_QUESTIONS.toLocaleString('en')}. السؤال اللي لعبتوه ما بيرجع قبل ما يخلصوا الجداد.
           </p>
-          <button
-            onClick={onGoCreate}
-            className="px-8 py-3 rounded-xl sham-cta-emerald text-[#f5d78e] font-black cursor-pointer"
-          >
-            ابدأ سهرتك الأولى
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {games.map((g) => {
-            const played = g.tiles.filter((t) => t.played).length;
-            const total = g.tiles.length;
-            const pct = Math.round((played / Math.max(1, total)) * 100);
-            const dateStr = new Date(g.updatedAt).toLocaleDateString('ar', {
-              day: 'numeric',
-              month: 'short',
-              hour: '2-digit',
-              minute: '2-digit',
-            });
-
-            return (
-              <div
-                key={g.id}
-                className="bg-[#fffdf8] rounded-3xl border-2 border-[#dfd1b4] hover:border-[#c8922a] p-5 shadow-xs transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <div>
-                      <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black mb-1.5 ${
-                          g.completed
-                            ? 'bg-green-100 text-[#186a24]'
-                            : 'bg-orange-100 text-[#ff7445]'
-                        }`}
-                      >
-                        {g.completed ? (
-                          <>
-                            <CheckCircle2 className="w-3 h-3" /> مكتملة
-                          </>
-                        ) : (
-                          <>
-                            <Clock className="w-3 h-3" /> جارية ({played}/{total} سؤال)
-                          </>
-                        )}
-                      </span>
-                      <h3 className="text-xl font-black text-[#100a0a]">{g.name}</h3>
-                      <p className="text-xs text-gray-400 font-bold mt-0.5">{dateStr}</p>
-                    </div>
-
-                    <button
-                      onClick={() => onDeleteGame(g.id)}
-                      className="p-2 rounded-full text-gray-400 hover:bg-red-50 hover:text-[#a90000] cursor-pointer"
-                      title="حذف اللعبة"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  {/* Teams Score Row */}
-                  <div className="grid grid-cols-2 gap-2.5 my-4">
-                    {g.teams.map((t) => (
-                      <div
-                        key={t.id}
-                        className="bg-[#f4eee0] rounded-2xl p-3 text-center border border-[#dfd1b4]"
-                      >
-                        <p className="text-xs font-extrabold text-[#5e5244] truncate">{t.name}</p>
-                        <p className="text-2xl font-black text-[#0b3b28] mt-0.5">{t.score}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Progress bar */}
-                  <div className="w-full h-2 rounded-full bg-[#efe7d6] overflow-hidden mb-4">
-                    <div
-                      className="h-full bg-gradient-to-l from-[#0f5132] to-[#c8922a] transition-all"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => {
-                    soundEngine.playClick();
-                    onResumeGame(g);
-                  }}
-                  className="w-full py-2.5 rounded-xl bg-[#0f5132] hover:bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a]/60 font-black text-sm flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Play className="w-4 h-4 fill-current" />
-                  <span>{g.completed ? 'عرض النتيجة النهائية' : 'متابعة اللعب'}</span>
-                </button>
-              </div>
-            );
-          })}
-        </div>
+          <div className="flex flex-wrap gap-3">
+            {reported > 0 && (
+              <button type="button" className="key" onClick={onOpenReports}>أسئلة فيها مشكلة ({reported})</button>
+            )}
+            {played > 0 && <button type="button" className="key" onClick={() => setAsking(true)}>ابدأ العدّ من جديد</button>}
+          </div>
+        </section>
+      </main>
+      {asking && (
+        <Sheet title="نبدأ من جديد؟" onClose={() => setAsking(false)}>
+          <p className="mb-5 text-lg">الأسئلة اللي لعبتوها ممكن ترجع تطلع.</p>
+          <div className="grid grid-cols-2 gap-3">
+            <button type="button" className="key" onClick={() => setAsking(false)}>لا</button>
+            <button type="button" className="key key-t2" onClick={() => { clearPlayedQuestions(); setPlayed(0); setAsking(false); }}>نعم</button>
+          </div>
+        </Sheet>
       )}
     </div>
   );
 };
 
-/* ============================================================================
- * 2. صانع الأسئلة (CUSTOM CATEGORY & QUESTION CREATOR)
- * ========================================================================== */
-interface CreatorViewProps {
-  customCategories: CategoryDefinition[];
-  onSaveCategory: (cat: CategoryDefinition) => void;
-  onDeleteCategory: (catId: string) => void;
+/* ==================== REPORTED QUESTIONS ==================== */
+export const ReportsView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+  const [list, setList] = useState(loadReportedQuestions);
+  const [copied, setCopied] = useState(false);
+
+  const send = async () => {
+    const text = `أسئلة فيها مشكلة في ليالي الشام (${list.length}):\n\n${list
+      .map((r, i) => `${i + 1}. [${r.category} ${r.points}] ${r.question}\nالجواب: ${r.answer}\n(${r.id})`)
+      .join('\n\n')}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch (e) {
+        if ((e as Error).name === 'AbortError') return;
+      }
+    }
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+  };
+
+  return (
+    <div>
+      <PageTop title="أسئلة فيها مشكلة" onBack={onBack} />
+      <main className="mx-auto grid max-w-2xl gap-4 px-4 py-3 safe-bottom">
+        {list.length === 0 ? (
+          <p className="card p-6 text-center text-xl">ما في ولا سؤال. إذا شفتوا سؤال غلط، اضغطوا «السؤال فيه مشكلة؟» تحته.</p>
+        ) : (
+          <>
+            <p className="text-lg">هالأسئلة ما عاد تطلع باللعب.</p>
+            <button type="button" className="key key-lamp key-big" onClick={send}>{copied ? 'انتسخت، الصقها وين بدك' : 'ابعت القائمة'}</button>
+            {list.map((r) => (
+              <div key={r.id} className="card grid gap-1 p-4 text-lg">
+                <p className="text-base text-[var(--soft)]">{r.category}، {r.points}</p>
+                <p className="font-bold">{r.question}</p>
+                <p>{r.answer}</p>
+                <button type="button" className="min-h-11 justify-self-start text-base underline underline-offset-4" onClick={() => setList(restoreReportedQuestion(r.id))}>
+                  رجّعه للّعب
+                </button>
+              </div>
+            ))}
+          </>
+        )}
+      </main>
+    </div>
+  );
+};
+
+/* ==================== MY OWN QUESTIONS ==================== */
+type Draft = { points: PointValue; question: string; answer: string; imageUrl?: string };
+const emptyDrafts = (): Draft[] => ([200, 200, 400, 400, 600, 600] as PointValue[]).map((points) => ({ points, question: '', answer: '' }));
+
+/** Phone photos are huge; keep them small enough to be saved on the device. */
+function shrinkPhoto(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 900 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k);
+      c.height = Math.round(img.height * k);
+      c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      resolve(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
 }
 
-const ART_OPTIONS = [
-  { key: 'custom', label: 'نجمة خاصة' },
-  { key: 'bilad_sham', label: 'بلاد الشام' },
-  { key: 'supermarket', label: 'سوبر ماركت' },
-  { key: 'khammen_sot', label: 'خمّن الصوت' },
-  { key: 'zoom', label: 'زوم' },
-  { key: 'lawen', label: 'لوّن الصورة' },
-  { key: 'waddeh', label: 'وضّح شوي' },
-  { key: 'ibhas', label: 'ابحث شوي' },
-  { key: 'jamad', label: 'جماد حيوان' },
-  { key: 'lotr', label: 'سيد الخواتم' },
-  { key: 'marvel', label: 'مارفل' },
-  { key: 'arabic_lang', label: 'لغة عربية' },
-  { key: 'english_lang', label: 'إنجليزي' },
-  { key: 'football', label: 'كرة قدم' },
-  { key: 'movies', label: 'أفلام' },
-  { key: 'anime', label: 'أنمي' },
-  { key: 'games', label: 'ألعاب' },
-  { key: 'riddles', label: 'ألغاز' },
-  { key: 'food', label: 'أكلات' },
+export const CustomCreatorView: React.FC<{
+  customCategories: CategoryDefinition[];
+  onSaveCategory: (c: CategoryDefinition) => void;
+  onDeleteCategory: (id: string) => void;
+  onPlay: () => void;
+  onBack: () => void;
+}> = ({ customCategories, onSaveCategory, onDeleteCategory, onPlay, onBack }) => {
+  const [name, setName] = useState('');
+  const [drafts, setDrafts] = useState<Draft[]>(emptyDrafts);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const edit = (i: number, patch: Partial<Draft>) => setDrafts((p) => p.map((d, j) => (j === i ? { ...d, ...patch } : d)));
+
+  const save = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return setMessage({ ok: false, text: 'اكتب اسم الفئة أول شي.' });
+    const missing = drafts.findIndex((d) => !d.question.trim() || !d.answer.trim());
+    if (missing >= 0) return setMessage({ ok: false, text: `السؤال ${missing + 1} ناقصه سؤال أو جواب.` });
+    const id = `custom-${Date.now()}`;
+    try {
+      onSaveCategory({
+        id,
+        name: name.trim(),
+        group: 'فئاتي',
+        description: '',
+        country: 'CUSTOM',
+        artKey: 'custom',
+        isCustom: true,
+        questions: drafts.map((d, i) => ({
+          id: `${id}-q${i}`,
+          points: d.points,
+          question: d.question.trim(),
+          answer: d.answer.trim(),
+          imageUrl: d.imageUrl,
+        })),
+      });
+    } catch {
+      return setMessage({ ok: false, text: 'ما في مساحة كافية على الجهاز. جرّب صور أقل.' });
+    }
+    soundEngine.playAwardPoints();
+    setMessage({ ok: true, text: `انحفظت فئة «${name.trim()}». رح تلاقيها بأول القائمة لما تبدأوا اللعب.` });
+    setName('');
+    setDrafts(emptyDrafts());
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <div>
+      <PageTop title="أسئلتي" onBack={onBack} />
+      <main className="mx-auto max-w-2xl px-4 py-3 safe-bottom">
+        {message && (
+          <div role="status" className={`mb-4 rounded-2xl p-4 text-lg font-bold ${message.ok ? 'bg-[var(--t1-soft)] text-[var(--t1-text)]' : 'bg-[var(--t2-soft)] text-[var(--t2-text)]'}`}>
+            {message.text}
+            {message.ok && <button type="button" className="key key-lamp mt-3 w-full" onClick={onPlay}>ابدأ اللعب</button>}
+          </div>
+        )}
+        {customCategories.length > 0 && (
+          <div className="mb-5 grid gap-3">
+            {customCategories.map((c) => (
+              <div key={c.id} className="card flex items-center gap-3 p-3 ps-4">
+                <Pic e="⭐" size={36} />
+                <span className="flex-1 truncate text-lg font-bold">{c.name}</span>
+                <button type="button" aria-label={`احذف ${c.name}`} className="grid h-11 w-11 place-items-center text-[var(--soft)]" onClick={() => onDeleteCategory(c.id)}>
+                  <Trash2 className="h-5 w-5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+        <form onSubmit={save} className="grid gap-4">
+          <p className="text-lg">اعملوا فئة من 6 أسئلة عن العيلة أو الأصحاب.</p>
+          <input className="field" value={name} maxLength={28} onChange={(e) => setName(e.target.value)} placeholder="اسم الفئة، مثلاً: أسرار العيلة" aria-label="اسم الفئة" />
+          {drafts.map((d, i) => (
+            <fieldset key={i} className="card grid gap-3 p-4">
+              <legend className="sr-only">سؤال {i + 1}</legend>
+              <div className="flex items-center justify-between">
+                <span className="rounded-xl bg-[var(--blue)] px-3 py-0.5 text-lg font-extrabold text-white">{d.points}</span>
+                <label className="flex min-h-11 cursor-pointer items-center gap-2 text-base font-bold text-[var(--soft)]">
+                  {d.imageUrl ? <img src={d.imageUrl} alt="" className="h-11 w-11 rounded-lg object-cover" /> : <ImagePlus className="h-6 w-6" />}
+                  {d.imageUrl ? 'غيّر الصورة' : 'صورة'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) shrinkPhoto(f).then((imageUrl) => edit(i, { imageUrl })).catch(() => setMessage({ ok: false, text: 'ما قدرنا نفتح هالصورة. جرّب صورة ثانية.' }));
+                    }}
+                  />
+                </label>
+              </div>
+              <input className="field" value={d.question} onChange={(e) => edit(i, { question: e.target.value })} placeholder="السؤال" aria-label={`السؤال ${i + 1}`} />
+              <input className="field" value={d.answer} onChange={(e) => edit(i, { answer: e.target.value })} placeholder="الجواب" aria-label={`جواب السؤال ${i + 1}`} />
+            </fieldset>
+          ))}
+          {message && !message.ok && <p className="text-lg font-bold text-[var(--t2-text)]">{message.text}</p>}
+          <button type="submit" className="key key-lamp key-big">احفظ الفئة</button>
+        </form>
+      </main>
+    </div>
+  );
+};
+
+/* ==================== HOW TO PLAY ==================== */
+const STEPS: Array<[string, string]> = [
+  ['👥', 'انقسموا فريقين، وكل فريق يختار 3 فئات.'],
+  ['🎯', 'كل دور، اختاروا سؤال من اللوحة: 200 سهل، 400 وسط، 600 صعب.'],
+  ['⏰', 'معكم دقيقة. إذا غلطتوا، الفريق الثاني معه 10 ثواني.'],
+  ['✅', 'اضغطوا «شوف الجواب»، وبعدها مين جاوب صح.'],
+  ['🏆', 'لما تخلص اللوحة، الفريق صاحب أكتر نقاط بيفوز.'],
 ];
 
-function createEmptySixQuestions(): Array<{
-  points: PointValue;
-  question: string;
-  answer: string;
-  yearTolerance: string;
-  imageUrl: string;
-}> {
-  return [
-    { points: 200, question: '', answer: '', yearTolerance: '', imageUrl: '' },
-    { points: 200, question: '', answer: '', yearTolerance: '', imageUrl: '' },
-    { points: 400, question: '', answer: '', yearTolerance: '', imageUrl: '' },
-    { points: 400, question: '', answer: '', yearTolerance: '', imageUrl: '' },
-    { points: 600, question: '', answer: '', yearTolerance: '', imageUrl: '' },
-    { points: 600, question: '', answer: '', yearTolerance: '', imageUrl: '' },
-  ];
-}
-
-export const CustomCreatorView: React.FC<CreatorViewProps> = ({
-  customCategories,
-  onSaveCategory,
-  onDeleteCategory,
-}) => {
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [artKey, setArtKey] = useState('custom');
-  const [drafts, setDrafts] = useState(createEmptySixQuestions);
-  const [savedBanner, setSavedBanner] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleImageUpload = (idx: number, file?: File) => {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setDrafts((prev) =>
-          prev.map((d, i) => (i === idx ? { ...d, imageUrl: reader.result as string } : d))
-        );
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    if (!name.trim()) {
-      setError('يرجى كتابة اسم الفئة.');
-      return;
-    }
-    const invalid = drafts.find((d) => !d.question.trim() || !d.answer.trim());
-    if (invalid) {
-      setError('يرجى تعبئة جميع الأسئلة الستة وإجاباتها (٢٠٠، ٤٠٠، ٦٠٠ نقطة).');
-      return;
-    }
-
-    const catId = `custom-${Date.now()}`;
-    const questions: QuestionItem[] = drafts.map((d, idx) => ({
-      id: `${catId}-q${idx}`,
-      points: d.points,
-      question: d.question.trim(),
-      answer: d.answer.trim(),
-      yearTolerance: d.yearTolerance.trim() || undefined,
-      imageUrl: d.imageUrl || undefined,
-    }));
-
-    const cat: CategoryDefinition = {
-      id: catId,
-      name: name.trim(),
-      group: 'فئاتي الخاصة ✨',
-      description: description.trim() || 'فئة مخصصة من إنشاء اللاعبين',
-      country: 'CUSTOM',
-      artKey,
-      accentColor: 'emerald',
-      isCustom: true,
-      questions,
-    };
-
-    soundEngine.playAwardPoints();
-    onSaveCategory(cat);
-    setName('');
-    setDescription('');
-    setDrafts(createEmptySixQuestions());
-    setSavedBanner(`تم حفظ فئة "${cat.name}" بنجاح! يمكنك اختيارها الآن من صفحة "إنشاء لعبة".`);
-    window.setTimeout(() => setSavedBanner(null), 5000);
-  };
-
-  return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-      <div className="text-center mb-8">
-        <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-green-100 text-[#1b804e] text-xs font-black mb-2">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>ميزة إضافية مجانية</span>
-        </span>
-        <h1 className="text-3xl font-black text-[#100a0a]">صانع الفئات والأسئلة الخاصة</h1>
-        <p className="text-sm text-[#707070] font-semibold mt-1">
-          اصنع فئة خاصة بأسئلة عائلتك أو أصدقائك في السهرة مع إمكانية إضافة صور!
-        </p>
-      </div>
-
-      {savedBanner && (
-        <div className="mb-6 p-4 rounded-2xl bg-green-50 border border-green-300 text-[#186a24] font-extrabold text-center animate-sj-pop">
-          ✅ {savedBanner}
-        </div>
-      )}
-
-      <form
-        onSubmit={handleSave}
-        className="bg-[#f4f5f7] rounded-[30px] p-6 sm:p-8 border border-gray-200 mb-10"
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <div>
-            <label className="block text-sm font-black text-[#100a0a] mb-1.5">اسم الفئة *</label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="مثلاً: أسرار أصحابنا، ذكريات العائلة..."
-              className="w-full py-2.5 px-4 rounded-full bg-white border border-gray-300 font-bold text-sm focus:outline-none focus:border-[#1b804e]"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-black text-[#100a0a] mb-1.5">وصف مختصر</label>
-            <input
-              type="text"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="وصف يظهر عند الضغط على زر (i)"
-              className="w-full py-2.5 px-4 rounded-full bg-white border border-gray-300 font-bold text-sm focus:outline-none focus:border-[#1b804e]"
-            />
-          </div>
-        </div>
-
-        {/* Artwork Picker */}
-        <div className="mb-6">
-          <label className="block text-sm font-black text-[#100a0a] mb-2">اختر أيقونة الفئة</label>
-          <div className="flex items-center gap-2.5 overflow-x-auto pb-2">
-            {ART_OPTIONS.map((opt) => (
-              <button
-                key={opt.key}
-                type="button"
-                onClick={() => setArtKey(opt.key)}
-                className={`shrink-0 w-20 rounded-2xl overflow-hidden border-2 cursor-pointer transition-all ${
-                  artKey === opt.key ? 'border-[#1b804e] scale-105 shadow-md' : 'border-transparent opacity-75'
-                }`}
-              >
-                <div className="h-14 bg-[#cfe2f3]">
-                  <CategoryArt artKey={opt.key} className="w-full h-full object-cover" />
-                </div>
-                <div className="bg-white py-1 text-[10px] font-extrabold text-center">{opt.label}</div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* 6 Tiered Questions */}
-        <div className="space-y-4 mb-6">
-          <h3 className="text-lg font-black text-[#100a0a]">الأسئلة الستة (٢×٢٠٠، ٢×٤٠٠، ٢×٦٠٠)</h3>
-          {drafts.map((d, idx) => (
-            <div key={idx} className="bg-white rounded-2xl p-4 border border-gray-200 shadow-2xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="px-3 py-1 rounded-full bg-[#232333] text-white text-xs font-black">
-                  سؤال #{idx + 1} • {d.points} نقطة
-                </span>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={d.yearTolerance}
-                    onChange={(e) =>
-                      setDrafts((prev) =>
-                        prev.map((x, i) => (i === idx ? { ...x, yearTolerance: e.target.value } : x))
-                      )
-                    }
-                    placeholder="سماحية سنة (اختياري)"
-                    className="py-1 px-3 rounded-full border border-gray-200 text-xs font-bold w-36 focus:outline-none focus:border-[#ff7445]"
-                  />
-                  <label className="px-3 py-1 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold flex items-center gap-1 cursor-pointer">
-                    <ImageIcon className="w-3.5 h-3.5" />
-                    <span>{d.imageUrl ? 'تغيير الصورة ✓' : 'إرفاق صورة'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => handleImageUpload(idx, e.target.files?.[0])}
-                    />
-                  </label>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  value={d.question}
-                  onChange={(e) =>
-                    setDrafts((prev) =>
-                      prev.map((x, i) => (i === idx ? { ...x, question: e.target.value } : x))
-                    )
-                  }
-                  placeholder="نص السؤال..."
-                  className="py-2 px-4 rounded-xl border border-gray-300 font-bold text-sm focus:outline-none focus:border-[#ff7445]"
-                />
-                <input
-                  type="text"
-                  value={d.answer}
-                  onChange={(e) =>
-                    setDrafts((prev) =>
-                      prev.map((x, i) => (i === idx ? { ...x, answer: e.target.value } : x))
-                    )
-                  }
-                  placeholder="الإجابة الصحيحة..."
-                  className="py-2 px-4 rounded-xl border border-gray-300 font-bold text-sm focus:outline-none focus:border-[#1b804e]"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {error && (
-          <div className="mb-4 p-3 rounded-2xl bg-red-50 border border-red-200 text-[#a90000] text-sm font-bold text-center">
-            {error}
-          </div>
-        )}
-
-        <div className="text-center">
-          <button
-            type="submit"
-            className="px-12 py-3.5 rounded-full bg-[#1b804e] hover:bg-[#14653d] text-white font-black text-base shadow-lg cursor-pointer transition-transform hover:scale-105"
-          >
-            حفظ الفئة وإضافتها للعبة
-          </button>
-        </div>
-      </form>
-
-      {/* Saved Custom Categories List */}
-      {customCategories.length > 0 && (
-        <div>
-          <h2 className="text-2xl font-black text-[#100a0a] mb-4">
-            فئاتي المحفوظة ({customCategories.length})
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {customCategories.map((cat) => (
-              <div key={cat.id} className="bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm relative">
-                <div className="aspect-[4/3] bg-[#d1fae5]">
-                  <CategoryArt artKey={cat.artKey} className="w-full h-full object-cover" />
-                </div>
-                <div className="bg-[#1b804e] text-white py-2 px-3 flex items-center justify-between">
-                  <span className="font-black text-sm truncate">{cat.name}</span>
-                  <button
-                    onClick={() => onDeleteCategory(cat.id)}
-                    className="text-white/80 hover:text-white cursor-pointer"
-                    title="حذف الفئة"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-};
-
-/* ============================================================================
- * 3. طريقة اللعب ووسائل المساعدة والأسئلة الشائعة (RULES, LIFELINES & FAQ)
- * ========================================================================== */
-export const RulesAndFaqView: React.FC<{ onStartPlay: () => void }> = ({ onStartPlay }) => {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-16">
-      {/* Intro Banner */}
-      <section className="sham-hero-courtyard border-2 border-[#c8922a] rounded-3xl p-8 sm:p-12 text-[#faf6ee] text-center shadow-lg">
-        <h1 className="font-sham-display text-3xl sm:text-5xl font-bold text-[#f5d78e] mb-3">
-          ديوان ليالي الشام للمسابقات
-        </h1>
-        <p className="text-base sm:text-xl font-bold text-[#faf6ee]/95 max-w-2xl mx-auto mb-6">
-          لعبة مسابقات وسهرات تفاعلية بروح بلاد الشام — ٦ فئات، ٣٦ سؤالاً بمستويات ٢٠٠ و٤٠٠ و٦٠٠ نقطة، مع ٣ وسائل مساعدة تزيد الحماس!
-        </p>
-        <button
-          onClick={onStartPlay}
-          className="px-10 py-3.5 rounded-2xl sham-cta-brass text-[#0b2a1e] font-black text-lg shadow-md cursor-pointer transition-transform hover:scale-105"
-        >
-          ابدأ سهرتك الآن
-        </button>
-      </section>
-
-      {/* 5 Lifelines Showcase */}
-      <section>
-        <div className="text-center mb-8">
-          <h2 className="font-sham-display text-3xl sm:text-4xl font-bold text-[#0b3b28] mb-2">وسائل المساعدة</h2>
-          <p className="text-sm sm:text-base text-[#5e5244] font-semibold">
-            يختار كل فريق ٣ من أصل ٥ وسائل مساعدة قبل بداية السهرة لاستخدامها بذكاء في اللحظات الحاسمة
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {LIFELINES.map((ll) => (
-            <div
-              key={ll.id}
-              className="relative bg-[#fffdf8] rounded-3xl p-5 text-center flex flex-col items-center justify-between border-2 border-[#dfd1b4] shadow-xs hover:border-[#c8922a] transition-all"
-            >
-              {ll.isNew && (
-                <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-lg bg-[#b84a39] text-white text-[11px] font-black">
-                  جديد
-                </span>
-              )}
-              <div className="flex flex-col items-center">
-                <div
-                  className="w-16 h-16 rounded-2xl bg-[#faf6ee] border-[3px] flex items-center justify-center shadow-sm mb-3 mt-2"
-                  style={{ borderColor: ll.color }}
-                >
-                  <LifelineIconSvg id={ll.id} className="w-8 h-8" />
-                </div>
-                <h3 className="text-xl font-black text-[#0b3b28] mb-2">{ll.name}</h3>
-                <p className="text-xs sm:text-sm font-bold text-[#5e5244] leading-relaxed mb-4">
-                  {ll.description}
-                </p>
-              </div>
-              <span
-                className={`w-full py-1.5 px-3 rounded-xl text-[11px] font-extrabold ${
-                  ll.timing === 'before'
-                    ? 'bg-[#c8922a] text-[#0b2a1e]'
-                    : 'bg-[#0b3b28] text-[#f5d78e]'
-                }`}
-              >
-                {ll.timingLabel}
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ Accordion */}
-      <section className="max-w-3xl mx-auto">
-        <h2 className="font-sham-display text-3xl font-bold text-center text-[#0b3b28] mb-6">الأسئلة الشائعة</h2>
-        <div className="space-y-3">
-          {FAQ_ITEMS.map((item, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div
-                key={idx}
-                className="bg-[#fffdf8] rounded-2xl border-2 border-[#dfd1b4] overflow-hidden shadow-2xs"
-              >
-                <button
-                  onClick={() => {
-                    soundEngine.playClick();
-                    setOpenFaq(isOpen ? null : idx);
-                  }}
-                  className="w-full px-5 py-4 flex items-center justify-between gap-3 text-right font-black text-sm sm:text-base text-[#0b3b28] hover:bg-[#f7f1e3] cursor-pointer"
-                >
-                  <span>{item.q}</span>
-                  {isOpen ? (
-                    <ChevronUp className="w-5 h-5 text-[#c8922a] shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-[#8f7f6a] shrink-0" />
-                  )}
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-4 text-sm font-bold text-[#5e5244] leading-relaxed border-t border-[#efe7d6] pt-3">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-    </div>
-  );
-};
+export const RulesView: React.FC<{ onStart: () => void; onBack: () => void }> = ({ onStart, onBack }) => (
+  <div>
+    <PageTop title="كيف نلعب" onBack={onBack} />
+    <main className="mx-auto grid max-w-2xl gap-4 px-4 py-3 safe-bottom">
+      <ul className="grid gap-3">
+        {STEPS.map(([e, text]) => (
+          <li key={e} className="card flex items-center gap-4 p-4 text-lg font-semibold">
+            <Pic e={e} size={52} className="shrink-0" /> {text}
+          </li>
+        ))}
+      </ul>
+      <h2 className="mt-3 text-2xl font-extrabold">المساعدات</h2>
+      <ul className="grid gap-3">
+        {LIFELINES.map((l) => (
+          <li key={l.id} className="card flex items-center gap-4 p-4 text-lg">
+            <Pic e={LIFELINE_PIC[l.id]} size={52} className="shrink-0" />
+            <span>
+              <b className="block">{l.name}</b>
+              {SHORT_HELP[l.id]}
+              {l.id === 'pit' ? '. اضغطوها من اللوحة قبل ما تختاروا السؤال.' : ''}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <button type="button" className="key key-lamp key-big mt-2" onClick={onStart}>ابدأ اللعب</button>
+    </main>
+  </div>
+);

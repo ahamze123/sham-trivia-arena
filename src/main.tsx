@@ -3,18 +3,15 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
 
-// Actively unregister any legacy Service Workers & clear stale caches so deployments always load fresh
-if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-  navigator.serviceWorker
-    .getRegistrations()
-    .then((regs) => Promise.all(regs.map((r) => r.unregister())))
-    .catch(() => {});
-}
-if (typeof window !== 'undefined' && 'caches' in window) {
-  caches
-    .keys()
-    .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
-    .catch(() => {});
+// Offline play. The page itself always comes from the network first, so a new version shows right away.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register(`${import.meta.env.BASE_URL}sw.js`, { updateViaCache: 'none' })
+      .then(() => navigator.serviceWorker.ready)
+      .then((reg) => reg.active?.postMessage('download-media'))
+      .catch(() => {});
+  });
 }
 
 createRoot(document.getElementById('root')!).render(

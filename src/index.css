@@ -10,244 +10,181 @@
   font-display: swap;
 }
 
+/* Baloo Bhaijaan 2 (SIL Open Font License), kept on our side so it also works offline */
+@font-face {
+  font-family: 'Baloo Bhaijaan 2';
+  src: url('/fonts/baloo-bhaijaan-2-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Baloo Bhaijaan 2';
+  src: url('/fonts/baloo-bhaijaan-2-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
 :root {
-  /* Clean 4-Color Vibrant Palette + Crisp Neutrals */
-  --ui-primary: #2563eb;       /* 1. Vibrant Indigo Blue (Brand + Uniform Categories) */
-  --ui-primary-dark: #1d4ed8;
-  --ui-emerald: #10b981;       /* 2. Vibrant Emerald (Team 1 + Reveal + Easy 200) */
-  --ui-emerald-dark: #059669;
-  --ui-coral: #f43f5e;         /* 3. Vibrant Coral Rose (Team 2 + Hard 600 + Alert) */
-  --ui-coral-dark: #e11d48;
-  --ui-amber: #f59e0b;         /* 4. Vibrant Amber Gold (Accent + Med 400 + Trophy) */
-  --ui-amber-light: #fbbf24;
-
-  --ui-canvas: #f8fafc;
-  --ui-surface: #ffffff;
-  --ui-border: #e2e8f0;
-  --ui-ink: #0f172a;
-  --ui-muted: #64748b;
-  --ui-dark-bg: #0f172a;
-  --ui-dark-card: #1e293b;
+  --night: #1a2a6c;
+  --blue: #2456e6;
+  --blue-edge: #173ca8;
+  --t1: #12a66a;
+  --t1-edge: #0b7a4d;
+  --t1-soft: #dcf5e9;
+  --t1-text: #0a6b43;
+  --t2: #e8365d;
+  --t2-edge: #b01f42;
+  --t2-soft: #fde3e9;
+  --t2-text: #b01f42;
+  --lamp: #ffc233;
+  --lamp-edge: #d79200;
+  --bg: #eef3ff;
+  --card: #ffffff;
+  --card-edge: #cfdaf5;
+  --ink: #14213d;
+  --soft: #55648a;
 }
 
-* {
-  box-sizing: border-box;
+[data-theme='dark'] {
+  --bg: #0f1737;
+  --card: #1c2750;
+  --card-edge: #0a1029;
+  --ink: #f3f6ff;
+  --soft: #aebbe0;
+  --t1-soft: #10412f;
+  --t1-text: #7fe3b6;
+  --t2-soft: #4b1a2a;
+  --t2-text: #ff9db1;
 }
+
+@layer base {
+* { box-sizing: border-box; }
 
 html {
   direction: rtl;
-  font-family: 'Twemoji Country Flags', 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  padding: 0;
-  font-family: 'Twemoji Country Flags', 'Cairo', system-ui, -apple-system, sans-serif;
-  background-color: var(--ui-canvas);
-  color: var(--ui-ink);
+  background: var(--bg);
+  color: var(--ink);
   overflow-x: hidden;
 }
 
-.font-sham-display {
-  font-family: 'Twemoji Country Flags', 'Cairo', system-ui, sans-serif;
-  letter-spacing: -0.02em;
+html, body, button, input, textarea {
+  font-family: 'Twemoji Country Flags', 'Baloo Bhaijaan 2', system-ui, 'Segoe UI', Tahoma, sans-serif;
 }
 
-/* Clean Minimalist Surface Backgrounds */
-.sham-pattern-bg {
-  background-color: var(--ui-canvas);
-  background-image: radial-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
+.app { min-height: 100dvh; background: var(--bg); color: var(--ink); line-height: 1.45; }
+
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
 }
 
-.sham-pattern-dark {
-  background-color: var(--ui-dark-bg);
-  background-image: radial-gradient(rgba(251, 191, 36, 0.07) 1px, transparent 1px);
-  background-size: 24px 24px;
+@layer components {
+/* The one idea everything shares: chunky keys that go down when you press them */
+.key {
+  --face: var(--card);
+  --edge: var(--card-edge);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 20px;
+  border-radius: 18px;
+  background: var(--face);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  box-shadow: 0 5px 0 var(--edge);
+  transition: transform 80ms, box-shadow 80ms;
+  user-select: none;
+}
+.key:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--edge); }
+.key:disabled { opacity: 0.45; }
+.key-lamp { --face: var(--lamp); --edge: var(--lamp-edge); color: #14213d; }
+.key-blue { --face: var(--blue); --edge: var(--blue-edge); color: #fff; }
+.key-t1 { --face: var(--t1); --edge: var(--t1-edge); color: #fff; }
+.key-t2 { --face: var(--t2); --edge: var(--t2-edge); color: #fff; }
+.key-big { min-height: 64px; font-size: 23px; font-weight: 800; border-radius: 22px; }
+.key-round { width: 48px; min-height: 48px; height: 48px; padding: 0; border-radius: 16px; flex-shrink: 0; }
+
+.board-tile { min-height: clamp(42px, calc((100dvh - 490px) / 6), 62px) !important; }
+@media (min-width: 1024px) {
+  .board-tile { min-height: clamp(44px, calc((100dvh - 390px) / 4), 84px) !important; font-size: 22px; }
 }
 
-/* Crisp 4-Color Accent Strip */
-.sham-ablaq-strip {
-  height: 5px;
-  background: linear-gradient(90deg, #2563eb 0%, #10b981 33%, #f59e0b 66%, #f43f5e 100%);
+.cat-head { height: 56px; margin-bottom: 8px; }
+
+.card { background: var(--card); border-radius: 22px; box-shadow: 0 4px 0 var(--card-edge); }
+
+.field {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  border: 2px solid var(--card-edge);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+.field:focus { outline: none; border-color: var(--blue); }
+.field::placeholder { color: var(--soft); opacity: 0.8; }
+
+.chip {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--soft);
+  font-weight: 700;
+  font-size: 16px;
+}
+.chip[aria-pressed='true'] { background: var(--blue); color: #fff; }
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+.safe-bottom { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+.safe-top { padding-top: calc(12px + env(safe-area-inset-top)); }
+
+/* Short phones: keep the whole question on one screen */
+@media (max-height: 700px) {
+  .key { min-height: 46px; padding-block: 6px; }
+  .key-big { min-height: 54px; font-size: 20px; }
+  .cat-head { height: 40px; margin-bottom: 4px; }
+  .q-main { gap: 10px !important; padding-block: 10px !important; }
+  .q-foot { padding-top: 6px !important; }
+  .q-foot > div { gap: 9px !important; }
 }
 
-/* Unified Vibrant Hero Gradients (Strictly within the 4-color palette!) */
-.sham-hero-courtyard,
-.sham-hero-night,
-.sham-hero-petra,
-.sham-hero-ramadan,
-.sham-hero-worldcup,
-.sham-hero-kids,
-.sham-hero-sham {
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0f172a 100%);
+/* Home: a night sky over the city */
+.night {
+  background: radial-gradient(120% 70% at 50% 0%, #34489f 0%, var(--night) 55%, #101a47 100%);
+  color: #fff;
 }
 
-/* Vibrant Action CTAs */
-.sham-cta-emerald {
-  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-  border: 1.5px solid #34d399;
+.pic { display: inline-block; object-fit: contain; vertical-align: middle; }
 }
 
-.sham-cta-emerald:hover {
-  background: linear-gradient(135deg, #047857 0%, #059669 100%);
-}
+@keyframes pop { 0% { transform: scale(0.7); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes rise { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes bars { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+.pop { animation: pop 320ms ease-out both; }
+.rise { animation: rise 220ms ease-out both; }
+.swing { animation: swing 4s ease-in-out infinite; transform-origin: 50% 0; }
+.bar { animation: bars 700ms ease-in-out infinite; transform-origin: center; }
 
-.sham-cta-brass {
-  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
-}
-
-.sham-cta-brass:hover {
-  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
-}
-
-.sham-topbar-dark {
-  background: #0f172a;
-}
-
-.sham-topbar-light {
-  background: #1d4ed8;
-}
-
-.sham-winner-plaque-win {
-  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-}
-
-.sham-winner-plaque-lose {
-  background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
-}
-
-/* Clean Scrollbars */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
-}
-
-@keyframes sj-pop {
-  0% { transform: scale(0.95); opacity: 0; }
-  70% { transform: scale(1.015); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes sj-pulse-ring {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
-  50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
-}
-
-@keyframes sj-float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
-}
-
-.animate-sj-pop {
-  animation: sj-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-sj-pulse-ring {
-  animation: sj-pulse-ring 1.5s infinite;
-}
-
-.animate-sj-float {
-  animation: sj-float 2.8s ease-in-out infinite;
-}
-
-/* ==================== CLEAN VIBRANT VFX SYSTEM ==================== */
-@keyframes sham-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-.sham-shimmer-bg {
-  background: linear-gradient(110deg, #1e293b 25%, #334155 45%, rgba(251, 191, 36, 0.25) 52%, #1e293b 75%);
-  background-size: 220% 100%;
-  animation: sham-shimmer 1.5s linear infinite;
-}
-
-/* Subtle glass sheen sweep on hover */
-.sham-card-sheen {
-  position: relative;
-  overflow: hidden;
-}
-
-.sham-card-sheen::after {
-  content: '';
-  position: absolute;
-  top: -20%;
-  left: -130%;
-  width: 60%;
-  height: 150%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.08) 40%,
-    rgba(255, 255, 255, 0.28) 50%,
-    rgba(255, 255, 255, 0.08) 60%,
-    transparent 100%
-  );
-  transform: skewX(-18deg);
-  pointer-events: none;
-  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 15;
-}
-
-.sham-card-sheen:hover::after {
-  left: 145%;
-}
-
-/* Dramatic amber bloom on answer reveal */
-@keyframes sham-bloom {
-  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8), 0 18px 36px rgba(15, 23, 42, 0.25); }
-  60% { box-shadow: 0 0 36px 10px rgba(245, 158, 11, 0.4), 0 18px 36px rgba(15, 23, 42, 0.25); }
-  100% { box-shadow: 0 0 20px 3px rgba(245, 158, 11, 0.2), 0 18px 36px rgba(15, 23, 42, 0.25); }
-}
-
-.sham-reveal-bloom {
-  animation: sham-bloom 0.85s ease-out forwards;
-}
-
-/* Floating Score Burst Popup (+200 / +400 / +600) */
-@keyframes sham-score-burst {
-  0% { transform: translate(-50%, 24px) scale(0.6); opacity: 0; }
-  22% { transform: translate(-50%, -12px) scale(1.12); opacity: 1; }
-  75% { transform: translate(-50%, -32px) scale(1); opacity: 1; }
-  100% { transform: translate(-50%, -64px) scale(0.92); opacity: 0; }
-}
-
-.animate-sham-score-burst {
-  animation: sham-score-burst 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Animated equalizer bars for "خمّن الصوت" */
-@keyframes sham-eq-dance {
-  0%, 100% { transform: scaleY(0.32); }
-  50% { transform: scaleY(1); }
-}
-
-.sham-eq-bar {
-  transform-origin: bottom center;
-  animation: sham-eq-dance 0.65s ease-in-out infinite;
-}
-
-@keyframes sham-glow-breathe {
-  0%, 100% { opacity: 0.35; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(1.08); }
-}
-
-.animate-sham-glow {
-  animation: sham-glow-breathe 3.6s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }

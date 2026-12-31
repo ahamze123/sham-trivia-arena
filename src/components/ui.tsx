@@ -1,0 +1,128 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
+import { emojiFile, type Picture } from '../utils/pictures';
+
+const isFlag = (s: string) => /^\p{RI}{2}$/u.test(s) || s.startsWith('🏴');
+
+/** A 3D picture for an emoji. Falls back to the phone's own emoji if there is no file. */
+export const Pic: React.FC<{ e: string; size: number; className?: string; /** never taller than this share of the screen */ fit?: number }> = ({
+  e,
+  size,
+  className = '',
+  fit,
+}) => {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [e]);
+  if (failed || isFlag(e)) {
+    return (
+      <span aria-hidden className={`inline-block leading-none ${className}`} style={{ fontSize: size * 0.86 }}>
+        {e}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}e3d/${emojiFile(e)}.webp`}
+      alt=""
+      width={size}
+      height={size}
+      draggable={false}
+      onError={() => setFailed(true)}
+      className={`pic ${className}`}
+      style={fit ? { width: `min(${size}px, ${fit}dvh)`, height: `min(${size}px, ${fit}dvh)` } : { width: size, height: size }}
+    />
+  );
+};
+
+/** The picture area of a question or an answer. */
+export const PictureView: React.FC<{ picture: Picture; big?: boolean }> = ({ picture, big }) => {
+  if (picture.kind === 'photo') {
+    return (
+      <img
+        src={picture.src}
+        alt={picture.caption}
+        className="mx-auto w-full max-w-sm max-h-[27dvh] rounded-3xl object-cover"
+        style={{ aspectRatio: '16 / 10' }}
+      />
+    );
+  }
+  if (picture.kind === 'flag') {
+    return <div className="text-center leading-none" style={{ fontSize: 'min(150px, 38vw, 19dvh)' }}>{picture.flag}</div>;
+  }
+  if (picture.kind === 'letter') {
+    return (
+      <div className="card mx-auto grid place-items-center h-[min(144px,18dvh)] w-[min(144px,18dvh)] text-[min(84px,11dvh)] font-extrabold leading-none text-[var(--blue)]">
+        {picture.letter}
+      </div>
+    );
+  }
+  const n = picture.emojis.length;
+  const size = n === 1 ? (big ? 150 : 128) : n === 2 ? 104 : n === 3 ? 88 : n <= 5 ? 66 : 52;
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3" dir="ltr">
+      {picture.emojis.map((e, i) => (
+        <Pic key={i} e={e} size={size} fit={n <= 2 ? 17 : 11} />
+      ))}
+    </div>
+  );
+};
+
+/** A sheet from the bottom on phones, a centred box on big screens. */
+export const Sheet: React.FC<{
+  title: string;
+  onClose: () => void;
+  children: React.ReactNode;
+}> = ({ title, onClose, children }) => {
+  const box = useRef<HTMLDivElement>(null);
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close.current();
+    document.addEventListener('keydown', onKey);
+    const old = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    box.current?.focus();
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = old;
+    };
+  }, []);
+  return (
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55" onClick={onClose}>
+      <div
+        ref={box}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        onClick={(e) => e.stopPropagation()}
+        className="rise w-full sm:max-w-md max-h-[88dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-[var(--bg)] text-[var(--ink)] p-5 safe-bottom outline-none"
+      >
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <h2 className="text-2xl font-extrabold">{title}</h2>
+          <button type="button" onClick={onClose} aria-label="إغلاق" className="key key-round">
+            <X className="w-6 h-6" />
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+};
+
+/** Top bar of the inner pages. */
+export const PageTop: React.FC<{ title: string; onBack: () => void; children?: React.ReactNode }> = ({
+  title,
+  onBack,
+  children,
+}) => (
+  <div className="flex items-center gap-3 px-4 safe-top pb-3">
+    <button type="button" onClick={onBack} aria-label="رجوع" className="key key-round">
+      <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+    <h1 className="text-2xl font-extrabold flex-1 min-w-0 truncate">{title}</h1>
+    {children}
+  </div>
+);
