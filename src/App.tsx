@@ -3,6 +3,7 @@ import type {
   ActiveGameSession,
   AppRoute,
   CategoryDefinition,
+  GameLevel,
   GameModeTab,
   LifelineId,
   SpecialGameDefinition,
@@ -25,6 +26,7 @@ import {
   deleteTournament,
   loadCustomCategories,
   loadFavorites,
+  loadLevel,
   loadPrefs,
   loadSavedGames,
   loadTournaments,
@@ -137,6 +139,7 @@ export function App() {
     team1Players: string[];
     team2Players: string[];
     modeSource: GameModeTab;
+    level: GameLevel;
   }) => {
     const session = createClassicGameSession(params);
     persistSession(session);
@@ -170,6 +173,7 @@ export function App() {
       team2Lifelines: ['two_answers', 'call_friend', 'pit'],
       modeSource: 'tournament',
       tournamentMatchId: match.id,
+      level: loadLevel(),
     });
     persistSession(session);
     setRoute('play');

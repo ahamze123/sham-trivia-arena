@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, Heart, Search, X } from 'lucide-react';
-import type { CategoryDefinition, CountryFilter, GameModeTab, LifelineId } from '../types/game';
+import type { CategoryDefinition, CountryFilter, GameLevel, GameModeTab, LifelineId } from '../types/game';
 import { CategoryPic, PageTop, Pic, Sheet } from './ui';
 import { LIFELINES } from '../data/lifelines';
 import { LIFELINE_PIC, SHORT_HELP, shortName } from './GamePlayView';
 import { shuffle } from '../data/catalog';
-import { loadTeamNames, saveTeamNames } from '../utils/storage';
+import { loadLevel, loadTeamNames, saveLevel, saveTeamNames } from '../utils/storage';
 import { soundEngine } from '../utils/sound';
 
 export interface StartGameParams {
@@ -19,11 +19,17 @@ export interface StartGameParams {
   team1Players: string[];
   team2Players: string[];
   modeSource: GameModeTab;
+  level: GameLevel;
 }
 
 export const DEFAULT_TEAMS: [string, string] = ['فريق الياسمين', 'فريق الأرز'];
 const DEFAULT_LIFELINES: LifelineId[] = ['two_answers', 'call_friend', 'pit'];
 const PER_TEAM = 3;
+const LEVELS: Array<{ id: GameLevel; label: string }> = [
+  { id: 'easy', label: 'سهلة' },
+  { id: 'medium', label: 'وسط' },
+  { id: 'hard', label: 'صعبة' },
+];
 
 type Filter = CountryFilter | 'FAV';
 const FILTERS: Array<{ id: Filter; label: string }> = [
@@ -45,9 +51,12 @@ const AGES = ['6 - 8 سنوات', '9 - 10 سنوات', '6 - 10 سنوات'] as c
 /** Team names and, tucked away, the helps and the player split. Shared by every kind of game. */
 export const TeamsSheet: React.FC<{
   title: string;
+  /** Ready-made games have fixed questions, so they show no level choice */
+  withLevel?: boolean;
   onClose: () => void;
-  onStart: (p: Pick<StartGameParams, 'team1Name' | 'team2Name' | 'team1Lifelines' | 'team2Lifelines' | 'team1Players' | 'team2Players'>) => void;
-}> = ({ title, onClose, onStart }) => {
+  onStart: (p: Pick<StartGameParams, 'team1Name' | 'team2Name' | 'team1Lifelines' | 'team2Lifelines' | 'team1Players' | 'team2Players' | 'level'>) => void;
+}> = ({ title, withLevel, onClose, onStart }) => {
+  const [level, setLevel] = useState<GameLevel>(loadLevel);
   const [names, setNames] = useState<[string, string]>(loadTeamNames);
   const [helps, setHelps] = useState<[LifelineId[], LifelineId[]]>([DEFAULT_LIFELINES, DEFAULT_LIFELINES]);
   const [open, setOpen] = useState<null | 'helps' | 'players'>(null);
@@ -75,6 +84,7 @@ export const TeamsSheet: React.FC<{
   const start = () => {
     soundEngine.playAwardPoints();
     saveTeamNames([names[0].trim(), names[1].trim()]);
+    if (withLevel) saveLevel(level);
     // Fewer than three picked: fill up with the usual ones
     const full = (l: LifelineId[]) => [...new Set([...l, ...DEFAULT_LIFELINES, ...LIFELINES.map((x) => x.id)])].slice(0, 3);
     onStart({
@@ -84,6 +94,7 @@ export const TeamsSheet: React.FC<{
       team2Lifelines: full(helps[1]),
       team1Players: split?.[0] || [],
       team2Players: split?.[1] || [],
+      level,
     });
   };
 
@@ -99,6 +110,19 @@ export const TeamsSheet: React.FC<{
             {split && <span className="mt-1 block text-base text-[var(--soft)]">{split[i].join('، ')}</span>}
           </label>
         ))}
+
+        {withLevel && (
+          <div role="group" aria-label="الأسئلة" className="flex items-center gap-2">
+            <span className="text-base font-bold">الأسئلة</span>
+            <div className="grid flex-1 grid-cols-3 gap-2">
+              {LEVELS.map((l) => (
+                <button key={l.id} type="button" className="chip level" aria-pressed={level === l.id} onClick={() => { soundEngine.playClick(); setLevel(l.id); }}>
+                  {l.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <button type="button" className="key key-lamp key-big" onClick={start}>يلا نبدأ</button>
 
@@ -330,6 +354,7 @@ export const NewGameView: React.FC<{
       {teamsOpen && (
         <TeamsSheet
           title="أسماء الفرق"
+          withLevel
           onClose={() => setTeamsOpen(false)}
           onStart={(p) =>
             onStartGame({

@@ -1,4 +1,4 @@
-import type { ActiveGameSession, CategoryDefinition, TournamentState } from '../types/game';
+import type { ActiveGameSession, CategoryDefinition, GameLevel, TournamentState } from '../types/game';
 
 const KEYS = {
   SAVED_GAMES: 'seen_jeem_saved_games_v1',
@@ -9,6 +9,7 @@ const KEYS = {
   PREFS: 'seen_jeem_prefs_v1',
   REPORTED: 'sham_reported_questions_v1',
   TEAM_NAMES: 'sham_team_names_v1',
+  LEVEL: 'sham_level_v1',
 };
 
 export interface UserPrefs {
@@ -151,6 +152,16 @@ export function restoreReportedQuestion(id: string): ReportedQuestion[] {
 }
 
 /** Last team names, so a family does not type them again every night. */
+/** The last chosen level. Easy until the players choose another one. */
+export function loadLevel(): GameLevel {
+  const saved = localStorage.getItem(KEYS.LEVEL);
+  return saved === 'medium' || saved === 'hard' ? saved : 'easy';
+}
+
+export function saveLevel(level: GameLevel): void {
+  localStorage.setItem(KEYS.LEVEL, level);
+}
+
 export function loadTeamNames(): [string, string] {
   const names = safeParse<string[]>(localStorage.getItem(KEYS.TEAM_NAMES), []);
   return [names[0] || '', names[1] || ''];

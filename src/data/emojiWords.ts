@@ -440,9 +440,37 @@ for (const line of LINES.trim().split('\n')) {
   }
 }
 
+/** Whole words that only look like another word with a letter in front: فورد is not "ف + ورد". */
+const NOT_SPLIT = new Set(
+  'فورد باغاني فالف كليلة لورد كايل كمال كرمال لقمه لديك للصوص فصوص وكريم لتمر وايل وعمره فطائر للورد'.split(' ').map(normalizeArabic)
+);
+
+/** Words that mean something else in one category: "الجُبن" is cowardice there, not cheese. */
+const OTHER_MEANING: Record<string, Set<string>> = Object.fromEntries(
+  Object.entries({
+    'kalimat-arabia': 'جبن علم',
+    'arabic-lang': 'علم',
+    'sham-drama': 'رمضان',
+    supermarket: 'سن',
+    'global-brands': 'إبل ذهبي ذهبية',
+    'kids-food': 'ذهبي ذهبية',
+  }).map(([id, words]) => [id, new Set(words.split(' ').map(normalizeArabic))])
+);
+const ELF = normalizeArabic('إلف');
+
+/** The picture of one written word, or undefined. */
+export function pictureOfToken(forms: string[], categoryId?: string): string | undefined {
+  const word = forms.find((f) => WORD_PICTURES.has(f));
+  if (!word || (categoryId && OTHER_MEANING[categoryId]?.has(word))) return undefined;
+  // "ألف" (a thousand, the letter alef) is written like "إلف" (elf), which only exists in Lord of the Rings
+  if (word === ELF && categoryId !== 'lotr') return undefined;
+  return WORD_PICTURES.get(word);
+}
+
 /** Every way a written word may hide its base form: السيارة / بالسيارة / وسيارة → سيارة */
 export function baseForms(token: string): string[] {
   const forms = [token];
+  if (NOT_SPLIT.has(token)) return forms;
   const m = token.match(/^[وفبلك]{0,2}(?:ال|لل)(.{2,})$/);
   if (m) forms.push(m[1]);
   if (/^[وفبلك].{3,}$/.test(token)) forms.push(token.slice(1));

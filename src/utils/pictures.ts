@@ -1,5 +1,5 @@
 import type { CategoryDefinition, QuestionItem } from '../types/game';
-import { PAIR_PICTURES, WORD_PICTURES, baseForms, normalizeArabic } from '../data/emojiWords';
+import { PAIR_PICTURES, baseForms, normalizeArabic, pictureOfToken } from '../data/emojiWords';
 import { resolveAnswerPhoto, resolveQuestionPhoto } from './questionMedia';
 import { photoOfEmoji, realAnswerPhoto, realCategoryPhoto, realQuestionPhoto, showsRealPhotos } from '../data/realPhotos';
 import { COUNTRY_FLAGS } from '../data/generators/worldGeoEngine';
@@ -66,7 +66,7 @@ function wordPictures(text: string, categoryId?: string): string[] {
     if (tokens.some((f) => f.includes(a)) && tokens.some((f) => f.includes(b))) found.push(emoji);
   }
   for (const forms of tokens) {
-    const hit = forms.map((f) => WORD_PICTURES.get(f)).find(Boolean);
+    const hit = pictureOfToken(forms, categoryId);
     if (hit) found.push(hit);
   }
   const allowed = categoryId && ISLAMIC.has(categoryId) ? found.filter((e) => ISLAMIC_OK.has(e)) : found;

@@ -149,7 +149,8 @@ button:disabled { cursor: default; }
   font-weight: 700;
   font-size: 16px;
 }
-.chip[aria-pressed='true'] { background: var(--blue); color: #fff; }
+.chip.level { min-height: 48px; padding-inline: 4px; border: 2px solid var(--card-edge); }
+.chip[aria-pressed='true'] { background: var(--blue); border-color: var(--blue); color: #fff; }
 
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }

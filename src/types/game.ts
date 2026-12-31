@@ -65,6 +65,9 @@ export interface WordPuzzleItem {
   show: number[];
 }
 
+/** How hard the questions are: easy, medium or hard */
+export type GameLevel = 'easy' | 'medium' | 'hard';
+
 export interface QuestionItem {
   id: string;
   points: PointValue;
@@ -93,6 +96,8 @@ export interface QuestionItem {
   words?: WordPuzzleItem[];
   /** Renders question/answer cleanly in LTR for English-only categories */
   isEnglish?: boolean;
+  /** Very easy question, used only when the players choose the easy level */
+  easyOnly?: boolean;
 }
 
 export interface CategoryDefinition {
@@ -190,6 +195,8 @@ export interface ActiveGameSession {
   activeQuestionLifeline: ActiveLifelineState | null;
   completed: boolean;
   tournamentMatchId?: string;
+  /** Missing in games saved before levels existed; those count as hard */
+  level?: GameLevel;
 }
 
 export interface TournamentMatch {

@@ -98,6 +98,7 @@ import type {
   ActiveGameSession,
   BoardTile,
   CategoryDefinition,
+  GameLevel,
   GameModeTab,
   LifelineId,
   PointValue,
@@ -111,9 +112,11 @@ function curate(id: string, items: QuestionItem[]): QuestionItem[] {
   const c = CURATION[id];
   if (!c) return items;
   const removed = new Set(c.remove);
+  const veryEasy = new Set(c.easy);
   const kept = items
     .filter((q) => !removed.has(q.id))
-    .map((q) => (c.edit?.[q.id] ? { ...q, ...c.edit[q.id] } : q));
+    .map((q) => (c.edit?.[q.id] ? { ...q, ...c.edit[q.id] } : q))
+    .map((q) => (veryEasy.has(q.id) ? { ...q, easyOnly: true } : q));
   return c.add ? [...kept, ...c.add] : kept;
 }
 
@@ -316,27 +319,69 @@ function getQuestionTemplateFamily(id: string): string {
   return local.replace(/-([A-Z]{2}|\d+)$/, '');
 }
 
+type Difficulty = 'veryEasy' | PointValue;
+
 /**
- * Picks fresh, varied questions for one tier ('ANY' = every tier). Order of preference:
+ * Which questions a board value may hold at each level. "spare" ones are only used
+ * once every "main" one has been played, so that nothing repeats too early.
+ */
+const LEVEL_MIX: Record<GameLevel, Record<PointValue, { main: Difficulty[]; spare: Difficulty[] }>> = {
+  easy: {
+    200: { main: ['veryEasy', 200], spare: [400] },
+    400: { main: [200], spare: [400] },
+    600: { main: [400], spare: [600] },
+  },
+  medium: {
+    200: { main: [200], spare: ['veryEasy'] },
+    400: { main: [200, 400], spare: [] },
+    600: { main: [400, 600], spare: [] },
+  },
+  hard: {
+    200: { main: [200], spare: [] },
+    400: { main: [400], spare: [] },
+    600: { main: [600], spare: [] },
+  },
+};
+
+/** In the word game the value is the number of words (1, 2 or 3), so its questions never change value. */
+const FIXED_VALUE_CATEGORIES = new Set(['jamad-hayawan']);
+
+/** Questions that fit one board value at this level. The players' own categories keep the values they typed. */
+function questionsForTier(
+  categoryId: string,
+  pool: QuestionItem[],
+  tier: PointValue,
+  level: GameLevel
+): { pool: QuestionItem[]; spare: Set<string> } {
+  const isBuiltIn = [...CLASSIC_CATEGORIES, ...KIDS_CATEGORIES].some((c) => c.id === categoryId);
+  const mix = LEVEL_MIX[isBuiltIn && !FIXED_VALUE_CATEGORIES.has(categoryId) ? level : 'hard'][tier];
+  const difficulty = (q: QuestionItem): Difficulty => (q.easyOnly ? 'veryEasy' : q.points);
+  const main = pool.filter((q) => mix.main.includes(difficulty(q)));
+  const spare = pool.filter((q) => mix.spare.includes(difficulty(q)));
+  return { pool: [...main, ...spare], spare: new Set(spare.map((q) => q.id)) };
+}
+
+/**
+ * Picks fresh, varied questions from a pool. Order of preference:
  * 1. no clash (same subject, picture or answer) with anything already on this board,
  * 2. never played — an already played question never beats a fresh one,
- * 3. a question template not used yet in this category's round,
- * 4. subject/picture/answer not met in earlier games (in any category).
- * Once a tier is exhausted, the least recently played questions come back first.
+ * 3. a question that belongs to this level (not a spare one),
+ * 4. a question template not used yet in this category's round,
+ * 5. subject/picture/answer not met in earlier games (in any category).
+ * Once a pool is exhausted, the least recently played questions come back first.
  */
-function pickDiverseTierQuestions(
+function pickDiverseQuestions(
   pool: QuestionItem[],
-  tier: PointValue | 'ANY',
   count: number,
   playedIds: Set<string>,
   usedFamilies: Map<string, number>,
   seenKeys: Set<string>,
-  usedKeys: Set<string>
+  usedKeys: Set<string>,
+  spare: Set<string> = new Set()
 ): QuestionItem[] {
   const { common } = getBankIndex();
   const playedOrder = new Map([...playedIds].map((id, idx) => [id, idx]));
-  const tierPool = tier === 'ANY' ? pool : pool.filter((q) => q.points === tier);
-  const candidates = shuffle(tierPool).map((q) => ({
+  const candidates = shuffle(pool).map((q) => ({
     q,
     keys: repeatKeys(q),
     family: getQuestionTemplateFamily(q.id),
@@ -347,10 +392,11 @@ function pickDiverseTierQuestions(
   while (picked.length < count && candidates.length > 0) {
     let best = 0;
     let bestScore = Infinity;
-    candidates.forEach(({ keys, family, age }, idx) => {
+    candidates.forEach(({ q, keys, family, age }, idx) => {
       const score =
         (keys.some((k) => usedKeys.has(k) && !common.has(k)) ? 1e9 : 0) +
         (age >= 0 ? 1e6 + age * 10 : 0) +
+        (spare.has(q.id) ? 1e5 : 0) +
         (keys.some((k) => usedKeys.has(k) && common.has(k)) ? 5000 : 0) +
         (usedFamilies.get(family) || 0) * 1000 +
         (keys.some((k) => seenKeys.has(k)) ? 1 : 0);
@@ -363,12 +409,6 @@ function pickDiverseTierQuestions(
     choice.keys.forEach((k) => usedKeys.add(k));
     usedFamilies.set(choice.family, (usedFamilies.get(choice.family) || 0) + 1);
     picked.push(choice.q);
-  }
-
-  // Safety fallback if tiny custom category
-  while (picked.length < count && pool.length > 0) {
-    const fallback = pool[picked.length % pool.length];
-    picked.push({ ...fallback, points: tier === 'ANY' ? fallback.points : tier });
   }
 
   return picked;
@@ -394,13 +434,15 @@ export function pickReplacementQuestion(session: ActiveGameSession, tile: BoardT
   if (!category) return null;
   const onBoard = new Set(session.tiles.map((t) => t.question.id));
   const isBlur = tile.question.visualChallenge?.mode === 'blur';
-  const pool = withoutReported(category.questions).filter(
-    (q) => !onBoard.has(q.id) && (isBlur || q.points === tile.points)
-  );
+  const visible = withoutReported(category.questions);
+  const tier = isBlur
+    ? { pool: visible, spare: new Set<string>() }
+    : questionsForTier(category.id, visible, tile.points, session.level || 'hard');
+  const pool = tier.pool.filter((q) => !onBoard.has(q.id));
   if (pool.length === 0) return null;
   const playedIds = new Set(loadPlayedQuestionIds());
   const usedKeys = new Set(session.tiles.flatMap((t) => repeatKeys(t.question)));
-  const [q] = pickDiverseTierQuestions(pool, 'ANY', 1, playedIds, new Map(), collectSeenKeys(playedIds), usedKeys);
+  const [q] = pickDiverseQuestions(pool, 1, playedIds, new Map(), collectSeenKeys(playedIds), usedKeys, tier.spare);
   return q ? { ...q, points: tile.points } : null;
 }
 
@@ -444,7 +486,9 @@ export function createClassicGameSession(params: {
   team2Players?: string[];
   modeSource?: GameModeTab;
   tournamentMatchId?: string;
+  level?: GameLevel;
 }): ActiveGameSession {
+  const level = params.level || 'hard';
   const playedIds = new Set(loadPlayedQuestionIds());
   const seenKeys = collectSeenKeys(playedIds);
   const usedKeys = new Set<string>();
@@ -456,7 +500,7 @@ export function createClassicGameSession(params: {
 
     // Special scoring rule for "وضّح شوي": ALL 6 tiles start at 600 points and drop -200 per clarify click!
     if (cat.id === 'waddeh-shway') {
-      const sixBlur = pickDiverseTierQuestions(cat.questions, 'ANY', 6, playedIds, usedFamilies, seenKeys, usedKeys);
+      const sixBlur = pickDiverseQuestions(cat.questions, 6, playedIds, usedFamilies, seenKeys, usedKeys);
       const sides: Array<'right' | 'left'> = ['right', 'left'];
       [0, 1, 2].forEach((rowIdx) => {
         sides.forEach((side, sideIdx) => {
@@ -476,16 +520,27 @@ export function createClassicGameSession(params: {
       return;
     }
 
-    const q200 = pickDiverseTierQuestions(cat.questions, 200, 2, playedIds, usedFamilies, seenKeys, usedKeys);
-    const q400 = pickDiverseTierQuestions(cat.questions, 400, 2, playedIds, usedFamilies, seenKeys, usedKeys);
-    const q600 = pickDiverseTierQuestions(cat.questions, 600, 2, playedIds, usedFamilies, seenKeys, usedKeys);
+    // Values can share questions at the easier levels, so each value skips what the previous one took
+    const taken = new Set<string>();
+    const pickTier = (tier: PointValue): QuestionItem[] => {
+      const { pool, spare } = questionsForTier(cat.id, cat.questions, tier, level);
+      const free = pool.filter((q) => !taken.has(q.id));
+      const two = pickDiverseQuestions(free, 2, playedIds, usedFamilies, seenKeys, usedKeys, spare);
+      two.forEach((q) => taken.add(q.id));
+      // A tiny category of the players' own: reuse what is there
+      const any = two.length > 0 ? two : pool.length > 0 ? pool : cat.questions;
+      return [any[0], any[1] || any[0]];
+    };
+    const q200 = pickTier(200);
+    const q400 = pickTier(400);
+    const q600 = pickTier(600);
 
     const sides: Array<'right' | 'left'> = ['right', 'left'];
     sides.forEach((side, idx) => {
       const pair: Array<{ pts: PointValue; q: QuestionItem }> = [
-        { pts: 200, q: q200[idx] || q200[0] },
-        { pts: 400, q: q400[idx] || q400[0] },
-        { pts: 600, q: q600[idx] || q600[0] },
+        { pts: 200, q: q200[idx] },
+        { pts: 400, q: q400[idx] },
+        { pts: 600, q: q600[idx] },
       ];
       pair.forEach(({ pts, q }) => {
         tiles.push({
@@ -539,6 +594,7 @@ export function createClassicGameSession(params: {
     activeQuestionLifeline: null,
     completed: false,
     tournamentMatchId: params.tournamentMatchId,
+    level,
   };
 }
 
