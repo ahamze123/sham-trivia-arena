@@ -9,7 +9,7 @@ import { useEnglish } from '../utils/english';
 
 export const ReadyGamesView: React.FC<{
   games: SpecialGameDefinition[];
-  onStart: (p: { special: SpecialGameDefinition } & Pick<StartGameParams, 'team1Name' | 'team2Name' | 'team1Lifelines' | 'team2Lifelines'>) => void;
+  onStart: (p: { special: SpecialGameDefinition } & Pick<StartGameParams, 'team1Name' | 'team2Name' | 'team1Lifelines' | 'team2Lifelines' | 'seconds'>) => void;
   onSham: () => void;
   onBack: () => void;
 }> = ({ games, onStart, onSham, onBack }) => {

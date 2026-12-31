@@ -159,6 +159,8 @@ export interface BoardTile {
   played: boolean;
   awardedTo: 0 | 1 | 'none' | null;
   varFlagged?: boolean;
+  /** The extra question after a tie; it is not on the board */
+  decider?: boolean;
 }
 
 export type PlayStage = 'board' | 'question' | 'answer' | 'award' | 'results';
@@ -167,6 +169,19 @@ export interface ActiveLifelineState {
   teamIndex: 0 | 1;
   lifeline: LifelineId;
   benchedPlayer?: string;
+}
+
+export type QuestionSeconds = 30 | 60 | 90;
+
+/** How things stood just before the last question was closed, so one tap can bring it back */
+export interface UndoStep {
+  tileId: string;
+  teams: [TeamState, TeamState];
+  turn: 0 | 1;
+  help: ActiveLifelineState | null;
+  /** The answer was already showing */
+  shown: boolean;
+  blurStep: number;
 }
 
 export interface ActiveGameSession {
@@ -195,6 +210,10 @@ export interface ActiveGameSession {
   activeQuestionLifeline: ActiveLifelineState | null;
   completed: boolean;
   tournamentMatchId?: string;
+  tournamentId?: string;
+  /** Time for each question; missing means 60 */
+  seconds?: QuestionSeconds;
+  undo?: UndoStep;
   /** Missing in games saved before levels existed; those count as hard */
   level?: GameLevel;
 }
@@ -217,4 +236,6 @@ export interface TournamentState {
   teams: string[];
   matches: TournamentMatch[];
   createdAt: number;
+  /** Every match is the short game: 3 categories, 18 questions */
+  short?: boolean;
 }

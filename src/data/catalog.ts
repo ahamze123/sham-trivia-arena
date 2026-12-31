@@ -103,6 +103,7 @@ import type {
   LifelineId,
   PointValue,
   QuestionItem,
+  QuestionSeconds,
   SpecialGameDefinition,
 } from '../types/game';
 import { loadPlayedQuestionIds, loadReportedQuestions } from '../utils/storage';
@@ -446,6 +447,31 @@ export function pickReplacementQuestion(session: ActiveGameSession, tile: BoardT
   return q ? { ...q, points: tile.points } : null;
 }
 
+/** After a tie: one more question, for whichever team answers first. */
+export function createDecider(session: ActiveGameSession): BoardTile | null {
+  const bank = [...CLASSIC_CATEGORIES, ...KIDS_CATEGORIES];
+  const own = session.categories.map((c) => c.id);
+  // Ready games and the players' own categories have no spare questions, so a general category helps out
+  const ids = [...shuffle(own), ...shuffle(session.modeSource === 'kids' ? ['kids-animals', 'kids-food'] : ['geography', 'bilad-al-sham', 'food-world'])];
+  for (const id of ids) {
+    const category = bank.find((c) => c.id === id);
+    if (!category || id === 'waddeh-shway') continue;
+    const tile: BoardTile = {
+      tileId: `decider-${session.tiles.filter((t) => t.decider).length + 1}`,
+      categoryId: id,
+      side: 'right',
+      points: 200,
+      question: category.questions[0],
+      played: false,
+      awardedTo: null,
+      decider: true,
+    };
+    const question = pickReplacementQuestion(session, tile);
+    if (question) return { ...tile, question };
+  }
+  return null;
+}
+
 /**
  * Games saved by an older version can hold questions whose sound no longer exists, or the old letter game.
  * Those get a new question from the same category.
@@ -486,7 +512,9 @@ export function createClassicGameSession(params: {
   team2Players?: string[];
   modeSource?: GameModeTab;
   tournamentMatchId?: string;
+  tournamentId?: string;
   level?: GameLevel;
+  seconds?: QuestionSeconds;
 }): ActiveGameSession {
   const level = params.level || 'hard';
   const playedIds = new Set(loadPlayedQuestionIds());
@@ -594,7 +622,9 @@ export function createClassicGameSession(params: {
     activeQuestionLifeline: null,
     completed: false,
     tournamentMatchId: params.tournamentMatchId,
+    tournamentId: params.tournamentId,
     level,
+    seconds: params.seconds,
   };
 }
 
@@ -604,6 +634,7 @@ export function createSpecialGameSession(params: {
   team2Name: string;
   team1Lifelines: LifelineId[];
   team2Lifelines: LifelineId[];
+  seconds?: QuestionSeconds;
 }): ActiveGameSession {
   const { special } = params;
   const q200 = special.questions.filter((q) => q.points === 200);
@@ -639,6 +670,7 @@ export function createSpecialGameSession(params: {
   return {
     id: `special-${now}-${Math.random().toString(36).slice(2, 7)}`,
     name: special.title,
+    seconds: params.seconds,
     boardType: 'special',
     modeSource: special.mode,
     createdAt: now,

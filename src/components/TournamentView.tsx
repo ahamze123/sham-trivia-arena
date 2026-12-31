@@ -3,9 +3,10 @@ import { Trash2 } from 'lucide-react';
 import type { TournamentMatch, TournamentState } from '../types/game';
 import { PageTop, Pic, Sheet } from './ui';
 import { shuffle } from '../data/catalog';
+import { loadShortGame, saveShortGame } from '../utils/storage';
 import { soundEngine } from '../utils/sound';
 
-export function buildTournamentBracket(name: string, teamNames: string[], size: 4 | 8): TournamentState {
+export function buildTournamentBracket(name: string, teamNames: string[], size: 4 | 8, short = false): TournamentState {
   const padded = shuffle(
     Array.from({ length: size }, (_, i) => teamNames[i]?.trim() || `فريق ${i + 1}`)
   );
@@ -51,6 +52,7 @@ export function buildTournamentBracket(name: string, teamNames: string[], size: 
     teams: padded,
     matches,
     createdAt: Date.now(),
+    short,
   };
 }
 
@@ -64,11 +66,16 @@ export const TournamentView: React.FC<{
   onCreateTournament: (t: TournamentState) => void;
   onDeleteTournament: (id: string) => void;
   onPlayMatch: (tournamentId: string, match: TournamentMatch) => void;
+  /** The tournament that was just played */
+  initialId: string | null;
+  /** This match has a game that is not finished yet */
+  isStarted: (tournament: TournamentState, match: TournamentMatch) => boolean;
   onBack: () => void;
-}> = ({ tournaments, onCreateTournament, onDeleteTournament, onPlayMatch, onBack }) => {
-  const [openId, setOpenId] = useState<string | null>(tournaments[0]?.id || null);
+}> = ({ tournaments, onCreateTournament, onDeleteTournament, onPlayMatch, initialId, isStarted, onBack }) => {
+  const [openId, setOpenId] = useState<string | null>(initialId || tournaments[0]?.id || null);
   const [creating, setCreating] = useState(tournaments.length === 0);
   const [size, setSize] = useState<4 | 8>(4);
+  const [short, setShort] = useState(loadShortGame);
   const [names, setNames] = useState<string[]>(Array(8).fill(''));
   const [deleting, setDeleting] = useState(false);
 
@@ -77,7 +84,7 @@ export const TournamentView: React.FC<{
 
   const create = () => {
     soundEngine.playAwardPoints();
-    const made = buildTournamentBracket('', names.slice(0, size), size);
+    const made = buildTournamentBracket('', names.slice(0, size), size, short);
     onCreateTournament(made);
     setOpenId(made.id);
     setCreating(false);
@@ -109,6 +116,16 @@ export const TournamentView: React.FC<{
                   onChange={(e) => setNames((p) => p.map((v, j) => (j === i ? e.target.value : v)))} />
               ))}
             </div>
+            <div role="group" aria-label="كل مباراة" className="flex items-center gap-2">
+              <span className="text-base font-bold">كل مباراة</span>
+              <div className="grid flex-1 grid-cols-2 gap-2">
+                {[false, true].map((v) => (
+                  <button key={String(v)} type="button" className="chip level" aria-pressed={short === v} onClick={() => { soundEngine.playClick(); setShort(v); saveShortGame(v); }}>
+                    {v ? '18 سؤال' : '36 سؤال'}
+                  </button>
+                ))}
+              </div>
+            </div>
             <button type="button" className="key key-lamp key-big" onClick={create}>اعمل القرعة</button>
           </div>
         ) : (
@@ -134,7 +151,7 @@ export const TournamentView: React.FC<{
                         ))}
                       </div>
                       {m.teamA && m.teamB && !m.winner && (
-                        <button type="button" className="key key-lamp" onClick={() => onPlayMatch(t.id, m)}>العبوا</button>
+                        <button type="button" className="key key-lamp" onClick={() => onPlayMatch(t.id, m)}>{isStarted(t, m) ? 'كمّلوا' : 'العبوا'}</button>
                       )}
                     </div>
                   ))}

@@ -6,6 +6,7 @@ import type {
   GameLevel,
   GameModeTab,
   LifelineId,
+  QuestionSeconds,
   SpecialGameDefinition,
   TournamentMatch,
   TournamentState,
@@ -29,6 +30,7 @@ import {
   loadLevel,
   loadPrefs,
   loadSavedGames,
+  loadSeconds,
   loadTournaments,
   markQuestionsPlayed,
   saveCustomCategory,
@@ -140,6 +142,7 @@ export function App() {
     team2Players: string[];
     modeSource: GameModeTab;
     level: GameLevel;
+    seconds: QuestionSeconds;
   }) => {
     const session = createClassicGameSession(params);
     persistSession(session);
@@ -153,6 +156,7 @@ export function App() {
     team2Name: string;
     team1Lifelines: LifelineId[];
     team2Lifelines: LifelineId[];
+    seconds: QuestionSeconds;
   }) => {
     const session = createSpecialGameSession(params);
     persistSession(session);
@@ -160,38 +164,79 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
+  /** Same teams, categories and settings; only the questions are new. */
+  const handleRematch = (g: ActiveGameSession) => {
+    const spare = shuffle(allCategories.filter((c) => !g.categories.some((x) => x.id === c.id)));
+    // A category the players deleted meanwhile gets another one in its place
+    const categories = g.categories.map((c) => allCategories.find((x) => x.id === c.id) || spare.pop()!);
+    persistSession(
+      createClassicGameSession({
+        gameName: g.name,
+        categories,
+        categoryOwners: g.categoryOwners,
+        team1Name: g.teams[0].name,
+        team2Name: g.teams[1].name,
+        team1Lifelines: g.teams[0].lifelines,
+        team2Lifelines: g.teams[1].lifelines,
+        team1Players: g.teams[0].players,
+        team2Players: g.teams[1].players,
+        modeSource: g.modeSource,
+        level: g.level,
+        seconds: g.seconds,
+      })
+    );
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  /** Games saved before they knew their tournament are found by the names of the teams. */
+  const belongsTo = (g: ActiveGameSession, t: TournamentState, m: TournamentMatch) =>
+    g.tournamentMatchId === m.id &&
+    (g.tournamentId
+      ? g.tournamentId === t.id
+      : g.createdAt >= t.createdAt && g.teams[0].name === m.teamA && g.teams[1].name === m.teamB);
+
   const handlePlayTournamentMatch = (tournamentId: string, match: TournamentMatch) => {
     if (!match.teamA || !match.teamB) return;
-    setActiveTournamentId(tournamentId);
-    const random6 = shuffle(allCategories).slice(0, 6);
+    const tournament = tournaments.find((t) => t.id === tournamentId);
+    const started = tournament && savedGames.find((g) => belongsTo(g, tournament, match));
+    if (started) {
+      setActiveSession(repairSavedSession(started));
+      go('play');
+      return;
+    }
     const session = createClassicGameSession({
       gameName: `${match.teamA} ضد ${match.teamB}`,
-      categories: random6,
+      categories: shuffle(allCategories).slice(0, tournament?.short ? 3 : 6),
       team1Name: match.teamA,
       team2Name: match.teamB,
       team1Lifelines: ['two_answers', 'call_friend', 'pit'],
       team2Lifelines: ['two_answers', 'call_friend', 'pit'],
       modeSource: 'tournament',
       tournamentMatchId: match.id,
+      tournamentId,
       level: loadLevel(),
+      seconds: loadSeconds(),
     });
     persistSession(session);
     setRoute('play');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  const handleTournamentMatchComplete = (matchId: string, scoreA: number, scoreB: number) => {
-    if (!activeTournamentId) {
+  const handleTournamentMatchComplete = (g: ActiveGameSession) => {
+    const [scoreA, scoreB] = g.teams.map((t) => t.score);
+    const tourn = tournaments.find((t) => t.matches.some((m) => belongsTo(g, t, m)));
+    // The tournament was deleted meanwhile, or this result is already in it
+    if (!tourn || scoreA === scoreB || tourn.matches.find((m) => m.id === g.tournamentMatchId)?.winner) {
+      setActiveTournamentId(tourn?.id || null);
+      setActiveSession(null);
       setRoute('tournament');
       return;
     }
-    const tourn = tournaments.find((t) => t.id === activeTournamentId);
-    if (!tourn) return;
 
     const updatedMatches = tourn.matches.map((m) => ({ ...m }));
-    const target = updatedMatches.find((m) => m.id === matchId);
+    const target = updatedMatches.find((m) => m.id === g.tournamentMatchId);
     if (target && target.teamA && target.teamB) {
-      const winner = scoreA >= scoreB ? target.teamA : target.teamB;
+      const winner = scoreA > scoreB ? target.teamA : target.teamB;
       target.scoreA = scoreA;
       target.scoreB = scoreB;
       target.winner = winner;
@@ -210,6 +255,7 @@ export function App() {
 
     const updatedTourn: TournamentState = { ...tourn, matches: updatedMatches };
     setTournaments(saveTournament(updatedTourn));
+    setActiveTournamentId(tourn.id);
     setActiveSession(null);
     setRoute('tournament');
   };
@@ -249,6 +295,7 @@ export function App() {
     };
     return (
       <GamePlayView
+        key={activeSession.id}
         session={activeSession}
         darkMode={darkMode}
         muted={muted}
@@ -263,7 +310,8 @@ export function App() {
           setActiveSession(null);
           setRoute(again[activeSession.modeSource] || 'new');
         }}
-        onTournamentComplete={handleTournamentMatchComplete}
+        onRematch={activeSession.boardType === 'classic' && !activeSession.tournamentMatchId ? () => handleRematch(activeSession) : undefined}
+        onTournamentComplete={() => handleTournamentMatchComplete(activeSession)}
       />
     );
   }
@@ -313,6 +361,8 @@ export function App() {
           onCreateTournament={(t) => setTournaments(saveTournament(t))}
           onDeleteTournament={(id) => setTournaments(deleteTournament(id))}
           onPlayMatch={handlePlayTournamentMatch}
+          initialId={activeTournamentId}
+          isStarted={(t, m) => savedGames.some((g) => belongsTo(g, t, m))}
           onBack={home}
         />
       )}

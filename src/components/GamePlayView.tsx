@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { Check, Menu, MoreHorizontal, Pause, Play, Square } from 'lucide-react';
+import { Check, Menu, MoreHorizontal, Pause, Play, Square, Undo2 } from 'lucide-react';
 import type { ActiveGameSession, BoardTile, LifelineId, TeamState } from '../types/game';
 import { VisualChallengeCard, VisualGridCard, WordBoxes } from './VisualClueRenderer';
 import { getLifelineDef } from '../data/lifelines';
 import { CategoryPic, Pic, PictureView, Sheet } from './ui';
 import { answerPicture, questionPicture } from '../utils/pictures';
-import { pickReplacementQuestion } from '../data/catalog';
+import { createDecider, pickReplacementQuestion } from '../data/catalog';
 import { markQuestionsPlayed, reportQuestion } from '../utils/storage';
 import { soundEngine } from '../utils/sound';
 import { LanguageSwitch, useEnglish } from '../utils/english';
@@ -20,10 +20,11 @@ interface GamePlayViewProps {
   onUpdateSession: (next: ActiveGameSession) => void;
   onExit: () => void;
   onPlayAgain: () => void;
-  onTournamentComplete?: (matchId: string, scoreA: number, scoreB: number) => void;
+  /** Same teams and categories with new questions; missing for the ready games, whose questions are fixed */
+  onRematch?: () => void;
+  onTournamentComplete?: () => void;
 }
 
-const QUESTION_SECONDS = 60;
 const STEAL_SECONDS = 10;
 
 export const LIFELINE_PIC: Record<LifelineId, string> = {
@@ -33,6 +34,8 @@ export const LIFELINE_PIC: Record<LifelineId, string> = {
   rest: '🛋️',
   trap: '🪤',
 };
+
+const LINK = 'min-h-12 text-lg font-bold underline underline-offset-4';
 
 type Notice = { text: string; team?: 0 | 1 } | null;
 const TEAM_KEY = ['key-t1', 'key-t2'] as const;
@@ -48,8 +51,10 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   onUpdateSession,
   onExit,
   onPlayAgain,
+  onRematch,
   onTournamentComplete,
 }) => {
+  const seconds = session.seconds || 60;
   const { english, textOf, nameOf } = useEnglish();
   const [elapsed, setElapsed] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -69,6 +74,8 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   const [reportedId, setReportedId] = useState<string | null>(null);
   const noticeTimer = useRef<number | null>(null);
   const confettiFired = useRef(false);
+  // A blurred question that comes back after an undo keeps the steps it already used
+  const blurAfterUndo = useRef(0);
 
   const { teams, stage } = session;
   // Saved games from the older version could stop on a separate "award" screen
@@ -79,6 +86,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     [session.tiles, session.activeTileId]
   );
   const question = tile?.question || null;
+  const decider = Boolean(tile?.decider);
   const category = useMemo(
     () => session.categories.find((c) => c.id === tile?.categoryId) || null,
     [session.categories, tile]
@@ -110,7 +118,8 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   }, [session.activeTileId, stage]);
 
   useEffect(() => {
-    setBlurStep(0);
+    setBlurStep(blurAfterUndo.current);
+    blurAfterUndo.current = 0;
     setReportedId(null);
   }, [question?.id, session.activeTileId]);
 
@@ -136,12 +145,12 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     if (stage !== 'question' || clockStopped) return;
     const id = window.setInterval(() => {
       if (stealMode) setStealLeft((s) => Math.max(0, s - 1));
-      else setElapsed((s) => Math.min(QUESTION_SECONDS, s + 1));
+      else setElapsed((s) => Math.min(seconds, s + 1));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [stage, clockStopped, stealMode]);
+  }, [stage, clockStopped, stealMode, seconds]);
 
-  const left = stealMode ? stealLeft : QUESTION_SECONDS - elapsed;
+  const left = stealMode ? stealLeft : seconds - elapsed;
   useEffect(() => {
     if (stage !== 'question') return;
     if (left === 0) {
@@ -182,7 +191,8 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     soundEngine.playClick();
     const next = copyTeams();
     next[team].score = Math.max(0, next[team].score + delta);
-    onUpdateSession({ ...session, teams: next });
+    // Fixed by hand, so there is nothing left to take back
+    onUpdateSession({ ...session, teams: next, undo: undefined });
   };
 
   const toggleTurn = () => {
@@ -250,7 +260,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     const tiles = session.tiles.map((t) =>
       t.tileId === tile.tileId ? { ...t, played: true, awardedTo: winner } : t
     );
-    const done = tiles.every((t) => t.played);
+    const done = decider || tiles.every((t) => t.played);
     onUpdateSession({
       ...session,
       teams: nextTeams,
@@ -261,6 +271,43 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
       armedPitTeam: null,
       stage: done ? 'results' : 'board',
       completed: done,
+      undo: { tileId: tile.tileId, teams: copyTeams(), turn: session.currentTurn, help: session.activeQuestionLifeline, shown: showAnswer, blurStep },
+    });
+  };
+
+  /** Back to the last question as it was, with the points it gave taken back. */
+  const undoLast = () => {
+    const last = session.undo;
+    if (!last) return;
+    soundEngine.playClick();
+    setNotice(null);
+    blurAfterUndo.current = last.blurStep;
+    onUpdateSession({
+      ...session,
+      teams: last.teams,
+      tiles: session.tiles.map((t) => (t.tileId === last.tileId ? { ...t, played: false, awardedTo: null } : t)),
+      currentTurn: last.turn,
+      activeTileId: last.tileId,
+      activeQuestionLifeline: last.help,
+      armedPitTeam: null,
+      stage: last.shown ? 'answer' : 'question',
+      completed: false,
+      undo: undefined,
+    });
+  };
+
+  const playDecider = () => {
+    const extra = createDecider(session);
+    if (!extra) return;
+    soundEngine.playSelectTile();
+    onUpdateSession({
+      ...session,
+      tiles: [...session.tiles, extra],
+      stage: 'question',
+      activeTileId: extra.tileId,
+      activeQuestionLifeline: null,
+      completed: false,
+      undo: undefined,
     });
   };
 
@@ -418,11 +465,14 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   if (stage === 'results') {
     const tie = teams[0].score === teams[1].score;
     const win: 0 | 1 = teams[0].score > teams[1].score ? 0 : 1;
+    const lastWasDecider = session.tiles.some((t) => t.decider && t.tileId === session.undo?.tileId);
+    const boardLeft = session.tiles.some((t) => !t.played && !t.decider);
+    const big = 'key key-lamp key-big';
     return (
       <div className="app night flex flex-col items-center justify-center text-center p-5 safe-bottom" data-theme={theme}>
-        <Pic e={tie ? '🤝' : '🏆'} size={160} className="pop" />
+        <Pic e={tie ? '🤝' : '🏆'} size={tie ? 110 : 150} className="pop" />
         <h1 className="mt-3 text-4xl font-extrabold">{tie ? 'تعادل!' : `مبروك ${teams[win].name}!`}</h1>
-        <div className="mt-7 grid w-full max-w-md grid-cols-2 gap-4">
+        <div className="mt-5 grid w-full max-w-md grid-cols-2 gap-4">
           {([0, 1] as const).map((t) => (
             <div key={t} className={`rounded-3xl p-4 ${TEAM_BG[t]} ${!tie && t !== win ? 'opacity-70' : ''}`}>
               <p className="truncate text-lg font-bold">{teams[t].name}</p>
@@ -431,19 +481,45 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             </div>
           ))}
         </div>
-        <div className="mt-8 grid w-full max-w-md gap-4">
-          {session.tournamentMatchId && onTournamentComplete ? (
-            <button type="button" className="key key-lamp key-big" onClick={() => onTournamentComplete(session.tournamentMatchId!, teams[0].score, teams[1].score)}>
-              اعتمد النتيجة وارجع للبطولة
-            </button>
-          ) : (
-            <button type="button" className="key key-lamp key-big" onClick={() => { soundEngine.playClick(); onPlayAgain(); }}>
-              العب مرة ثانية
+        <div className="mt-6 grid w-full max-w-md gap-3">
+          {tie && (
+            <button type="button" className={big} onClick={playDecider}>
+              <Pic e="⚡" size={32} /> سؤال حاسم
             </button>
           )}
-          <button type="button" className="min-h-12 text-lg font-bold underline underline-offset-4" onClick={() => { soundEngine.playClick(); onExit(); }}>
-            الصفحة الرئيسية
-          </button>
+          {session.tournamentMatchId && onTournamentComplete ? (
+            // A tie has no winner to send to the next round, so the extra question comes first
+            !tie && (
+              <button type="button" className={big} onClick={onTournamentComplete}>
+                اعتمد النتيجة وارجع للبطولة
+              </button>
+            )
+          ) : (
+            <>
+              {onRematch && (
+                <button type="button" className={tie ? 'key' : big} onClick={() => { soundEngine.playAwardPoints(); onRematch(); }}>
+                  نفس الفئات، أسئلة جديدة
+                </button>
+              )}
+              <button type="button" className={onRematch || tie ? 'key' : big} onClick={() => { soundEngine.playClick(); onPlayAgain(); }}>
+                {onRematch ? 'فئات ثانية' : 'العب مرة ثانية'}
+              </button>
+            </>
+          )}
+          <div className="flex justify-center gap-7">
+            {boardLeft && !lastWasDecider ? (
+              <button type="button" className={LINK} onClick={() => { soundEngine.playClick(); onUpdateSession({ ...session, stage: 'board', activeTileId: null, completed: false }); }}>
+                ارجع للّوحة
+              </button>
+            ) : session.undo ? (
+              <button type="button" className={LINK} onClick={undoLast}>
+                تراجع عن آخر جواب
+              </button>
+            ) : null}
+            <button type="button" className={LINK} onClick={() => { soundEngine.playClick(); onExit(); }}>
+              الصفحة الرئيسية
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -473,12 +549,12 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     return (
       <div className="app flex flex-col" data-theme={theme}>
         {/* points, category, clock */}
-        <header className={`${TEAM_BG[answering]} text-white safe-top`}>
+        <header className={`${decider ? 'bg-[var(--blue)]' : TEAM_BG[answering]} text-white safe-top`}>
           <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pb-3">
-            <span className="rounded-xl bg-white/20 px-3 py-1 text-2xl font-extrabold tabular-nums">{points}</span>
+            <span className="rounded-xl bg-white/20 px-3 py-1 text-2xl font-extrabold tabular-nums">{decider ? <Pic e="⚡" size={30} /> : points}</span>
             <span className="min-w-0 flex-1 leading-tight">
               <span dir="auto" className="block truncate text-right text-lg font-bold">{shortName(nameOf(category?.id || '', category?.name || ''))}</span>
-              <span className="block truncate text-base opacity-90">{teams[answering].name}</span>
+              <span className="block truncate text-base opacity-90">{decider ? 'سؤال حاسم' : teams[answering].name}</span>
             </span>
             {!showAnswer && (
               <button
@@ -499,7 +575,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             <div className="h-1.5 bg-black/20">
               <div
                 className="h-full bg-[var(--lamp)] transition-[width] duration-1000 ease-linear"
-                style={{ width: `${(left / (stealMode ? STEAL_SECONDS : QUESTION_SECONDS)) * 100}%` }}
+                style={{ width: `${(left / (stealMode ? STEAL_SECONDS : seconds)) * 100}%` }}
               />
             </div>
           )}
@@ -507,6 +583,9 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
         <main className="q-main mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-5 px-4 py-5 text-center">
           {noticeBar && <div className="w-full">{noticeBar}</div>}
+          {decider && !showAnswer && (
+            <p className="rounded-2xl bg-[var(--card)] px-4 py-2 text-lg font-bold">أول فريق يجاوب صح بيفوز</p>
+          )}
           {helpText && !showAnswer && (
             <p className="flex items-center gap-2 rounded-2xl bg-[var(--card)] px-4 py-2 text-lg font-bold">
               <Pic e={LIFELINE_PIC[help!.lifeline]} size={30} /> {helpText}
@@ -621,7 +700,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               <>
                 {timeUp && !stealMode && <p className="text-center text-xl font-extrabold">خلص الوقت!</p>}
                 {timeUp && stealMode && <p className="text-center text-xl font-extrabold">خلص وقت الفريق الثاني!</p>}
-                <div className="grid grid-cols-2 gap-3">
+                {!decider && <div className="grid grid-cols-2 gap-3">
                   <button type="button" className="key" onClick={() => setSheet('help')} disabled={Boolean(help)}>
                     <Pic e="🛟" size={30} /> مساعدة
                   </button>
@@ -639,7 +718,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                   >
                     غلط؟ دور الثاني
                   </button>
-                </div>
+                </div>}
                 <button
                   type="button"
                   className="key key-lamp key-big"
@@ -716,9 +795,11 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                   <Pic e="❓" size={30} /> ارجع للسؤال
                 </button>
               )}
-              <button type="button" className="key !justify-start" onClick={() => { soundEngine.playClick(); onUpdateSession({ ...session, stage: 'board', activeTileId: null, activeQuestionLifeline: null }); }}>
-                <Pic e="↩️" size={30} /> اتركوه وارجعوا للّوحة
-              </button>
+              {!decider && (
+                <button type="button" className="key !justify-start" onClick={() => { soundEngine.playClick(); onUpdateSession({ ...session, stage: 'board', activeTileId: null, activeQuestionLifeline: null }); }}>
+                  <Pic e="↩️" size={30} /> اتركوه وارجعوا للّوحة
+                </button>
+              )}
               <button type="button" className="key !justify-start" onClick={cancelQuestion}>
                 <Pic e="🚫" size={30} /> ألغِ السؤال بدون نقاط
               </button>
@@ -788,13 +869,18 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           {noticeBar ? (
             <div className="flex-1">{noticeBar}</div>
           ) : (
-            <p className="min-w-0 flex-1 text-xl font-bold leading-tight">
+            <p className="line-clamp-2 min-w-0 flex-1 text-xl font-bold leading-tight">
               دور <span className={turn === 0 ? 'text-[var(--t1-text)]' : 'text-[var(--t2-text)]'}>{teams[turn].name}</span>
             </p>
           )}
           {hasPit && !noticeBar && (
             <button type="button" onClick={togglePit} aria-pressed={pitOn} className={`key !min-h-11 !py-1 !px-3 text-base ${pitOn ? 'key-lamp' : ''}`}>
               <Pic e="🕳️" size={26} /> {pitOn ? 'الحفرة شغّالة' : 'الحفرة'}
+            </button>
+          )}
+          {session.undo && (
+            <button type="button" onClick={undoLast} className="key !min-h-11 !py-1 !px-3 text-base">
+              <Undo2 className="h-5 w-5" /> تراجع
             </button>
           )}
         </div>
@@ -809,15 +895,15 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             <div className="grid gap-5">
               {[200, 400, 600].map((p) => (
                 <div key={p} className="grid grid-cols-3 gap-3 sm:grid-cols-6">
-                  {session.tiles.filter((t) => t.points === p).map((t) => tileKey(t, true))}
+                  {session.tiles.filter((t) => t.points === p && !t.decider).map((t) => tileKey(t, true))}
                 </div>
               ))}
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+          <div className={`grid gap-3 ${session.categories.length === 3 ? 'short-board sm:grid-cols-3' : 'grid-cols-2 lg:grid-cols-3'}`}>
             {session.categories.map((c) => {
-              const tiles = session.tiles.filter((t) => t.categoryId === c.id);
+              const tiles = session.tiles.filter((t) => t.categoryId === c.id && !t.decider);
               const right = tiles.filter((t) => t.side === 'right');
               const left2 = tiles.filter((t) => t.side === 'left');
               return (

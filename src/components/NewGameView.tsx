@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, Heart, Search, X } from 'lucide-react';
-import type { CategoryDefinition, CountryFilter, GameLevel, GameModeTab, LifelineId } from '../types/game';
+import type { CategoryDefinition, CountryFilter, GameLevel, GameModeTab, LifelineId, QuestionSeconds } from '../types/game';
 import { CategoryPic, PageTop, Pic, Sheet } from './ui';
 import { useEnglish } from '../utils/english';
 import { LIFELINES } from '../data/lifelines';
 import { LIFELINE_PIC, SHORT_HELP, shortName } from './GamePlayView';
 import { shuffle } from '../data/catalog';
-import { loadLevel, loadTeamNames, saveLevel, saveTeamNames } from '../utils/storage';
+import { loadLevel, loadSeconds, loadShortGame, loadTeamNames, saveLevel, saveSeconds, saveShortGame, saveTeamNames } from '../utils/storage';
 import { soundEngine } from '../utils/sound';
 
 export interface StartGameParams {
@@ -21,6 +21,7 @@ export interface StartGameParams {
   team2Players: string[];
   modeSource: GameModeTab;
   level: GameLevel;
+  seconds: QuestionSeconds;
 }
 
 export const DEFAULT_TEAMS: [string, string] = ['فريق الياسمين', 'فريق الأرز'];
@@ -31,6 +32,7 @@ const LEVELS: Array<{ id: GameLevel; label: string }> = [
   { id: 'medium', label: 'وسط' },
   { id: 'hard', label: 'صعبة' },
 ];
+const SECONDS: QuestionSeconds[] = [30, 60, 90];
 
 type Filter = CountryFilter | 'FAV';
 const FILTERS: Array<{ id: Filter; label: string }> = [
@@ -55,9 +57,10 @@ export const TeamsSheet: React.FC<{
   /** Ready-made games have fixed questions, so they show no level choice */
   withLevel?: boolean;
   onClose: () => void;
-  onStart: (p: Pick<StartGameParams, 'team1Name' | 'team2Name' | 'team1Lifelines' | 'team2Lifelines' | 'team1Players' | 'team2Players' | 'level'>) => void;
+  onStart: (p: Pick<StartGameParams, 'team1Name' | 'team2Name' | 'team1Lifelines' | 'team2Lifelines' | 'team1Players' | 'team2Players' | 'level' | 'seconds'>) => void;
 }> = ({ title, withLevel, onClose, onStart }) => {
   const [level, setLevel] = useState<GameLevel>(loadLevel);
+  const [seconds, setSeconds] = useState<QuestionSeconds>(loadSeconds);
   const [names, setNames] = useState<[string, string]>(loadTeamNames);
   const [helps, setHelps] = useState<[LifelineId[], LifelineId[]]>([DEFAULT_LIFELINES, DEFAULT_LIFELINES]);
   const [open, setOpen] = useState<null | 'helps' | 'players'>(null);
@@ -86,6 +89,7 @@ export const TeamsSheet: React.FC<{
     soundEngine.playAwardPoints();
     saveTeamNames([names[0].trim(), names[1].trim()]);
     if (withLevel) saveLevel(level);
+    saveSeconds(seconds);
     // Fewer than three picked: fill up with the usual ones
     const full = (l: LifelineId[]) => [...new Set([...l, ...DEFAULT_LIFELINES, ...LIFELINES.map((x) => x.id)])].slice(0, 3);
     onStart({
@@ -96,6 +100,7 @@ export const TeamsSheet: React.FC<{
       team1Players: split?.[0] || [],
       team2Players: split?.[1] || [],
       level,
+      seconds,
     });
   };
 
@@ -114,7 +119,7 @@ export const TeamsSheet: React.FC<{
 
         {withLevel && (
           <div role="group" aria-label="الأسئلة" className="flex items-center gap-2">
-            <span className="text-base font-bold">الأسئلة</span>
+            <span className="w-14 text-base font-bold">الأسئلة</span>
             <div className="grid flex-1 grid-cols-3 gap-2">
               {LEVELS.map((l) => (
                 <button key={l.id} type="button" className="chip level" aria-pressed={level === l.id} onClick={() => { soundEngine.playClick(); setLevel(l.id); }}>
@@ -124,6 +129,17 @@ export const TeamsSheet: React.FC<{
             </div>
           </div>
         )}
+
+        <div role="group" aria-label="وقت السؤال" className="flex items-center gap-2">
+          <span className="w-14 text-base font-bold">الوقت</span>
+          <div className="grid flex-1 grid-cols-3 gap-2">
+            {SECONDS.map((n) => (
+              <button key={n} type="button" className="chip level" aria-pressed={seconds === n} onClick={() => { soundEngine.playClick(); setSeconds(n); }}>
+                {n} ثانية
+              </button>
+            ))}
+          </div>
+        </div>
 
         <button type="button" className="key key-lamp key-big" onClick={start}>يلا نبدأ</button>
 
@@ -187,6 +203,9 @@ export const NewGameView: React.FC<{
   onStartGame: (p: StartGameParams) => void;
   onBack: () => void;
 }> = ({ mode, categories, initialSelectedIds = [], favorites, onToggleFavorite, onStartGame, onBack }) => {
+  // The short game: 3 categories that both teams pick together, 18 questions
+  const [short, setShort] = useState(() => initialSelectedIds.length === 0 && loadShortGame());
+  const size = short ? 3 : PER_TEAM * 2;
   const [picked, setPicked] = useState<[string[], string[]]>([initialSelectedIds.slice(0, 3), initialSelectedIds.slice(3, 6)]);
   const { nameOf } = useEnglish();
   const [filter, setFilter] = useState<Filter>('ALL');
@@ -195,8 +214,8 @@ export const NewGameView: React.FC<{
   const [teamsOpen, setTeamsOpen] = useState(false);
 
   const count = picked[0].length + picked[1].length;
-  const full = count === PER_TEAM * 2;
-  const team: 0 | 1 = picked[0].length < PER_TEAM ? 0 : 1;
+  const full = count === size;
+  const team: 0 | 1 = short || picked[0].length < PER_TEAM ? 0 : 1;
   const names = useMemo(() => {
     const saved = loadTeamNames();
     return [saved[0] || DEFAULT_TEAMS[0], saved[1] || DEFAULT_TEAMS[1]];
@@ -227,17 +246,25 @@ export const NewGameView: React.FC<{
     }
   };
 
+  const changeLength = (toShort: boolean) => {
+    if (toShort === short) return;
+    soundEngine.playClick();
+    setShort(toShort);
+    saveShortGame(toShort);
+    if (toShort) setPicked((p) => [[...p[0], ...p[1]].slice(0, 3), []]);
+  };
+
   /** Fills the empty places only, so picks already made stay. */
   const surprise = () => {
     soundEngine.playAwardPoints();
     const taken = new Set([...picked[0], ...picked[1]]);
     const free = (list: CategoryDefinition[]) => list.filter((c) => !taken.has(c.id));
-    const pool = free(shown).length >= 6 - count ? free(shown) : free(categories);
+    const pool = free(shown).length >= size - count ? free(shown) : free(categories);
     const extra = shuffle(pool).map((c) => c.id);
     const first = [...picked[0]];
     while (first.length < PER_TEAM && extra.length) first.push(extra.pop()!);
     const second = [...picked[1]];
-    while (second.length < PER_TEAM && extra.length) second.push(extra.pop()!);
+    while (!short && second.length < PER_TEAM && extra.length) second.push(extra.pop()!);
     setPicked([first, second]);
   };
 
@@ -250,22 +277,26 @@ export const NewGameView: React.FC<{
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <PageTop title="اختاروا 6 فئات" onBack={onBack}>
+      <PageTop title={`اختاروا ${size} فئات`} onBack={onBack}>
         <button type="button" className="key key-round" aria-label="ابحث" onClick={() => setSearch(search === null ? '' : null)}>
           {search === null ? <Search className="h-6 w-6" /> : <X className="h-6 w-6" />}
         </button>
       </PageTop>
+      <div role="group" aria-label="طول اللعبة" className="lang-switch mx-auto mb-2">
+        <button type="button" aria-pressed={!short} onClick={() => changeLength(false)}>كاملة: 36 سؤال</button>
+        <button type="button" aria-pressed={short} onClick={() => changeLength(true)}>قصيرة: 18 سؤال</button>
+      </div>
 
       <div className="sticky top-0 z-20 bg-[var(--bg)] pb-3 pt-1">
         <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 px-4">
-          {([0, 1] as const).map((t) => (
+          {(short ? [0 as const] : [0 as const, 1 as const]).map((t) => (
             <div
               key={t}
-              className={`rounded-2xl p-2 text-center text-white ${t === 0 ? 'bg-[var(--t1)]' : 'bg-[var(--t2)]'} ${
+              className={`rounded-2xl p-2 text-center text-white ${short ? 'col-span-2 bg-[var(--blue)]' : t === 0 ? 'bg-[var(--t1)]' : 'bg-[var(--t2)]'} ${
                 !full && team === t ? 'ring-4 ring-[var(--lamp)]' : full ? '' : 'opacity-60'
               }`}
             >
-              <p className="truncate text-base font-bold">{names[t]}</p>
+              <p className="truncate text-base font-bold">{short ? 'اختاروا مع بعض' : names[t]}</p>
               <div className="mt-1 flex justify-center gap-2">
                 {[0, 1, 2].map((i) => {
                   const c = byId.get(picked[t][i] || '');
@@ -316,7 +347,7 @@ export const NewGameView: React.FC<{
                   aria-pressed={owner !== null}
                   disabled={full && owner === null}
                   onClick={() => toggle(c.id)}
-                  className={`key !flex h-full w-full flex-col !justify-start !gap-1.5 !px-1.5 !pb-2.5 !pt-3.5 text-center ${owner === 0 ? 'key-t1' : owner === 1 ? 'key-t2' : ''}`}
+                  className={`key !flex h-full w-full flex-col !justify-start !gap-1.5 !px-1.5 !pb-2.5 !pt-3.5 text-center ${owner === 0 ? (short ? 'key-blue' : 'key-t1') : owner === 1 ? 'key-t2' : ''}`}
                 >
                   <CategoryPic category={c} size={62} />
                   <span className="grid min-h-11 place-items-center text-base font-bold leading-tight">{shortName(nameOf(c.id, c.name))}</span>
@@ -347,7 +378,7 @@ export const NewGameView: React.FC<{
             </button>
           ) : (
             <button type="button" className="key w-full" onClick={surprise}>
-              <Pic e="🎲" size={34} /> {count === 0 ? 'اختر لنا' : `كمّل لنا (باقي ${6 - count})`}
+              <Pic e="🎲" size={34} /> {count === 0 ? 'اختر لنا' : `كمّل لنا (باقي ${size - count})`}
             </button>
           )}
         </div>
@@ -363,7 +394,7 @@ export const NewGameView: React.FC<{
               ...p,
               gameName: mode === 'kids' ? 'لعبة الصغار' : mode === 'sham' ? 'سهرة الشام' : 'ليالي الشام',
               categories: [...picked[0], ...picked[1]].map((id) => byId.get(id)!),
-              categoryOwners: Object.fromEntries([
+              categoryOwners: short ? {} : Object.fromEntries([
                 ...picked[0].map((id) => [id, 0 as const]),
                 ...picked[1].map((id) => [id, 1 as const]),
               ]),

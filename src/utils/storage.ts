@@ -1,4 +1,4 @@
-import type { ActiveGameSession, CategoryDefinition, GameLevel, TournamentState } from '../types/game';
+import type { ActiveGameSession, CategoryDefinition, GameLevel, QuestionSeconds, TournamentState } from '../types/game';
 
 const KEYS = {
   SAVED_GAMES: 'seen_jeem_saved_games_v1',
@@ -11,6 +11,8 @@ const KEYS = {
   TEAM_NAMES: 'sham_team_names_v1',
   LEVEL: 'sham_level_v1',
   ENGLISH: 'sham_english_v1',
+  SECONDS: 'sham_seconds_v1',
+  SHORT: 'sham_short_game_v1',
 };
 
 export interface UserPrefs {
@@ -25,6 +27,23 @@ function safeParse<T>(raw: string | null, fallback: T): T {
   } catch {
     return fallback;
   }
+}
+
+export function loadSeconds(): QuestionSeconds {
+  const n = Number(localStorage.getItem(KEYS.SECONDS));
+  return n === 30 || n === 90 ? n : 60;
+}
+
+export function saveSeconds(seconds: QuestionSeconds): void {
+  localStorage.setItem(KEYS.SECONDS, String(seconds));
+}
+
+export function loadShortGame(): boolean {
+  return localStorage.getItem(KEYS.SHORT) === '1';
+}
+
+export function saveShortGame(on: boolean): void {
+  localStorage.setItem(KEYS.SHORT, on ? '1' : '0');
 }
 
 export function loadEnglish(): boolean {
@@ -50,7 +69,29 @@ export function saveGameSession(session: ActiveGameSession): void {
   } else {
     existing.unshift(updated);
   }
-  localStorage.setItem(KEYS.SAVED_GAMES, JSON.stringify(existing.slice(0, 30)));
+  writeSavedGames(existing.slice(0, 30));
+}
+
+/** The category's whole question list is in the app already; a saved game only needs its name and picture. */
+const slim = (g: ActiveGameSession): ActiveGameSession => ({
+  ...g,
+  categories: g.categories.map((c) => (c.questions.length ? { ...c, questions: [] } : c)),
+});
+
+/** When the phone has no room left, the oldest finished games go first. The first one is the game being played. */
+function writeSavedGames(games: ActiveGameSession[]): void {
+  const list = games.map(slim);
+  for (;;) {
+    try {
+      localStorage.setItem(KEYS.SAVED_GAMES, JSON.stringify(list));
+      return;
+    } catch {
+      if (list.length <= 1) return;
+      const newest = list.reduce((a, b) => (b.updatedAt > a.updatedAt ? b : a));
+      const oldest = [...list].filter((g) => g !== newest).sort((a, b) => Number(b.completed) - Number(a.completed) || a.updatedAt - b.updatedAt)[0];
+      list.splice(list.indexOf(oldest), 1);
+    }
+  }
 }
 
 export function deleteSavedGame(gameId: string): ActiveGameSession[] {

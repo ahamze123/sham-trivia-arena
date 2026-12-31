@@ -121,6 +121,10 @@ button:disabled { cursor: default; }
   .board-tile { min-height: clamp(44px, calc((100dvh - 390px) / 4), 84px) !important; font-size: 22px; }
 }
 
+/* The short game has 3 categories: one under the other on phones, side by side on wide screens */
+.short-board .board-tile { min-height: clamp(36px, calc((100dvh - 486px) / 6), 72px) !important; font-size: 20px; }
+@media (min-width: 640px) { .short-board .board-tile { min-height: clamp(56px, 20dvh, 180px) !important; font-size: 24px; } }
+
 .cat-head { height: 56px; margin-bottom: 8px; }
 
 .card { background: var(--card); border-radius: 22px; box-shadow: 0 4px 0 var(--card-edge); }
