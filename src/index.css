@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --sj-crimson: #a90000;
+  --sj-crimson-dark: #880000;
+  --sj-coral: #ff7445;
+  --sj-coral-bright: #ff813f;
+  --sj-gold: #ffbe27;
+  --sj-gold-card: #fbb81d;
+  --sj-emerald: #1b804e;
+  --sj-deep-green: #186a24;
+  --sj-green-bright: #22a522;
+  --sj-sky: #6cafe5;
+  --sj-sky-card: #cfe2f3;
+  --sj-teal: #00b0c4;
+  --sj-teal-dark: #0076c4;
+  --sj-blue-pill: #0f6fa8;
+  --sj-student-blue: #1a5ffa;
+  --sj-navy: #232333;
+  --sj-slate-footer: #676d78;
+  --sj-text: #241f1f;
+  --sj-heading: #100a0a;
+  --sj-muted: #707070;
+  --sj-tile-bg: #d5d7da;
+  --sj-tile-played: #f2f2f2;
+  --sj-dock-bg: #e2e4e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: var(--sj-text);
+  overflow-x: hidden;
+}
+
+/* Official Seen Jeem Signature Gradients */
+.sj-hero-gradient {
+  background: linear-gradient(90deg, #e61e25 0%, #f54428 38%, #ff7a3c 72%, #ffbe65 100%);
+}
+
+.sj-topbar-dark-gradient {
+  background: linear-gradient(90deg, #1c1c1c 0%, #333333 55%, #555555 100%);
+}
+
+.sj-cta-gradient {
+  background: linear-gradient(90deg, #e61e25 0%, #ff6a33 55%, #ffad52 100%);
+}
+
+.sj-cta-gradient:hover {
+  background: linear-gradient(90deg, #d0161d 0%, #f55921 55%, #fc9c38 100%);
+}
+
+.sj-winner-shield-win {
+  background: linear-gradient(180deg, #7cb342 0%, #2eb82e 100%);
+}
+
+.sj-winner-shield-lose {
+  background: linear-gradient(180deg, #ef5350 0%, #c62828 100%);
+}
+
+.sj-special-banner {
+  background: linear-gradient(90deg, #0076c4 0%, #00b0c4 100%);
+}
+
+.sj-worldcup-banner {
+  background: linear-gradient(90deg, #1b6b4a 0%, #378e6a 100%);
+}
+
+.sj-kids-banner {
+  background: linear-gradient(90deg, #f59e0b 0%, #ffbe27 55%, #ffd54f 100%);
+}
+
+.sj-sham-banner {
+  background: linear-gradient(90deg, #125d33 0%, #1b804e 55%, #27a863 100%);
+}
+
+.sj-ramadan-banner {
+  background: linear-gradient(90deg, #1a1a2e 0%, #313131 60%, #4a3f35 100%);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7c7cc;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff7445;
+}
+
+@keyframes sj-pop {
+  0% { transform: scale(0.92); opacity: 0; }
+  65% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sj-pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(169, 0, 0, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(169, 0, 0, 0); }
+}
+
+@keyframes sj-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-sj-pop {
+  animation: sj-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-sj-pulse-ring {
+  animation: sj-pulse-ring 1.6s infinite;
+}
+
+.animate-sj-float {
+  animation: sj-float 3s ease-in-out infinite;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "سين جيم — لعبة الأسئلة الجماعية",
+  "short_name": "سين جيم",
+  "description": "لعبة أسئلة جماعية تفاعلية: ٦ فئات، ٣٦ سؤال، و ٣ وسائل مساعدة لكل فريق",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#e61e25",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

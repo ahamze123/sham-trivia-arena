@@ -1,0 +1,191 @@
+export type LifelineId = 'two_answers' | 'call_friend' | 'pit' | 'rest' | 'trap';
+
+export type PointValue = 200 | 400 | 600;
+
+export type CountryFilter =
+  | 'ALL'
+  | 'SHAM'
+  | 'CHALLENGE'
+  | 'ENTERTAINMENT'
+  | 'BRAIN'
+  | 'LANG'
+  | 'SPORTS'
+  | 'GAMING'
+  | 'FUN'
+  | 'WORLD'
+  | 'ISLAMIC'
+  | 'CUSTOM';
+
+export type GameModeTab =
+  | 'classic'
+  | 'special'
+  | 'ramadan'
+  | 'tournament'
+  | 'worldcup'
+  | 'kids'
+  | 'sham';
+
+export type AppRoute = 'home' | 'play' | 'my-games' | 'creator' | 'rules';
+
+export interface VisualChallengeSpec {
+  mode: 'zoom' | 'colorize' | 'blur';
+  artId: string;
+  /** Zoom magnification factor (default 3.6) */
+  zoomScale?: number;
+  /** CSS transform-origin e.g. '65% 35%' */
+  zoomOrigin?: string;
+  /** Blur radius in px for 'blur' mode (default 10) */
+  blurPx?: number;
+}
+
+export interface VisualGridSpec {
+  cols: number;
+  cells: string[];
+  /** Indices highlighted on the Answer reveal screen */
+  highlightIndices: number[];
+}
+
+export interface QuestionItem {
+  id: string;
+  points: PointValue;
+  question: string;
+  answer: string;
+  explanation?: string;
+  /** Optional tolerance badge shown above question e.g. "سنة" or "3 سنوات" */
+  yearTolerance?: string;
+  /** Optional emoji/flag/visual clue rendered cleanly inside question card */
+  visualBadge?: string;
+  /** Optional image URL or base64 data URL (used in custom questions or media clues) */
+  imageUrl?: string;
+  /** Optional answer image URL */
+  answerImageUrl?: string;
+  /** Optional list of clue chips */
+  clues?: string[];
+  /** Optional verse / quote style display */
+  quoteText?: string;
+  /** Optional synthesized Web Audio sound cue for "خمّن الصوت" */
+  soundKey?: string;
+  /** Optional interactive visual challenge for "زوم" / "لوّن الصورة" / "وضّح شوي" */
+  visualChallenge?: VisualChallengeSpec;
+  /** Optional visual search grid for "ابحث شوي" */
+  visualGrid?: VisualGridSpec;
+  /** Renders question/answer cleanly in LTR for English-only categories */
+  isEnglish?: boolean;
+}
+
+export interface CategoryDefinition {
+  id: string;
+  name: string;
+  group: string;
+  description: string;
+  country?: Exclude<CountryFilter, 'ALL'>;
+  flagEmoji?: string;
+  artKey: string;
+  accentColor?: 'orange' | 'gold' | 'teal' | 'emerald' | 'blue';
+  badge?: string;
+  isKids?: boolean;
+  kidsAgeGroup?: '6 - 8 سنوات' | '9 - 10 سنوات' | '6 - 10 سنوات';
+  isCustom?: boolean;
+  questions: QuestionItem[];
+}
+
+export interface SpecialGameDefinition {
+  id: string;
+  title: string;
+  subtitle: string;
+  mode: 'special' | 'ramadan' | 'worldcup';
+  tag: string;
+  yearTag?: string;
+  artKey: string;
+  accentColor: string;
+  questions: QuestionItem[]; // 18 questions: 6x200, 6x400, 6x600
+}
+
+export interface LifelineDefinition {
+  id: LifelineId;
+  name: string;
+  timing: 'before' | 'after';
+  timingLabel: string;
+  description: string;
+  color: string;
+  ringColor: string;
+  isNew?: boolean;
+}
+
+export interface TeamState {
+  id: 0 | 1;
+  name: string;
+  score: number;
+  players: string[];
+  lifelines: LifelineId[]; // 3 selected lifelines
+  usedLifelines: LifelineId[];
+  correctCount: number;
+}
+
+export interface BoardTile {
+  tileId: string;
+  categoryId: string;
+  side: 'right' | 'left';
+  colIndex?: number; // used in 18-tile special board (0,1,2)
+  points: PointValue;
+  question: QuestionItem;
+  played: boolean;
+  awardedTo: 0 | 1 | 'none' | null;
+  varFlagged?: boolean;
+}
+
+export type PlayStage = 'board' | 'question' | 'answer' | 'award' | 'results';
+
+export interface ActiveLifelineState {
+  teamIndex: 0 | 1;
+  lifeline: LifelineId;
+  benchedPlayer?: string;
+}
+
+export interface ActiveGameSession {
+  id: string;
+  name: string;
+  boardType: 'classic' | 'special';
+  modeSource: GameModeTab;
+  createdAt: number;
+  updatedAt: number;
+  categories: CategoryDefinition[]; // 6 for classic, 1 for special
+  /** Maps categoryId -> 0 (Team 1) or 1 (Team 2) to show which team picked each of the 6 categories */
+  categoryOwners?: Record<string, 0 | 1>;
+  specialArtwork?: {
+    title: string;
+    artKey: string;
+    accentColor: string;
+  };
+  tiles: BoardTile[];
+  teams: [TeamState, TeamState];
+  currentTurn: 0 | 1;
+  stage: PlayStage;
+  activeTileId: string | null;
+  /** Pit (الحفرة) armed on the board before opening a question */
+  armedPitTeam: 0 | 1 | null;
+  /** Active lifeline currently in effect for the open question */
+  activeQuestionLifeline: ActiveLifelineState | null;
+  completed: boolean;
+  tournamentMatchId?: string;
+}
+
+export interface TournamentMatch {
+  id: string;
+  round: number; // 0 = quarterfinal/semi, 1 = semi/final, etc.
+  matchIndex: number;
+  teamA: string | null;
+  teamB: string | null;
+  scoreA: number | null;
+  scoreB: number | null;
+  winner: string | null;
+}
+
+export interface TournamentState {
+  id: string;
+  name: string;
+  size: 4 | 8;
+  teams: string[];
+  matches: TournamentMatch[];
+  createdAt: number;
+}
