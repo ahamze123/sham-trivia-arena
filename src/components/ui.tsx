@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { categoryEmoji, emojiFile, type Picture } from '../utils/pictures';
 import { categoryThumb } from '../data/realPhotos';
+import { useEnglish } from '../utils/english';
 
 const isFlag = (s: string) => /^\p{RI}{2}$/u.test(s) || s.startsWith('🏴');
 
@@ -96,6 +97,7 @@ export const Sheet: React.FC<{
   onClose: () => void;
   children: React.ReactNode;
 }> = ({ title, onClose, children }) => {
+  const { tr } = useEnglish();
   const box = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
@@ -123,7 +125,7 @@ export const Sheet: React.FC<{
       >
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 className="text-2xl font-extrabold">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="إغلاق" className="key key-round">
+          <button type="button" onClick={onClose} aria-label={tr('إغلاق')} className="key key-round">
             <X className="w-6 h-6" />
           </button>
         </div>
@@ -138,14 +140,17 @@ export const PageTop: React.FC<{ title: string; onBack: () => void; children?: R
   title,
   onBack,
   children,
-}) => (
-  <div className="flex items-center gap-3 px-4 safe-top pb-3">
-    <button type="button" onClick={onBack} aria-label="رجوع" className="key key-round">
-      <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M9 5l7 7-7 7" />
-      </svg>
-    </button>
-    <h1 className="text-2xl font-extrabold flex-1 min-w-0 truncate">{title}</h1>
-    {children}
-  </div>
-);
+}) => {
+  const { tr } = useEnglish();
+  return (
+    <div className="flex items-center gap-3 px-4 safe-top pb-3">
+      <button type="button" onClick={onBack} aria-label={tr('رجوع')} className="key key-round">
+        <svg viewBox="0 0 24 24" className="turns w-6 h-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+      <h1 className="text-2xl max-[379px]:text-[19px] font-extrabold flex-1 min-w-0 truncate">{title}</h1>
+      {children}
+    </div>
+  );
+};

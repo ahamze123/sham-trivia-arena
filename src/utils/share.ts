@@ -4,16 +4,24 @@ export interface ShareResult {
   names: [string, string];
   scores: [number, number];
   winner: 0 | 1;
+  english: boolean;
 }
+
+const WORDS = {
+  ar: { game: 'ليالي الشام', well: 'مبروك', dare: 'مين بيقدر يغلبنا؟', play: 'العبوا ليالي الشام' },
+  en: { game: 'Layali Al-Sham', well: 'Well done', dare: 'Who can beat us?', play: 'Play Layali Al-Sham' },
+};
+const wordsOf = (english: boolean) => (english ? WORDS.en : WORDS.ar);
 
 const FONT = "'Baloo Bhaijaan 2', system-ui, sans-serif";
 const SIZE = 1080;
 
 export const gameLink = () => new URL(import.meta.env.BASE_URL, window.location.origin).href;
 
-export const shareText = ({ names, scores, winner }: ShareResult) => {
+export const shareText = ({ names, scores, winner, english }: ShareResult) => {
+  const w = wordsOf(english);
   const lost = winner === 0 ? 1 : 0;
-  return `🏆 مبروك ${names[winner]}!\n${names[winner]}: ${scores[winner]}\n${names[lost]}: ${scores[lost]}\nالعبوا ليالي الشام: ${gameLink()}`;
+  return `🏆 ${w.well} ${names[winner]}!\n${names[winner]}: ${scores[winner]}\n${names[lost]}: ${scores[lost]}\n${w.play}: ${gameLink()}`;
 };
 
 function loadPicture(name: string): Promise<HTMLImageElement | null> {
@@ -35,12 +43,14 @@ function write(ctx: CanvasRenderingContext2D, text: string, x: number, y: number
   ctx.fillText(text, x, y);
 }
 
-export async function drawResult({ names, scores, winner }: ShareResult): Promise<File | null> {
+export async function drawResult({ names, scores, winner, english }: ShareResult): Promise<File | null> {
+  const words = wordsOf(english);
+  const letters = `${words.game} ${names.join(' ')} 0`;
   try {
     const [cup] = await Promise.all([
       loadPicture('1f3c6'),
-      document.fonts.load(`800 60px ${FONT}`, 'ليالي 0'),
-      document.fonts.load(`700 40px ${FONT}`, 'ليالي 0'),
+      document.fonts.load(`800 60px ${FONT}`, letters),
+      document.fonts.load(`700 40px ${FONT}`, letters),
     ]);
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = SIZE;
@@ -54,19 +64,19 @@ export async function drawResult({ names, scores, winner }: ShareResult): Promis
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, SIZE, SIZE);
 
-    ctx.direction = 'rtl';
+    ctx.direction = english ? 'ltr' : 'rtl';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffc233';
-    write(ctx, 'ليالي الشام', SIZE / 2, 92, 64, 900);
+    write(ctx, words.game, SIZE / 2, 92, 64, 900);
     if (cup) ctx.drawImage(cup, SIZE / 2 - 160, 150, 320, 320);
     ctx.fillStyle = '#ffffff';
-    write(ctx, `مبروك ${names[winner]}!`, SIZE / 2, 545, 84, 960);
+    write(ctx, `${words.well} ${names[winner]}!`, SIZE / 2, 545, 84, 960);
 
-    // The first team stands on the right, as on the board
+    // The first team stands where it does on the board: right in Arabic, left in English
     ([0, 1] as const).forEach((t) => {
       const w = 455;
-      const x = t === 0 ? SIZE / 2 + 20 : SIZE / 2 - 20 - w;
+      const x = (t === 0) !== english ? SIZE / 2 + 20 : SIZE / 2 - 20 - w;
       ctx.globalAlpha = t === winner ? 1 : 0.65;
       ctx.fillStyle = t === 0 ? '#12a66a' : '#e8365d';
       ctx.beginPath();
@@ -79,7 +89,7 @@ export async function drawResult({ names, scores, winner }: ShareResult): Promis
     });
 
     ctx.fillStyle = 'rgb(255 255 255 / 0.8)';
-    write(ctx, 'مين بيقدر يغلبنا؟', SIZE / 2, 990, 48, 900, 700);
+    write(ctx, words.dare, SIZE / 2, 990, 48, 900, 700);
 
     const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', 0.92));
     return blob && new File([blob], 'layali-alsham.jpg', { type: 'image/jpeg' });

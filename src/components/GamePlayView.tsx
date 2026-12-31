@@ -58,7 +58,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 }) => {
   useScreenOn();
   const seconds = session.seconds || 60;
-  const { english, textOf, nameOf } = useEnglish();
+  const { english, textOf, nameOf, tr, teamOf } = useEnglish();
   const [elapsed, setElapsed] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stealMode, setStealMode] = useState(false);
@@ -101,6 +101,8 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     : question?.visualChallenge?.mode === 'blur'
       ? Math.max(200, 600 - blurStep * 200)
       : tile.points;
+
+  const nm = (t: 0 | 1) => teamOf(teams[t].name);
 
   const say = (text: string, team?: 0 | 1) => {
     setNotice({ text, team });
@@ -193,10 +195,10 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   const [copied, setCopied] = useState(false);
   const picture = useRef<File | null>(null);
   const [scoreA, scoreB] = [teams[0].score, teams[1].score];
-  const [nameA, nameB] = [teams[0].name, teams[1].name];
+  const [nameA, nameB] = [teamOf(teams[0].name), teamOf(teams[1].name)];
   const result = useMemo<ShareResult | null>(
-    () => (scoreA === scoreB ? null : { names: [nameA, nameB], scores: [scoreA, scoreB], winner: scoreA > scoreB ? 0 : 1 }),
-    [scoreA, scoreB, nameA, nameB]
+    () => (scoreA === scoreB ? null : { names: [nameA, nameB], scores: [scoreA, scoreB], winner: scoreA > scoreB ? 0 : 1, english }),
+    [scoreA, scoreB, nameA, nameB, english]
   );
   // Drawn ahead of the tap: a phone only opens its share menu right after one
   useEffect(() => {
@@ -354,9 +356,9 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
       if (help?.lifeline === 'pit' && help.teamIndex === winner) {
         const opp = other(winner);
         next[opp].score = Math.max(0, next[opp].score - points);
-        say(`الحفرة نجحت! ‎+${points} لـ${teams[winner].name} و‎-${points} من ${teams[opp].name}`, winner);
+        say(tr('الحفرة نجحت! ‎+{n} لـ{team} و‎-{n} من {other}', { n: points, team: nm(winner), other: nm(opp) }), winner);
       } else {
-        say(`‎+${points} لـ${teams[winner].name}`, winner);
+        say(tr('‎+{n} لـ{team}', { n: points, team: nm(winner) }), winner);
       }
       if (points === 600) {
         confetti({ particleCount: 50, spread: 60, origin: { y: 0.4 }, colors: ['#2456e6', '#12a66a', '#ffc233', '#e8365d'], disableForReducedMotion: true });
@@ -366,9 +368,9 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
       if (help?.lifeline === 'trap') {
         const opp = other(help.teamIndex);
         next[opp].score = Math.max(0, next[opp].score - points);
-        say(`الفخ نجح! ‎-${points} من ${teams[opp].name}`, help.teamIndex);
+        say(tr('الفخ نجح! ‎-{n} من {team}', { n: points, team: nm(opp) }), help.teamIndex);
       } else {
-        say('ما حدا أخد النقاط');
+        say(tr('ما حدا أخد النقاط'));
       }
     }
     closeQuestion(winner, next);
@@ -376,7 +378,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
   const cancelQuestion = () => {
     soundEngine.playClick();
-    say('ألغينا السؤال بدون نقاط');
+    say(tr('ألغينا السؤال بدون نقاط'));
     closeQuestion('none', copyTeams());
   };
 
@@ -396,7 +398,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     if (stage === 'question') {
       const fresh = pickReplacementQuestion(session, tile);
       if (fresh) {
-        say('خبّينا السؤال وجبنا غيره');
+        say(tr('خبّينا السؤال وجبنا غيره'));
         onUpdateSession({
           ...session,
           tiles: session.tiles.map((t) => (t.tileId === tile.tileId ? { ...t, question: fresh } : t)),
@@ -421,7 +423,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   const toggleFullscreen = () => {
     setSheet(null);
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    else document.documentElement.requestFullscreen?.().catch(() => say('المتصفح ما سمح بملء الشاشة'));
+    else document.documentElement.requestFullscreen?.().catch(() => say(tr('المتصفح ما سمح بملء الشاشة')));
   };
 
   /* ---------- pieces ---------- */
@@ -442,50 +444,50 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   const menuSheets = (
     <>
       {sheet === 'menu' && (
-        <Sheet title="الخيارات" onClose={() => setSheet(null)}>
+        <Sheet title={tr('الخيارات')} onClose={() => setSheet(null)}>
           <div className="grid gap-3">
             {([0, 1] as const).map((t) => (
               <div key={t} className="card flex items-center gap-2 p-3">
-                <span className="flex-1 min-w-0 truncate text-lg font-bold">{teams[t].name}</span>
-                <button type="button" className={`key key-round ${TEAM_KEY[t]}`} onClick={() => adjustScore(t, -100)} aria-label={`نقّص 100 من ${teams[t].name}`}>
+                <span className="flex-1 min-w-0 truncate text-lg font-bold">{nm(t)}</span>
+                <button type="button" className={`key key-round ${TEAM_KEY[t]}`} onClick={() => adjustScore(t, -100)} aria-label={tr('نقّص 100 من {team}', { team: nm(t) })}>
                   <span dir="ltr">−</span>
                 </button>
                 <span className="w-16 text-center text-xl font-extrabold tabular-nums">{teams[t].score}</span>
-                <button type="button" className={`key key-round ${TEAM_KEY[t]}`} onClick={() => adjustScore(t, 100)} aria-label={`زيد 100 لـ${teams[t].name}`}>
+                <button type="button" className={`key key-round ${TEAM_KEY[t]}`} onClick={() => adjustScore(t, 100)} aria-label={tr('زيد 100 لـ{team}', { team: nm(t) })}>
                   +
                 </button>
               </div>
             ))}
             <button type="button" className="key justify-start" onClick={toggleTurn}>
-              <Pic e="🔄" size={30} /> الدور على: {teams[session.currentTurn].name}
+              <Pic e="🔄" size={30} /> {tr('الدور على: {team}', { team: nm(session.currentTurn) })}
             </button>
             <div className="grid grid-cols-3 gap-3">
               <button type="button" className="key flex-col !gap-1 !px-2 text-base" onClick={onToggleMute}>
-                <Pic e={muted ? '🔇' : '🔊'} size={34} /> {muted ? 'بلا صوت' : 'الصوت'}
+                <Pic e={muted ? '🔇' : '🔊'} size={34} /> {muted ? tr('بلا صوت') : tr('الصوت')}
               </button>
               <button type="button" className="key flex-col !gap-1 !px-2 text-base" onClick={onToggleDarkMode}>
-                <Pic e={darkMode ? '☀️' : '🌙'} size={34} /> {darkMode ? 'نهاري' : 'ليلي'}
+                <Pic e={darkMode ? '☀️' : '🌙'} size={34} /> {darkMode ? tr('نهاري') : tr('ليلي')}
               </button>
               <button type="button" className="key flex-col !gap-1 !px-2 text-base" onClick={toggleFullscreen}>
-                <Pic e="🖥️" size={34} /> كل الشاشة
+                <Pic e="🖥️" size={34} /> {tr('كل الشاشة')}
               </button>
             </div>
             <button type="button" className="key justify-start" onClick={() => { soundEngine.playClick(); onExit(); }}>
-              <Pic e="🚪" size={30} /> اطلع وكمّل بعدين
+              <Pic e="🚪" size={30} /> {tr('اطلع وكمّل بعدين')}
             </button>
             <button type="button" className="key key-t2 justify-start" onClick={() => setSheet('end')}>
-              <Pic e="🏁" size={30} /> أنهِ اللعبة
+              <Pic e="🏁" size={30} /> {tr('أنهِ اللعبة')}
             </button>
           </div>
         </Sheet>
       )}
       {sheet === 'end' && (
-        <Sheet title="ننهي اللعبة؟" onClose={() => setSheet(null)}>
-          <p className="text-lg mb-5">رح نعلن الفائز بالنقاط الحالية.</p>
+        <Sheet title={tr('ننهي اللعبة؟')} onClose={() => setSheet(null)}>
+          <p className="text-lg mb-5">{tr('رح نعلن الفائز بالنقاط الحالية.')}</p>
           <div className="grid grid-cols-2 gap-3">
-            <button type="button" className="key" onClick={() => setSheet(null)}>كمّل اللعب</button>
+            <button type="button" className="key" onClick={() => setSheet(null)}>{tr('كمّل اللعب')}</button>
             <button type="button" className="key key-t2" onClick={() => onUpdateSession({ ...session, stage: 'results', completed: true, activeTileId: null, activeQuestionLifeline: null })}>
-              أنهِها
+              {tr('أنهِها')}
             </button>
           </div>
         </Sheet>
@@ -502,20 +504,20 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     const big = 'key key-lamp key-big';
     const shareButton = result && (
       <button type="button" className="key !px-3" onClick={share}>
-        <Share2 className="h-5 w-5" /> {copied ? 'انتسخت، الصقها' : 'شارك النتيجة'}
+        <Share2 className="h-5 w-5" /> {copied ? tr('انتسخت، الصقها') : tr('شارك النتيجة')}
       </button>
     );
     return (
       <div className="app night res flex flex-col items-center justify-center text-center p-5 safe-bottom" data-theme={theme}>
         <div className="res-top flex w-full flex-col items-center">
           <Pic e={tie ? '🤝' : '🏆'} size={tie ? 110 : 150} className="pop" />
-          <h1 className="mt-3 text-4xl font-extrabold">{tie ? 'تعادل!' : `مبروك ${teams[win].name}!`}</h1>
+          <h1 className="mt-3 text-4xl font-extrabold">{tie ? tr('تعادل!') : tr('مبروك {team}!', { team: nm(win) })}</h1>
           <div className="mt-5 grid w-full max-w-md grid-cols-2 gap-4">
             {([0, 1] as const).map((t) => (
               <div key={t} className={`rounded-3xl p-4 ${TEAM_BG[t]} ${!tie && t !== win ? 'opacity-70' : ''}`}>
-                <p className="truncate text-lg font-bold">{teams[t].name}</p>
+                <p className="truncate text-lg font-bold">{nm(t)}</p>
                 <p className="text-5xl font-extrabold tabular-nums">{teams[t].score}</p>
-                <p className="text-base">{teams[t].correctCount} جواب صح</p>
+                <p className="text-base">{tr('{n} جواب صح', { n: teams[t].correctCount })}</p>
               </div>
             ))}
           </div>
@@ -523,7 +525,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         <div className="mt-6 grid w-full max-w-md gap-3">
           {tie && (
             <button type="button" className={big} onClick={playDecider}>
-              <Pic e="⚡" size={32} /> سؤال حاسم
+              <Pic e="⚡" size={32} /> {tr('سؤال حاسم')}
             </button>
           )}
           {session.tournamentMatchId && onTournamentComplete ? (
@@ -531,7 +533,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             !tie && (
               <>
                 <button type="button" className={big} onClick={onTournamentComplete}>
-                  اعتمد النتيجة وارجع للبطولة
+                  {tr('اعتمد النتيجة وارجع للبطولة')}
                 </button>
                 {shareButton}
               </>
@@ -540,17 +542,17 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             <>
               {onRematch && (
                 <button type="button" className={tie ? 'key' : big} onClick={() => { soundEngine.playAwardPoints(); onRematch(); }}>
-                  نفس الفئات، أسئلة جديدة
+                  {tr('نفس الفئات، أسئلة جديدة')}
                 </button>
               )}
               {onRematch ? (
                 <div className={`grid gap-3 ${shareButton ? 'grid-cols-2' : ''}`}>
-                  <button type="button" className="key !px-3" onClick={() => { soundEngine.playClick(); onPlayAgain(); }}>فئات ثانية</button>
+                  <button type="button" className="key !px-3" onClick={() => { soundEngine.playClick(); onPlayAgain(); }}>{tr('فئات ثانية')}</button>
                   {shareButton}
                 </div>
               ) : (
                 <>
-                  <button type="button" className={tie ? 'key' : big} onClick={() => { soundEngine.playClick(); onPlayAgain(); }}>العب مرة ثانية</button>
+                  <button type="button" className={tie ? 'key' : big} onClick={() => { soundEngine.playClick(); onPlayAgain(); }}>{tr('العب مرة ثانية')}</button>
                   {shareButton}
                 </>
               )}
@@ -559,15 +561,15 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           <div className="flex justify-center gap-7">
             {boardLeft && !lastWasDecider ? (
               <button type="button" className={LINK} onClick={() => { soundEngine.playClick(); onUpdateSession({ ...session, stage: 'board', activeTileId: null, completed: false }); }}>
-                ارجع للّوحة
+                {tr('ارجع للّوحة')}
               </button>
             ) : session.undo ? (
               <button type="button" className={LINK} onClick={undoLast}>
-                تراجع عن آخر جواب
+                {tr('تراجع عن آخر جواب')}
               </button>
             ) : null}
             <button type="button" className={LINK} onClick={() => { soundEngine.playClick(); onExit(); }}>
-              الصفحة الرئيسية
+              {tr('الصفحة الرئيسية')}
             </button>
           </div>
         </div>
@@ -587,14 +589,14 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     const helpText = !help
       ? ''
       : help.lifeline === 'rest'
-        ? `${help.benchedPlayer} يستريح بهالسؤال`
+        ? tr('{name} يستريح بهالسؤال', { name: tr(help.benchedPlayer || '') })
         : help.lifeline === 'pit'
-          ? `الحفرة: إذا ${teams[help.teamIndex].name} جاوب صح، بنخصم من الثاني`
+          ? tr('الحفرة: إذا {team} جاوب صح، بنخصم من الثاني', { team: nm(help.teamIndex) })
           : help.lifeline === 'trap'
-            ? `الفخ: ${teams[other(help.teamIndex)].name} لازم يجاوب، وإذا غلط بنخصم منه`
+            ? tr('الفخ: {team} لازم يجاوب، وإذا غلط بنخصم منه', { team: nm(other(help.teamIndex)) })
             : help.lifeline === 'two_answers'
-              ? `${teams[help.teamIndex].name} إله جوابين`
-              : `${teams[help.teamIndex].name} استعان بصديق`;
+              ? tr('{team} إله جوابين', { team: nm(help.teamIndex) })
+              : tr('{team} استعان بصديق', { team: nm(help.teamIndex) });
 
     return (
       <div className="app flex flex-col" data-theme={theme}>
@@ -603,21 +605,21 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pb-3">
             <span className="rounded-xl bg-white/20 px-3 py-1 text-2xl font-extrabold tabular-nums">{decider ? <Pic e="⚡" size={30} /> : points}</span>
             <span className="min-w-0 flex-1 leading-tight">
-              <span dir="auto" className="block truncate text-right text-lg font-bold">{shortName(nameOf(category?.id || '', category?.name || ''))}</span>
-              <span className="block truncate text-base opacity-90">{decider ? 'سؤال حاسم' : teams[answering].name}</span>
+              <span dir="auto" className={`q-cat font-bold ${english ? 'line-clamp-2 text-left text-base leading-[1.15]' : 'block truncate text-right text-lg'}`}>{shortName(nameOf(category?.id || '', category?.name || ''))}</span>
+              <span className="block truncate text-base opacity-90">{decider ? tr('سؤال حاسم') : nm(answering)}</span>
             </span>
             {!showAnswer && (
               <button
                 type="button"
                 onClick={() => { if (!timeUp) setPaused((p) => !p); }}
-                aria-label={paused ? 'كمّل الوقت' : 'وقّف الوقت'}
+                aria-label={paused ? tr('كمّل الوقت') : tr('وقّف الوقت')}
                 className="flex min-h-11 items-center gap-1.5 rounded-xl bg-white/20 px-3 text-2xl font-extrabold tabular-nums"
               >
                 {timeUp ? null : paused ? <Play className="h-5 w-5 fill-current" /> : <Pause className="h-5 w-5 fill-current" />}
                 {left}
               </button>
             )}
-            <button type="button" onClick={() => setSheet('more')} aria-label="خيارات السؤال" className="grid h-11 w-11 place-items-center rounded-xl bg-white/20">
+            <button type="button" onClick={() => setSheet('more')} aria-label={tr('خيارات السؤال')} className="grid h-11 w-11 place-items-center rounded-xl bg-white/20">
               <MoreHorizontal className="h-6 w-6" />
             </button>
           </div>
@@ -634,7 +636,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         <main className="q-main mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-5 px-4 py-5 text-center">
           {noticeBar && <div className="w-full">{noticeBar}</div>}
           {decider && !showAnswer && (
-            <p className="rounded-2xl bg-[var(--card)] px-4 py-2 text-lg font-bold">أول فريق يجاوب صح بيفوز</p>
+            <p className="rounded-2xl bg-[var(--card)] px-4 py-2 text-lg font-bold">{tr('أول فريق يجاوب صح بيفوز')}</p>
           )}
           {helpText && !showAnswer && (
             <p className="flex items-center gap-2 rounded-2xl bg-[var(--card)] px-4 py-2 text-lg font-bold">
@@ -647,9 +649,9 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               <Pic e="📞" size={56} />
               <span className="flex-1 text-start text-4xl font-extrabold tabular-nums">{callLeft}</span>
               {callState === 'ready' ? (
-                <button type="button" className="key key-blue" onClick={() => setCallState('running')}>ابدأ المكالمة</button>
+                <button type="button" className="key key-blue" onClick={() => setCallState('running')}>{tr('ابدأ المكالمة')}</button>
               ) : (
-                <button type="button" className="key" onClick={() => setCallState('done')}>خلصت</button>
+                <button type="button" className="key" onClick={() => setCallState('done')}>{tr('خلصت')}</button>
               )}
             </div>
           ) : null}
@@ -665,7 +667,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               <WordBoxes words={question.words} revealed={showAnswer} english={text.words} />
               {!showAnswer && (
                 <p dir={dir} className="text-lg text-[var(--soft)]">
-                  {text.words ? 'Any word that fits the boxes counts' : 'أي كلمة بتركب بالمربعات بتنحسب صح'}
+                  {text.words ? 'Any word that fits the boxes counts' : tr('أي كلمة بتركب بالمربعات بتنحسب صح')}
                 </p>
               )}
             </>
@@ -691,7 +693,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                   )}
                   <span className="flex items-center gap-2">
                     {soundPlaying ? <Square className="h-5 w-5 fill-current" /> : <Play className="h-5 w-5 fill-current" />}
-                    {english ? (soundPlaying ? 'Stop' : 'Play the sound') : soundPlaying ? 'وقّف' : 'اسمع الصوت'}
+                    {soundPlaying ? tr('وقّف') : tr('اسمع الصوت')}
                   </span>
                 </button>
               )}
@@ -720,7 +722,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               {question.soundKey && (
                 <button type="button" onClick={playSound} className="key">
                   {soundPlaying ? <Square className="h-5 w-5 fill-current" /> : <Play className="h-5 w-5 fill-current" />}
-                  {english ? (soundPlaying ? 'Stop' : 'Play it again') : soundPlaying ? 'وقّف' : 'اسمعه مرة ثانية'}
+                  {soundPlaying ? tr('وقّف') : tr('اسمعه مرة ثانية')}
                 </button>
               )}
               {!question.words && <p dir={dir} className="text-lg text-[var(--soft)]">{text.question}</p>}
@@ -734,10 +736,10 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <LanguageSwitch />
             {reportedId === question.id ? (
-              <p role="status" className="text-lg font-bold text-[var(--t1-text)]">تمام، ما رح يطلع هالسؤال مرة ثانية</p>
+              <p role="status" className="text-lg font-bold text-[var(--t1-text)]">{tr('تمام، ما رح يطلع هالسؤال مرة ثانية')}</p>
             ) : (
               <button type="button" onClick={report} className="min-h-11 px-3 text-base text-[var(--soft)] underline underline-offset-4">
-                السؤال فيه مشكلة؟
+                {tr('السؤال فيه مشكلة؟')}
               </button>
             )}
           </div>
@@ -748,11 +750,11 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           <div className="mx-auto grid max-w-3xl gap-3">
             {!showAnswer ? (
               <>
-                {timeUp && !stealMode && <p className="text-center text-xl font-extrabold">خلص الوقت!</p>}
-                {timeUp && stealMode && <p className="text-center text-xl font-extrabold">خلص وقت الفريق الثاني!</p>}
+                {timeUp && !stealMode && <p className="text-center text-xl font-extrabold">{tr('خلص الوقت!')}</p>}
+                {timeUp && stealMode && <p className="text-center text-xl font-extrabold">{tr('خلص وقت الفريق الثاني!')}</p>}
                 {!decider && <div className="grid grid-cols-2 gap-3">
                   <button type="button" className="key" onClick={() => setSheet('help')} disabled={Boolean(help)}>
-                    <Pic e="🛟" size={30} /> مساعدة
+                    <Pic e="🛟" size={30} /> {tr('مساعدة')}
                   </button>
                   <button
                     type="button"
@@ -766,7 +768,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                       setCallState((s) => (s === 'idle' ? s : 'done'));
                     }}
                   >
-                    غلط؟ دور الثاني
+                    {tr('غلط؟ دور الثاني')}
                   </button>
                 </div>}
                 <button
@@ -777,31 +779,31 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                     onUpdateSession({ ...session, stage: 'answer' });
                   }}
                 >
-                  شوف الجواب
+                  {tr('شوف الجواب')}
                 </button>
               </>
             ) : (
               <>
-                <p className="text-center text-xl font-extrabold">مين جاوب صح؟</p>
+                <p className="text-center text-xl font-extrabold">{tr('مين جاوب صح؟')}</p>
                 <div className="grid grid-cols-2 gap-3">
                   {([0, 1] as const).map((t) => (
                     <button key={t} type="button" className={`key key-big !px-3 ${TEAM_KEY[t]}`} onClick={() => resolve(t)}>
-                      <span className="line-clamp-2">{teams[t].name}</span>
+                      <span className="line-clamp-2">{nm(t)}</span>
                     </button>
                   ))}
                 </div>
-                <button type="button" className="key" onClick={() => resolve('none')}>ولا حدا</button>
+                <button type="button" className="key" onClick={() => resolve('none')}>{tr('ولا حدا')}</button>
               </>
             )}
           </div>
         </footer>
 
         {sheet === 'help' && (
-          <Sheet title="مين بدّه مساعدة؟" onClose={() => setSheet(null)}>
+          <Sheet title={tr('مين بدّه مساعدة؟')} onClose={() => setSheet(null)}>
             <div className="grid gap-5">
               {[turn, other(turn)].map((t) => (
                 <section key={t}>
-                  <h3 className={`mb-2 inline-block rounded-xl px-3 py-1 text-lg font-bold text-white ${TEAM_BG[t]}`}>{teams[t].name}</h3>
+                  <h3 className={`mb-2 inline-block rounded-xl px-3 py-1 text-lg font-bold text-white ${TEAM_BG[t]}`}>{nm(t)}</h3>
                   <div className="grid gap-3">
                     {teams[t].lifelines.filter((id) => id !== 'pit').map((id) => {
                       const used = teams[t].usedLifelines.includes(id);
@@ -809,8 +811,8 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                         <button key={id} type="button" disabled={used} className="key !justify-start !px-4 text-start" onClick={() => applyLifeline(t, id)}>
                           <Pic e={LIFELINE_PIC[id]} size={42} />
                           <span>
-                            <span className="block">{getLifelineDef(id).name}{used ? ' (انتهت)' : ''}</span>
-                            <span className="block text-base font-medium text-[var(--soft)]">{SHORT_HELP[id]}</span>
+                            <span className="block">{tr(getLifelineDef(id).name)}{used ? tr(' (انتهت)') : ''}</span>
+                            <span className="block text-base font-medium text-[var(--soft)]">{tr(SHORT_HELP[id])}</span>
                           </span>
                         </button>
                       );
@@ -823,8 +825,8 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         )}
 
         {sheet === 'rest' && (
-          <Sheet title="مين يستريح؟" onClose={() => setSheet(null)}>
-            <p className="mb-4 text-lg">اختاروا لاعب من {teams[other(restTeam)].name} ما يجاوب هالسؤال.</p>
+          <Sheet title={tr('مين يستريح؟')} onClose={() => setSheet(null)}>
+            <p className="mb-4 text-lg">{tr('اختاروا لاعب من {team} ما يجاوب هالسؤال.', { team: nm(other(restTeam)) })}</p>
             {teams[other(restTeam)].players.length > 0 && (
               <div className="mb-4 grid grid-cols-2 gap-3">
                 {teams[other(restTeam)].players.map((p, i) => (
@@ -832,29 +834,29 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                 ))}
               </div>
             )}
-            <input className="field mb-4" value={restName} onChange={(e) => setRestName(e.target.value)} placeholder="اسم اللاعب" aria-label="اسم اللاعب" />
-            <button type="button" className="key key-blue w-full" onClick={() => applyLifeline(restTeam, 'rest', restName)}>تمام</button>
+            <input className="field mb-4" value={restName} onChange={(e) => setRestName(e.target.value)} placeholder={tr('اسم اللاعب')} aria-label={tr('اسم اللاعب')} />
+            <button type="button" className="key key-blue w-full" onClick={() => applyLifeline(restTeam, 'rest', restName)}>{tr('تمام')}</button>
           </Sheet>
         )}
 
         {sheet === 'more' && (
-          <Sheet title="خيارات السؤال" onClose={() => setSheet(null)}>
+          <Sheet title={tr('خيارات السؤال')} onClose={() => setSheet(null)}>
             <div className="grid gap-3">
               {showAnswer && (
                 <button type="button" className="key !justify-start" onClick={() => onUpdateSession({ ...session, stage: 'question' })}>
-                  <Pic e="❓" size={30} /> ارجع للسؤال
+                  <Pic e="❓" size={30} /> {tr('ارجع للسؤال')}
                 </button>
               )}
               {!decider && (
                 <button type="button" className="key !justify-start" onClick={() => { soundEngine.playClick(); onUpdateSession({ ...session, stage: 'board', activeTileId: null, activeQuestionLifeline: null }); }}>
-                  <Pic e="↩️" size={30} /> اتركوه وارجعوا للّوحة
+                  <Pic e="↩️" size={30} /> {tr('اتركوه وارجعوا للّوحة')}
                 </button>
               )}
               <button type="button" className="key !justify-start" onClick={cancelQuestion}>
-                <Pic e="🚫" size={30} /> ألغِ السؤال بدون نقاط
+                <Pic e="🚫" size={30} /> {tr('ألغِ السؤال بدون نقاط')}
               </button>
               <button type="button" className="key !justify-start" onClick={() => setSheet('menu')}>
-                <Pic e="⚙️" size={30} /> خيارات اللعبة
+                <Pic e="⚙️" size={30} /> {tr('خيارات اللعبة')}
               </button>
             </div>
           </Sheet>
@@ -874,7 +876,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     t.played ? (
       <span
         key={t.tileId}
-        aria-label={`${t.points} انلعب`}
+        aria-label={tr('{n} انلعب', { n: t.points })}
         className={`grid board-tile place-items-center rounded-xl ${
           t.awardedTo === 0
             ? 'bg-[var(--t1-soft)] text-[var(--t1-text)]'
@@ -906,11 +908,11 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               key={t}
               className={`min-w-0 flex-1 rounded-2xl px-3 py-1.5 text-center text-white ${TEAM_BG[t]} ${turn === t ? 'ring-4 ring-[var(--lamp)]' : 'opacity-80'}`}
             >
-              <p className="truncate text-base font-bold">{teams[t].name}</p>
+              <p className="truncate text-base font-bold">{nm(t)}</p>
               <p key={teams[t].score} className="pop text-3xl font-extrabold leading-none tabular-nums" data-score={t}>{teams[t].score}</p>
             </div>
           ))}
-          <button type="button" onClick={() => setSheet('menu')} aria-label="الخيارات" className="key !min-h-0 w-13 !rounded-2xl !px-3">
+          <button type="button" onClick={() => setSheet('menu')} aria-label={tr('الخيارات')} className="key !min-h-0 w-13 !rounded-2xl !px-3">
             <Menu className="h-6 w-6" />
           </button>
         </div>
@@ -920,17 +922,17 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             <div className="flex-1">{noticeBar}</div>
           ) : (
             <p className="line-clamp-2 min-w-0 flex-1 text-xl font-bold leading-tight">
-              دور <span className={turn === 0 ? 'text-[var(--t1-text)]' : 'text-[var(--t2-text)]'}>{teams[turn].name}</span>
+              {tr('دور')} <span className={turn === 0 ? 'text-[var(--t1-text)]' : 'text-[var(--t2-text)]'}>{nm(turn)}</span>
             </p>
           )}
           {hasPit && !noticeBar && (
             <button type="button" onClick={togglePit} aria-pressed={pitOn} className={`key !min-h-11 !py-1 !px-3 text-base ${pitOn ? 'key-lamp' : ''}`}>
-              <Pic e="🕳️" size={26} /> {pitOn ? 'الحفرة شغّالة' : 'الحفرة'}
+              <Pic e="🕳️" size={26} /> {pitOn ? tr('الحفرة شغّالة') : tr('الحفرة')}
             </button>
           )}
           {session.undo && (
             <button type="button" onClick={undoLast} className="key !min-h-11 !py-1 !px-3 text-base">
-              <Undo2 className="h-5 w-5" /> تراجع
+              <Undo2 className="h-5 w-5" /> {tr('تراجع')}
             </button>
           )}
         </div>
@@ -960,7 +962,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                 <section key={c.id} className="card p-2.5 pb-3.5" aria-label={nameOf(c.id, c.name)}>
                   <h2 className="cat-head flex items-center gap-2 lg:justify-center">
                     <CategoryPic category={c} size={42} className="shrink-0" />
-                    <span dir="auto" className="line-clamp-2 text-right text-lg font-bold leading-tight">{shortName(nameOf(c.id, c.name))}</span>
+                    <span dir="auto" className={`line-clamp-2 text-lg font-bold leading-tight ${english ? 'text-left' : 'text-right'}`}>{shortName(nameOf(c.id, c.name))}</span>
                   </h2>
                   <div className="grid grid-cols-3 gap-x-2 gap-y-2.5">
                     {right.map((t) => tileKey(t))}

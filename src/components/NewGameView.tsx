@@ -59,6 +59,7 @@ export const TeamsSheet: React.FC<{
   onClose: () => void;
   onStart: (p: Pick<StartGameParams, 'team1Name' | 'team2Name' | 'team1Lifelines' | 'team2Lifelines' | 'team1Players' | 'team2Players' | 'level' | 'seconds'>) => void;
 }> = ({ title, withLevel, onClose, onStart }) => {
+  const { tr, teamOf, english } = useEnglish();
   const [level, setLevel] = useState<GameLevel>(loadLevel);
   const [seconds, setSeconds] = useState<QuestionSeconds>(loadSeconds);
   const [names, setNames] = useState<[string, string]>(loadTeamNames);
@@ -110,41 +111,41 @@ export const TeamsSheet: React.FC<{
         {([0, 1] as const).map((i) => (
           <label key={i} className="block">
             <span className={`mb-1 inline-block rounded-xl px-3 py-0.5 text-base font-bold text-white ${i === 0 ? 'bg-[var(--t1)]' : 'bg-[var(--t2)]'}`}>
-              {i === 0 ? 'الفريق الأول' : 'الفريق الثاني'}
+              {i === 0 ? tr('الفريق الأول') : tr('الفريق الثاني')}
             </span>
-            <input className="field" value={names[i]} maxLength={22} onChange={(e) => setName(i, e.target.value)} placeholder={DEFAULT_TEAMS[i]} />
-            {split && <span className="mt-1 block text-base text-[var(--soft)]">{split[i].join('، ')}</span>}
+            <input className="field" value={names[i]} maxLength={22} onChange={(e) => setName(i, e.target.value)} placeholder={teamOf(DEFAULT_TEAMS[i])} />
+            {split && <span className="mt-1 block text-base text-[var(--soft)]">{split[i].join(english ? ', ' : '، ')}</span>}
           </label>
         ))}
 
         {withLevel && (
-          <div role="group" aria-label="الأسئلة" className="flex items-center gap-2">
-            <span className="w-14 text-base font-bold">الأسئلة</span>
+          <div role="group" aria-label={tr('الأسئلة')} className="flex items-center gap-2">
+            <span className="w-14 text-base font-bold">{tr('الأسئلة')}</span>
             <div className="grid flex-1 grid-cols-3 gap-2">
               {LEVELS.map((l) => (
                 <button key={l.id} type="button" className="chip level" aria-pressed={level === l.id} onClick={() => { soundEngine.playClick(); setLevel(l.id); }}>
-                  {l.label}
+                  {tr(l.label)}
                 </button>
               ))}
             </div>
           </div>
         )}
 
-        <div role="group" aria-label="وقت السؤال" className={`flex items-center gap-2 ${withLevel ? '' : 'wide'}`}>
-          <span className="w-14 text-base font-bold">الوقت</span>
+        <div role="group" aria-label={tr('وقت السؤال')} className={`flex items-center gap-2 ${withLevel ? '' : 'wide'}`}>
+          <span className="w-14 text-base font-bold">{tr('الوقت')}</span>
           <div className="grid flex-1 grid-cols-3 gap-2">
             {SECONDS.map((n) => (
               <button key={n} type="button" className="chip level" aria-pressed={seconds === n} onClick={() => { soundEngine.playClick(); setSeconds(n); }}>
-                {n} ثانية
+                {tr('{n} ثانية', { n })}
               </button>
             ))}
           </div>
         </div>
 
-        <button type="button" className="wide key key-lamp key-big" onClick={start}>يلا نبدأ</button>
+        <button type="button" className="wide key key-lamp key-big" onClick={start}>{tr('يلا نبدأ')}</button>
 
         <div className="wide grid grid-cols-2 gap-3">
-          {([['helps', 'المساعدات'], ['players', 'قسّم اللاعبين']] as const).map(([id, label]) => (
+          {([['helps', tr('المساعدات')], ['players', tr('قسّم اللاعبين')]] as const).map(([id, label]) => (
             <button key={id} type="button" aria-expanded={open === id} onClick={() => setOpen(open === id ? null : id)} className="flex min-h-11 items-center justify-center gap-1 text-base font-bold text-[var(--soft)]">
               {label} <ChevronDown className={`h-5 w-5 transition-transform ${open === id ? 'rotate-180' : ''}`} />
             </button>
@@ -153,13 +154,13 @@ export const TeamsSheet: React.FC<{
 
         {open === 'helps' && (
           <div className="wide grid gap-3">
-            <p className="text-base">كل فريق إله 3 مساعدات:</p>
+            <p className="text-base">{tr('كل فريق إله 3 مساعدات:')}</p>
             {LIFELINES.map((l) => (
               <div key={l.id} className="card flex items-center gap-3 p-3">
                 <Pic e={LIFELINE_PIC[l.id]} size={38} />
                 <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block font-bold">{l.name}</span>
-                  <span className="block text-sm text-[var(--soft)]">{SHORT_HELP[l.id]}</span>
+                  <span className="block font-bold">{tr(l.name)}</span>
+                  <span className="block text-sm text-[var(--soft)]">{tr(SHORT_HELP[l.id])}</span>
                 </span>
                 {([0, 1] as const).map((t) => {
                   const on = helps[t].includes(l.id);
@@ -168,7 +169,7 @@ export const TeamsSheet: React.FC<{
                       key={t}
                       type="button"
                       aria-pressed={on}
-                      aria-label={`${l.name}: ${t === 0 ? 'الفريق الأول' : 'الفريق الثاني'}`}
+                      aria-label={`${tr(l.name)}: ${t === 0 ? tr('الفريق الأول') : tr('الفريق الثاني')}`}
                       onClick={() => toggleHelp(t, l.id)}
                       className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 text-lg font-extrabold ${
                         t === 0 ? 'border-[var(--t1)]' : 'border-[var(--t2)]'
@@ -185,8 +186,8 @@ export const TeamsSheet: React.FC<{
 
         {open === 'players' && (
           <div className="wide grid gap-3">
-            <textarea className="field" rows={3} value={players} onChange={(e) => setPlayers(e.target.value)} placeholder="اكتب الأسماء وبينها فاصلة: عمر، ليلى، سامي، رنا" aria-label="أسماء اللاعبين" />
-            <button type="button" className="key" onClick={splitPlayers}><Pic e="🎲" size={28} /> قسّمنا فريقين</button>
+            <textarea className="field" rows={3} value={players} onChange={(e) => setPlayers(e.target.value)} placeholder={tr('اكتب الأسماء وبينها فاصلة: عمر، ليلى، سامي، رنا')} aria-label={tr('أسماء اللاعبين')} />
+            <button type="button" className="key" onClick={splitPlayers}><Pic e="🎲" size={28} /> {tr('قسّمنا فريقين')}</button>
           </div>
         )}
       </div>
@@ -207,7 +208,7 @@ export const NewGameView: React.FC<{
   const [short, setShort] = useState(() => initialSelectedIds.length === 0 && loadShortGame());
   const size = short ? 3 : PER_TEAM * 2;
   const [picked, setPicked] = useState<[string[], string[]]>([initialSelectedIds.slice(0, 3), initialSelectedIds.slice(3, 6)]);
-  const { nameOf } = useEnglish();
+  const { nameOf, tr, teamOf } = useEnglish();
   const [filter, setFilter] = useState<Filter>('ALL');
   const [age, setAge] = useState<string>('ALL');
   const [search, setSearch] = useState<string | null>(null);
@@ -277,14 +278,14 @@ export const NewGameView: React.FC<{
 
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <PageTop title={`اختاروا ${size} فئات`} onBack={onBack}>
-        <button type="button" className="key key-round" aria-label="ابحث" onClick={() => setSearch(search === null ? '' : null)}>
+      <PageTop title={tr('اختاروا {n} فئات', { n: size })} onBack={onBack}>
+        <button type="button" className="key key-round" aria-label={tr('ابحث')} onClick={() => setSearch(search === null ? '' : null)}>
           {search === null ? <Search className="h-6 w-6" /> : <X className="h-6 w-6" />}
         </button>
       </PageTop>
-      <div role="group" aria-label="طول اللعبة" className="lang-switch mx-auto mb-2">
-        <button type="button" aria-pressed={!short} onClick={() => changeLength(false)}>كاملة: 36 سؤال</button>
-        <button type="button" aria-pressed={short} onClick={() => changeLength(true)}>قصيرة: 18 سؤال</button>
+      <div role="group" aria-label={tr('طول اللعبة')} className="lang-switch mx-auto mb-2">
+        <button type="button" aria-pressed={!short} onClick={() => changeLength(false)}>{tr('كاملة: 36 سؤال')}</button>
+        <button type="button" aria-pressed={short} onClick={() => changeLength(true)}>{tr('قصيرة: 18 سؤال')}</button>
       </div>
 
       <div className="pick-top sticky top-0 z-20 bg-[var(--bg)] pb-3 pt-1">
@@ -296,12 +297,12 @@ export const NewGameView: React.FC<{
                 !full && team === t ? 'ring-4 ring-[var(--lamp)]' : full ? '' : 'opacity-60'
               }`}
             >
-              <p className="truncate text-base font-bold">{short ? 'اختاروا مع بعض' : names[t]}</p>
+              <p className="truncate text-base font-bold">{short ? tr('اختاروا مع بعض') : teamOf(names[t])}</p>
               <div className="mt-1 flex justify-center gap-2">
                 {[0, 1, 2].map((i) => {
                   const c = byId.get(picked[t][i] || '');
                   return c ? (
-                    <button key={i} type="button" onClick={() => toggle(c.id)} aria-label={`شيل ${c.name}`} className="pop grid h-11 w-11 place-items-center rounded-xl bg-white">
+                    <button key={i} type="button" onClick={() => toggle(c.id)} aria-label={tr('شيل {name}', { name: nameOf(c.id, c.name) })} className="pop grid h-11 w-11 place-items-center rounded-xl bg-white">
                       <CategoryPic category={c} size={36} />
                     </button>
                   ) : (
@@ -315,19 +316,19 @@ export const NewGameView: React.FC<{
 
         {search !== null ? (
           <div className="mx-auto mt-3 max-w-4xl px-4">
-            <input autoFocus className="field" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="اسم الفئة" aria-label="ابحث عن فئة" />
+            <input autoFocus className="field" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={tr('اسم الفئة')} aria-label={tr('ابحث عن فئة')} />
           </div>
         ) : (
           <div className="no-bar mx-auto mt-3 flex max-w-4xl gap-2 overflow-x-auto px-4">
             {mode === 'kids'
               ? ['ALL', ...AGES].map((a) => (
                   <button key={a} type="button" className="chip" aria-pressed={age === a} onClick={() => setAge(a)}>
-                    {a === 'ALL' ? 'الكل' : a}
+                    {a === 'ALL' ? tr('الكل') : tr(a)}
                   </button>
                 ))
               : chips.map((f) => (
                   <button key={f.id} type="button" className="chip" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-                    {f.label}
+                    {tr(f.label)}
                   </button>
                 ))}
           </div>
@@ -355,10 +356,10 @@ export const NewGameView: React.FC<{
                 {(owner !== null || fav) && (
                   <button
                     type="button"
-                    aria-label={fav ? `شيل ${c.name} من المفضلة` : `ضيف ${c.name} للمفضلة`}
+                    aria-label={tr(fav ? 'شيل {name} من المفضلة' : 'ضيف {name} للمفضلة', { name: nameOf(c.id, c.name) })}
                     aria-pressed={fav}
                     onClick={() => onToggleFavorite(c.id)}
-                    className="absolute left-0 top-0 grid h-11 w-11 place-items-center"
+                    className="absolute end-0 top-0 grid h-11 w-11 place-items-center"
                   >
                     <Heart className={`h-5 w-5 ${owner !== null ? 'text-white' : 'text-[var(--t2)]'} ${fav ? 'fill-current' : ''}`} />
                   </button>
@@ -367,18 +368,18 @@ export const NewGameView: React.FC<{
             );
           })}
         </div>
-        {shown.length === 0 && <p className="py-10 text-center text-xl">ما لقينا فئة بهالاسم. جرّب كلمة ثانية.</p>}
+        {shown.length === 0 && <p className="py-10 text-center text-xl">{tr('ما لقينا فئة بهالاسم. جرّب كلمة ثانية.')}</p>}
       </main>
 
       <footer className="sticky bottom-0 z-20 bg-[var(--bg)] px-4 pt-3 safe-bottom">
         <div className="mx-auto max-w-md">
           {full ? (
             <button type="button" className="key key-lamp key-big w-full" onClick={() => { soundEngine.playClick(); setTeamsOpen(true); }}>
-              التالي
+              {tr('التالي')}
             </button>
           ) : (
             <button type="button" className="key w-full" onClick={surprise}>
-              <Pic e="🎲" size={34} /> {count === 0 ? 'اختر لنا' : `كمّل لنا (باقي ${size - count})`}
+              <Pic e="🎲" size={34} /> {count === 0 ? tr('اختر لنا') : tr('كمّل لنا (باقي {n})', { n: size - count })}
             </button>
           )}
         </div>
@@ -386,7 +387,7 @@ export const NewGameView: React.FC<{
 
       {teamsOpen && (
         <TeamsSheet
-          title="أسماء الفرق"
+          title={tr('أسماء الفرق')}
           withLevel
           onClose={() => setTeamsOpen(false)}
           onStart={(p) =>

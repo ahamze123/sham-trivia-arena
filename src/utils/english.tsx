@@ -1,5 +1,6 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import type { QuestionItem, WordKind } from '../types/game';
+import { UI_ENGLISH } from '../data/uiEnglish';
 import { loadEnglish, saveEnglish } from './storage';
 
 /**
@@ -46,7 +47,18 @@ interface EnglishState {
   textOf: (q: AnyQuestion) => QuestionText;
   /** The English name when English is on, otherwise the name as it is */
   nameOf: (id: string, name: string) => string;
+  /** Menus, buttons and messages: the Arabic text, or its English from src/data/uiEnglish.ts. {name} is filled in. */
+  tr: (arabic: string, values?: Record<string, string | number>) => string;
+  /** The names we give when the players leave theirs empty are translated; their own names never are. */
+  teamOf: (name: string) => string;
 }
+
+const fill = (text: string, values?: Record<string, string | number>) =>
+  values ? text.replace(/\{(\w+)\}/g, (all, key) => String(values[key] ?? all)) : text;
+
+/** An Arabic saying inside an English sentence, with its dots or question mark, keeps its own right-to-left order */
+const ARABIC_PART = /(?:(?:\.{3}|…)\s*)?[ء-ي](?:[ء-ي\u064B-\u0652\s/،*_-]*[ء-ي\u064B-\u0652])?(?:\s*(?:\.{3}|…)|؟|!)?(?:\s\([ء-ي\u064B-\u0652\s]+\))?/g;
+const mixed = (text: string) => text.replace(ARABIC_PART, '\u2067$&\u2069');
 
 const arabicText = (q: AnyQuestion): QuestionText => ({
   question: q.question,
@@ -63,6 +75,8 @@ const EnglishContext = createContext<EnglishState>({
   setEnglish: () => {},
   textOf: arabicText,
   nameOf: (_, name) => name,
+  tr: fill,
+  teamOf: (name) => name,
 });
 
 export const useEnglish = () => useContext(EnglishContext);
@@ -99,6 +113,12 @@ export const EnglishProvider: React.FC<{ children: React.ReactNode }> = ({ child
     };
   }, [english, file]);
 
+  // The whole page turns around: Arabic from the right, English from the left
+  useLayoutEffect(() => {
+    document.documentElement.dir = english ? 'ltr' : 'rtl';
+    document.documentElement.lang = english ? 'en' : 'ar';
+  }, [english]);
+
   const value = useMemo<EnglishState>(() => {
     const use = english ? file : null;
     return {
@@ -110,9 +130,9 @@ export const EnglishProvider: React.FC<{ children: React.ReactNode }> = ({ child
         // Players' own questions stay as they wrote them
         if (!use || !t) return arabicText(q);
         return {
-          question: t[0],
-          answer: t[1],
-          explanation: t[2],
+          question: mixed(t[0]),
+          answer: mixed(t[1]),
+          explanation: t[2] && mixed(t[2]),
           quoteText: use.backwards[q.id],
           yearTolerance: q.yearTolerance ? '1 year off is fine' : undefined,
           words: use.words[q.id],
@@ -120,6 +140,8 @@ export const EnglishProvider: React.FC<{ children: React.ReactNode }> = ({ child
         };
       },
       nameOf: (id, name) => use?.categories[id] || name,
+      tr: (arabic, values) => fill((english && UI_ENGLISH[arabic]) || arabic, values),
+      teamOf: (name) => (english ? UI_ENGLISH[name] || name.replace(/^فريق (\d)$/, 'Team $1') : name),
     };
   }, [english, failed, file, setEnglish]);
 
@@ -128,14 +150,19 @@ export const EnglishProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
 /** عربي | English */
 export const LanguageSwitch: React.FC<{ className?: string }> = ({ className = '' }) => {
-  const { english, failed, setEnglish } = useEnglish();
+  const { english, failed, setEnglish, tr } = useEnglish();
   return (
     <div className={`grid justify-items-center gap-1 ${className}`}>
-      <div role="group" aria-label="لغة الأسئلة" className="lang-switch">
+      <div role="group" aria-label={tr('اللغة')} className="lang-switch">
         <button type="button" aria-pressed={!english} onClick={() => setEnglish(false)}>عربي</button>
         <button type="button" lang="en" aria-pressed={english} onClick={() => setEnglish(true)}>English</button>
       </div>
-      {failed && <p role="status" className="text-base font-bold">ما قدرنا نجيب الإنجليزي. تأكدوا من النت وجرّبوا مرة ثانية.</p>}
+      {failed && (
+        <div role="status" className="text-center text-base font-bold">
+          <p lang="en" dir="ltr">Couldn’t load English. Check the internet and try again.</p>
+          <p>ما قدرنا نجيب الإنجليزي. تأكدوا من النت وجرّبوا مرة ثانية.</p>
+        </div>
+      )}
     </div>
   );
 };

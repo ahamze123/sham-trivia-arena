@@ -13,17 +13,17 @@ export const ReadyGamesView: React.FC<{
   onSham: () => void;
   onBack: () => void;
 }> = ({ games, onStart, onSham, onBack }) => {
-  const { nameOf } = useEnglish();
+  const { nameOf, tr } = useEnglish();
   const [chosen, setChosen] = useState<SpecialGameDefinition | null>(null);
   return (
     <div>
-      <PageTop title="ألعاب جاهزة" onBack={onBack} />
+      <PageTop title={tr('ألعاب جاهزة')} onBack={onBack} />
       <main className="mx-auto grid max-w-2xl gap-4 px-4 py-3 safe-bottom">
         <button type="button" className="key !justify-start !p-4 text-start" onClick={onSham}>
           <Pic e="☕" size={64} />
           <span>
-            <span className="block text-xl font-extrabold">سهرة الشام</span>
-            <span className="block text-base font-medium text-[var(--soft)]">6 فئات شامية، 36 سؤال</span>
+            <span className="block text-xl font-extrabold">{tr('سهرة الشام')}</span>
+            <span className="block text-base font-medium text-[var(--soft)]">{tr('6 فئات شامية، 36 سؤال')}</span>
           </span>
         </button>
         {games.map((g) => (
@@ -31,7 +31,7 @@ export const ReadyGamesView: React.FC<{
             <Pic e={categoryEmoji(g)} size={64} />
             <span>
               <span className="block text-xl font-extrabold">{shortName(nameOf(g.id, g.title))}</span>
-              <span className="block text-base font-medium text-[var(--soft)]">لعبة قصيرة، 18 سؤال</span>
+              <span className="block text-base font-medium text-[var(--soft)]">{tr('لعبة قصيرة، 18 سؤال')}</span>
             </span>
           </button>
         ))}

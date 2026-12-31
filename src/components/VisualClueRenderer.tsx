@@ -12,7 +12,7 @@ export const VisualChallengeCard: React.FC<{
   blurStep?: number;
   onBlurStepChange?: (nextStep: number) => void;
 }> = ({ spec, revealed, blurStep, onBlurStepChange }) => {
-  const { english } = useEnglish();
+  const { tr } = useEnglish();
   const [ownStep, setOwnStep] = useState(0);
   const step = blurStep ?? ownStep;
   const clearer = () => (onBlurStepChange ? onBlurStepChange(Math.min(2, step + 1)) : setOwnStep(Math.min(2, step + 1)));
@@ -37,7 +37,7 @@ export const VisualChallengeCard: React.FC<{
       </div>
       {spec.mode === 'blur' && !revealed && step < 2 && (
         <button type="button" onClick={clearer} className="key">
-          {english ? 'Make it clearer' : 'وضّح شوي'} <span className="text-[var(--t2-text)]" dir="ltr">−200</span>
+          {tr('وضّح شوي')} <span className="text-[var(--t2-text)]" dir="ltr">−200</span>
         </button>
       )}
     </div>
@@ -51,7 +51,7 @@ export const VisualGridCard: React.FC<{ spec: VisualGridSpec; revealed: boolean 
     <div
       dir="ltr"
       className="q-pic q-grid card grid w-full max-w-md gap-1 p-3 sm:max-w-[min(28rem,40dvh)]"
-      style={{ gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))` }}
+      style={{ gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))`, containerType: 'inline-size' }}
     >
       {spec.cells.map((cell, i) => (
         <span
@@ -59,7 +59,7 @@ export const VisualGridCard: React.FC<{ spec: VisualGridSpec; revealed: boolean 
           className={`grid aspect-square place-items-center rounded-lg font-bold leading-none ${
             revealed && right.has(i) ? 'pop bg-[var(--lamp)] text-[#14213d]' : revealed ? 'opacity-35' : ''
           }`}
-          style={{ fontSize: `min(${Math.round(250 / spec.cols)}px, ${Math.round(66 / spec.cols)}vw, ${Math.round(44 / spec.cols)}dvh)` }}
+          style={{ fontSize: `${(74 / spec.cols).toFixed(1)}cqw` }}
         >
           {cell}
         </span>
