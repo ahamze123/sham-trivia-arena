@@ -22,7 +22,6 @@ export type GameModeTab =
   | 'special'
   | 'ramadan'
   | 'tournament'
-  | 'worldcup'
   | 'kids'
   | 'sham';
 
@@ -94,7 +93,7 @@ export interface SpecialGameDefinition {
   id: string;
   title: string;
   subtitle: string;
-  mode: 'special' | 'ramadan' | 'worldcup';
+  mode: 'special' | 'ramadan';
   tag: string;
   yearTag?: string;
   artKey: string;

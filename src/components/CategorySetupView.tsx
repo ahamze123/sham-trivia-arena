@@ -57,7 +57,7 @@ const COUNTRY_FILTERS: Array<{ id: CountryFilter; label: string; emoji: string }
   { id: 'ENTERTAINMENT', label: 'أفلام وفن', emoji: '🎬' },
   { id: 'BRAIN', label: 'ألغاز', emoji: '🧠' },
   { id: 'LANG', label: 'لغات وكلمات', emoji: '📖' },
-  { id: 'SPORTS', label: 'رياضة', emoji: '⚽' },
+  { id: 'SPORTS', label: 'رياضة', emoji: '🏀' },
   { id: 'GAMING', label: 'ألعاب وأنمي', emoji: '🎮' },
   { id: 'FUN', label: 'منوعات', emoji: '🔥' },
   { id: 'WORLD', label: 'سفر وعالم', emoji: '🌍' },

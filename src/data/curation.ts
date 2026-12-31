@@ -483,28 +483,6 @@ export const CURATION: Record<string, CategoryCuration> = {
       "vbst-foreign-movies-12": { question: "في مسلسل Squid Game، ما رقم اللاعب البطل سيونغ جي هون؟" },
     },
   },
-  "turkish-drama": {
-    remove: [
-      "trkd-0", "trkd-2", "trkd-3", "trkd-5", "trkd-6", "trkd-37", "trkd-41", "trkd-45", "trkd-48", "trkd-49",
-      "trkd-51", "vbst-turkish-drama-2", "vbst-turkish-drama-3", "vbst-turkish-drama-4",
-    ],
-    edit: {
-      "trk-b-1": { answer: "مراد علمدار" },
-      "trk-b-3": { question: "ما اسم العائلة التي تدور حولها أحداث المسلسل التركي الشهير \"الحفرة\" (Çukur)؟", answer: "عائلة كوتشوفالي" },
-      "trkd-9": { question: "ما اسم الممثل التركي الذي جسّد \"كمال\" في \"حب أعمى\" ثم \"عثمان\" في \"المؤسس عثمان\"؟" },
-      "trkd-17": { answer: "ميماتي باش" },
-      "trkd-29": { answer: "إبراهيم باشا" },
-      "trkd-32": { question: "ما اسم المسلسل التركي الرومانسي الكوميدي الذي يجمع \"عمر\" و\"دفنة\"؟" },
-      "trkd-39": { question: "ما اسم الممثلة التركية التي جسّدت دور \"عيشان\" في \"إيزيل\" و\"آسيا\" في \"الخائن\"؟" },
-      "trkd-43": { answer: "قلعة كاراجاهيسار" },
-      "trkd-44": { answer: "بالغاي" },
-      "trkd-46": { question: "ما اسم أول مسلسل تركي أصلي على نتفليكس عن شاب بقوى خارقة مهمته حماية إسطنبول (بطولة شاتاي أولوسوي)؟", answer: "المحافظ (The Protector)" },
-      "trkd-47": { question: "ما اسم المسلسل التركي الذي جمع أراس بولوت إينيملي وشاتاي أولوسوي بدور شقيقين أحدهما في الشرطة والآخر في المافيا؟", answer: "في الداخل (İçerde)" },
-      "trkd-55": { question: "ما اسم مسلسل شاتاي أولوسوي الذي عُرض عام 2024 عن جندي يعود إلى حيّه للانتقام؟" },
-      "trkd-56": { question: "من هما بطلا مسلسل \"سنوات الضياع\" بأسمائهما في الدبلجة العربية؟", answer: "يحيى ولميس" },
-      "vbst-turkish-drama-0": { question: "ما المشروب الساخن الذي يظهر في المسلسلات التركية دائماً بكأس زجاجي صغير؟", answer: "الشاي التركي" },
-    },
-  },
   "world-music": {
     remove: [
       "mus-200-1", "mus-200-2", "mus-400-1", "mus-400-2", "mus-600-1", "gmus-nk-0", "gmus-ct-0", "gmus-nk-1",
@@ -636,63 +614,6 @@ export const CURATION: Record<string, CategoryCuration> = {
       "vbst-global-brands-5": { question: "ما معنى اسم شركة \"ليغو\" (LEGO) في اللغة الدنماركية؟", answer: "\"العب جيداً\" (Leg Godt)" },
       "vbst-global-brands-6": { question: "ماذا كانت تصنع شركة نينتندو عند تأسيسها عام 1889، قبل ألعاب الفيديو؟", answer: "أوراق اللعب اليابانية (هانافودا)" },
     },
-  },
-  "football-world": {
-    remove: [
-      "fb-200-2", "wfb-ct-0", "wfb-ct-1", "wfb-ct-2", "wfb-ct-3", "wfb-ct-4", "wfb-ct-5", "wfb-ct-6", "wfb-ct-7",
-      "wfb-st-8", "wfb-ct-8", "wfb-ct-9", "wfb-ct-10", "wfb-ct-11", "wfb-ct-12", "wfb-ct-13", "wfb-ct-14",
-      "wfb-ct-15", "wfb-ct-16", "wfb-ct-17", "wfb-nk-18", "wfb-ct-18", "wfb-ct-19", "wfb-ct-20", "wfb-ct-21",
-      "wfb-ct-22", "wfb-ct-23", "wfb-ct-24", "wfb-ct-25", "wfb-ct-26", "wfb-ct-27", "wfb-ct-28", "wfb-ct-29",
-      "wfb-ct-30", "wfb-ct-31", "wfb-ct-32", "wfb-st-33", "wfb-ct-33", "wfb-ct-34", "wfb-ct-35", "wfb-ct-36",
-      "vbst-football-world-2", "vbst-football-world-3", "vbst-football-world-4", "vbst-football-world-8",
-    ],
-    edit: {
-      "wfb-st-6": { answer: "ملعب الإمارات (Emirates Stadium)" },
-      "bfw-ucl-l-19": { answer: "أتلتيكو مدريد" },
-      "bfw-ucl-l-29": { answer: "بوروسيا دورتموند" },
-      "vbst-football-world-1": { question: "ماذا يُسمى تسجيل اللاعب 3 أهداف في مباراة واحدة؟" },
-      "vbst-football-world-5": { question: "في نهائي دوري أبطال أوروبا 2005 بين ليفربول وميلان، كم كانت النتيجة بين الشوطين؟", answer: "3–0 لميلان (ثم عاد ليفربول وفاز بركلات الترجيح)" },
-      "vbst-football-world-6": { question: "ما النادي الألماني الذي حقق الثلاثية (الدوري والكأس ودوري الأبطال) مرتين؟", answer: "بايرن ميونخ (2013 و2020)" },
-      "vbst-football-world-9": { question: "من سجّل أسرع هدف في تاريخ كأس العالم (بعد 11 ثانية فقط عام 2002)؟", answer: "التركي هاكان شوكور" },
-    },
-  },
-  "football-legends": {
-    remove: [
-      "fl-400-1", "fleg-f-0", "fleg-cl-0", "fleg-cl-1", "fleg-cl-2", "fleg-cl-3", "fleg-cl-4", "fleg-n-4",
-      "fleg-f-5", "fleg-cl-5", "fleg-cl-6", "fleg-n-6", "fleg-cl-7", "fleg-cl-8", "fleg-cl-9", "fleg-cl-10",
-      "fleg-f-11", "fleg-cl-11", "fleg-cl-12", "fleg-cl-13", "fleg-cl-14", "fleg-n-14", "fleg-cl-15", "fleg-cl-16",
-      "fleg-cl-17", "fleg-cl-18", "fleg-cl-19", "fleg-cl-20", "fleg-cl-21", "fleg-n-21", "fleg-cl-22",
-      "fleg-cl-23", "fleg-cl-24", "fleg-cl-25", "fleg-cl-26", "fleg-n-26", "fleg-cl-27", "fleg-cl-28",
-      "fleg-cl-29", "fleg-cl-30", "fleg-cl-31", "fleg-n-31", "fleg-cl-32", "fleg-n-32", "fleg-cl-33", "fleg-cl-34",
-      "fleg-cl-35", "fleg-cl-36", "fleg-cl-37", "fleg-cl-38", "fleg-n-38", "fleg-cl-39", "fleg-cl-40",
-      "fleg-cl-41", "fleg-cl-42", "fleg-cl-43", "fleg-cl-44", "fleg-cl-45", "fleg-cl-46", "fleg-cl-47",
-      "fleg-n-47", "vbst-football-legends-1", "vbst-football-legends-4", "vbst-football-legends-5",
-      "vbst-football-legends-6",
-    ],
-    edit: {
-      "fleg-f-17": { question: "من هو المهاجم المصري الذي انتقل من آينتراخت فرانكفورت إلى مانشستر سيتي عام 2025؟" },
-      "fleg-f-20": { question: "من هو صاحب الشعر الأشقر ومايسترو تمريرات مانشستر سيتي الحاسمة بين 2015 و2025؟" },
-      "vbst-football-legends-0": { question: "ما الكلمة التي يصرخ بها كريستيانو رونالدو عند احتفاله بالأهداف؟", answer: "\"سييي!\" (Siuuu)" },
-      "vbst-football-legends-2": { question: "لماذا طُرد زين الدين زيدان في نهائي مونديال 2006، آخر مباراة له؟", answer: "لأنه نطح المدافع الإيطالي ماركو ماتيراتزي" },
-      "vbst-football-legends-3": { question: "بماذا لُقّب هدف مارادونا بيده ضد إنجلترا في مونديال 1986؟", answer: "\"يد الرب\"" },
-      "vbst-football-legends-7": { question: "ما الناديان الإسبانيان الغريمان اللذان لعب لهما رونالدو \"الظاهرة\"؟" },
-    },
-  },
-  "worldcup-cat": {
-    remove: [
-      "wc-600-2", "wc-hst-18", "wc-ex-12",
-    ],
-    edit: {
-      "wc-400-1": { question: "من هو الهداف التاريخي لبطولة كأس العالم للرجال برصيد 22 هدفاً؟", answer: "كيليان مبابي (فرنسا)" },
-      "wc-run-3": { question: "من كان وصيف بطل كأس العالم عام 1950 (خسر المباراة الحاسمة أمام الأوروغواي)؟" },
-      "wc-ex-17": { question: "من هو أكثر لاعب خوضاً للمباريات في تاريخ كأس العالم (34 مباراة)؟" },
-    },
-    add: [
-      { id: "wc26-champ", points: 200, question: "من هو المنتخب الذي تُوّج بطلاً لكأس العالم عام 2026؟", answer: "إسبانيا" },
-      { id: "wc26-second", points: 400, question: "من كان وصيف بطل كأس العالم عام 2026 (خسر النهائي أمام إسبانيا)؟", answer: "الأرجنتين" },
-      { id: "wc26-host", points: 200, question: "ما هي الدول الثلاث التي استضافت كأس العالم عام 2026؟", answer: "الولايات المتحدة وكندا والمكسيك" },
-      { id: "wc26-boot", points: 400, question: "من فاز بالحذاء الذهبي (هداف البطولة) في كأس العالم 2026 برصيد 10 أهداف؟", answer: "كيليان مبابي (فرنسا)" },
-    ],
   },
   "sports-misc": {
     remove: [
@@ -1087,29 +1008,6 @@ export const CURATION: Record<string, CategoryCuration> = {
       "kspc-53": { question: "من هو قائد الآلي الفضائي \"غريندايزر\"؟" },
     },
   },
-  "kids-football": {
-    remove: [
-      "kfb-200-1", "kfb-200-2", "kfb-400-1", "kfb-400-2", "kfb-600-1", "kfb-600-2", "kfb-cl-0", "kfb-n-0",
-      "kfb-cl-1", "kfb-n-1", "kfb-cl-2", "kfb-n-2", "kfb-cl-3", "kfb-n-3", "kfb-cl-4", "kfb-n-4", "kfb-cl-5",
-      "kfb-n-5", "kfb-cl-6", "kfb-n-6", "kfb-cl-7", "kfb-n-7", "kfb-cl-8", "kfb-n-8", "kfb-cl-9", "kfb-n-9",
-      "kfb-cl-10", "kfb-n-10", "kfb-cl-11", "kfb-n-11", "kfb-cl-12", "kfb-n-12", "kfb-cl-13", "kfb-n-13",
-      "kfb-cl-14", "kfb-n-14", "kfb-cl-15", "kfb-n-15", "kfb-cl-16", "kfb-n-16", "kfb-cl-17", "kfb-n-17",
-      "kfb-cl-18", "kfb-n-18", "kfb-cl-19", "kfb-n-19", "kfb-cl-20", "kfb-n-20", "kfb-cl-21", "kfb-n-21",
-      "kfb-cl-22", "kfb-n-22", "kfb-cl-23", "kfb-n-23", "kfb-cl-24", "kfb-n-24", "kfb-cl-25", "kfb-n-25",
-      "kfb-cl-26", "kfb-n-26", "kfb-cl-27", "kfb-n-27", "kfb-cl-28", "kfb-n-28", "kfb-cl-29", "kfb-n-29",
-      "kfb-cl-30", "kfb-n-30", "kfb-cl-31", "kfb-n-31", "kfb-cl-32", "kfb-n-32", "kfb-cl-33", "kfb-n-33",
-      "kfb-cl-34", "kfb-n-34", "kfb-cl-35", "kfb-n-35", "kfb-cl-36", "kfb-n-36", "kfb-cl-37", "kfb-n-37",
-      "kfb-cl-38", "kfb-n-38", "kfb-cl-39", "kfb-n-39", "kfb-cl-40", "kfb-n-40", "kfb-cl-41", "kfb-n-41",
-      "kfb-cl-42", "kfb-n-42", "kfb-cl-43", "kfb-n-43", "kfb-cl-44", "kfb-n-44",
-    ],
-    edit: {
-      "kfb-d-23": { points: 600 },
-      "kfb-d-24": { points: 600 },
-      "kfb-d-27": { points: 600 },
-      "kfb-d-28": { points: 600 },
-      "kfb-d-29": { points: 600 },
-    },
-  },
   "kids-flags": {
     remove: [
       "kflg-n-SY", "kflg-c-SY", "kflg-n-LB", "kflg-c-LB", "kflg-n-JO", "kflg-c-JO", "kflg-n-PS", "kflg-c-PS",
@@ -1251,14 +1149,6 @@ export const CURATION: Record<string, CategoryCuration> = {
       "rm-200-3": { answer: "عرق السوس" },
       "rm-600-1": { question: "ما اسم خبز رمضان السوري المستدير المزيّن بالسمسم وحبة البركة؟", answer: "المعروك" },
       "rm-600-5": { question: "ما الرمز الرمضاني المضيء المرتبط تاريخياً بدخول المعز لدين الله الفاطمي إلى القاهرة ليلاً؟", answer: "الفانوس" },
-    },
-  },
-  "worldcup-legends-2026": {
-    edit: {
-      "wcl-200-1": { question: "ما هي الدول الثلاث التي استضافت كأس العالم 2026؟" },
-      "wcl-200-2": { question: "كم عدد المنتخبات التي شاركت في كأس العالم 2026 بعد التوسعة؟" },
-      "wcl-400-1": { question: "في أي عام حقق منتخب إسبانيا أول ألقابه في كأس العالم؟" },
-      "wcl-600-1": { question: "ما هو الملعب الذي استضاف المباراة النهائية لكأس العالم 2026؟" },
     },
   },
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Flame, Trophy, Star, Moon, Globe, Sparkles, Compass } from 'lucide-react';
+import { Flame, Trophy, Star, Moon, Sparkles, Compass } from 'lucide-react';
 import type { GameModeTab } from '../types/game';
 
 interface HeroModeHeaderProps {
@@ -9,7 +9,7 @@ interface HeroModeHeaderProps {
 
 const MODE_COPY: Record<GameModeTab, { eyebrow: string; title: string; subtitle: string }> = {
   classic: {
-    eyebrow: '✦ ٥٦ فئة متنوعة بدون تكرار ✦',
+    eyebrow: '✦ ٥١ فئة متنوعة بدون تكرار ✦',
     title: 'سهرة ليالي الشام',
     subtitle: 'اختر بحرية من جميع الفئات: بلاد الشام، هاري بوتر، مارفل، نينجاغو، K-Pop Demon Hunters، زاك وكودي، رايفن، وفئات الصغار!',
   },
@@ -33,15 +33,10 @@ const MODE_COPY: Record<GameModeTab, { eyebrow: string; title: string; subtitle:
     title: 'بطولة الديوان الإقصائية',
     subtitle: 'قرعة تلقائية لـ ٤ أو ٨ فرق مع لعب مباشر وتخزين للنتائج!',
   },
-  worldcup: {
-    eyebrow: '⚽ تاريخ المونديال',
-    title: 'كأس العالم والأساطير',
-    subtitle: '١٨ سؤالاً كروياً نارياً لعشاق المستديرة وكأس العالم',
-  },
   kids: {
     eyebrow: '★ متعة وضحك بدون دراسة',
     title: 'ركن الصغار',
-    subtitle: '١٦ فئة ترفيهية للأطفال: كرتون، إيموجي، ألعاب، سبيستون، وحزازير!',
+    subtitle: '١٥ فئة ترفيهية للأطفال: كرتون، إيموجي، ألعاب، سبيستون، وحزازير!',
   },
 };
 
@@ -51,17 +46,17 @@ const MODE_CARDS: Array<{
   sub: string;
   icon: React.ReactNode;
 }> = [
-  { id: 'classic', label: 'كل الفئات', sub: '٥٦ فئة شاملة', icon: <Compass className="w-4 h-4" /> },
+  { id: 'classic', label: 'كل الفئات', sub: '٥١ فئة شاملة', icon: <Compass className="w-4 h-4" /> },
   { id: 'sham', label: 'سهرة الشام', sub: 'جاهزة فوراً', icon: <Flame className="w-4 h-4" /> },
   { id: 'special', label: 'ألعاب خاصة', sub: '١٨ سؤالاً', icon: <Sparkles className="w-4 h-4" /> },
   { id: 'ramadan', label: 'رمضانيات', sub: 'فوانيس الشام', icon: <Moon className="w-4 h-4" /> },
   { id: 'tournament', label: 'بطولة الديوان', sub: '٤ أو ٨ فرق', icon: <Trophy className="w-4 h-4" /> },
-  { id: 'worldcup', label: 'كأس العالم', sub: 'أساطير الكرة', icon: <Globe className="w-4 h-4" /> },
-  { id: 'kids', label: 'ركن الصغار', sub: '١٦ فئة ممتعة', icon: <Star className="w-4 h-4" /> },
+  { id: 'kids', label: 'ركن الصغار', sub: '١٥ فئة ممتعة', icon: <Star className="w-4 h-4" /> },
 ];
 
 export const HeroModeHeader: React.FC<HeroModeHeaderProps> = ({ activeTab, onSelectTab }) => {
-  const copy = MODE_COPY[activeTab];
+  // Saved games may still carry a mode that no longer exists (e.g. the old World Cup tab)
+  const copy = MODE_COPY[activeTab] ?? MODE_COPY.classic;
 
   return (
     <section className="relative overflow-hidden">

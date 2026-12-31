@@ -231,7 +231,8 @@ export function App() {
         onPlayAgain={() => {
           setActiveSession(null);
           setRoute('home');
-          setModeTab(activeSession.modeSource);
+          // The World Cup mode was removed; older saved games can still point to it
+          setModeTab((activeSession.modeSource as string) === 'worldcup' ? 'classic' : activeSession.modeSource);
         }}
         onTournamentComplete={handleTournamentMatchComplete}
       />
@@ -299,7 +300,7 @@ export function App() {
               />
             )}
 
-            {(modeTab === 'special' || modeTab === 'ramadan' || modeTab === 'worldcup') && (
+            {(modeTab === 'special' || modeTab === 'ramadan') && (
               <SpecialModesView
                 mode={modeTab}
                 games={SPECIAL_GAMES}

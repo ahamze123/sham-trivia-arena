@@ -6,7 +6,7 @@ import { LIFELINES, LifelineIconSvg } from './Icons';
 import { soundEngine } from '../utils/sound';
 
 interface SpecialModesViewProps {
-  mode: 'special' | 'ramadan' | 'worldcup';
+  mode: 'special' | 'ramadan';
   games: SpecialGameDefinition[];
   onStartSpecialGame: (params: {
     special: SpecialGameDefinition;
@@ -64,9 +64,7 @@ export const SpecialModesView: React.FC<SpecialModesViewProps> = ({
         <h2 className="font-sham-display text-3xl sm:text-4xl font-bold text-[#0b3b28] mb-2">
           {mode === 'special'
             ? 'مكتبة السهرات الخاصة'
-            : mode === 'ramadan'
-              ? 'رمضانيات ليالي الشام 🌙'
-              : 'إصدارات كأس العالم ⚽'}
+            : 'رمضانيات ليالي الشام 🌙'}
         </h2>
         <p className="text-sm sm:text-base text-[#5e5244] font-semibold max-w-xl mx-auto">
           كل سهرة مكونة من ١٨ سؤالاً متخصصاً بـ ٣ مستويات صعوبة (٢٠٠ - ٤٠٠ - ٦٠٠) مع لوحة الديوان الشامية الكاملة ووسائل المساعدة!

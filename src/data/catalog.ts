@@ -10,7 +10,6 @@ import {
   generateKidsShamQuestions,
   generateShamDramaQuestions,
   generateShamSlangProverbsQuestions,
-  generateTurkishDramaQuestions,
 } from './generators/biladAlShamEngine';
 import {
   generateLotrTheatricalQuestions,
@@ -43,7 +42,6 @@ import {
 } from './generators/visualAudioGamesEngine';
 import {
   generateBrandsQuestions,
-  generateFootballLegendsQuestions,
   generateGlobalMusicQuestions,
   generateKidsEmojiQuestions,
   generateKidsGamingQuestions,
@@ -70,15 +68,12 @@ import {
   generateKidsCartoonsQuestions,
   generateKidsColorsShapesQuestions,
   generateKidsFoodQuestions,
-  generateKidsFootballQuestions,
   generateKidsNatureQuestions,
   generateKidsRiddlesQuestions,
   generateKidsVehiclesQuestions,
 } from './generators/kidsMegaEnginePart2';
 import {
   generateCarsQuestions,
-  generateWorldCupQuestions,
-  generateWorldFootballQuestions,
 } from './generators/classicMegaEngine1';
 import {
   expandClassicRiddlesQuestions,
@@ -91,13 +86,11 @@ import {
 import {
   boostKidsCartoons,
   boostKidsGarden,
-  boostWorldFootball,
 } from './generators/boostEngine';
 import {
   boostAnimeHard,
   boostFoodEasy,
   boostKidsFood,
-  boostKidsFootballEasy,
   boostKidsVehicles,
 } from './generators/boostEngine2';
 import type {
@@ -143,7 +136,7 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'ibhas-shway': expanded = generateIbhasShwayQuestions(q); break;
     case 'jamad-hayawan': expanded = generateJamadHayawanQuestions(q); break;
 
-    // أفلام ومسلسلات وفن (10)
+    // أفلام ومسلسلات وفن (9)
     case 'lotr': expanded = generateLotrTheatricalQuestions(q); break;
     case 'marvel': expanded = generatePureMarvelQuestions(q); break;
     case 'harry-potter': expanded = generateHarryPotterQuestions(q); break;
@@ -152,7 +145,6 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'thats-so-raven': expanded = generateThatsSoRavenQuestions(q); break;
     case 'zack-and-cody': expanded = generateZackAndCodyQuestions(q); break;
     case 'foreign-movies': expanded = generateMoviesQuestions(q); break;
-    case 'turkish-drama': expanded = generateTurkishDramaQuestions(q); break;
     case 'world-music': expanded = generateGlobalMusicQuestions(q); break;
 
     // ألغاز وتفكير (2 — منفصلة لغة عربية / لغة إنجليزية)
@@ -166,10 +158,7 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'kalimat-english': expanded = generateKalimatEnglishQuestions(q); break;
     case 'nahou-irab': expanded = generateNahouIrabQuestions(q); break;
 
-    // كرة قدم ورياضة (4)
-    case 'football-world': expanded = boostWorldFootball(generateWorldFootballQuestions(q)); break;
-    case 'football-legends': expanded = generateFootballLegendsQuestions(q); break;
-    case 'worldcup-cat': expanded = generateWorldCupQuestions(q); break;
+    // رياضة (1)
     case 'sports-misc': expanded = expandMiscSportsQuestions(q); break;
 
     // أنمي وألعاب ومنوعات (5)
@@ -194,7 +183,6 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'kids-gaming': expanded = generateKidsGamingQuestions(q); break;
     case 'kids-heroes': expanded = generateKidsHeroesQuestions(q); break;
     case 'kids-spacetoon': expanded = generateKidsSpacetoonQuestions(q); break;
-    case 'kids-football': expanded = boostKidsFootballEasy(generateKidsFootballQuestions(q)); break;
     case 'kids-flags': expanded = generateKidsFlagsQuestions(q); break;
     case 'kids-sham': expanded = generateKidsShamQuestions(q); break;
     case 'kids-emoji': expanded = generateKidsEmojiQuestions(q); break;
@@ -228,7 +216,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = RAW_KIDS_CATEGORIES.map(exp
 
 /**
  * Curated Bilad al-Sham Night Mode (سهرة الشام):
- * 8 top Levantine & interactive party categories (first 6 pre-selected for instant play!)
+ * 7 top Levantine & interactive party categories (first 6 pre-selected for instant play!)
  */
 const SHAM_MODE_IDS = [
   'bilad-al-sham',
@@ -237,7 +225,6 @@ const SHAM_MODE_IDS = [
   'supermarket',
   'food-world',
   'jamad-hayawan',
-  'turkish-drama',
   'brain-teasers-ar',
 ];
 
