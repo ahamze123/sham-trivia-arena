@@ -3,10 +3,19 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
 
-// Register PWA Service Worker
+// Register network-first PWA Service Worker and auto-recover from stale SW caches
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker
+      .register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
   });
 }
 
