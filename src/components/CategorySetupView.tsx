@@ -279,31 +279,8 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
     });
   };
 
-  // Shami architectural footer palette by category family
-  const footerBarColor = (cat: CategoryDefinition) => {
-    if (cat.isCustom) return 'bg-[#0f5132]';
-    if (cat.isKids) return 'bg-[#b7791f]';
-    switch (cat.country) {
-      case 'SHAM':
-        return 'bg-[#0b3b28]';
-      case 'CHALLENGE':
-        return 'bg-[#153b47]';
-      case 'ENTERTAINMENT':
-        return 'bg-[#8f3426]';
-      case 'BRAIN':
-        return 'bg-[#7c4d12]';
-      case 'LANG':
-        return 'bg-[#1b4965]';
-      case 'SPORTS':
-        return 'bg-[#14532d]';
-      case 'GAMING':
-        return 'bg-[#3b2f63]';
-      case 'ISLAMIC':
-        return 'bg-[#0d4a3a]';
-      default:
-        return 'bg-[#2c4a3e]';
-    }
-  };
+  // ALL categories share ONE clean uniform vibrant Indigo color!
+  const footerBarColor = () => 'bg-[#1D4ED8]';
 
   const renderCategoryCard = (cat: CategoryDefinition) => {
     const owner: 0 | 1 | null = team1CatIds.includes(cat.id)
@@ -329,23 +306,23 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
               toggleSelectCategory(cat.id);
             }
           }}
-          className={`sham-card-sheen relative rounded-t-[26px] rounded-b-[16px] overflow-hidden cursor-pointer select-none transition-all duration-300 bg-[#fffdf8] border-2 ${
+          className={`sham-card-sheen relative rounded-2xl overflow-hidden cursor-pointer select-none transition-all duration-200 bg-white border-2 ${
             owner === 0
-              ? 'border-[#0f5132] ring-4 ring-[#0f5132]/25 -translate-y-1.5 shadow-xl'
+              ? 'border-[#10B981] ring-4 ring-[#10B981]/25 -translate-y-1 shadow-lg'
               : owner === 1
-                ? 'border-[#b84a39] ring-4 ring-[#b84a39]/25 -translate-y-1.5 shadow-xl'
-                : 'border-[#dfd1b4] hover:border-[#c8922a] hover:-translate-y-1.5 hover:shadow-xl shadow-xs'
-          } ${isGrayedOut ? 'grayscale opacity-60 hover:opacity-80' : ''}`}
+                ? 'border-[#F43F5E] ring-4 ring-[#F43F5E]/25 -translate-y-1 shadow-lg'
+                : 'border-slate-200 hover:border-[#2563EB] hover:-translate-y-1 hover:shadow-md shadow-2xs'
+          } ${isGrayedOut ? 'grayscale opacity-55 hover:opacity-80' : ''}`}
         >
-          {/* Top realistic photo inset with smooth hover zoom VFX */}
+          {/* Uniform Simple Coded Category Emblem */}
           <div className="p-1.5 pb-0">
-            <div className="aspect-[4/3.1] w-full rounded-t-[20px] rounded-b-[8px] bg-[#153b47] relative overflow-hidden border border-[#e6d8bd]">
+            <div className="aspect-[4/2.7] w-full rounded-xl bg-[#2563EB] relative overflow-hidden">
               <CategoryArt
                 artKey={cat.artKey}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+                className="w-full h-full group-hover:scale-105 transition-transform duration-300 ease-out"
               />
 
-              {/* Top-left brass info button */}
+              {/* Top-left clean info button */}
               <button
                 type="button"
                 onClick={(e) => {
@@ -353,58 +330,49 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
                   soundEngine.playClick();
                   setInfoPopoverCatId(showPopover ? null : cat.id);
                 }}
-                className="absolute top-2 left-2 z-10 w-6 h-6 rounded-lg bg-[#0b3b28]/90 hover:bg-[#c8922a] text-[#f5d78e] hover:text-[#0b2a1e] border border-[#e6b44c]/60 font-black text-xs flex items-center justify-center shadow-sm cursor-pointer transition-colors"
+                className="absolute top-2 left-2 z-20 w-6 h-6 rounded-lg bg-[#0F172A]/80 hover:bg-[#F59E0B] text-white hover:text-[#0F172A] font-black text-xs flex items-center justify-center shadow-xs cursor-pointer transition-colors"
                 title="معلومات وتجربة الفئة"
               >
                 i
               </button>
 
-              {/* Top-right warm brass question pool chip */}
+              {/* Top-right question pool count chip */}
               <span
-                className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-lg text-[10px] font-black bg-[#153b47]/90 text-[#f5d78e] border border-[#e6b44c]/40 shadow-xs"
+                className="absolute top-2 right-2 z-20 px-2 py-0.5 rounded-lg text-[10px] font-black bg-[#0F172A]/75 text-[#FBBF24] shadow-xs"
                 title={`${stats.total} سؤال (${stats.freshRounds} جولة جديدة بدون تكرار)`}
               >
-                {stats.total} سؤال
+                {cat.id === 'waddeh-shway' ? '600 ↓' : `${stats.total} سؤال`}
               </span>
 
-              {/* Selected owner badge overlay */}
+              {/* Selected owner overlay */}
               {isSelected && (
                 <div
-                  className={`absolute inset-0 flex flex-col items-center justify-center gap-1 backdrop-blur-[1px] ${
-                    owner === 0 ? 'bg-[#0b3b28]/35' : 'bg-[#b84a39]/35'
+                  className={`absolute inset-0 z-10 flex flex-col items-center justify-center gap-1 backdrop-blur-[1px] ${
+                    owner === 0 ? 'bg-[#10B981]/50' : 'bg-[#F43F5E]/50'
                   }`}
                 >
                   <div
-                    className={`w-9 h-9 rounded-xl text-white flex items-center justify-center shadow-lg border-2 border-[#f5d78e] animate-sj-pop ${
-                      owner === 0 ? 'bg-[#0f5132]' : 'bg-[#b84a39]'
+                    className={`w-8 h-8 rounded-xl text-white flex items-center justify-center shadow-md border-2 border-white animate-sj-pop ${
+                      owner === 0 ? 'bg-[#059669]' : 'bg-[#E11D48]'
                     }`}
                   >
                     <Check className="w-5 h-5 stroke-[3]" />
                   </div>
                   <span
-                    className={`px-2.5 py-0.5 rounded-lg text-[11px] font-black text-[#faf6ee] border border-[#f5d78e]/70 shadow-sm ${
-                      owner === 0 ? 'bg-[#0b3b28]' : 'bg-[#943627]'
+                    className={`px-2.5 py-0.5 rounded-lg text-[11px] font-black text-white shadow-sm ${
+                      owner === 0 ? 'bg-[#059669]' : 'bg-[#E11D48]'
                     }`}
                   >
                     {owner === 0 ? team1Name.trim() || 'فريق ١' : team2Name.trim() || 'فريق ٢'}
                   </span>
                 </div>
               )}
-
-              {/* Clean bottom-right emblem badge inside image bounds (never clipped!) */}
-              {cat.flagEmoji && (
-                <div className="absolute bottom-2 right-2 z-10 w-7 h-7 rounded-lg bg-[#fffdf8]/95 shadow-sm border border-[#d6c299] flex items-center justify-center text-sm">
-                  {cat.flagEmoji}
-                </div>
-              )}
             </div>
           </div>
 
-          {/* Bottom Damascene nameplate */}
+          {/* Uniform Vibrant Indigo Nameplate (ALL categories same color!) */}
           <div
-            className={`${footerBarColor(
-              cat
-            )} mt-1.5 text-[#faf6ee] text-center py-2.5 px-2 font-extrabold text-xs sm:text-sm leading-tight truncate border-t border-[#e6b44c]/40`}
+            className={`${footerBarColor()} mt-1.5 text-white text-center py-2 px-2 font-extrabold text-xs sm:text-sm leading-tight truncate`}
           >
             {cat.name}
           </div>
@@ -477,22 +445,22 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
         </p>
       </div>
 
-      {/* Explicit 2-Team 3 + 3 Draft Panel (Cedar Emerald vs Petra Terracotta) */}
+      {/* Explicit 2-Team 3 + 3 Draft Panel (Vibrant Emerald vs Vibrant Coral) */}
       <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         {[
           {
             idx: 0 as const,
             label: team1Name.trim() || 'فريق الياسمين (١)',
             ids: team1CatIds,
-            color: '#0f5132',
-            bgActive: 'bg-[#eef7f1] border-[#0f5132] ring-2 ring-[#0f5132]/20',
+            color: '#10B981',
+            bgActive: 'bg-emerald-50 border-[#10B981] ring-2 ring-[#10B981]/20',
           },
           {
             idx: 1 as const,
             label: team2Name.trim() || 'فريق الأرز (٢)',
             ids: team2CatIds,
-            color: '#b84a39',
-            bgActive: 'bg-[#fdf1ee] border-[#b84a39] ring-2 ring-[#b84a39]/20',
+            color: '#F43F5E',
+            bgActive: 'bg-rose-50 border-[#F43F5E] ring-2 ring-[#F43F5E]/20',
           },
         ].map((team) => {
           const isActivePicker = pickingTeam === team.idx && !isFull;
@@ -618,7 +586,7 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
       {/* Filter Bar + View Switcher + Search in One Sleek Shami Toolbar */}
       <div className="flex flex-col items-center gap-3 mb-7">
         {(mode === 'classic' || mode === 'sham') && (
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 bg-[#f2ead8] border border-[#dfd1b4] px-3 py-2 rounded-2xl">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 bg-white border border-slate-200 px-3 py-2 rounded-2xl shadow-2xs">
             {COUNTRY_FILTERS.map((f) => {
               const active = countryFilter === f.id;
               return (
@@ -631,8 +599,8 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
                   title={f.label}
                   className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-1 ${
                     active
-                      ? 'bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] shadow-xs'
-                      : 'bg-[#fffdf8] text-[#1e1b18] border border-transparent hover:border-[#c8922a]/60'
+                      ? 'bg-[#2563EB] text-white shadow-xs'
+                      : 'bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]'
                   }`}
                 >
                   <span>{f.emoji}</span>
@@ -735,21 +703,20 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
             return (
               <div
                 key={groupName}
-                className="bg-[#fffdf8]/90 rounded-3xl p-4 sm:p-6 border-2 border-[#dfd1b4] shadow-xs"
+                className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-2xs"
               >
-                {/* In-Flow Damascene Group Header Row (Zero Overlap on Any Screen Width!) */}
-                <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[#e6d8bd]">
-                  <div className="inline-flex items-center gap-2 bg-[#0b3b28] text-[#f5d78e] border-2 border-[#c8922a] px-4 py-1.5 rounded-xl font-black text-xs sm:text-base shadow-xs min-w-0">
-                    <span className="text-[10px] shrink-0">◆</span>
+                {/* Clean In-Flow Group Header Row */}
+                <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
+                  <div className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-4 py-1.5 rounded-xl font-black text-xs sm:text-base shadow-xs min-w-0">
+                    <span className="text-[10px] text-[#FBBF24] shrink-0">◆</span>
                     <span className="truncate">{groupName}</span>
-                    <span className="text-[10px] shrink-0">◆</span>
                   </div>
 
                   <button
                     onClick={() =>
                       setCollapsedGroups((prev) => ({ ...prev, [groupName]: !prev[groupName] }))
                     }
-                    className="w-8 h-8 rounded-xl bg-[#efe7d6] hover:bg-[#c8922a] text-[#0b3b28] flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                    className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-[#2563EB] text-slate-700 hover:text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
                     title={isCollapsed ? 'إظهار المجموعة' : 'طي المجموعة'}
                   >
                     {isCollapsed ? <Plus className="w-4 h-4" /> : <Minus className="w-4 h-4" />}
@@ -767,13 +734,13 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
         </div>
       )}
 
-      {/* Bottom-Centered Floating Selected Categories Bar (Never overlaps right-hand desktop cards!) */}
+      {/* Bottom-Centered Floating Selected Categories Bar */}
       {selectedCategories.length > 0 && (
-        <aside className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 bg-[#0b3b28]/95 backdrop-blur-md border-2 border-[#c8922a] rounded-2xl p-2 shadow-2xl flex items-center gap-2 max-w-[95vw]">
+        <aside className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 bg-[#0F172A]/95 backdrop-blur-md border-2 border-[#2563EB] rounded-2xl p-2 shadow-2xl flex items-center gap-2 max-w-[95vw]">
           <button
             onClick={handleRandomPick}
             title="إعادة قرعة عشوائية"
-            className="w-9 h-9 rounded-xl bg-[#c8922a] hover:bg-[#d49b35] text-[#0b2a1e] flex items-center justify-center shrink-0 cursor-pointer shadow-xs"
+            className="w-9 h-9 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] flex items-center justify-center shrink-0 cursor-pointer shadow-xs"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
@@ -785,13 +752,13 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
                 <div
                   key={cat.id}
                   className={`relative shrink-0 w-11 h-11 rounded-xl overflow-hidden border-2 shadow-xs ${
-                    isT1 ? 'border-[#6ee7b7]' : 'border-[#fca5a5]'
+                    isT1 ? 'border-[#10B981]' : 'border-[#F43F5E]'
                   }`}
                 >
-                  <CategoryArt artKey={cat.artKey} className="w-full h-full object-cover" />
+                  <CategoryArt artKey={cat.artKey} compact className="w-full h-full" />
                   <button
                     onClick={() => toggleSelectCategory(cat.id)}
-                    className="absolute top-0 left-0 w-4 h-4 rounded-br-md bg-[#0e1e24]/90 text-[#f5d78e] flex items-center justify-center cursor-pointer"
+                    className="absolute top-0 left-0 w-4 h-4 rounded-br-md bg-[#0F172A]/90 text-white flex items-center justify-center cursor-pointer z-20"
                     title={`إزالة ${cat.name}`}
                   >
                     <X className="w-2.5 h-2.5" />
@@ -804,7 +771,7 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
           <button
             onClick={() => teamsSectionRef.current?.scrollIntoView({ behavior: 'smooth' })}
             title="الانتقال لإعداد الفرق"
-            className="w-9 h-9 rounded-xl bg-[#b84a39] hover:bg-[#943627] text-white flex items-center justify-center shrink-0 cursor-pointer shadow-xs animate-bounce"
+            className="w-9 h-9 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white flex items-center justify-center shrink-0 cursor-pointer shadow-xs animate-bounce"
           >
             <ArrowDown className="w-4 h-4" />
           </button>

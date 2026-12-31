@@ -1,6 +1,5 @@
 import React from 'react';
 import { Flame, Trophy, Star, Moon, Globe, Sparkles, Compass } from 'lucide-react';
-import { ShamLogo } from './Icons';
 import type { GameModeTab } from '../types/game';
 
 interface HeroModeHeaderProps {
@@ -8,48 +7,41 @@ interface HeroModeHeaderProps {
   onSelectTab: (tab: GameModeTab) => void;
 }
 
-const MODE_COPY: Record<GameModeTab, { eyebrow: string; title: string; subtitle: string; detail: string }> = {
+const MODE_COPY: Record<GameModeTab, { eyebrow: string; title: string; subtitle: string }> = {
   classic: {
-    eyebrow: 'أهلاً وسهلاً بديوان السهرة',
-    title: 'سهرة ليالي الشام الشاملة',
-    subtitle: 'فريقان — اختر بحرية من جميع الـ ٥١ فئة (كلاسيك + صغار + تحديات تفاعلية)!',
-    detail: 'بلاد الشام، خمّن الصوت، زوم، لوّن الصورة، وضّح شوي، ابحث شوي، LOTR، Marvel، سوبر ماركت، لغات، ألغاز منفصلة، وفئات الصغار كلها معاً!',
+    eyebrow: '✦ ٥٦ فئة متنوعة بدون تكرار ✦',
+    title: 'سهرة ليالي الشام',
+    subtitle: 'اختر بحرية من جميع الفئات: بلاد الشام، هاري بوتر، مارفل، نينجاغو، K-Pop Demon Hunters، زاك وكودي، رايفن، وفئات الصغار!',
   },
   sham: {
-    eyebrow: 'على أصولها من الشام لبيروت لعمّان للقدس',
-    title: 'سهرة بلاد الشام 🌿',
-    subtitle: 'بلاد الشام المدموجة + دراما شامية + لهجات وأمثال + سوبر ماركت + جماد حيوان!',
-    detail: '٦ فئات شامية وتفاعلية مختارة وجاهزة لبدء السهرة بضغطة زر — ويمكنك تعديلها بحرية!',
+    eyebrow: '🌿 من الشام لبيروت لعمّان للقدس',
+    title: 'سهرة بلاد الشام',
+    subtitle: '٦ فئات شامية وتفاعلية جاهزة فوراً لبدء السهرة بضغطة زر — مع إمكانية التعديل!',
   },
   special: {
-    eyebrow: 'سهرات جاهزة بطابع خاص',
+    eyebrow: '✨ سهرات جاهزة بـ ١٨ سؤالاً',
     title: 'سهرات وألعاب خاصة',
-    subtitle: 'ألعاب متخصصة جاهزة بـ ١٨ سؤالاً لكل سهرة',
-    detail: 'سهرة بلاد الشام، باب الحارة والدراما الشامية، والقرآن الكريم بتصميم الديوان الشامي',
+    subtitle: 'سهرة بلاد الشام، باب الحارة، والقرآن الكريم بتصميم بسيط وسريع',
   },
   ramadan: {
-    eyebrow: 'أجواء الفوانيس والقطايف وعرق السوس',
-    title: 'رمضانيات بلاد الشام 🌙',
-    subtitle: 'أسئلة تراثية ورمضانية دافئة لجمعات العائلة بعد الإفطار',
-    detail: '١٨ سؤالاً في أجواء المسحراتي والدراما الرمضانية والحلويات الشامية',
+    eyebrow: '🌙 أجواء رمضانية دافئة',
+    title: 'رمضانيات بلاد الشام',
+    subtitle: '١٨ سؤالاً في أجواء الفوانيس والحلويات الشامية والسهرات العائلية',
   },
   tournament: {
-    eyebrow: 'منافسة الكبار في الديوان',
-    title: 'بطولة الديوان الإقصائية 🏆',
-    subtitle: 'قرعة تلقائية لـ ٤ أو ٨ فرق لجمعات الأصدقاء والعائلة الكبيرة',
-    detail: 'العب كل مباراة مباشرة داخل اللوحة الشامية وتوّج بطل السهرة!',
+    eyebrow: '🏆 تحدي الكبار',
+    title: 'بطولة الديوان الإقصائية',
+    subtitle: 'قرعة تلقائية لـ ٤ أو ٨ فرق مع لعب مباشر وتخزين للنتائج!',
   },
   worldcup: {
-    eyebrow: 'من الأوروغواي ١٩٣٠ حتى ٢٠٢٦',
-    title: 'كأس العالم والأساطير ⚽',
-    subtitle: 'تحدي كروي ناري في تاريخ المونديال والهدافين والنهائيات الخالدة',
-    detail: '١٨ سؤالاً بـ ٣ مستويات صعوبة لعشاق كرة القدم',
+    eyebrow: '⚽ تاريخ المونديال',
+    title: 'كأس العالم والأساطير',
+    subtitle: '١٨ سؤالاً كروياً نارياً لعشاق المستديرة وكأس العالم',
   },
   kids: {
-    eyebrow: 'ضحك ومتعة بدون دراسة ولا ملل',
-    title: 'ركن الصغار ★',
-    subtitle: '١٦ فئة ترفيهية ١٠٠٪ للأطفال بروح شامية دافئة!',
-    detail: 'خمّن الإيموجي، أبطال مارفل والكرتون، ألعاب الفيديو، سبيستون، بلاد الشام للأطفال، وحزازير بدون تكرار!',
+    eyebrow: '★ متعة وضحك بدون دراسة',
+    title: 'ركن الصغار',
+    subtitle: '١٦ فئة ترفيهية للأطفال: كرتون، إيموجي، ألعاب، سبيستون، وحزازير!',
   },
 };
 
@@ -59,8 +51,8 @@ const MODE_CARDS: Array<{
   sub: string;
   icon: React.ReactNode;
 }> = [
-  { id: 'classic', label: 'كل الفئات', sub: '٥١ فئة شاملة', icon: <Compass className="w-4 h-4" /> },
-  { id: 'sham', label: 'سهرة الشام 🌿', sub: 'جاهزة فوراً', icon: <Flame className="w-4 h-4" /> },
+  { id: 'classic', label: 'كل الفئات', sub: '٥٦ فئة شاملة', icon: <Compass className="w-4 h-4" /> },
+  { id: 'sham', label: 'سهرة الشام', sub: 'جاهزة فوراً', icon: <Flame className="w-4 h-4" /> },
   { id: 'special', label: 'ألعاب خاصة', sub: '١٨ سؤالاً', icon: <Sparkles className="w-4 h-4" /> },
   { id: 'ramadan', label: 'رمضانيات', sub: 'فوانيس الشام', icon: <Moon className="w-4 h-4" /> },
   { id: 'tournament', label: 'بطولة الديوان', sub: '٤ أو ٨ فرق', icon: <Trophy className="w-4 h-4" /> },
@@ -70,128 +62,60 @@ const MODE_CARDS: Array<{
 
 export const HeroModeHeader: React.FC<HeroModeHeaderProps> = ({ activeTab, onSelectTab }) => {
   const copy = MODE_COPY[activeTab];
-  const base = import.meta.env.BASE_URL || './';
-  const heroBgUrl = `${base}images/hero-courtyard.jpg`;
-
-  const dustSpecs = [
-    { left: '12%', bottom: '8%', size: 5, dur: '5.5s', delay: '0s' },
-    { left: '24%', bottom: '12%', size: 4, dur: '6.8s', delay: '1.2s' },
-    { left: '38%', bottom: '6%', size: 6, dur: '5.2s', delay: '0.6s' },
-    { left: '54%', bottom: '10%', size: 4, dur: '7.1s', delay: '2.1s' },
-    { left: '68%', bottom: '8%', size: 5, dur: '5.8s', delay: '0.9s' },
-    { left: '80%', bottom: '14%', size: 6, dur: '6.4s', delay: '1.8s' },
-    { left: '90%', bottom: '10%', size: 4, dur: '5.4s', delay: '2.6s' },
-  ];
-
-  const heroClass =
-    activeTab === 'special'
-      ? 'sham-hero-petra'
-      : activeTab === 'ramadan'
-        ? 'sham-hero-ramadan'
-        : activeTab === 'worldcup'
-          ? 'sham-hero-worldcup'
-          : activeTab === 'kids'
-            ? 'sham-hero-kids'
-            : activeTab === 'sham'
-              ? 'sham-hero-sham'
-              : activeTab === 'tournament'
-                ? 'sham-hero-night'
-                : 'sham-hero-courtyard';
 
   return (
     <section className="relative overflow-hidden">
-      {/* Main Photorealistic Damascene Courtyard Banner with Floating Golden VFX */}
-      <div className={`relative ${heroClass} text-[#faf6ee] pt-9 pb-11 sm:pt-12 sm:pb-14 transition-all duration-500 overflow-hidden`}>
-        {/* Realistic Old Damascus Courtyard Photography Backdrop */}
-        <img
-          src={heroBgUrl}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-50 scale-105"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07261a]/65 via-[#0b3b28]/55 to-[#081d22]/85" />
-
-        {/* Ambient Breathing Warm Golden Lantern Glows */}
-        <div className="pointer-events-none absolute -top-12 right-10 w-64 h-64 rounded-full bg-[#e6b44c]/30 blur-3xl animate-sham-glow" />
+      {/* Clean, Simple Vibrant 4-Color Banner */}
+      <div className="relative bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#0F172A] text-white py-7 sm:py-9 px-4 overflow-hidden">
+        {/* Soft minimalist glow accents */}
+        <div className="pointer-events-none absolute -top-16 right-8 w-56 h-56 rounded-full bg-[#10B981]/20 blur-3xl animate-sham-glow" />
         <div
-          className="pointer-events-none absolute -top-12 left-10 w-64 h-64 rounded-full bg-[#e6b44c]/30 blur-3xl animate-sham-glow"
-          style={{ animationDelay: '1.8s' }}
+          className="pointer-events-none absolute -bottom-16 left-8 w-56 h-56 rounded-full bg-[#F59E0B]/20 blur-3xl animate-sham-glow"
+          style={{ animationDelay: '1.6s' }}
         />
 
-        {/* Floating Golden Lantern Dust Particles VFX */}
-        {dustSpecs.map((p, idx) => (
-          <span
-            key={idx}
-            className="sham-dust-particle"
-            style={{
-              left: p.left,
-              bottom: p.bottom,
-              width: `${p.size}px`,
-              height: `${p.size}px`,
-              animationDuration: p.dur,
-              animationDelay: p.delay,
-            }}
-          />
-        ))}
-
-        {/* Center Ornate Arch Content */}
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-black/25 border border-[#e6b44c]/50 text-[#f5d78e] text-xs sm:text-sm font-extrabold mb-4">
-            <span>✦</span>
-            <span>{copy.eyebrow}</span>
-            <span>✦</span>
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#FBBF24]/50 text-[#FBBF24] text-xs font-extrabold mb-3">
+            {copy.eyebrow}
           </div>
 
-          <div className="flex justify-center mb-2">
-            <ShamLogo variant="gold" size="lg" />
-          </div>
-
-          <h1 className="font-sham-display text-3xl sm:text-5xl font-bold tracking-tight text-white mb-2 drop-shadow-sm">
+          <h1 className="font-sham-display text-3xl sm:text-4xl font-black tracking-tight text-white mb-2">
             {copy.title}
           </h1>
-          <p className="text-base sm:text-lg font-extrabold text-[#f5d78e] mb-1.5">
+          <p className="text-sm sm:text-base font-semibold text-white/85 max-w-2xl mx-auto leading-relaxed">
             {copy.subtitle}
-          </p>
-          <p className="text-xs sm:text-sm font-semibold text-[#faf6ee]/85 max-w-2xl mx-auto leading-relaxed">
-            {copy.detail}
           </p>
         </div>
       </div>
 
-      {/* Authentic Old-Damascus Ablaq Stone Architectural Strip */}
+      {/* Crisp 4-Color Accent Strip */}
       <div className="sham-ablaq-strip w-full" />
 
-      {/* Horizontal Shami Mosaic Mode Selector Shelf (Clean & Distinct from Seen Jeem!) */}
-      <div className="bg-[#f3ecdc] border-b border-[#dfd1b4] py-3.5 px-3 sm:px-6 shadow-xs">
-        <div className="max-w-7xl mx-auto flex items-center justify-start lg:justify-center gap-2 sm:gap-2.5 overflow-x-auto pb-1">
+      {/* Clean Mode Tabs Bar */}
+      <div className="bg-white border-b border-slate-200 py-3 px-3 sm:px-6 shadow-2xs">
+        <div className="max-w-7xl mx-auto flex items-center justify-start lg:justify-center gap-2 overflow-x-auto pb-0.5">
           {MODE_CARDS.map((tab) => {
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 onClick={() => onSelectTab(tab.id)}
-                className={`shrink-0 px-3.5 sm:px-4 py-2 rounded-2xl border-2 transition-all cursor-pointer flex items-center gap-2.5 text-right ${
+                className={`shrink-0 px-3.5 py-2 rounded-xl border-2 transition-all cursor-pointer flex items-center gap-2 text-right ${
                   active
-                    ? 'bg-[#0b3b28] border-[#c8922a] text-[#faf6ee] shadow-md -translate-y-0.5'
-                    : 'bg-[#fffdf8] border-[#dfd1b4] text-[#1e1b18] hover:border-[#c8922a] hover:bg-[#fffaf0]'
+                    ? 'bg-[#2563EB] border-[#1D4ED8] text-white shadow-sm'
+                    : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-[#2563EB] hover:bg-blue-50/50'
                 }`}
               >
                 <span
-                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                    active
-                      ? 'bg-[#c8922a] text-[#0b2a1e]'
-                      : 'bg-[#efe7d6] text-[#0f5132]'
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                    active ? 'bg-[#F59E0B] text-[#0F172A]' : 'bg-blue-100 text-[#2563EB]'
                   }`}
                 >
                   {tab.icon}
                 </span>
                 <div className="leading-tight">
                   <div className="text-xs sm:text-sm font-black whitespace-nowrap">{tab.label}</div>
-                  <div
-                    className={`text-[10px] font-bold whitespace-nowrap ${
-                      active ? 'text-[#f5d78e]' : 'text-[#6b5f52]'
-                    }`}
-                  >
+                  <div className={`text-[10px] font-bold whitespace-nowrap ${active ? 'text-[#FBBF24]' : 'text-slate-500'}`}>
                     {tab.sub}
                   </div>
                 </div>

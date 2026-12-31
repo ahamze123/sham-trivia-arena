@@ -17,6 +17,14 @@ import {
   generateSupermarketQuestions,
 } from './generators/lotrMarvelSupermarketEngine';
 import {
+  generateHarryPotterQuestions,
+  generateKpopDemonHuntersQuestions,
+  generateNinjagoQuestions,
+  generateThatsSoRavenQuestions,
+  generateZackAndCodyQuestions,
+} from './generators/newFandomsEngine';
+import { applyVarietyBoost } from './generators/varietyBoosterEngine';
+import {
   generateArabicLanguageQuestions,
   generateEnglishBrainTeasersQuestions,
   generateEnglishLanguageQuestions,
@@ -123,9 +131,14 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'ibhas-shway': expanded = generateIbhasShwayQuestions(q); break;
     case 'jamad-hayawan': expanded = generateJamadHayawanQuestions(q); break;
 
-    // أفلام ومسلسلات وفن (5)
+    // أفلام ومسلسلات وفن (10)
     case 'lotr': expanded = generateLotrTheatricalQuestions(q); break;
     case 'marvel': expanded = generatePureMarvelQuestions(q); break;
+    case 'harry-potter': expanded = generateHarryPotterQuestions(q); break;
+    case 'kpop-demon-hunters': expanded = generateKpopDemonHuntersQuestions(q); break;
+    case 'ninjago': expanded = generateNinjagoQuestions(q); break;
+    case 'thats-so-raven': expanded = generateThatsSoRavenQuestions(q); break;
+    case 'zack-and-cody': expanded = generateZackAndCodyQuestions(q); break;
     case 'foreign-movies': expanded = generateMoviesQuestions(q); break;
     case 'turkish-drama': expanded = generateTurkishDramaQuestions(q); break;
     case 'world-music': expanded = generateGlobalMusicQuestions(q); break;
@@ -179,6 +192,9 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'kids-islamic': expanded = generateKidsIslamicQuestions(generateKidsQuranQuestions(q)); break;
     default: break;
   }
+
+  // Inject high-variety hand-crafted questions across classic & kids categories
+  expanded = applyVarietyBoost(cat.id, expanded);
 
   // Namespace every question ID by category so played-question history is 100% collision-free
   const namespaced = expanded.map((item) => ({
@@ -251,6 +267,17 @@ export function getCategoryFreshStats(
     }
   }
 
+  // Special rule for "وضّح شوي": every tile starts at 600 points (6 distinct blurred photos per round)
+  if (cat.id === 'waddeh-shway') {
+    const unplayed = cat.questions.filter((q) => !playedSet.has(q.id)).length;
+    return {
+      total: cat.questions.length,
+      unplayed,
+      freshRounds: Math.floor(unplayed / 6),
+      maxRounds: Math.floor(cat.questions.length / 6),
+    };
+  }
+
   return {
     total: cat.questions.length,
     unplayed: eLeft + mLeft + hLeft,
@@ -294,25 +321,66 @@ export const FAQ_ITEMS = [
   },
 ];
 
-function pickTierQuestions(
+/**
+ * Extracts template family prefix from namespaced question ID (e.g. "cars:car-ct-12" -> "car-ct")
+ * so every 6-question round maximizes variety and avoids picking repetitive templates back-to-back!
+ */
+function getQuestionTemplateFamily(id: string): string {
+  const local = id.includes(':') ? id.split(':').slice(1).join(':') : id;
+  // Hand-crafted unique questions (e.g. mrv-q-5, hp-12, vbst-..., lotr-3) count as unique families
+  if (/^(vbst-|mrv-q-|hp-|rvn-|njg-|kdh-|znc-|lotr-|bsham-|sdrm-|trkd-|kshm-|khr-|kgm-|kspc-)/.test(local)) {
+    return `unique-${local}`;
+  }
+  return local.replace(/-\d+$/, '');
+}
+
+function pickDiverseTierQuestions(
   pool: QuestionItem[],
-  tier: PointValue,
+  tier: PointValue | 'ANY',
   count: number,
-  playedIds: Set<string>
+  playedIds: Set<string>,
+  usedFamilies: Map<string, number>
 ): QuestionItem[] {
-  const tierPool = pool.filter((q) => q.points === tier);
-  const unplayed = tierPool.filter((q) => !playedIds.has(q.id));
-  const played = tierPool.filter((q) => playedIds.has(q.id));
-  const ordered = [...shuffle(unplayed), ...shuffle(played)];
-  const result: QuestionItem[] = [];
-  for (let i = 0; i < count; i++) {
-    if (ordered[i]) {
-      result.push(ordered[i]);
-    } else if (pool[i % pool.length]) {
-      result.push({ ...pool[i % pool.length], points: tier });
+  const tierPool = tier === 'ANY' ? pool : pool.filter((q) => q.points === tier);
+  const unplayed = shuffle(tierPool.filter((q) => !playedIds.has(q.id)));
+  const played = shuffle(tierPool.filter((q) => playedIds.has(q.id)));
+  const ordered = [...unplayed, ...played];
+
+  const picked: QuestionItem[] = [];
+  const pickedIds = new Set<string>();
+
+  // Pass 1: strictly prefer unused template families (max 1 per template family per round!)
+  for (const item of ordered) {
+    if (picked.length >= count) break;
+    const fam = getQuestionTemplateFamily(item.id);
+    if ((usedFamilies.get(fam) || 0) === 0) {
+      picked.push(item);
+      pickedIds.add(item.id);
+      usedFamilies.set(fam, 1);
     }
   }
-  return result;
+
+  // Pass 2: if still short, allow least-used template families
+  if (picked.length < count) {
+    const remaining = ordered
+      .filter((item) => !pickedIds.has(item.id))
+      .sort((a, b) => (usedFamilies.get(getQuestionTemplateFamily(a.id)) || 0) - (usedFamilies.get(getQuestionTemplateFamily(b.id)) || 0));
+    for (const item of remaining) {
+      if (picked.length >= count) break;
+      const fam = getQuestionTemplateFamily(item.id);
+      picked.push(item);
+      pickedIds.add(item.id);
+      usedFamilies.set(fam, (usedFamilies.get(fam) || 0) + 1);
+    }
+  }
+
+  // Pass 3: safety fallback if tiny custom category
+  while (picked.length < count && pool.length > 0) {
+    const fallback = pool[picked.length % pool.length];
+    picked.push({ ...fallback, points: tier === 'ANY' ? fallback.points : tier });
+  }
+
+  return picked;
 }
 
 export function shuffle<T>(arr: T[]): T[] {
@@ -341,9 +409,33 @@ export function createClassicGameSession(params: {
   const tiles: BoardTile[] = [];
 
   params.categories.slice(0, 6).forEach((cat) => {
-    const q200 = pickTierQuestions(cat.questions, 200, 2, playedIds);
-    const q400 = pickTierQuestions(cat.questions, 400, 2, playedIds);
-    const q600 = pickTierQuestions(cat.questions, 600, 2, playedIds);
+    const usedFamilies = new Map<string, number>();
+
+    // Special scoring rule for "وضّح شوي": ALL 6 tiles start at 600 points and drop -200 per clarify click!
+    if (cat.id === 'waddeh-shway') {
+      const sixBlur = pickDiverseTierQuestions(cat.questions, 'ANY', 6, playedIds, usedFamilies);
+      const sides: Array<'right' | 'left'> = ['right', 'left'];
+      [0, 1, 2].forEach((rowIdx) => {
+        sides.forEach((side, sideIdx) => {
+          const q = sixBlur[rowIdx * 2 + sideIdx] || sixBlur[0];
+          tiles.push({
+            tileId: `${cat.id}-${side}-600-${rowIdx}`,
+            categoryId: cat.id,
+            side,
+            colIndex: rowIdx,
+            points: 600,
+            question: { ...q, points: 600 },
+            played: false,
+            awardedTo: null,
+          });
+        });
+      });
+      return;
+    }
+
+    const q200 = pickDiverseTierQuestions(cat.questions, 200, 2, playedIds, usedFamilies);
+    const q400 = pickDiverseTierQuestions(cat.questions, 400, 2, playedIds, usedFamilies);
+    const q600 = pickDiverseTierQuestions(cat.questions, 600, 2, playedIds, usedFamilies);
 
     const sides: Array<'right' | 'left'> = ['right', 'left'];
     sides.forEach((side, idx) => {

@@ -1,25 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  /* Authentic Shami / Damascene Architectural Palette */
-  --sham-cream: #faf6ee;
-  --sham-parchment: #fffdf8;
-  --sham-stone: #efe7d6;
-  --sham-border: #dfd1b4;
-  --sham-emerald: #0f5132;
-  --sham-emerald-deep: #0b3b28;
-  --sham-emerald-mid: #166a45;
-  --sham-qishani: #153b47;
-  --sham-qishani-light: #1e5668;
-  --sham-brass: #c8922a;
-  --sham-brass-light: #f3d58d;
-  --sham-brass-dark: #9c6c18;
-  --sham-terracotta: #b84a39;
-  --sham-terracotta-dark: #943627;
-  --sham-ink: #1e1b18;
-  --sham-muted: #6b5f52;
-  --sham-midnight: #0e1e24;
-  --sham-midnight-card: #162b33;
+  /* Clean 4-Color Vibrant Palette + Crisp Neutrals */
+  --ui-primary: #2563eb;       /* 1. Vibrant Indigo Blue (Brand + Uniform Categories) */
+  --ui-primary-dark: #1d4ed8;
+  --ui-emerald: #10b981;       /* 2. Vibrant Emerald (Team 1 + Reveal + Easy 200) */
+  --ui-emerald-dark: #059669;
+  --ui-coral: #f43f5e;         /* 3. Vibrant Coral Rose (Team 2 + Hard 600 + Alert) */
+  --ui-coral-dark: #e11d48;
+  --ui-amber: #f59e0b;         /* 4. Vibrant Amber Gold (Accent + Med 400 + Trophy) */
+  --ui-amber-light: #fbbf24;
+
+  --ui-canvas: #f8fafc;
+  --ui-surface: #ffffff;
+  --ui-border: #e2e8f0;
+  --ui-ink: #0f172a;
+  --ui-muted: #64748b;
+  --ui-dark-bg: #0f172a;
+  --ui-dark-card: #1e293b;
 }
 
 * {
@@ -37,175 +35,140 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-  background-color: var(--sham-cream);
-  color: var(--sham-ink);
+  background-color: var(--ui-canvas);
+  color: var(--ui-ink);
   overflow-x: hidden;
 }
 
 .font-sham-display {
-  font-family: 'Amiri', 'Cairo', Georgia, serif;
+  font-family: 'Cairo', system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
-/* Subtle Damascene 8-Point Geometric Star Tile Wallpaper */
+/* Clean Minimalist Surface Backgrounds */
 .sham-pattern-bg {
-  background-color: var(--sham-cream);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c8922a' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M32 6 L38 26 L58 32 L38 38 L32 58 L26 38 L6 32 L26 26 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0 L12 12 M64 0 L52 12 M0 64 L12 52 M64 64 L52 52'/%3E%3C/g%3E%3C/svg%3E");
+  background-color: var(--ui-canvas);
+  background-image: radial-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .sham-pattern-dark {
-  background-color: var(--sham-midnight);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f3d58d' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M32 6 L38 26 L58 32 L38 38 L32 58 L26 38 L6 32 L26 26 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-color: var(--ui-dark-bg);
+  background-image: radial-gradient(rgba(251, 191, 36, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-/* Authentic Old-Damascus Ablaq Stone Striped Accent Strip */
+/* Crisp 4-Color Accent Strip */
 .sham-ablaq-strip {
-  height: 8px;
-  background-image: repeating-linear-gradient(
-    90deg,
-    #0b3b28 0px,
-    #0b3b28 24px,
-    #faf6ee 24px,
-    #faf6ee 40px,
-    #c8922a 40px,
-    #c8922a 52px,
-    #b84a39 52px,
-    #b84a39 68px
-  );
+  height: 5px;
+  background: linear-gradient(90deg, #2563eb 0%, #10b981 33%, #f59e0b 66%, #f43f5e 100%);
 }
 
-/* Shami Mode Banners — Cedar Emerald, Qishani Teal, Petra Rose & Brass Gold */
-.sham-hero-courtyard {
-  background: linear-gradient(135deg, #092e20 0%, #0f4d36 48%, #153b47 100%);
-}
-
-.sham-hero-night {
-  background: linear-gradient(135deg, #0e1e24 0%, #173642 55%, #2a3439 100%);
-}
-
-.sham-hero-petra {
-  background: linear-gradient(135deg, #6d261c 0%, #9b3d2e 52%, #b86c2f 100%);
-}
-
-.sham-hero-ramadan {
-  background: linear-gradient(135deg, #121c2c 0%, #1d3549 52%, #3a2d1b 100%);
-}
-
-.sham-hero-worldcup {
-  background: linear-gradient(135deg, #0d4029 0%, #186442 55%, #1d4e56 100%);
-}
-
-.sham-hero-kids {
-  background: linear-gradient(135deg, #9a5b13 0%, #c88621 55%, #d69c34 100%);
-}
-
+/* Unified Vibrant Hero Gradients (Strictly within the 4-color palette!) */
+.sham-hero-courtyard,
+.sham-hero-night,
+.sham-hero-petra,
+.sham-hero-ramadan,
+.sham-hero-worldcup,
+.sham-hero-kids,
 .sham-hero-sham {
-  background: linear-gradient(135deg, #073322 0%, #125c3c 50%, #7d4e18 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0f172a 100%);
 }
 
-/* Luxury Shami Action Buttons */
+/* Vibrant Action CTAs */
 .sham-cta-emerald {
-  background: linear-gradient(135deg, #0f5132 0%, #186a44 55%, #0c3e28 100%);
-  border: 1.5px solid #e5bd66;
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  border: 1.5px solid #34d399;
 }
 
 .sham-cta-emerald:hover {
-  background: linear-gradient(135deg, #13623d 0%, #1d7d50 55%, #104d32 100%);
+  background: linear-gradient(135deg, #047857 0%, #059669 100%);
 }
 
 .sham-cta-brass {
-  background: linear-gradient(135deg, #b57e1f 0%, #d49b35 52%, #9d6a14 100%);
+  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
 }
 
 .sham-cta-brass:hover {
-  background: linear-gradient(135deg, #c68c26 0%, #e0aa42 52%, #af7819 100%);
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
 }
 
 .sham-topbar-dark {
-  background: linear-gradient(90deg, #0b191f 0%, #142f39 55%, #0e2420 100%);
+  background: #0f172a;
 }
 
 .sham-topbar-light {
-  background: linear-gradient(90deg, #0a3625 0%, #114d36 52%, #153b47 100%);
+  background: #1d4ed8;
 }
 
 .sham-winner-plaque-win {
-  background: linear-gradient(180deg, #166a45 0%, #0b3b28 100%);
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
 }
 
 .sham-winner-plaque-lose {
-  background: linear-gradient(180deg, #b84a39 0%, #7d2c20 100%);
+  background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
 }
 
-/* Custom warm brass scrollbars */
+/* Clean Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #efe7d6;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c6b089;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #c8922a;
+  background: #2563eb;
 }
 
 @keyframes sj-pop {
-  0% { transform: scale(0.94); opacity: 0; }
-  65% { transform: scale(1.02); opacity: 1; }
+  0% { transform: scale(0.95); opacity: 0; }
+  70% { transform: scale(1.015); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes sj-pulse-ring {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 146, 42, 0.55); }
-  50% { box-shadow: 0 0 0 11px rgba(200, 146, 42, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
 }
 
 @keyframes sj-float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes sham-lantern-sway {
-  0%, 100% { transform: rotate(-2.5deg); }
-  50% { transform: rotate(2.5deg); }
+  50% { transform: translateY(-5px); }
 }
 
 .animate-sj-pop {
-  animation: sj-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: sj-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-sj-pulse-ring {
-  animation: sj-pulse-ring 1.6s infinite;
+  animation: sj-pulse-ring 1.5s infinite;
 }
 
 .animate-sj-float {
-  animation: sj-float 3s ease-in-out infinite;
+  animation: sj-float 2.8s ease-in-out infinite;
 }
 
-.animate-sham-lantern {
-  transform-origin: top center;
-  animation: sham-lantern-sway 4.5s ease-in-out infinite;
-}
-
-/* ==================== ENHANCED SHAMI VFX SYSTEM ==================== */
+/* ==================== CLEAN VIBRANT VFX SYSTEM ==================== */
 @keyframes sham-shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
 
 .sham-shimmer-bg {
-  background: linear-gradient(110deg, #12343f 25%, #1d4d5c 45%, #c8922a33 52%, #12343f 75%);
+  background: linear-gradient(110deg, #1e293b 25%, #334155 45%, rgba(251, 191, 36, 0.25) 52%, #1e293b 75%);
   background-size: 220% 100%;
-  animation: sham-shimmer 1.6s linear infinite;
+  animation: sham-shimmer 1.5s linear infinite;
 }
 
-/* Luxury diagonal golden glass sheen sweep on hover */
+/* Subtle glass sheen sweep on hover */
 .sham-card-sheen {
   position: relative;
   overflow: hidden;
@@ -216,19 +179,19 @@ body {
   position: absolute;
   top: -20%;
   left: -130%;
-  width: 65%;
+  width: 60%;
   height: 150%;
   background: linear-gradient(
     115deg,
     transparent 0%,
-    rgba(245, 215, 142, 0.08) 38%,
-    rgba(255, 248, 220, 0.38) 50%,
-    rgba(245, 215, 142, 0.08) 62%,
+    rgba(255, 255, 255, 0.08) 40%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.08) 60%,
     transparent 100%
   );
   transform: skewX(-18deg);
   pointer-events: none;
-  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 15;
 }
 
@@ -236,47 +199,30 @@ body {
   left: 145%;
 }
 
-/* Floating golden lantern dust embers */
-@keyframes sham-dust-rise {
-  0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
-  20% { opacity: 0.85; }
-  80% { opacity: 0.6; }
-  100% { transform: translateY(-110px) translateX(18px) scale(1.15); opacity: 0; }
-}
-
-.sham-dust-particle {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #fff8d6 0%, #f5d78e 55%, rgba(200, 146, 42, 0) 100%);
-  box-shadow: 0 0 10px rgba(245, 215, 142, 0.75);
-  pointer-events: none;
-  animation: sham-dust-rise linear infinite;
-}
-
-/* Dramatic golden bloom on answer reveal */
+/* Dramatic amber bloom on answer reveal */
 @keyframes sham-bloom {
-  0% { box-shadow: 0 0 0 0 rgba(230, 180, 76, 0.85), 0 20px 45px rgba(0, 0, 0, 0.35); }
-  60% { box-shadow: 0 0 42px 12px rgba(230, 180, 76, 0.45), 0 20px 45px rgba(0, 0, 0, 0.35); }
-  100% { box-shadow: 0 0 24px 4px rgba(230, 180, 76, 0.25), 0 20px 45px rgba(0, 0, 0, 0.35); }
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8), 0 18px 36px rgba(15, 23, 42, 0.25); }
+  60% { box-shadow: 0 0 36px 10px rgba(245, 158, 11, 0.4), 0 18px 36px rgba(15, 23, 42, 0.25); }
+  100% { box-shadow: 0 0 20px 3px rgba(245, 158, 11, 0.2), 0 18px 36px rgba(15, 23, 42, 0.25); }
 }
 
 .sham-reveal-bloom {
-  animation: sham-bloom 0.9s ease-out forwards;
+  animation: sham-bloom 0.85s ease-out forwards;
 }
 
 /* Floating Score Burst Popup (+200 / +400 / +600) */
 @keyframes sham-score-burst {
   0% { transform: translate(-50%, 24px) scale(0.6); opacity: 0; }
-  22% { transform: translate(-50%, -12px) scale(1.15); opacity: 1; }
-  75% { transform: translate(-50%, -34px) scale(1); opacity: 1; }
-  100% { transform: translate(-50%, -70px) scale(0.92); opacity: 0; }
+  22% { transform: translate(-50%, -12px) scale(1.12); opacity: 1; }
+  75% { transform: translate(-50%, -32px) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -64px) scale(0.92); opacity: 0; }
 }
 
 .animate-sham-score-burst {
-  animation: sham-score-burst 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: sham-score-burst 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Animated golden audio equalizer bars for "خمّن الصوت" */
+/* Animated equalizer bars for "خمّن الصوت" */
 @keyframes sham-eq-dance {
   0%, 100% { transform: scaleY(0.32); }
   50% { transform: scaleY(1); }
@@ -287,13 +233,11 @@ body {
   animation: sham-eq-dance 0.65s ease-in-out infinite;
 }
 
-/* Subtle lantern ambient glow halo */
 @keyframes sham-glow-breathe {
-  0%, 100% { opacity: 0.45; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(1.12); }
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.08); }
 }
 
 .animate-sham-glow {
   animation: sham-glow-breathe 3.6s ease-in-out infinite;
 }
-

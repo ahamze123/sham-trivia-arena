@@ -8,8 +8,8 @@ export const LIFELINES: LifelineDefinition[] = [
     timing: 'after',
     timingLabel: 'تُستخدم بعد رؤية السؤال',
     description: 'محتار بين جوابين؟ إلك محاولتين بنفس السؤال لتضمن النقاط!',
-    color: '#1e6f8c',
-    ringColor: '#1e6f8c',
+    color: '#2563EB',
+    ringColor: '#2563EB',
   },
   {
     id: 'call_friend',
@@ -17,8 +17,8 @@ export const LIFELINES: LifelineDefinition[] = [
     timing: 'after',
     timingLabel: 'تُستخدم بعد رؤية السؤال',
     description: 'دقّ لصاحبك الفهمان! معك دقيقة كاملة تتشاور معه.',
-    color: '#166a45',
-    ringColor: '#166a45',
+    color: '#10B981',
+    ringColor: '#10B981',
   },
   {
     id: 'pit',
@@ -26,8 +26,8 @@ export const LIFELINES: LifelineDefinition[] = [
     timing: 'before',
     timingLabel: 'تُفعَّل قبل فتح السؤال',
     description: 'احفر للمنافس! إذا جاوبت صح تاخد النقاط وتنخصم نفسها من الفريق الثاني.',
-    color: '#9c6644',
-    ringColor: '#9c6644',
+    color: '#F43F5E',
+    ringColor: '#F43F5E',
   },
   {
     id: 'rest',
@@ -35,8 +35,8 @@ export const LIFELINES: LifelineDefinition[] = [
     timing: 'after',
     timingLabel: 'تُستخدم بعد رؤية السؤال',
     description: 'اختر أذكى لاعب بالفريق المنافس وخلّيه يستريح عن هالسؤال!',
-    color: '#b84a39',
-    ringColor: '#b84a39',
+    color: '#F59E0B',
+    ringColor: '#F59E0B',
   },
   {
     id: 'trap',
@@ -44,8 +44,8 @@ export const LIFELINES: LifelineDefinition[] = [
     timing: 'after',
     timingLabel: 'تُستخدم بعد رؤية السؤال',
     description: 'حوّل السؤال للفريق المنافس! إذا أخطأ بالإجابة ينخصم منه نقاط السؤال.',
-    color: '#c8922a',
-    ringColor: '#c8922a',
+    color: '#E11D48',
+    ringColor: '#E11D48',
     isNew: true,
   },
 ];
@@ -55,7 +55,7 @@ export function getLifelineDef(id: LifelineId): LifelineDefinition {
 }
 
 /**
- * Custom Shami Brand Emblem: Damascene 8-Pointed Brass Star + Calligraphy ("ليالي الشام")
+ * Simple Clean Brand Emblem — 4-Color Vibrant Palette ("ليالي الشام")
  */
 export const ShamLogo: React.FC<{
   variant?: 'gold' | 'white' | 'emerald';
@@ -63,72 +63,42 @@ export const ShamLogo: React.FC<{
   className?: string;
 }> = ({ variant = 'gold', size = 'md', className = '' }) => {
   const iconSizes = {
-    sm: 'w-9 h-9',
-    md: 'w-11 h-11',
+    sm: 'w-8 h-8',
+    md: 'w-10 h-10',
     lg: 'w-14 h-14',
-    xl: 'w-20 h-20',
+    xl: 'w-18 h-18',
   };
   const textSizes = {
-    sm: 'text-xl',
+    sm: 'text-lg',
     md: 'text-2xl',
-    lg: 'text-4xl sm:text-5xl',
-    xl: 'text-5xl sm:text-6xl',
+    lg: 'text-3xl sm:text-4xl',
+    xl: 'text-4xl sm:text-5xl',
   };
 
   const titleColor =
     variant === 'emerald'
-      ? 'text-[#0b3b28]'
+      ? 'text-[#0F172A]'
       : variant === 'white'
-        ? 'text-[#faf6ee]'
-        : 'text-[#f5d78e]';
+        ? 'text-white'
+        : 'text-[#FBBF24]';
   const subColor =
     variant === 'emerald'
-      ? 'text-[#9c6c18]'
-      : 'text-[#e5c988]';
+      ? 'text-[#2563EB]'
+      : 'text-white/80';
 
   return (
-    <div className={`inline-flex items-center gap-2.5 select-none ${className}`} aria-label="ليالي الشام">
-      <svg viewBox="0 0 64 64" className={`${iconSizes[size]} shrink-0 drop-shadow-sm`} fill="none">
-        <rect
-          x="14"
-          y="14"
-          width="36"
-          height="36"
-          rx="4"
-          fill={variant === 'emerald' ? '#0f5132' : '#0b3b28'}
-          stroke="#e6b44c"
-          strokeWidth="2.8"
-        />
-        <rect
-          x="14"
-          y="14"
-          width="36"
-          height="36"
-          rx="4"
-          transform="rotate(45 32 32)"
-          fill={variant === 'emerald' ? '#0f5132' : '#0b3b28'}
-          stroke="#e6b44c"
-          strokeWidth="2.8"
-        />
-        <circle cx="32" cy="32" r="14" fill="#153b47" stroke="#f5d78e" strokeWidth="2" />
-        <text
-          x="32"
-          y="39"
-          textAnchor="middle"
-          fill="#f5d78e"
-          fontFamily="Amiri, Cairo, serif"
-          fontWeight="700"
-          fontSize="22"
-        >
-          ش
-        </text>
-      </svg>
+    <div className={`inline-flex items-center gap-2 select-none ${className}`} aria-label="ليالي الشام">
+      <div
+        className={`${iconSizes[size]} shrink-0 rounded-xl bg-[#F59E0B] text-[#0F172A] font-black flex items-center justify-center shadow-sm border-2 border-white/30`}
+      >
+        <span className={size === 'sm' ? 'text-base' : size === 'md' ? 'text-xl' : 'text-2xl'}>ش</span>
+      </div>
       <div className="leading-none text-right">
-        <div className={`font-sham-display font-bold tracking-tight ${textSizes[size]} ${titleColor}`}>
+        <div className={`font-sham-display font-black tracking-tight ${textSizes[size]} ${titleColor}`}>
           ليالي الشام
         </div>
         {size !== 'sm' && (
-          <div className={`text-[10px] sm:text-xs font-extrabold tracking-wide mt-0.5 ${subColor}`}>
+          <div className={`text-[10px] sm:text-xs font-bold mt-0.5 ${subColor}`}>
             ديوان المسابقات والتحدّي
           </div>
         )}

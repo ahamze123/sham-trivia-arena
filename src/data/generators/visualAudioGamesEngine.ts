@@ -337,46 +337,30 @@ export function generateLawenSuraQuestions(base: QuestionItem[]): QuestionItem[]
 }
 
 /* ============================================================================
- * 4. وضّح شوي (Unblur Challenge — Heavily Blurred + 2 Clarity Hints -> Crisp HD!)
- * Uses ALL 57 crisp vector scenes with 200 (8px), 400 (11px), 600 (15px) blur!
+ * 4. وضّح شوي (Unblur Challenge — EVERY question starts at 600 points!
+ *    Each clarity click drops points by -200: 600 -> 400 -> 200!)
  * ========================================================================== */
 export function generateWaddehShwayQuestions(base: QuestionItem[]): QuestionItem[] {
-  const out: QuestionItem[] = [...base];
+  const out: QuestionItem[] = base.map((item) => ({
+    ...item,
+    points: 600 as PointValue,
+    visualChallenge: item.visualChallenge
+      ? { ...item.visualChallenge, mode: 'blur', blurPx: 16 }
+      : undefined,
+  }));
 
   VISUAL_SCENES.forEach(([artId, labelAr, hintCtx], i) => {
-    // Pass 1: Moderate/Standard blur across all 57 scenes
-    const pts1: PointValue = i < 20 ? 200 : i < 40 ? 400 : 600;
-    const blur1 = pts1 === 200 ? 8 : pts1 === 400 ? 11 : 14;
     out.push(
       makeQ(
         `wdh-a-${i}`,
-        pts1,
-        `الصورة مشوّشة! ركّز جيداً وعرّفنا ما في الصورة (${hintCtx}) — ويمكنك الضغط على "وضّح شوي"!`,
+        600,
+        `الصورة مشوّشة جداً (600 نقطة)! خمّن ماذا في الصورة (${hintCtx}) — وكل ضغطة "وضّح شوي" تخصم 200 نقطة!`,
         labelAr,
         {
           visualChallenge: {
             mode: 'blur',
             artId,
-            blurPx: blur1,
-          },
-        }
-      )
-    );
-
-    // Pass 2: Extra-blur challenge (swap tiers so every tier gets 36+ blurred cards = 18+ rounds!)
-    const pts2: PointValue = i < 20 ? 600 : i < 38 ? 200 : 400;
-    const blur2 = pts2 === 200 ? 7 : pts2 === 400 ? 11 : 15;
-    out.push(
-      makeQ(
-        `wdh-b-${i}`,
-        pts2,
-        `تحدي التشويش القوي! هل تستطيع تخمين الصورة قبل توضيحها؟`,
-        labelAr,
-        {
-          visualChallenge: {
-            mode: 'blur',
-            artId,
-            blurPx: blur2,
+            blurPx: 16,
           },
         }
       )

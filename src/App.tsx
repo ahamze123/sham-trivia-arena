@@ -351,21 +351,21 @@ export function App() {
         )}
       </div>
 
-      {/* Shami Damascene Footer */}
+      {/* Clean 4-Color Footer */}
       <div className="sham-ablaq-strip w-full mt-auto" />
-      <footer className="bg-[#0b3b28] text-[#faf6ee] pt-6 pb-24 px-4 sm:px-8 border-t border-[#c8922a]/40">
+      <footer className="bg-[#0F172A] text-white pt-6 pb-24 px-4 sm:px-8 border-t border-[#2563EB]/40">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <ShamLogo variant="gold" size="sm" />
             <div className="text-right">
-              <p className="text-sm font-black text-[#f5d78e]">ليالي الشام — ديوان المسابقات والتحدّي</p>
-              <p className="text-xs text-[#faf6ee]/80 font-semibold">
-                تطبيق ويب تفاعلي (PWA) بروح بلاد الشام للجوال والآيباد والكمبيوتر
+              <p className="text-sm font-black text-[#FBBF24]">ليالي الشام — ديوان المسابقات والتحدّي</p>
+              <p className="text-xs text-slate-300 font-semibold">
+                تطبيق ويب تفاعلي (PWA) بملء الشاشة للجوال والآيباد والكمبيوتر
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-bold text-[#f5d78e]">
+          <div className="flex items-center gap-4 text-xs font-bold text-[#FBBF24]">
             <button onClick={() => setRoute('home')} className="hover:underline cursor-pointer">
               الديوان
             </button>

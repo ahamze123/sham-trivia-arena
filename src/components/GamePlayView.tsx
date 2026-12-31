@@ -21,6 +21,8 @@ import {
   Zap,
   Square,
   Check,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 import type { ActiveGameSession, BoardTile, LifelineId } from '../types/game';
 import { CategoryArt } from './CategoryArt';
@@ -76,6 +78,27 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [scoreBurst, setScoreBurst] = useState<{ label: string; sub: string; tone: 'emerald' | 'terracotta' | 'gold' } | null>(null);
   const [soundPlaying, setSoundPlaying] = useState(false);
+  const [blurHintStep, setBlurHintStep] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    soundEngine.playClick();
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      showToast('المتصفح منع ملء الشاشة التلقائي — اضغط F11 لتفعيل ملء الشاشة');
+    }
+  };
 
   const toastTimerRef = useRef<number | null>(null);
   const burstTimerRef = useRef<number | null>(null);
@@ -116,6 +139,18 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     () => session.categories.find((c) => c.id === activeTile?.categoryId) || null,
     [session.categories, activeTile]
   );
+
+  // Live points: for "وضّح شوي" (blur mode), every question starts at 600 and reduces by -200 per clear click!
+  const isBlurMode = activeTile?.question.visualChallenge?.mode === 'blur';
+  const effectivePoints = activeTile
+    ? isBlurMode
+      ? Math.max(200, 600 - blurHintStep * 200)
+      : activeTile.points
+    : 200;
+
+  useEffect(() => {
+    setBlurHintStep(0);
+  }, [session.activeTileId]);
 
   useEffect(() => {
     soundEngine.stopGuessSound();
@@ -344,7 +379,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
   const handleResolveQuestion = (winner: 0 | 1 | 'none') => {
     if (!activeTile) return;
-    const pts = activeTile.points;
+    const pts = effectivePoints;
     const teams: [typeof session.teams[0], typeof session.teams[1]] = [
       { ...session.teams[0] },
       { ...session.teams[1] },
@@ -363,12 +398,12 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         teams[opp].score = Math.max(0, teams[opp].score - pts);
         feedbackMsg = `الحفرة نجحت! +${pts} لـ ${teams[winner].name} وخصم -${pts} من ${teams[opp].name}!`;
         triggerScoreBurst(`⚡ +${pts} / -${pts}`, `الحفرة نجحت لـ ${teams[winner].name}!`, 'gold');
-        confetti({ particleCount: 55, spread: 70, origin: { y: 0.55 }, colors: ['#c8922a', '#f5d78e', '#0f5132'] });
+        confetti({ particleCount: 55, spread: 70, origin: { y: 0.55 }, colors: ['#2563EB', '#10B981', '#F59E0B', '#F43F5E'] });
       } else {
         feedbackMsg = `+${pts} نقطة لـ ${teams[winner].name}!`;
         triggerScoreBurst(`+${pts}`, teams[winner].name, winner === 0 ? 'emerald' : 'terracotta');
         if (pts === 600) {
-          confetti({ particleCount: 45, spread: 60, origin: { y: 0.6 }, colors: ['#0f5132', '#e6b44c', '#b84a39'] });
+          confetti({ particleCount: 45, spread: 60, origin: { y: 0.6 }, colors: ['#2563EB', '#10B981', '#F59E0B', '#F43F5E'] });
         }
       }
     } else {
@@ -529,12 +564,23 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     );
   }
 
-  // ==================== SHARED IN-GAME SHAMI SHELL ====================
-  const bgMain = darkMode ? 'sham-pattern-dark text-[#faf6ee]' : 'sham-pattern-bg text-[#1e1b18]';
+  // ==================== SHARED 4-COLOR VIBRANT GAME SHELL ====================
+  const bgMain = darkMode ? 'sham-pattern-dark text-white' : 'sham-pattern-bg text-[#0F172A]';
   const teamColors = [
-    { bg: 'bg-[#0f5132]', hover: 'hover:bg-[#0b3b28]', text: darkMode ? 'text-emerald-300' : 'text-[#0b3b28]', hex: '#0f5132' },
-    { bg: 'bg-[#b84a39]', hover: 'hover:bg-[#943627]', text: darkMode ? 'text-rose-300' : 'text-[#8f3426]', hex: '#b84a39' },
+    { bg: 'bg-[#10B981]', hover: 'hover:bg-[#059669]', text: darkMode ? 'text-emerald-300' : 'text-[#059669]', hex: '#10B981' },
+    { bg: 'bg-[#F43F5E]', hover: 'hover:bg-[#E11D48]', text: darkMode ? 'text-rose-300' : 'text-[#E11D48]', hex: '#F43F5E' },
   ];
+
+  const playedTilesCount = session.tiles.filter((t) => t.played).length;
+  const totalTilesCount = session.tiles.length;
+  const t0Score = session.teams[0].score;
+  const t1Score = session.teams[1].score;
+  const liveLeaderLabel =
+    t0Score === t1Score
+      ? 'تعادل ⚖️'
+      : t0Score > t1Score
+        ? `المتقدم: ${session.teams[0].name}`
+        : `المتقدم: ${session.teams[1].name}`;
 
   const renderSidebarTeamBlock = (teamIdx: 0 | 1) => {
     const team = session.teams[teamIdx];
@@ -618,12 +664,16 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   const cfDashOffset = cfCircumference * (1 - callFriendSecs / 60);
 
   return (
-    <div className={`min-h-screen flex flex-col ${bgMain} transition-colors duration-300`}>
-      {/* ==================== TOP SHAMI GAME BAR (Zero-Overlap Responsive Header!) ==================== */}
+    <div
+      className={`${
+        session.stage === 'board' ? 'min-h-screen md:h-[100dvh] md:overflow-hidden' : 'min-h-screen'
+      } flex flex-col ${bgMain} transition-colors duration-300`}
+    >
+      {/* ==================== TOP VIBRANT GAME BAR (Zero-Overlap + Fullscreen Toggle!) ==================== */}
       <header
         className={`${
           darkMode ? 'sham-topbar-dark' : 'sham-topbar-light'
-        } text-[#faf6ee] px-3 sm:px-6 py-2 shadow-md border-b-2 border-[#c8922a]/60 sticky top-0 z-30`}
+        } text-white px-3 sm:px-5 py-1.5 sm:py-2 shadow-md border-b-2 border-[#F59E0B]/60 sticky top-0 z-30 shrink-0`}
       >
         <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
           {/* Right: Logo + Desktop Turn Pill */}
@@ -632,10 +682,10 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             <button
               onClick={toggleTurn}
               title="اضغط لتبديل الدور يدوياً"
-              className={`hidden sm:flex px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black items-center gap-1.5 shadow-sm cursor-pointer transition-transform hover:scale-105 max-w-[230px] border border-[#f5d78e]/70 ${
+              className={`hidden sm:flex px-3.5 py-1 rounded-xl text-xs sm:text-sm font-black items-center gap-1.5 shadow-sm cursor-pointer transition-transform hover:scale-105 max-w-[230px] border border-white/40 ${
                 session.currentTurn === 0
-                  ? 'bg-[#166a45] text-[#faf6ee]'
-                  : 'bg-[#b84a39] text-[#faf6ee]'
+                  ? 'bg-[#10B981] text-white'
+                  : 'bg-[#F43F5E] text-white'
               }`}
             >
               <span className="truncate">الدور: {session.teams[session.currentTurn].name}</span>
@@ -644,44 +694,35 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           </div>
 
           {/* Center: Game Name (lg+) */}
-          <h1 className="hidden lg:block font-sham-display text-xl lg:text-2xl font-bold text-[#f5d78e] truncate max-w-xs lg:max-w-md">
+          <h1 className="hidden lg:block font-sham-display text-lg xl:text-xl font-black text-[#FBBF24] truncate max-w-xs lg:max-w-md">
             {session.name}
           </h1>
 
-          {/* Left: Dark/Light Switch + Sound + Controls */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            {/* Compact icon button on mobile (<sm), full pill switch on sm+ */}
+          {/* Left: Fullscreen + Dark/Light + Sound + Controls */}
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <button
+              onClick={toggleFullscreen}
+              title={isFullscreen ? 'إنهاء ملء الشاشة' : 'ملء الشاشة'}
+              className="w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] text-xs font-black flex items-center justify-center gap-1 cursor-pointer shadow-xs"
+            >
+              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              <span className="hidden xl:inline">{isFullscreen ? 'تصغير' : 'ملء الشاشة'}</span>
+            </button>
+
             <button
               onClick={() => {
                 soundEngine.playClick();
                 onToggleDarkMode();
               }}
-              title={darkMode ? 'الوضع النهاري الشامي' : 'الوضع الليلي الشامي'}
-              className="sm:hidden w-8 h-8 rounded-xl border border-[#e6b44c]/70 bg-black/25 text-[#f5d78e] flex items-center justify-center cursor-pointer"
+              title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}
+              className="w-8 h-8 rounded-xl border border-white/25 bg-black/20 text-[#FBBF24] flex items-center justify-center cursor-pointer hover:bg-white/15"
             >
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             <button
-              onClick={() => {
-                soundEngine.playClick();
-                onToggleDarkMode();
-              }}
-              title={darkMode ? 'الوضع النهاري الشامي' : 'الوضع الليلي الشامي'}
-              className="hidden sm:flex w-12 h-6 rounded-full border border-[#e6b44c]/80 bg-black/25 p-0.5 items-center cursor-pointer transition-all"
-            >
-              <span
-                className={`w-5 h-5 rounded-full bg-[#f5d78e] text-[#0b2a1e] flex items-center justify-center transition-transform ${
-                  darkMode ? '-translate-x-5' : 'translate-x-0'
-                }`}
-              >
-                {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-              </span>
-            </button>
-
-            <button
               onClick={onToggleMute}
-              className="w-8 h-8 sm:w-auto sm:h-auto sm:p-1.5 rounded-xl hover:bg-white/15 text-[#f5d78e] flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-xl hover:bg-white/15 text-[#FBBF24] flex items-center justify-center cursor-pointer"
               title={muted ? 'تشغيل الصوت' : 'كتم الصوت'}
             >
               {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -693,9 +734,9 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                 setEndConfirmOpen(true);
               }}
               title="إنهاء السهرة"
-              className="w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 rounded-xl hover:bg-white/15 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 cursor-pointer"
+              className="w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 rounded-xl hover:bg-white/15 text-xs font-extrabold flex items-center justify-center gap-1 cursor-pointer"
             >
-              <Flag className="w-4 h-4 text-[#f5d78e]" />
+              <Flag className="w-4 h-4 text-[#FBBF24]" />
               <span className="hidden sm:inline">إنهاء</span>
             </button>
 
@@ -706,9 +747,9 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                   onUpdateSession({ ...session, stage: 'board', activeTileId: null });
                 }}
                 title="العودة للوحة"
-                className="w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 cursor-pointer"
+                className="w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold flex items-center justify-center gap-1 cursor-pointer"
               >
-                <LayoutGrid className="w-4 h-4 text-[#f5d78e]" />
+                <LayoutGrid className="w-4 h-4 text-[#FBBF24]" />
                 <span className="hidden sm:inline">اللوحة</span>
               </button>
             )}
@@ -719,7 +760,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                 onExit();
               }}
               title="خروج"
-              className="w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 rounded-xl hover:bg-white/15 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 cursor-pointer"
+              className="w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1.5 rounded-xl hover:bg-white/15 text-xs font-extrabold flex items-center justify-center gap-1 cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span className="hidden sm:inline">خروج</span>
@@ -727,15 +768,15 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           </div>
         </div>
 
-        {/* Dedicated Slim Turn Strip on Mobile (<sm) — Zero Collision With Top Controls! */}
-        <div className="sm:hidden mt-2 pt-2 border-t border-white/15 flex items-center justify-center">
+        {/* Dedicated Slim Turn Strip on Mobile (<sm) — Zero Collision! */}
+        <div className="sm:hidden mt-1.5 pt-1.5 border-t border-white/15 flex items-center justify-center">
           <button
             onClick={toggleTurn}
             title="اضغط لتبديل الدور يدوياً"
-            className={`w-full py-1.5 px-4 rounded-xl text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer border border-[#f5d78e]/70 ${
+            className={`w-full py-1 px-4 rounded-xl text-xs font-black flex items-center justify-center gap-2 shadow-sm cursor-pointer border border-white/40 ${
               session.currentTurn === 0
-                ? 'bg-[#166a45] text-[#faf6ee]'
-                : 'bg-[#b84a39] text-[#faf6ee]'
+                ? 'bg-[#10B981] text-white'
+                : 'bg-[#F43F5E] text-white'
             }`}
           >
             <span className="truncate">الدور الحالي: {session.teams[session.currentTurn].name}</span>
@@ -769,111 +810,121 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         </div>
       )}
 
-      {/* ==================== STAGE 1: SHAMI DIWAN BOARD (VERTICAL ARCH CARDS!) ==================== */}
+      {/* ==================== STAGE 1: ONE-SCREEN FULLSCREEN-READY GAME BOARD ==================== */}
       {session.stage === 'board' && (
         <>
-          <main className="flex-1 p-3 sm:p-5 flex flex-col justify-center max-w-[1480px] w-full mx-auto">
+          <main className="flex-1 min-h-0 p-2 sm:p-3 flex flex-col max-w-[1600px] w-full mx-auto overflow-y-auto md:overflow-hidden">
             {session.armedPitTeam !== null && (
-              <div className="mb-4 px-5 py-2.5 rounded-2xl bg-[#0e1e24] text-[#f5d78e] flex flex-wrap items-center justify-between gap-2 shadow-md border-2 border-[#c8922a] animate-sj-pop">
-                <div className="flex items-center gap-2 font-black text-sm">
-                  <LifelineIconSvg id="pit" className="w-5 h-5" color="#f5d78e" />
+              <div className="mb-2 px-4 py-2 rounded-xl bg-[#0F172A] text-[#FBBF24] flex flex-wrap items-center justify-between gap-2 shadow-md border-2 border-[#F59E0B] animate-sj-pop shrink-0">
+                <div className="flex items-center gap-2 font-black text-xs sm:text-sm">
+                  <LifelineIconSvg id="pit" className="w-4 h-4" color="#FBBF24" />
                   <span>
-                    الحفرة مفعّلة لفريق {session.teams[session.armedPitTeam].name}! اختر سؤالك الآن لخصم نقاطه من الفريق المنافس عند الإجابة الصحيحة.
+                    الحفرة مفعّلة لفريق {session.teams[session.armedPitTeam].name}! اختر سؤالك الآن لخصم نقاطه من المنافس عند الإجابة الصحيحة.
                   </span>
                 </div>
                 <button
                   onClick={() => onUpdateSession({ ...session, armedPitTeam: null })}
                   className="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer"
                 >
-                  إلغاء الحفرة
+                  إلغاء
                 </button>
               </div>
             )}
 
-            {/* CLASSIC 6-CATEGORY VERTICAL SHAMI DIWAN GRID (Distinct from Seen Jeem!) */}
+            {/* CLASSIC 6-CATEGORY FULLSCREEN-FIT 3×2 GRID (ZERO SCROLLING ON DESKTOP/FULLSCREEN!) */}
             {session.boardType === 'classic' ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              <div className="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 md:grid-rows-2 gap-2.5 sm:gap-3">
                 {session.categories.map((cat) => {
                   const catTiles = session.tiles.filter((t) => t.categoryId === cat.id);
-                  const rows: Array<{ pts: 200 | 400 | 600; label: string; tiles: BoardTile[] }> = [
-                    { pts: 200, label: 'سهل', tiles: catTiles.filter((t) => t.points === 200) },
-                    { pts: 400, label: 'متوسط', tiles: catTiles.filter((t) => t.points === 400) },
-                    { pts: 600, label: 'صعب', tiles: catTiles.filter((t) => t.points === 600) },
-                  ];
+                  const isWaddehCat = cat.id === 'waddeh-shway';
+                  const rows: Array<{ key: string; pts: 200 | 400 | 600; label: string; tiles: BoardTile[] }> = isWaddehCat
+                    ? [0, 1, 2].map((rIdx) => ({
+                        key: `wdh-${rIdx}`,
+                        pts: 600,
+                        label: '↓ -200',
+                        tiles: catTiles.slice(rIdx * 2, rIdx * 2 + 2),
+                      }))
+                    : [
+                        { key: '200', pts: 200, label: 'سهل', tiles: catTiles.filter((t) => t.points === 200) },
+                        { key: '400', pts: 400, label: 'متوسط', tiles: catTiles.filter((t) => t.points === 400) },
+                        { key: '600', pts: 600, label: 'صعب', tiles: catTiles.filter((t) => t.points === 600) },
+                      ];
 
                   const ownerIdx = session.categoryOwners?.[cat.id];
-                  const headerBg =
-                    ownerIdx === 0
-                      ? 'bg-[#0b3b28]'
-                      : ownerIdx === 1
-                        ? 'bg-[#8f3426]'
-                        : 'bg-[#153b47]';
 
                   return (
                     <div
                       key={cat.id}
-                      className={`rounded-t-[26px] rounded-b-[20px] overflow-hidden border-2 shadow-md flex flex-col transition-all ${
+                      className={`rounded-2xl overflow-hidden border-2 shadow-sm flex flex-col min-h-0 transition-all ${
                         darkMode
-                          ? 'bg-[#162b33] border-[#c8922a]/45'
-                          : 'bg-[#fffdf8] border-[#d8c7a3]'
+                          ? 'bg-[#1E293B] border-[#2563EB]/50'
+                          : 'bg-white border-slate-200'
                       }`}
                     >
-                      {/* Top Shami Category Header Strip with Artwork */}
-                      <div className={`relative flex items-center gap-3 p-2.5 ${headerBg} text-[#faf6ee] border-b-2 border-[#c8922a]/70`}>
-                        <div className="w-16 h-14 rounded-xl overflow-hidden border border-[#e6b44c]/70 shrink-0 bg-[#efe7d6] shadow-xs">
-                          <CategoryArt artKey={cat.artKey} className="w-full h-full object-cover" />
+                      {/* UNIFORM VIBRANT INDIGO HEADER FOR ALL 6 CATEGORIES */}
+                      <div className="flex items-center gap-2 px-2.5 py-1.5 bg-[#1D4ED8] text-white border-b border-[#2563EB] shrink-0">
+                        <div className="w-9 h-9 rounded-lg overflow-hidden shrink-0 border border-white/25 shadow-2xs">
+                          <CategoryArt artKey={cat.artKey} compact className="w-full h-full" />
                         </div>
                         <div className="min-w-0 flex-1 text-right">
-                          <h3 className="font-black text-sm sm:text-base leading-tight truncate text-[#f5d78e]">
-                            {cat.flagEmoji ? `${cat.flagEmoji} ` : ''}{cat.name}
+                          <h3 className="font-black text-xs sm:text-sm leading-tight truncate text-white">
+                            {cat.name}
                           </h3>
                           {ownerIdx !== undefined && (
-                            <span className="inline-block mt-1 px-2 py-0.5 rounded-md bg-black/25 border border-white/15 text-[10px] font-bold text-[#faf6ee]/90">
-                              اختيار: {session.teams[ownerIdx].name}
+                            <span
+                              className={`inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-black text-white ${
+                                ownerIdx === 0 ? 'bg-[#10B981]' : 'bg-[#F43F5E]'
+                              }`}
+                            >
+                              {session.teams[ownerIdx].name}
                             </span>
                           )}
                         </div>
                       </div>
 
-                      {/* 3×2 Ceramic Tile Grid Underneath */}
-                      <div className="p-2.5 space-y-2 flex-1 flex flex-col justify-center">
+                      {/* 3×2 Point Tiles Grid — stretches evenly to fill card height with ZERO overflow! */}
+                      <div className="p-2 flex-1 min-h-0 grid grid-rows-3 gap-1.5">
                         {rows.map((row) => (
-                          <div key={row.pts} className="grid grid-cols-2 gap-2">
+                          <div key={row.key} className="grid grid-cols-2 gap-1.5 min-h-0">
                             {row.tiles.map((tile) => {
                               const tierStyle =
-                                row.pts === 200
+                                isWaddehCat
                                   ? darkMode
-                                    ? 'bg-[#1d3f35] hover:bg-[#255446] text-emerald-200 border-[#2e6b58]'
-                                    : 'bg-[#eef7f1] hover:bg-[#dcf0e3] text-[#0b3b28] border-[#b7dcc4]'
-                                  : row.pts === 400
+                                    ? 'bg-rose-950/60 hover:bg-[#F43F5E] text-rose-200 hover:text-white border-[#F43F5E]/60'
+                                    : 'bg-rose-50 hover:bg-[#F43F5E] text-[#E11D48] hover:text-white border-rose-200'
+                                  : row.pts === 200
                                     ? darkMode
-                                      ? 'bg-[#3d331d] hover:bg-[#524425] text-[#f5d78e] border-[#7a6128]'
-                                      : 'bg-[#fbf4e2] hover:bg-[#f5e7c4] text-[#8a5d10] border-[#e2cb93]'
-                                    : darkMode
-                                      ? 'bg-[#452420] hover:bg-[#5c2f29] text-rose-200 border-[#7d3c34]'
-                                      : 'bg-[#fdf0ed] hover:bg-[#f9ded8] text-[#8f3426] border-[#e7bcb4]';
+                                      ? 'bg-emerald-950/50 hover:bg-[#10B981] text-emerald-300 hover:text-white border-[#10B981]/50'
+                                      : 'bg-emerald-50 hover:bg-[#10B981] text-[#059669] hover:text-white border-emerald-200'
+                                    : row.pts === 400
+                                      ? darkMode
+                                        ? 'bg-amber-950/50 hover:bg-[#F59E0B] text-amber-300 hover:text-[#0F172A] border-[#F59E0B]/50'
+                                        : 'bg-amber-50 hover:bg-[#F59E0B] text-[#B45309] hover:text-[#0F172A] border-amber-200'
+                                      : darkMode
+                                        ? 'bg-rose-950/50 hover:bg-[#F43F5E] text-rose-300 hover:text-white border-[#F43F5E]/50'
+                                        : 'bg-rose-50 hover:bg-[#F43F5E] text-[#E11D48] hover:text-white border-rose-200';
 
                               return (
                                 <button
                                   key={tile.tileId}
                                   disabled={tile.played}
                                   onClick={() => handleOpenTile(tile)}
-                                  className={`sham-card-sheen py-2.5 px-3 rounded-xl border font-black transition-all flex items-center justify-between ${
+                                  className={`sham-card-sheen px-2.5 py-1.5 rounded-xl border font-black transition-all flex items-center justify-between min-h-[38px] ${
                                     tile.played
                                       ? darkMode
-                                        ? 'bg-[#0e1e24]/60 text-[#4f656e] border-white/5 cursor-default'
-                                        : 'bg-[#f1ece1] text-[#bfb5a3] border-[#e5decb] cursor-default'
-                                      : `${tierStyle} cursor-pointer hover:scale-[1.04] hover:shadow-md shadow-2xs`
+                                        ? 'bg-slate-900/60 text-slate-600 border-slate-800 cursor-default'
+                                        : 'bg-slate-100 text-slate-400 border-slate-200 cursor-default'
+                                      : `${tierStyle} cursor-pointer hover:scale-[1.03] hover:shadow-sm`
                                   }`}
                                 >
-                                  <span className="text-xl sm:text-2xl leading-none">{tile.points}</span>
+                                  <span className="text-lg sm:text-xl leading-none">{tile.points}</span>
                                   {tile.played ? (
-                                    <span className="flex items-center gap-1 text-[10px] font-bold">
-                                      <Check className="w-3.5 h-3.5" />
+                                    <span className="flex items-center gap-0.5 text-[10px] font-bold">
+                                      <Check className="w-3 h-3" />
                                       {tile.awardedTo === 0 ? 'ف١' : tile.awardedTo === 1 ? 'ف٢' : '—'}
                                     </span>
                                   ) : (
-                                    <span className="text-[11px] font-extrabold opacity-80">{row.label}</span>
+                                    <span className="text-[10px] font-extrabold opacity-85">{row.label}</span>
                                   )}
                                 </button>
                               );
@@ -886,25 +937,23 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                 })}
               </div>
             ) : (
-              /* SPECIAL SINGLE-TOPIC 18-TILE SHAMI DIWAN BOARD */
-              <div className="max-w-5xl w-full mx-auto space-y-5">
-                <div
-                  className="rounded-3xl overflow-hidden border-2 border-[#c8922a] shadow-lg flex flex-col sm:flex-row items-center gap-4 p-4 text-[#faf6ee]"
-                  style={{ backgroundColor: '#0b3b28' }}
-                >
-                  <div className="w-28 h-24 rounded-2xl overflow-hidden border-2 border-[#e6b44c] shrink-0 bg-[#efe7d6]">
+              /* SPECIAL SINGLE-TOPIC 18-TILE FULLSCREEN-FIT BOARD */
+              <div className="max-w-5xl w-full mx-auto flex-1 min-h-0 flex flex-col justify-center gap-3">
+                <div className="rounded-2xl overflow-hidden border-2 border-[#2563EB] shadow-md flex items-center gap-3 p-3 bg-[#1D4ED8] text-white shrink-0">
+                  <div className="w-14 h-14 rounded-xl overflow-hidden border border-white/30 shrink-0">
                     <CategoryArt
                       artKey={session.specialArtwork?.artKey || 'bilad_sham'}
-                      className="w-full h-full object-cover"
+                      compact
+                      className="w-full h-full"
                     />
                   </div>
-                  <div className="text-center sm:text-right flex-1">
-                    <span className="text-xs font-extrabold text-[#f5d78e]">✦ سهرة خاصة — ١٨ سؤالاً ✦</span>
-                    <h2 className="font-sham-display text-2xl sm:text-3xl font-bold mt-0.5">{session.name}</h2>
+                  <div className="text-right flex-1 min-w-0">
+                    <span className="text-xs font-extrabold text-[#FBBF24]">✦ سهرة خاصة — ١٨ سؤالاً ✦</span>
+                    <h2 className="font-sham-display text-xl sm:text-2xl font-black truncate">{session.name}</h2>
                   </div>
                 </div>
 
-                <div className="space-y-3">
+                <div className="flex-1 min-h-0 grid grid-rows-3 gap-2.5">
                   {([
                     { pts: 200 as const, label: 'سهل (٢٠٠)' },
                     { pts: 400 as const, label: 'متوسط (٤٠٠)' },
@@ -912,24 +961,24 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                   ]).map(({ pts, label }) => {
                     const rowTiles = session.tiles.filter((t) => t.points === pts);
                     return (
-                      <div key={pts} className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                      <div key={pts} className="grid grid-cols-3 sm:grid-cols-6 gap-2 min-h-0">
                         {rowTiles.map((tile, idx) => (
                           <button
                             key={tile.tileId}
                             disabled={tile.played}
                             onClick={() => handleOpenTile(tile)}
-                            className={`min-h-[76px] sm:min-h-[88px] rounded-2xl border-2 font-black transition-all flex flex-col items-center justify-center ${
+                            className={`rounded-2xl border-2 font-black transition-all flex flex-col items-center justify-center min-h-[60px] ${
                               tile.played
                                 ? darkMode
-                                  ? 'bg-[#0e1e24]/60 text-[#4f656e] border-white/5 cursor-default'
-                                  : 'bg-[#f1ece1] text-[#bfb5a3] border-[#e5decb] cursor-default'
+                                  ? 'bg-slate-900/60 text-slate-600 border-slate-800 cursor-default'
+                                  : 'bg-slate-100 text-slate-400 border-slate-200 cursor-default'
                                 : darkMode
-                                  ? 'bg-[#162b33] hover:bg-[#1f3d48] text-[#f5d78e] border-[#c8922a]/50 cursor-pointer hover:scale-[1.03]'
-                                  : 'bg-[#fffdf8] hover:bg-[#fbf4e2] text-[#0b3b28] border-[#d8c7a3] hover:border-[#c8922a] cursor-pointer hover:scale-[1.03] shadow-xs'
+                                  ? 'bg-[#1E293B] hover:bg-[#2563EB] text-[#FBBF24] hover:text-white border-[#2563EB]/60 cursor-pointer'
+                                  : 'bg-white hover:bg-[#2563EB] text-[#1D4ED8] hover:text-white border-slate-200 hover:border-[#2563EB] cursor-pointer shadow-xs'
                             }`}
                           >
-                            <span className="text-2xl leading-none">{tile.points}</span>
-                            <span className="text-[10px] font-bold opacity-75 mt-1">
+                            <span className="text-xl sm:text-2xl leading-none">{tile.points}</span>
+                            <span className="text-[10px] font-bold opacity-80 mt-0.5">
                               {tile.played ? 'تم ✓' : `${label.split(' ')[0]} #${idx + 1}`}
                             </span>
                           </button>
@@ -942,113 +991,171 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             )}
           </main>
 
-          {/* BOTTOM SHAMI SCOREBOARD DOCK */}
+          {/* BOTTOM COMPACT TEAMS SCORE + LIVE RESULT + LIFELINES BAR (FITS IN FULLSCREEN!) */}
           <footer
             className={`${
               darkMode
-                ? 'bg-[#0d1f26] border-[#c8922a]/40'
-                : 'bg-[#f2ead8] border-[#c8922a]/50'
-            } border-t-2 px-3 sm:px-6 py-3`}
+                ? 'bg-[#0F172A] border-[#2563EB]/50'
+                : 'bg-white border-slate-200'
+            } border-t-2 px-3 sm:px-5 py-2 shrink-0 shadow-inner`}
           >
-            <div className="max-w-[1480px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-              {[0, 1].map((idx) => {
-                const teamIdx = idx as 0 | 1;
+            <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-2.5 items-center">
+              {/* Team 1 Block */}
+              {([0] as const).map((teamIdx) => {
                 const team = session.teams[teamIdx];
                 const tc = teamColors[teamIdx];
                 const isTurn = session.currentTurn === teamIdx;
-
                 return (
-                  <div
-                    key={teamIdx}
-                    className={`flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 ${
-                      teamIdx === 1 ? 'md:flex-row-reverse' : ''
-                    }`}
-                  >
-                    <div className="flex-1 min-w-[200px] max-w-[290px]">
+                  <div key={teamIdx} className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0 flex-1">
                       <div
-                        className={`rounded-xl py-1.5 px-4 text-center font-black text-sm sm:text-base text-[#faf6ee] mb-1.5 truncate ${tc.bg} ${
-                          isTurn ? 'ring-2 ring-[#e6b44c]' : ''
+                        className={`px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm text-white truncate max-w-[150px] ${tc.bg} ${
+                          isTurn ? 'ring-2 ring-[#F59E0B]' : ''
                         }`}
                       >
                         {team.name}
                       </div>
                       <div
-                        className={`rounded-xl px-1.5 py-1 flex items-center justify-between border ${
-                          darkMode
-                            ? 'bg-[#162b33] border-[#c8922a]/35'
-                            : 'bg-[#fffdf8] border-[#d8c7a3]'
+                        className={`rounded-xl px-1.5 py-1 flex items-center gap-2 border ${
+                          darkMode ? 'bg-[#1E293B] border-slate-700' : 'bg-slate-50 border-slate-200'
                         }`}
                       >
                         <button
                           onClick={() => adjustScore(teamIdx, 100)}
                           title="زيادة ١٠٠ نقطة"
-                          className={`w-7 h-7 rounded-lg text-white font-black text-lg flex items-center justify-center cursor-pointer ${tc.bg} ${tc.hover}`}
+                          className={`w-6 h-6 rounded-lg text-white font-black text-base flex items-center justify-center cursor-pointer ${tc.bg} ${tc.hover}`}
                         >
                           +
                         </button>
-                        <span className={`font-black text-xl sm:text-2xl ${tc.text}`}>
+                        <span className={`font-black text-lg sm:text-xl min-w-[44px] text-center ${tc.text}`}>
                           {team.score}
                         </span>
                         <button
                           onClick={() => adjustScore(teamIdx, -100)}
                           title="خصم ١٠٠ نقطة"
-                          className={`w-7 h-7 rounded-lg text-white font-black text-lg flex items-center justify-center cursor-pointer ${tc.bg} ${tc.hover}`}
+                          className={`w-6 h-6 rounded-lg text-white font-black text-base flex items-center justify-center cursor-pointer ${tc.bg} ${tc.hover}`}
                         >
                           −
                         </button>
                       </div>
                     </div>
 
-                    <div className="text-center">
-                      <p
-                        className={`text-xs font-extrabold mb-1.5 ${
-                          darkMode ? 'text-[#f5d78e]' : 'text-[#5e5244]'
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {team.lifelines.map((llId) => {
+                        const def = getLifelineDef(llId);
+                        const used = team.usedLifelines.includes(llId);
+                        const isPit = llId === 'pit';
+                        const isArmed = isPit && session.armedPitTeam === teamIdx;
+                        const canArm = isPit && !used && isTurn;
+                        return (
+                          <button
+                            key={llId}
+                            type="button"
+                            disabled={!canArm}
+                            onClick={() => canArm && handleTogglePitOnBoard(teamIdx)}
+                            title={used ? `${def.name} (مستخدمة)` : `${def.name}: ${def.timingLabel}`}
+                            className={`w-9 h-9 rounded-xl flex items-center justify-center border-2 transition-all ${
+                              used
+                                ? 'bg-slate-200/30 border-slate-400/30 opacity-30 grayscale cursor-not-allowed'
+                                : isArmed
+                                  ? 'bg-[#F59E0B] border-white animate-sj-pulse-ring cursor-pointer scale-105'
+                                  : canArm
+                                    ? 'bg-white border-[#F59E0B] cursor-pointer hover:scale-105 shadow-xs'
+                                    : 'bg-slate-100/70 border-slate-300/70 opacity-50 grayscale cursor-not-allowed'
+                            }`}
+                          >
+                            <LifelineIconSvg id={llId} className="w-4 h-4" color={isArmed ? '#0F172A' : canArm ? tc.hex : '#64748B'} />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* CENTER LIVE RESULT & PROGRESS MEDALLION */}
+              <div className="px-4 py-1.5 rounded-2xl bg-[#0F172A] text-white border-2 border-[#F59E0B] flex items-center justify-center gap-3 shadow-sm">
+                <div className="text-center leading-tight">
+                  <div className="text-[10px] font-extrabold text-[#FBBF24]">النتيجة المباشرة • {playedTilesCount}/{totalTilesCount}</div>
+                  <div className="flex items-center justify-center gap-2 font-black text-sm sm:text-base">
+                    <span className="text-[#10B981]">{t0Score}</span>
+                    <span className="text-slate-400 text-xs">—</span>
+                    <span className="text-[#F43F5E]">{t1Score}</span>
+                    <span className="text-[11px] font-bold text-slate-200 border-r border-white/20 pr-2 truncate max-w-[130px]">
+                      {liveLeaderLabel}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Team 2 Block */}
+              {([1] as const).map((teamIdx) => {
+                const team = session.teams[teamIdx];
+                const tc = teamColors[teamIdx];
+                const isTurn = session.currentTurn === teamIdx;
+                return (
+                  <div key={teamIdx} className="flex flex-wrap sm:flex-nowrap md:flex-row-reverse items-center justify-between gap-2">
+                    <div className="flex md:flex-row-reverse items-center gap-2 min-w-0 flex-1">
+                      <div
+                        className={`px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm text-white truncate max-w-[150px] ${tc.bg} ${
+                          isTurn ? 'ring-2 ring-[#F59E0B]' : ''
                         }`}
                       >
-                        وسائل المساعدة
-                      </p>
-                      <div className="flex items-center gap-2">
-                        {team.lifelines.map((llId) => {
-                          const def = getLifelineDef(llId);
-                          const used = team.usedLifelines.includes(llId);
-                          const isPit = llId === 'pit';
-                          const isArmed = isPit && session.armedPitTeam === teamIdx;
-                          const canArm = isPit && !used && isTurn;
-
-                          return (
-                            <button
-                              key={llId}
-                              type="button"
-                              disabled={!canArm}
-                              onClick={() => canArm && handleTogglePitOnBoard(teamIdx)}
-                              title={
-                                used
-                                  ? `${def.name} (تم استخدامها)`
-                                  : isPit
-                                    ? isTurn
-                                      ? 'اضغط لتفعيل الحفرة قبل فتح السؤال!'
-                                      : 'الحفرة تُفعَّل في دور فريقك فقط'
-                                    : `${def.name}: ${def.timingLabel}`
-                              }
-                              className={`w-11 h-11 rounded-xl flex items-center justify-center border-2 transition-all ${
-                                used
-                                  ? 'bg-gray-300/30 border-gray-400/40 opacity-30 grayscale cursor-not-allowed'
-                                  : isArmed
-                                    ? 'bg-[#c8922a] border-[#faf6ee] animate-sj-pulse-ring cursor-pointer scale-110'
-                                    : canArm
-                                      ? 'bg-[#fffdf8] border-[#c8922a] cursor-pointer hover:scale-110 shadow-sm'
-                                      : 'bg-[#efe7d6]/60 border-[#d6c299]/60 opacity-45 grayscale cursor-not-allowed'
-                              }`}
-                            >
-                              <LifelineIconSvg
-                                id={llId}
-                                className="w-5 h-5"
-                                color={isArmed ? '#0b2a1e' : canArm ? tc.hex : '#777777'}
-                              />
-                            </button>
-                          );
-                        })}
+                        {team.name}
                       </div>
+                      <div
+                        className={`rounded-xl px-1.5 py-1 flex items-center gap-2 border ${
+                          darkMode ? 'bg-[#1E293B] border-slate-700' : 'bg-slate-50 border-slate-200'
+                        }`}
+                      >
+                        <button
+                          onClick={() => adjustScore(teamIdx, 100)}
+                          title="زيادة ١٠٠ نقطة"
+                          className={`w-6 h-6 rounded-lg text-white font-black text-base flex items-center justify-center cursor-pointer ${tc.bg} ${tc.hover}`}
+                        >
+                          +
+                        </button>
+                        <span className={`font-black text-lg sm:text-xl min-w-[44px] text-center ${tc.text}`}>
+                          {team.score}
+                        </span>
+                        <button
+                          onClick={() => adjustScore(teamIdx, -100)}
+                          title="خصم ١٠٠ نقطة"
+                          className={`w-6 h-6 rounded-lg text-white font-black text-base flex items-center justify-center cursor-pointer ${tc.bg} ${tc.hover}`}
+                        >
+                          −
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {team.lifelines.map((llId) => {
+                        const def = getLifelineDef(llId);
+                        const used = team.usedLifelines.includes(llId);
+                        const isPit = llId === 'pit';
+                        const isArmed = isPit && session.armedPitTeam === teamIdx;
+                        const canArm = isPit && !used && isTurn;
+                        return (
+                          <button
+                            key={llId}
+                            type="button"
+                            disabled={!canArm}
+                            onClick={() => canArm && handleTogglePitOnBoard(teamIdx)}
+                            title={used ? `${def.name} (مستخدمة)` : `${def.name}: ${def.timingLabel}`}
+                            className={`w-9 h-9 rounded-xl flex items-center justify-center border-2 transition-all ${
+                              used
+                                ? 'bg-slate-200/30 border-slate-400/30 opacity-30 grayscale cursor-not-allowed'
+                                : isArmed
+                                  ? 'bg-[#F59E0B] border-white animate-sj-pulse-ring cursor-pointer scale-105'
+                                  : canArm
+                                    ? 'bg-white border-[#F59E0B] cursor-pointer hover:scale-105 shadow-xs'
+                                    : 'bg-slate-100/70 border-slate-300/70 opacity-50 grayscale cursor-not-allowed'
+                            }`}
+                          >
+                            <LifelineIconSvg id={llId} className="w-4 h-4" color={isArmed ? '#0F172A' : canArm ? tc.hex : '#64748B'} />
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 );
@@ -1158,11 +1265,11 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             >
               {/* Points + Category Badge */}
               <div className="flex flex-wrap items-center gap-2 min-w-0">
-                <span className="bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] px-3.5 py-1.5 rounded-xl font-black text-xs sm:text-sm shadow-xs shrink-0">
-                  {activeTile.points} نقطة
+                <span className="bg-[#2563EB] text-white border border-[#1D4ED8] px-3.5 py-1.5 rounded-xl font-black text-xs sm:text-sm shadow-xs shrink-0">
+                  {effectivePoints} نقطة
                 </span>
                 {activeCategory && (
-                  <span className="bg-[#153b47] text-[#faf6ee] border border-[#c8922a]/45 px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm shadow-xs truncate max-w-[190px] sm:max-w-[260px]">
+                  <span className="bg-[#0F172A] text-[#FBBF24] px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm shadow-xs truncate max-w-[190px] sm:max-w-[260px]">
                     {activeCategory.name}
                   </span>
                 )}
@@ -1292,6 +1399,18 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                       key={activeTile.tileId}
                       spec={activeTile.question.visualChallenge}
                       revealed={false}
+                      blurStep={isBlurMode ? blurHintStep : undefined}
+                      onBlurStepChange={
+                        isBlurMode
+                          ? (next) => {
+                              soundEngine.playClick();
+                              setBlurHintStep(next);
+                              showToast(
+                                `تم التوضيح! قيمة السؤال أصبحت ${Math.max(200, 600 - next * 200)} نقطة`
+                              );
+                            }
+                          : undefined
+                      }
                     />
                   ) : activeTile.question.visualGrid ? (
                     <VisualGridCard spec={activeTile.question.visualGrid} revealed={false} />
@@ -1405,7 +1524,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               {/* ==================== ANSWER REVEAL BODY ==================== */}
               {session.stage === 'answer' && (
                 <div className="w-full max-w-2xl text-center flex flex-col items-center gap-4 animate-sj-pop">
-                  {/* Revealed Answer Realistic Photo */}
+                  {/* Revealed Answer Realistic Photo — GUARANTEED ON EVERY ANSWER! */}
                   {activeTile.question.visualChallenge ? (
                     <VisualChallengeCard
                       key={`${activeTile.tileId}-ans`}
@@ -1413,7 +1532,14 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                       revealed={true}
                     />
                   ) : activeTile.question.visualGrid ? (
-                    <VisualGridCard spec={activeTile.question.visualGrid} revealed={true} />
+                    <div className="w-full flex flex-col items-center gap-3">
+                      <VisualGridCard spec={activeTile.question.visualGrid} revealed={true} />
+                      <QuestionAnswerPhoto
+                        relPath={aPhoto.relPath}
+                        caption={aPhoto.caption}
+                        variant="answer"
+                      />
+                    </div>
                   ) : activeTile.question.answerImageUrl ? (
                     <QuestionAnswerPhoto
                       absoluteUrl={activeTile.question.answerImageUrl}
@@ -1432,20 +1558,20 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                     <button
                       type="button"
                       onClick={() => soundEngine.playGuessSound(activeTile.question.soundKey!)}
-                      className="px-5 py-2 rounded-xl bg-[#153b47] text-[#f5d78e] border border-[#c8922a] font-black text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+                      className="px-5 py-2 rounded-xl bg-[#2563EB] text-white font-black text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
                     >
                       <Volume2 className="w-4 h-4" />
                       <span>أعد سماع الصوت</span>
                     </button>
                   )}
 
-                  <div className="w-full max-w-xl px-5 py-4 rounded-2xl bg-[#eef7f1] dark:bg-[#0b3b28]/60 border-2 border-[#0f5132]/40 dark:border-[#e6b44c]/50 shadow-sm">
-                    <p className="text-xs font-extrabold text-[#0f5132] dark:text-[#f5d78e] mb-1">
-                      الإجابة الصحيحة ({activeTile.points} نقطة)
+                  <div className="w-full max-w-xl px-5 py-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border-2 border-[#10B981] shadow-sm">
+                    <p className="text-xs font-extrabold text-[#059669] dark:text-emerald-300 mb-1">
+                      الإجابة الصحيحة ({effectivePoints} نقطة)
                     </p>
                     <h2
                       dir={activeTile.question.isEnglish ? 'ltr' : undefined}
-                      className="text-2xl sm:text-4xl font-black leading-snug text-[#0b3b28] dark:text-white break-words"
+                      className="text-2xl sm:text-4xl font-black leading-snug text-[#0F172A] dark:text-white break-words"
                     >
                       {activeTile.question.answer}
                     </h2>
@@ -1469,42 +1595,42 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               {session.stage === 'award' && (
                 <div className="w-full max-w-xl text-center flex flex-col items-center gap-4 animate-sj-pop">
                   <div>
-                    <h2 className="font-sham-display text-3xl sm:text-4xl font-bold mb-1">
+                    <h2 className="font-sham-display text-3xl sm:text-4xl font-black mb-1">
                       أي فريق جاوب صح؟
                     </h2>
-                    <p className="text-sm font-bold text-[#6b5f52] dark:text-[#c9c0b1]">
-                      قيمة السؤال: {activeTile.points} نقطة
+                    <p className="text-sm font-bold text-slate-500 dark:text-slate-300">
+                      قيمة السؤال: {effectivePoints} نقطة
                     </p>
                   </div>
 
                   {session.activeQuestionLifeline?.lifeline === 'pit' && (
-                    <div className="w-full p-3.5 rounded-2xl bg-[#fbf4e2] border border-[#c8922a] text-[#5c3d0a] text-xs sm:text-sm font-extrabold">
+                    <div className="w-full p-3.5 rounded-2xl bg-amber-50 border border-[#F59E0B] text-amber-900 text-xs sm:text-sm font-extrabold">
                       ⚡ الحفرة مفعّلة: اختيار{' '}
                       <strong>{session.teams[session.activeQuestionLifeline.teamIndex].name}</strong>{' '}
-                      سيضيف له +{activeTile.points} ويخصم -{activeTile.points} من الفريق المنافس تلقائياً!
+                      سيضيف له +{effectivePoints} ويخصم -{effectivePoints} من الفريق المنافس تلقائياً!
                     </div>
                   )}
 
                   {session.activeQuestionLifeline?.lifeline === 'trap' && (
-                    <div className="w-full p-3.5 rounded-2xl bg-[#fbf4e2] border border-[#c8922a] text-[#5c3d0a] text-xs sm:text-sm font-extrabold">
+                    <div className="w-full p-3.5 rounded-2xl bg-amber-50 border border-[#F59E0B] text-amber-900 text-xs sm:text-sm font-extrabold">
                       💣 الفخ مفعّل: إذا أخطأ{' '}
                       <strong>
                         {session.teams[session.activeQuestionLifeline.teamIndex === 0 ? 1 : 0].name}
                       </strong>{' '}
-                      واخترت &quot;ولا أحد&quot; سيُخصم منه -{activeTile.points} نقطة تلقائياً!
+                      واخترت &quot;ولا أحد&quot; سيُخصم منه -{effectivePoints} نقطة تلقائياً!
                     </div>
                   )}
 
                   <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <button
                       onClick={() => handleResolveQuestion(0)}
-                      className="py-4 px-6 rounded-2xl bg-[#0f5132] hover:bg-[#0b3b28] text-[#f5d78e] border-2 border-[#c8922a] font-black text-xl shadow-lg cursor-pointer transition-transform hover:scale-105 truncate"
+                      className="py-4 px-6 rounded-2xl bg-[#10B981] hover:bg-[#059669] text-white font-black text-xl shadow-lg cursor-pointer transition-transform hover:scale-105 truncate"
                     >
                       {session.teams[0].name}
                     </button>
                     <button
                       onClick={() => handleResolveQuestion(1)}
-                      className="py-4 px-6 rounded-2xl bg-[#b84a39] hover:bg-[#943627] text-[#faf6ee] border-2 border-[#f5d78e]/70 font-black text-xl shadow-lg cursor-pointer transition-transform hover:scale-105 truncate"
+                      className="py-4 px-6 rounded-2xl bg-[#F43F5E] hover:bg-[#E11D48] text-white font-black text-xl shadow-lg cursor-pointer transition-transform hover:scale-105 truncate"
                     >
                       {session.teams[1].name}
                     </button>
@@ -1512,10 +1638,10 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
                   <button
                     onClick={() => handleResolveQuestion('none')}
-                    className="w-full py-3.5 px-6 rounded-2xl bg-[#7a6d5c] hover:bg-[#615647] text-white font-black text-lg shadow-md cursor-pointer transition-transform hover:scale-[1.02]"
+                    className="w-full py-3.5 px-6 rounded-2xl bg-slate-600 hover:bg-slate-700 text-white font-black text-lg shadow-md cursor-pointer transition-transform hover:scale-[1.02]"
                   >
                     {session.activeQuestionLifeline?.lifeline === 'trap'
-                      ? `ولا أحد (تفعيل خصم الفخ -${activeTile.points})`
+                      ? `ولا أحد (تفعيل خصم الفخ -${effectivePoints})`
                       : 'ولا أحد'}
                   </button>
                 </div>

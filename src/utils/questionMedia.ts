@@ -77,11 +77,27 @@ const VALID_CAT_KEYS = new Set([
   'zoom',
 ]);
 
+// Map new fandom artKeys to crisp existing realistic photos for Q&A cards
+const NEW_FANDOM_Q_PHOTO: Record<string, string> = {
+  harry_potter: 'clues/castle.jpg',
+  kpop_dh: 'cats/music.jpg',
+  ninjago: 'cats/anime.jpg',
+  raven: 'cats/movies.jpg',
+  zack_cody: 'clues/cinema.jpg',
+};
+
 /**
  * Rich dictionary mapping Arabic & English topics/answers to verified realistic JPEG photos
  * in public/images/clues/ and public/images/cats/.
  */
 const PHOTO_RULES: PhotoRule[] = [
+  // New Fandoms (Harry Potter, Ninjago, K-Pop Demon Hunters, That's So Raven, Zack & Cody)
+  { relPath: 'clues/castle.jpg', caption: 'قلعة هوغوورتس وعالم السحر', keywords: ['هوغوورتس', 'هاري بوتر', 'دمبلدور', 'غريفندور', 'سليذرين', 'فولدمورت', 'هوركروكس', 'دير السبينجيتسو', 'hogwarts', 'harry potter', 'voldemort', 'dumbledore', 'gryffindor', 'horcrux'] },
+  { relPath: 'clues/fanous.jpg', caption: 'سحر وتعويذات مضيئة', keywords: ['لوموس', 'باترونوم', 'عصا', 'تعويذة', 'مقدسات الموت', 'أوليفاندر', 'رؤية', 'المستقبل', 'lumos', 'patronus', 'wand', 'visions'] },
+  { relPath: 'clues/piano_keys.jpg', caption: 'موسيقى وحفلات K-Pop', keywords: ['هانتريكس', 'ساجا بويز', 'هونمون', 'رومي', 'جينو', 'توايس', 'huntr/x', 'saja', 'honmoon', 'golden', 'takedown', 'soda pop', 'kpop', 'twice'] },
+  { relPath: 'clues/thor_hammer.jpg', caption: 'الأسلحة الذهبية والسبينجيتسو', keywords: ['نينجاغو', 'سبينجيتسو', 'لويد', 'غارمادون', 'المعلم وو', 'الأسلحة الذهبية', 'مورو', 'بايثور', 'ninjago', 'spinjitzu', 'lloyd', 'garmadon'] },
+  { relPath: 'clues/dallah.jpg', caption: 'فندق تيبتون والمطعم', keywords: ['تيبتون', 'موسبي', 'زاك', 'كودي', 'إستيبان', 'تشيل غريل', 'باكستر', 'رايفن', 'tipton', 'moseby', 'zack', 'cody', 'chill grill', 'raven'] },
+
   // Landmarks & Bilad al-Sham
   { relPath: 'clues/petra.jpg', caption: 'البتراء — الأردن', keywords: ['البتراء', 'الخزنة', 'المدينة الوردية', 'petra'] },
   { relPath: 'clues/dome_rock.jpg', caption: 'قبة الصخرة — القدس', keywords: ['قبة الصخرة', 'المسجد الأقصى', 'الأقصى', 'القدس', 'jerusalem', 'aqsa'] },
@@ -151,7 +167,7 @@ const PHOTO_RULES: PhotoRule[] = [
   { relPath: 'clues/cinema.jpg', caption: 'عالم السينما والأفلام', keywords: ['فيلم', 'سينما', 'أوسكار', 'مسلسل', 'مخرج', 'ممثل', 'هوليوود', 'ديزني', 'cinema', 'movie', 'oscar', 'film', '🎬'] },
   { relPath: 'clues/chess_puzzle.jpg', caption: 'شطرنج وذكاء', keywords: ['شطرنج', 'الشطرنج', 'لغز', 'ذكاء', 'تفكير', 'منطق', 'chess', 'puzzle', 'riddle'] },
   { relPath: 'clues/rubiks_cube.jpg', caption: 'مكعب روبيك وألوان', keywords: ['روبيك', 'مكعب', 'لون', 'ألوان', 'قوس قزح', 'rubik', 'color'] },
-  { relPath: 'clues/traffic_light.jpg', caption: 'إشارة المرور والمركبات', keywords: ['إشارة المرور', 'مرور', 'قطار', 'طائرة', 'سفينة', 'غواصة', 'مروحية', 'إطفاء', 'traffic', '🚦'] },
+  { relPath: 'clues/traffic_light.jpg', caption: 'إشارة المرور', keywords: ['إشارة المرور', 'إشارات المرور', 'traffic light'] },
   { relPath: 'clues/fanous.jpg', caption: 'فانوس رمضاني شامي', keywords: ['رمضان', 'فانوس', 'مسحراتي', 'إفطار', 'سحور', 'تراويح', 'عيد', 'هلال', 'ramadan'] },
   { relPath: 'clues/quran_book.jpg', caption: 'المصحف الشريف', keywords: ['قرآن', 'القرآن', 'سورة', 'آية', 'النبي', 'الرسول', 'موسى', 'يوسف', 'إبراهيم', 'سليمان', 'نوح', 'يونس', 'الكعبة', 'مكة', 'المدينة', 'الصحابة', 'quran'] },
 ];
@@ -208,6 +224,11 @@ const CATEGORY_ANSWER_FALLBACK: Record<string, { relPath: string; caption: strin
   kids_food: { relPath: 'clues/kunafa.jpg', caption: 'أكلات وحلويات لذيذة' },
   kids_islamic: { relPath: 'clues/quran_book.jpg', caption: 'قصص الأنبياء' },
   ramadan: { relPath: 'clues/fanous.jpg', caption: 'رمضانيات بلاد الشام' },
+  harry_potter: { relPath: 'clues/the_one_ring.jpg', caption: 'عالم هاري بوتر السحري' },
+  kpop_dh: { relPath: 'celebration-bg.jpg', caption: 'حفل K-Pop Demon Hunters' },
+  ninjago: { relPath: 'clues/castle.jpg', caption: 'أساتذة السبينجيتسو — نينجاغو' },
+  raven: { relPath: 'clues/cinema.jpg', caption: 'ذاتس سو ريفن — That\'s So Raven' },
+  zack_cody: { relPath: 'celebration-bg.jpg', caption: 'فندق تيبتون — Zack & Cody' },
   custom: { relPath: 'celebration-bg.jpg', caption: 'فئة مخصصة' },
 };
 
@@ -271,9 +292,10 @@ export function resolveQuestionPhoto(
   question: QuestionItem,
   category?: CategoryDefinition | null
 ): ResolvedMedia {
-  const artKey = safeCatArtKey(category?.artKey);
+  const rawKey = category?.artKey || '';
+  const artKey = safeCatArtKey(rawKey);
   const catFallback: ResolvedMedia = {
-    relPath: `cats/${artKey}.jpg`,
+    relPath: NEW_FANDOM_Q_PHOTO[rawKey] || `cats/${artKey}.jpg`,
     caption: category?.name || 'سؤال الديوان',
     isSpecific: false,
   };
@@ -304,6 +326,20 @@ export function resolveQuestionPhoto(
     return catFallback;
   }
 
+  // For dedicated fandoms, keep Question photos strictly faithful to their fandom theme (never unrelated objects!)
+  const FANDOM_STRICT_IDS = new Set([
+    'harry-potter',
+    'lotr',
+    'marvel',
+    'ninjago',
+    'kpop-demon-hunters',
+    'thats-so-raven',
+    'zack-and-cody',
+  ]);
+  if (category?.id && FANDOM_STRICT_IDS.has(category.id)) {
+    return catFallback;
+  }
+
   // Look for a specific subject explicitly named in the question that does NOT spoil the answer
   for (const rule of PHOTO_RULES) {
     if (ruleMatchesText(rule, qLower) && !ruleMatchesText(rule, aLower)) {
@@ -328,7 +364,8 @@ export function resolveAnswerPhoto(
   category?: CategoryDefinition | null,
   questionPhotoRelPath?: string
 ): ResolvedMedia {
-  const artKey = safeCatArtKey(category?.artKey);
+  const rawKey = category?.artKey || '';
+  const artKey = safeCatArtKey(rawKey);
 
   // 1. Direct soundKey photo match for "خمّن الصوت"
   if (question.soundKey && SOUND_KEY_ANSWER_PHOTO[question.soundKey]) {
@@ -357,7 +394,7 @@ export function resolveAnswerPhoto(
   }
 
   // 3. Complementary category fallback photo (different from question photo whenever possible)
-  const comp = CATEGORY_ANSWER_FALLBACK[artKey];
+  const comp = CATEGORY_ANSWER_FALLBACK[rawKey] || CATEGORY_ANSWER_FALLBACK[artKey];
   if (comp && comp.relPath !== questionPhotoRelPath) {
     return {
       relPath: comp.relPath,
@@ -367,7 +404,7 @@ export function resolveAnswerPhoto(
   }
 
   return {
-    relPath: `cats/${artKey}.jpg`,
+    relPath: NEW_FANDOM_Q_PHOTO[rawKey] || `cats/${artKey}.jpg`,
     caption: category?.name || 'الإجابة الصحيحة',
     isSpecific: false,
   };

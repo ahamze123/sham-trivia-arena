@@ -4,7 +4,7 @@ import type { VisualChallengeSpec, VisualGridSpec } from '../types/game';
 
 /**
  * Clean, Zero-Overlap Realistic Photo Card used on EVERY Question & Answer screen.
- * Caption sits in its own dedicated bottom footer bar (never overlapping the photo!).
+ * Caption sits cleanly below the photo — zero text slapped over the image!
  */
 export const QuestionAnswerPhoto: React.FC<{
   relPath?: string;
@@ -26,12 +26,11 @@ export const QuestionAnswerPhoto: React.FC<{
     <div
       className={`w-full max-w-md mx-auto rounded-2xl overflow-hidden border-2 shadow-xl transition-all duration-500 ${
         isAnswer
-          ? 'border-[#e6b44c] ring-4 ring-[#e6b44c]/30 sham-reveal-bloom bg-[#0b3b28]'
-          : 'border-[#c8922a] bg-[#0e1e24]'
+          ? 'border-[#10B981] ring-4 ring-[#F59E0B]/30 sham-reveal-bloom bg-[#0F172A]'
+          : 'border-[#2563EB] bg-[#0F172A]'
       }`}
     >
-      {/* Photo viewport — strictly clean with zero text slapped over the subject */}
-      <div className="relative w-full aspect-[16/10] bg-[#153b47] overflow-hidden">
+      <div className="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden">
         {!loaded && <div className="absolute inset-0 sham-shimmer-bg" />}
         <img
           src={src}
@@ -44,27 +43,25 @@ export const QuestionAnswerPhoto: React.FC<{
         />
       </div>
 
-      {/* In-flow caption strip cleanly separated below the photograph */}
+      {/* Dedicated in-flow caption strip cleanly below photo */}
       <div
         className={`px-3.5 py-2 flex items-center justify-between gap-2 text-xs font-black border-t ${
           isAnswer
-            ? 'bg-[#0b3b28] text-[#f5d78e] border-[#e6b44c]/40'
-            : 'bg-[#153b47] text-[#f5d78e] border-[#c8922a]/40'
+            ? 'bg-[#059669] text-white border-[#10B981]'
+            : 'bg-[#1D4ED8] text-white border-[#2563EB]'
         }`}
       >
         <span className="flex items-center gap-1.5 min-w-0 truncate">
           {isAnswer ? (
-            <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#f5d78e]" />
+            <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#FBBF24]" />
           ) : (
-            <Camera className="w-3.5 h-3.5 shrink-0 text-[#f5d78e]" />
+            <Camera className="w-3.5 h-3.5 shrink-0 text-[#FBBF24]" />
           )}
           <span className="truncate">{caption}</span>
         </span>
         <span
           className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-black ${
-            isAnswer
-              ? 'bg-[#e6b44c] text-[#0b2a1e]'
-              : 'bg-black/30 text-[#faf6ee] border border-[#c8922a]/40'
+            isAnswer ? 'bg-[#F59E0B] text-[#0F172A]' : 'bg-white/15 text-white'
           }`}
         >
           {isAnswer ? 'صورة الإجابة' : 'صورة السؤال'}
@@ -75,11 +72,7 @@ export const QuestionAnswerPhoto: React.FC<{
 };
 
 /**
- * 100% Realistic Photographic Visual Clues (ZERO coded SVGs!)
- * Powers:
- * - زوم (Zoom): ultra-close cropped real photo -> smooth cinematic zoom-out reveal!
- * - لوّن الصورة (Colorize): high-contrast B&W real photo -> vibrant full-color bloom reveal!
- * - وضّح شوي (Blur): optical lens blur (+ 2 progressive focus steps) -> crystal-sharp HD reveal!
+ * 100% Realistic Photographic Visual Clues (Zoom / Colorize / Blur)
  */
 export const VisualScenePhoto: React.FC<{ artId: string; className?: string }> = ({
   artId,
@@ -94,7 +87,7 @@ export const VisualScenePhoto: React.FC<{ artId: string; className?: string }> =
   }, [src]);
 
   return (
-    <div className="relative w-full h-full bg-[#153b47]">
+    <div className="relative w-full h-full bg-slate-900">
       {!loaded && <div className="absolute inset-0 sham-shimmer-bg" />}
       <img
         src={src}
@@ -110,14 +103,34 @@ export const VisualScenePhoto: React.FC<{ artId: string; className?: string }> =
 export const VisualChallengeCard: React.FC<{
   spec: VisualChallengeSpec;
   revealed: boolean;
-}> = ({ spec, revealed }) => {
-  const [hintStep, setHintStep] = useState(0);
+  /** Controlled blur hint step (0 -> 600 pts, 1 -> 400 pts, 2 -> 200 pts) */
+  blurStep?: number;
+  onBlurStepChange?: (nextStep: number) => void;
+}> = ({ spec, revealed, blurStep, onBlurStepChange }) => {
+  const [internalStep, setInternalStep] = useState(0);
+  const hintStep = blurStep !== undefined ? blurStep : internalStep;
+
+  const advanceBlur = () => {
+    const next = Math.min(2, hintStep + 1);
+    if (onBlurStepChange) onBlurStepChange(next);
+    else setInternalStep(next);
+  };
 
   const scale = spec.mode === 'zoom' && !revealed ? spec.zoomScale || 3.8 : 1;
+
+  // For "وضّح شوي": Step 0 (600 pts) = 16px, Step 1 (400 pts) = 9px, Step 2 (200 pts) = 3.5px
   const blurRadius =
     spec.mode === 'blur' && !revealed
-      ? Math.max(3, (spec.blurPx || 12) - hintStep * 4)
+      ? hintStep === 0
+        ? spec.blurPx || 16
+        : hintStep === 1
+          ? 9
+          : 3.5
       : 0;
+
+  const liveBlurPoints = Math.max(200, 600 - hintStep * 200);
+  const nextBlurPoints = Math.max(200, liveBlurPoints - 200);
+
   const grayscale =
     spec.mode === 'colorize' && !revealed
       ? 'grayscale(100%) contrast(1.18) brightness(0.98)'
@@ -133,49 +146,49 @@ export const VisualChallengeCard: React.FC<{
   return (
     <div className="w-full max-w-md mx-auto flex flex-col items-center gap-3">
       <div
-        className={`w-full rounded-3xl overflow-hidden border-4 shadow-2xl bg-[#0e1e24] transition-all duration-700 ${
+        className={`w-full rounded-3xl overflow-hidden border-4 shadow-2xl bg-[#0F172A] transition-all duration-700 ${
           revealed
-            ? 'border-[#e6b44c] ring-4 ring-[#e6b44c]/35 sham-reveal-bloom'
-            : 'border-[#c8922a]'
+            ? 'border-[#10B981] ring-4 ring-[#F59E0B]/35 sham-reveal-bloom'
+            : 'border-[#2563EB]'
         }`}
       >
-        {/* Dedicated in-flow HUD header bar ABOVE the photo — NEVER overlaps the image! */}
+        {/* Dedicated in-flow HUD header bar ABOVE photo — zero overlap */}
         <div
           className={`px-4 py-2 flex items-center justify-between gap-2 text-xs font-black border-b ${
             revealed
-              ? 'bg-[#0b3b28] text-[#f5d78e] border-[#e6b44c]/45'
-              : 'bg-[#0e1e24] text-[#f5d78e] border-[#c8922a]/40'
+              ? 'bg-[#059669] text-white border-[#10B981]'
+              : 'bg-[#1D4ED8] text-white border-[#2563EB]'
           }`}
         >
           <span className="flex items-center gap-1.5">
             {revealed ? (
               <>
-                <Sparkles className="w-3.5 h-3.5 text-[#f5d78e]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FBBF24]" />
                 <span>الصورة الحقيقية الكاملة</span>
               </>
             ) : spec.mode === 'zoom' ? (
               <>
-                <ZoomIn className="w-3.5 h-3.5 text-[#f5d78e]" />
+                <ZoomIn className="w-3.5 h-3.5 text-[#FBBF24]" />
                 <span>زوم {scale.toFixed(1)}×</span>
               </>
             ) : spec.mode === 'colorize' ? (
               <>🎨 لوّن الصورة</>
             ) : (
               <>
-                <Eye className="w-3.5 h-3.5 text-[#f5d78e]" />
-                <span>وضّح شوي</span>
+                <Eye className="w-3.5 h-3.5 text-[#FBBF24]" />
+                <span>وضّح شوي • القيمة الحالية: {liveBlurPoints} نقطة</span>
               </>
             )}
           </span>
-          <span className="text-[10px] font-extrabold opacity-80">
-            {revealed ? 'الإجابة المصوّرة' : 'تحدي بصري'}
+          <span className="px-2 py-0.5 rounded-md bg-[#F59E0B] text-[#0F172A] text-[10px] font-black">
+            {revealed ? 'صورة الإجابة' : spec.mode === 'blur' ? `${liveBlurPoints} نقطة` : 'صورة السؤال'}
           </span>
         </div>
 
         {/* Clean 4:3 visual clue viewport */}
-        <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#153b47]">
+        <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-900">
           <div
-            className="w-full h-full transition-all duration-1000 ease-out"
+            className="w-full h-full transition-all duration-700 ease-out"
             style={{
               transform: `scale(${scale})`,
               transformOrigin: spec.zoomOrigin || '50% 50%',
@@ -185,27 +198,34 @@ export const VisualChallengeCard: React.FC<{
             <VisualScenePhoto artId={spec.artId} className="w-full h-full object-cover" />
           </div>
 
-          {/* Subtle camera viewfinder corner ticks when unrevealed in Zoom/Blur mode */}
           {!revealed && (spec.mode === 'zoom' || spec.mode === 'blur') && (
-            <div className="pointer-events-none absolute inset-3 border border-[#f5d78e]/30 rounded-2xl">
-              <span className="absolute -top-0.5 -right-0.5 w-4 h-4 border-t-2 border-r-2 border-[#f5d78e]" />
-              <span className="absolute -top-0.5 -left-0.5 w-4 h-4 border-t-2 border-l-2 border-[#f5d78e]" />
-              <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 border-b-2 border-r-2 border-[#f5d78e]" />
-              <span className="absolute -bottom-0.5 -left-0.5 w-4 h-4 border-b-2 border-l-2 border-[#f5d78e]" />
+            <div className="pointer-events-none absolute inset-3 border border-white/30 rounded-2xl">
+              <span className="absolute -top-0.5 -right-0.5 w-4 h-4 border-t-2 border-r-2 border-[#FBBF24]" />
+              <span className="absolute -top-0.5 -left-0.5 w-4 h-4 border-t-2 border-l-2 border-[#FBBF24]" />
+              <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 border-b-2 border-r-2 border-[#FBBF24]" />
+              <span className="absolute -bottom-0.5 -left-0.5 w-4 h-4 border-b-2 border-l-2 border-[#FBBF24]" />
             </div>
           )}
         </div>
       </div>
 
-      {/* Progressive clarity hint button for "وضّح شوي" */}
-      {spec.mode === 'blur' && !revealed && hintStep < 2 && (
-        <button
-          type="button"
-          onClick={() => setHintStep((s) => Math.min(2, s + 1))}
-          className="px-5 py-2 rounded-xl bg-gradient-to-l from-[#c8922a] to-[#e6b44c] hover:brightness-105 text-[#0b2a1e] border border-[#f5d78e] text-xs sm:text-sm font-black cursor-pointer shadow-md transition-transform hover:scale-105 active:scale-95"
-        >
-          🔍 وضّح شوي أكثر ({2 - hintStep} تلميح متبقي)
-        </button>
+      {/* Progressive clarity button for "وضّح شوي": each click clears more AND reduces points by -200! */}
+      {spec.mode === 'blur' && !revealed && (
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {hintStep < 2 ? (
+            <button
+              type="button"
+              onClick={advanceBlur}
+              className="px-5 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] border-2 border-[#FBBF24] text-xs sm:text-sm font-black cursor-pointer shadow-md transition-transform hover:scale-105 active:scale-95"
+            >
+              🔍 وضّح شوي (-200 نقطة) ← تصبح {nextBlurPoints} نقطة
+            </button>
+          ) : (
+            <span className="px-4 py-1.5 rounded-xl bg-[#F43F5E]/15 border border-[#F43F5E] text-[#E11D48] dark:text-rose-300 text-xs font-black">
+              تم الوصول للحد الأدنى للتوضيح (200 نقطة)
+            </span>
+          )}
+        </div>
       )}
     </div>
   );
@@ -220,7 +240,7 @@ export const VisualGridCard: React.FC<{
     <div className="w-full overflow-x-auto py-1 flex justify-center">
       <div
         dir="ltr"
-        className="inline-grid gap-1.5 sm:gap-2 p-3 sm:p-4 rounded-3xl bg-[#f2ead8] border-2 border-[#c8922a]/70 shadow-lg shrink-0"
+        className="inline-grid gap-1.5 sm:gap-2 p-3 sm:p-4 rounded-3xl bg-slate-100 border-2 border-[#2563EB]/40 shadow-lg shrink-0"
         style={{ gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))` }}
       >
         {spec.cells.map((cell, idx) => {
@@ -230,8 +250,8 @@ export const VisualGridCard: React.FC<{
               key={idx}
               className={`w-8 h-8 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-lg sm:text-2xl font-black select-none transition-all duration-500 ${
                 isTarget
-                  ? 'bg-[#0f5132] text-[#f5d78e] ring-4 ring-[#e6b44c] scale-110 shadow-xl z-10 animate-bounce'
-                  : 'bg-[#fffdf8] text-[#1e1b18] border border-[#e4d5b7] shadow-2xs'
+                  ? 'bg-[#10B981] text-white ring-4 ring-[#F59E0B] scale-110 shadow-xl z-10 animate-bounce'
+                  : 'bg-white text-[#0F172A] border border-slate-200 shadow-2xs'
               }`}
             >
               {cell}
