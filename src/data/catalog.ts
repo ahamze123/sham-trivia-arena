@@ -279,6 +279,29 @@ function repeatKeys(q: QuestionItem): string[] {
   return keys;
 }
 
+const spoilerCache = new Map<string, { text: string; answers: string[] }>();
+
+/** The question as plain words, and the names in its answer that are long enough to recognise. */
+function spoilerParts(q: QuestionItem) {
+  const key = `${q.id}|${q.question}`;
+  let parts = spoilerCache.get(key);
+  if (!parts) {
+    const inBrackets = [...q.answer.matchAll(/\(([^)]*)\)/g)].map((m) => normalizeAnswer(m[1]));
+    parts = {
+      text: ` ${normalizeAnswer(q.question.replace(/[()—/]/g, ' '))} `,
+      answers: q.words || q.visualGrid ? [] : [normalizeAnswer(q.answer), ...inBrackets].filter((a) => a.length > 3 && !/^\d+$/.test(a)),
+    };
+    spoilerCache.set(key, parts);
+  }
+  return parts;
+}
+
+/** One of the two questions says the answer of the other one out loud. */
+function spoilsEachOther(a: QuestionItem, b: QuestionItem): boolean {
+  const [x, y] = [spoilerParts(a), spoilerParts(b)];
+  return x.answers.some((n) => y.text.includes(n)) || y.answers.some((n) => x.text.includes(n));
+}
+
 let bankIndex: { byId: Map<string, QuestionItem>; common: Set<string> } | null = null;
 
 /** Lazy index of the whole bank; "common" answers (اليابان، 4، الأحمر…) are ignored in play history. */
@@ -314,7 +337,7 @@ function collectSeenKeys(playedIds: Set<string>): Set<string> {
  */
 function getQuestionTemplateFamily(id: string): string {
   const local = id.slice(id.indexOf(':') + 1);
-  if (/^(vbst-|mrv-q-|hp-|rvn-|njg-|kdh-|znc-|lotr-|bsham-|sdrm-|trkd-|kshm-|khr-|kgm-|kspc-)/.test(local)) {
+  if (/^(vbst-|nq2-(?!lwflag)|mrv-q-|hp-|rvn-|njg-|kdh-|znc-|lotr-|bsham-|sdrm-|trkd-|kshm-|khr-|kgm-|kspc-)/.test(local)) {
     return `unique-${local}`;
   }
   return local.replace(/-([A-Z]{2}|\d+)$/, '');
@@ -366,9 +389,10 @@ function questionsForTier(
  * Picks fresh, varied questions from a pool. Order of preference:
  * 1. no clash (same subject, picture or answer) with anything already on this board,
  * 2. never played — an already played question never beats a fresh one,
- * 3. a question that belongs to this level (not a spare one),
- * 4. a question template not used yet in this category's round,
- * 5. subject/picture/answer not met in earlier games (in any category).
+ * 3. no question of this category gives away the answer of another one,
+ * 4. a question that belongs to this level (not a spare one),
+ * 5. a question template not used yet in this category's round,
+ * 6. subject/picture/answer not met in earlier games (in any category).
  * Once a pool is exhausted, the least recently played questions come back first.
  */
 function pickDiverseQuestions(
@@ -378,7 +402,9 @@ function pickDiverseQuestions(
   usedFamilies: Map<string, number>,
   seenKeys: Set<string>,
   usedKeys: Set<string>,
-  spare: Set<string> = new Set()
+  spare: Set<string> = new Set(),
+  /** Questions of this category that are on the board already */
+  near: QuestionItem[] = []
 ): QuestionItem[] {
   const { common } = getBankIndex();
   const playedOrder = new Map([...playedIds].map((id, idx) => [id, idx]));
@@ -397,6 +423,7 @@ function pickDiverseQuestions(
       const score =
         (keys.some((k) => usedKeys.has(k) && !common.has(k)) ? 1e9 : 0) +
         (age >= 0 ? 1e6 + age * 10 : 0) +
+        ([...near, ...picked].some((other) => spoilsEachOther(q, other)) ? 2e5 : 0) +
         (spare.has(q.id) ? 1e5 : 0) +
         (keys.some((k) => usedKeys.has(k) && common.has(k)) ? 5000 : 0) +
         (usedFamilies.get(family) || 0) * 1000 +
@@ -443,7 +470,7 @@ export function pickReplacementQuestion(session: ActiveGameSession, tile: BoardT
   if (pool.length === 0) return null;
   const playedIds = new Set(loadPlayedQuestionIds());
   const usedKeys = new Set(session.tiles.flatMap((t) => repeatKeys(t.question)));
-  const [q] = pickDiverseQuestions(pool, 1, playedIds, new Map(), collectSeenKeys(playedIds), usedKeys, tier.spare);
+  const [q] = pickDiverseQuestions(pool, 1, playedIds, new Map(), collectSeenKeys(playedIds), usedKeys, tier.spare, session.tiles.filter((t) => t.categoryId === tile.categoryId).map((t) => t.question));
   return q ? { ...q, points: tile.points } : null;
 }
 
@@ -550,11 +577,13 @@ export function createClassicGameSession(params: {
 
     // Values can share questions at the easier levels, so each value skips what the previous one took
     const taken = new Set<string>();
+    const near: QuestionItem[] = [];
     const pickTier = (tier: PointValue): QuestionItem[] => {
       const { pool, spare } = questionsForTier(cat.id, cat.questions, tier, level);
       const free = pool.filter((q) => !taken.has(q.id));
-      const two = pickDiverseQuestions(free, 2, playedIds, usedFamilies, seenKeys, usedKeys, spare);
+      const two = pickDiverseQuestions(free, 2, playedIds, usedFamilies, seenKeys, usedKeys, spare, near);
       two.forEach((q) => taken.add(q.id));
+      near.push(...two);
       // A tiny category of the players' own: reuse what is there
       const any = two.length > 0 ? two : pool.length > 0 ? pool : cat.questions;
       return [any[0], any[1] || any[0]];

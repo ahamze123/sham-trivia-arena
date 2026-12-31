@@ -25,7 +25,7 @@ export const VisualChallengeCard: React.FC<{
     <div className="q-pic q-photo flex w-full max-w-md flex-col items-center gap-4">
       <div className="w-full overflow-hidden rounded-3xl bg-[var(--card)]" style={{ aspectRatio: '4 / 3', maxHeight: '34dvh' }}>
         <img
-          src={`${import.meta.env.BASE_URL}images/clues/${spec.artId}.jpg`}
+          src={`${import.meta.env.BASE_URL}images/${spec.artId.includes('/') ? spec.artId : `clues/${spec.artId}`}.jpg`}
           alt=""
           className="h-full w-full object-cover transition-all duration-700"
           style={{

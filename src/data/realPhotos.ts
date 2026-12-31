@@ -438,6 +438,7 @@ real/hotel | فندق, ردهة | تيبتون, الجناح
 real/cruise_ship | سفينة, on deck | سفينة, on deck, deck
 real/chicken | دجاجة | دادلي
 real/microphone | مغني, مغنية | مغنية, كيرت
+real/hotel | كلبة لندن |
 real/great_dane | كلبة | إيفانا
 real/horses | ريفية | كانساس, بيلي
 real/old_library | جامعة, مدرسة | ييل

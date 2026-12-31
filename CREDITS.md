@@ -211,3 +211,7 @@ Recordings are from [Freesound](https://freesound.org), as collected in [ESC-50]
 | crickets | [crickets.wav.mp3](http://www.freesound.org/people/becks77/sounds/85139/) | becks77 | CC BY 3.0 |
 
 Musical instruments: samples from [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments) by Nicholaus P. Brosowsky, CC BY 3.0. The melodies played on them (Beethoven, Mozart, Vivaldi, Wagner, Tárrega and folk tunes) are in the public domain.
+
+## Flags in the colouring game
+
+`public/images/clues/flag_*.jpg` are drawn from [flag-icons](https://github.com/lipis/flag-icons) (MIT License, Copyright (c) 2013 Panayiotis Lipiridis).
