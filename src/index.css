@@ -1,29 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --sj-crimson: #a90000;
-  --sj-crimson-dark: #880000;
-  --sj-coral: #ff7445;
-  --sj-coral-bright: #ff813f;
-  --sj-gold: #ffbe27;
-  --sj-gold-card: #fbb81d;
-  --sj-emerald: #1b804e;
-  --sj-deep-green: #186a24;
-  --sj-green-bright: #22a522;
-  --sj-sky: #6cafe5;
-  --sj-sky-card: #cfe2f3;
-  --sj-teal: #00b0c4;
-  --sj-teal-dark: #0076c4;
-  --sj-blue-pill: #0f6fa8;
-  --sj-student-blue: #1a5ffa;
-  --sj-navy: #232333;
-  --sj-slate-footer: #676d78;
-  --sj-text: #241f1f;
-  --sj-heading: #100a0a;
-  --sj-muted: #707070;
-  --sj-tile-bg: #d5d7da;
-  --sj-tile-played: #f2f2f2;
-  --sj-dock-bg: #e2e4e7;
+  /* Authentic Shami / Damascene Architectural Palette */
+  --sham-cream: #faf6ee;
+  --sham-parchment: #fffdf8;
+  --sham-stone: #efe7d6;
+  --sham-border: #dfd1b4;
+  --sham-emerald: #0f5132;
+  --sham-emerald-deep: #0b3b28;
+  --sham-emerald-mid: #166a45;
+  --sham-qishani: #153b47;
+  --sham-qishani-light: #1e5668;
+  --sham-brass: #c8922a;
+  --sham-brass-light: #f3d58d;
+  --sham-brass-dark: #9c6c18;
+  --sham-terracotta: #b84a39;
+  --sham-terracotta-dark: #943627;
+  --sham-ink: #1e1b18;
+  --sham-muted: #6b5f52;
+  --sham-midnight: #0e1e24;
+  --sham-midnight-card: #162b33;
 }
 
 * {
@@ -41,89 +37,143 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-  background-color: #ffffff;
-  color: var(--sj-text);
+  background-color: var(--sham-cream);
+  color: var(--sham-ink);
   overflow-x: hidden;
 }
 
-/* Official Seen Jeem Signature Gradients */
-.sj-hero-gradient {
-  background: linear-gradient(90deg, #e61e25 0%, #f54428 38%, #ff7a3c 72%, #ffbe65 100%);
+.font-sham-display {
+  font-family: 'Amiri', 'Cairo', Georgia, serif;
 }
 
-.sj-topbar-dark-gradient {
-  background: linear-gradient(90deg, #1c1c1c 0%, #333333 55%, #555555 100%);
+/* Subtle Damascene 8-Point Geometric Star Tile Wallpaper */
+.sham-pattern-bg {
+  background-color: var(--sham-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c8922a' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M32 6 L38 26 L58 32 L38 38 L32 58 L26 38 L6 32 L26 26 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0 L12 12 M64 0 L52 12 M0 64 L12 52 M64 64 L52 52'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-.sj-cta-gradient {
-  background: linear-gradient(90deg, #e61e25 0%, #ff6a33 55%, #ffad52 100%);
+.sham-pattern-dark {
+  background-color: var(--sham-midnight);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f3d58d' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M32 6 L38 26 L58 32 L38 38 L32 58 L26 38 L6 32 L26 26 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-.sj-cta-gradient:hover {
-  background: linear-gradient(90deg, #d0161d 0%, #f55921 55%, #fc9c38 100%);
+/* Authentic Old-Damascus Ablaq Stone Striped Accent Strip */
+.sham-ablaq-strip {
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #0b3b28 0px,
+    #0b3b28 24px,
+    #faf6ee 24px,
+    #faf6ee 40px,
+    #c8922a 40px,
+    #c8922a 52px,
+    #b84a39 52px,
+    #b84a39 68px
+  );
 }
 
-.sj-winner-shield-win {
-  background: linear-gradient(180deg, #7cb342 0%, #2eb82e 100%);
+/* Shami Mode Banners — Cedar Emerald, Qishani Teal, Petra Rose & Brass Gold */
+.sham-hero-courtyard {
+  background: linear-gradient(135deg, #092e20 0%, #0f4d36 48%, #153b47 100%);
 }
 
-.sj-winner-shield-lose {
-  background: linear-gradient(180deg, #ef5350 0%, #c62828 100%);
+.sham-hero-night {
+  background: linear-gradient(135deg, #0e1e24 0%, #173642 55%, #2a3439 100%);
 }
 
-.sj-special-banner {
-  background: linear-gradient(90deg, #0076c4 0%, #00b0c4 100%);
+.sham-hero-petra {
+  background: linear-gradient(135deg, #6d261c 0%, #9b3d2e 52%, #b86c2f 100%);
 }
 
-.sj-worldcup-banner {
-  background: linear-gradient(90deg, #1b6b4a 0%, #378e6a 100%);
+.sham-hero-ramadan {
+  background: linear-gradient(135deg, #121c2c 0%, #1d3549 52%, #3a2d1b 100%);
 }
 
-.sj-kids-banner {
-  background: linear-gradient(90deg, #f59e0b 0%, #ffbe27 55%, #ffd54f 100%);
+.sham-hero-worldcup {
+  background: linear-gradient(135deg, #0d4029 0%, #186442 55%, #1d4e56 100%);
 }
 
-.sj-sham-banner {
-  background: linear-gradient(90deg, #125d33 0%, #1b804e 55%, #27a863 100%);
+.sham-hero-kids {
+  background: linear-gradient(135deg, #9a5b13 0%, #c88621 55%, #d69c34 100%);
 }
 
-.sj-ramadan-banner {
-  background: linear-gradient(90deg, #1a1a2e 0%, #313131 60%, #4a3f35 100%);
+.sham-hero-sham {
+  background: linear-gradient(135deg, #073322 0%, #125c3c 50%, #7d4e18 100%);
 }
 
-/* Custom sleek scrollbars */
+/* Luxury Shami Action Buttons */
+.sham-cta-emerald {
+  background: linear-gradient(135deg, #0f5132 0%, #186a44 55%, #0c3e28 100%);
+  border: 1.5px solid #e5bd66;
+}
+
+.sham-cta-emerald:hover {
+  background: linear-gradient(135deg, #13623d 0%, #1d7d50 55%, #104d32 100%);
+}
+
+.sham-cta-brass {
+  background: linear-gradient(135deg, #b57e1f 0%, #d49b35 52%, #9d6a14 100%);
+}
+
+.sham-cta-brass:hover {
+  background: linear-gradient(135deg, #c68c26 0%, #e0aa42 52%, #af7819 100%);
+}
+
+.sham-topbar-dark {
+  background: linear-gradient(90deg, #0b191f 0%, #142f39 55%, #0e2420 100%);
+}
+
+.sham-topbar-light {
+  background: linear-gradient(90deg, #0a3625 0%, #114d36 52%, #153b47 100%);
+}
+
+.sham-winner-plaque-win {
+  background: linear-gradient(180deg, #166a45 0%, #0b3b28 100%);
+}
+
+.sham-winner-plaque-lose {
+  background: linear-gradient(180deg, #b84a39 0%, #7d2c20 100%);
+}
+
+/* Custom warm brass scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #efe7d6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c7c7cc;
+  background: #c6b089;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff7445;
+  background: #c8922a;
 }
 
 @keyframes sj-pop {
-  0% { transform: scale(0.92); opacity: 0; }
-  65% { transform: scale(1.03); opacity: 1; }
+  0% { transform: scale(0.94); opacity: 0; }
+  65% { transform: scale(1.02); opacity: 1; }
   100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes sj-pulse-ring {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(169, 0, 0, 0.45); }
-  50% { box-shadow: 0 0 0 10px rgba(169, 0, 0, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 146, 42, 0.55); }
+  50% { box-shadow: 0 0 0 11px rgba(200, 146, 42, 0); }
 }
 
 @keyframes sj-float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-6px); }
+}
+
+@keyframes sham-lantern-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
 }
 
 .animate-sj-pop {
@@ -136,4 +186,9 @@ body {
 
 .animate-sj-float {
   animation: sj-float 3s ease-in-out infinite;
+}
+
+.animate-sham-lantern {
+  transform-origin: top center;
+  animation: sham-lantern-sway 4.5s ease-in-out infinite;
 }

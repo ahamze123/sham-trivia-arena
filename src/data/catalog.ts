@@ -261,8 +261,8 @@ export function getCategoryFreshStats(
 
 export const FAQ_ITEMS = [
   {
-    q: 'كم عدد الفئات والأسئلة في لعبة سين جيم الكلاسيكية؟',
-    a: 'يختار كل فريق ٣ فئات بإجمالي ٦ فئات في اللعبة الواحدة، وتحتوي كل فئة في اللوحة على ٦ أسئلة مقسمة إلى ٣ مستويات (سؤالين سهل بـ ٢٠٠ نقطة، سؤالين متوسط بـ ٤٠٠ نقطة، وسؤالين صعب بـ ٦٠٠ نقطة) بمجموع ٣٦ سؤالاً في اللعبة الواحدة.',
+    q: 'كم عدد الفئات والأسئلة في السهرة الكلاسيكية؟',
+    a: 'يختار كل فريق ٣ فئات بإجمالي ٦ فئات في السهرة الواحدة، وتحتوي كل فئة في اللوحة على ٦ أسئلة مقسمة إلى ٣ مستويات (سؤالان سهل بـ ٢٠٠ نقطة، سؤالان متوسط بـ ٤٠٠ نقطة، وسؤالان صعب بـ ٦٠٠ نقطة) بمجموع ٣٦ سؤالاً في السهرة الواحدة.',
   },
   {
     q: 'هل تتكرر الأسئلة إذا أعدنا اختيار نفس الفئة مرة أخرى؟',
@@ -369,7 +369,7 @@ export function createClassicGameSession(params: {
   const now = Date.now();
   return {
     id: `game-${now}-${Math.random().toString(36).slice(2, 7)}`,
-    name: params.gameName.trim() || 'لعبة سين جيم',
+    name: params.gameName.trim() || 'سهرة ليالي الشام',
     boardType: 'classic',
     modeSource: params.modeSource || 'classic',
     createdAt: now,
@@ -380,7 +380,7 @@ export function createClassicGameSession(params: {
     teams: [
       {
         id: 0,
-        name: params.team1Name.trim() || 'الفريق الأول',
+        name: params.team1Name.trim() || 'فريق الياسمين',
         score: 0,
         players: params.team1Players || [],
         lifelines: params.team1Lifelines.slice(0, 3),
@@ -389,7 +389,7 @@ export function createClassicGameSession(params: {
       },
       {
         id: 1,
-        name: params.team2Name.trim() || 'الفريق الثاني',
+        name: params.team2Name.trim() || 'فريق الأرز',
         score: 0,
         players: params.team2Players || [],
         lifelines: params.team2Lifelines.slice(0, 3),

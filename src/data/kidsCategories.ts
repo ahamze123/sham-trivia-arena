@@ -1,7 +1,7 @@
 import type { CategoryDefinition } from '../types/game';
 
 /**
- * Kids Mode (سين كيدز) — 16 Pure-Entertainment Categories (ZERO boring school drills, ZERO Gulf!)
+ * Kids Mode (ركن الصغار) — 16 Pure-Entertainment Categories (ZERO boring school drills, ZERO Gulf!)
  * Organized across the 3 age groups:
  * - 6 - 8 سنوات (5 categories)
  * - 9 - 10 سنوات (5 categories)
@@ -12,7 +12,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-animals',
     name: 'عالم الحيوان',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'أسئلة ممتعة وشيقة عن الحيوانات اللطيفة والمفترسة والبحرية',
     artKey: 'kids_animals',
     accentColor: 'gold',
@@ -30,7 +30,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-cartoons',
     name: 'ديزني وكرتون',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'شخصيات الكرتون المحبوبة وأفلام ديزني وبيكسار وسبونج بوب وتوم وجيري',
     artKey: 'kids_cartoon',
     accentColor: 'gold',
@@ -48,7 +48,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-colors',
     name: 'ألوان وأشكال ممتعة',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'الألوان، خلط الألوان، قوس قزح، والأشكال الممتعة حولنا',
     artKey: 'kids_colors',
     accentColor: 'gold',
@@ -66,7 +66,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-vehicles',
     name: 'مواصلات ومركبات',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'سيارات، طائرات، قطارات سريعة، سفن، وغواصات وصواريخ فضائية',
     artKey: 'kids_vehicles',
     accentColor: 'gold',
@@ -84,7 +84,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-garden',
     name: 'الطبيعة والغابة',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'الفواكه، الغابات، الفراشات، الفصول الأربعة، وعجائب الطبيعة الممتعة',
     artKey: 'kids_garden',
     accentColor: 'gold',
@@ -104,7 +104,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-gaming',
     name: 'ألعاب الفيديو للأطفال',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'ماينكرافت، روبلوكس، سوبر ماريو، سونيك، فورتنايت، وفيفا للأطفال!',
     artKey: 'kids_gaming',
     accentColor: 'gold',
@@ -123,7 +123,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-heroes',
     name: 'أبطال مارفل والكرتون',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'سبايدرمان، آيرون مان، هالك، كابتن أمريكا، ثور، سلاحف النينجا، وبن تن!',
     artKey: 'kids_heroes',
     accentColor: 'gold',
@@ -142,7 +142,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-spacetoon',
     name: 'سبيستون وأنمي للأطفال',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'كواكب سبيستون، المحقق كونان، الكابتن ماجد، لوفي، غوكو، وعدنان ولينا!',
     artKey: 'kids_spacetoon',
     accentColor: 'gold',
@@ -161,7 +161,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-football',
     name: 'مين اللاعب (للأطفال)',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'أسئلة ممتعة وحماسية عن أشهر نجوم كرة القدم المحبوبين عند الصغار!',
     artKey: 'kids_football',
     accentColor: 'gold',
@@ -179,7 +179,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-flags',
     name: 'أعلام العالم للأطفال',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'خمّن اسم الدولة العربية أو العالمية من علمها الجميل!',
     artKey: 'flags',
     accentColor: 'gold',
@@ -199,7 +199,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-sham',
     name: 'بلاد الشام للأطفال',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'مغامرة ممتعة للأطفال في سوريا ولبنان والأردن وفلسطين ومعالمها وأكلاتها!',
     artKey: 'kids_sham',
     accentColor: 'gold',
@@ -218,7 +218,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-emoji',
     name: 'خمّن الإيموجي',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'اكتشف الكلمة أو الفيلم أو الأكلة أو الحيوان من رموز الإيموجي المضحكة!',
     artKey: 'kids_emoji',
     accentColor: 'gold',
@@ -237,7 +237,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-riddles',
     name: 'حزازير وألغاز للصغار',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'حزازير مضحكة وأسئلة "ركّز شوي" تنشّط الضحك والذكاء عند الصغار!',
     artKey: 'riddles',
     accentColor: 'gold',
@@ -255,7 +255,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-reverse',
     name: 'كلمات معكوسة',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'اقرأ الكلمة المقلوبة بسرعة البرق واكتشف الكلمة الصحيحة قبل انتهاء الوقت!',
     artKey: 'kids_reverse',
     accentColor: 'gold',
@@ -273,7 +273,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-food',
     name: 'أكلات وحلويات',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'أشهى الأكلات والحلويات المفضلة عند الأطفال: البيتزا، الآيسكريم، الكنافة، والمناقيش!',
     artKey: 'kids_food',
     accentColor: 'gold',
@@ -291,7 +291,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   {
     id: 'kids-islamic',
     name: 'قصص الأنبياء للأطفال',
-    group: 'سين كيدز',
+    group: 'ركن الصغار',
     description: 'قصص الأنبياء المشوقة، أركان الإسلام، وقصار السور بأسلوب لطيف وممتع للأطفال',
     artKey: 'islamic',
     accentColor: 'gold',

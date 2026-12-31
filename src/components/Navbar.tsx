@@ -1,6 +1,6 @@
 import React from 'react';
-import { Volume2, VolumeX, Download, BookmarkCheck, PlusCircle, HelpCircle, Play } from 'lucide-react';
-import { SeenJeemLogo } from './Icons';
+import { Volume2, VolumeX, Download, BookmarkCheck, PlusCircle, HelpCircle, Sparkles } from 'lucide-react';
+import { ShamLogo } from './Icons';
 import type { AppRoute } from '../types/game';
 
 interface NavbarProps {
@@ -23,45 +23,45 @@ export const Navbar: React.FC<NavbarProps> = ({
   onInstallPwa,
 }) => {
   return (
-    <header className="sticky top-0 z-40 bg-[#f4f4f6]/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs">
+    <header className="sticky top-0 z-40 bg-[#0b3b28]/95 backdrop-blur-md border-b-2 border-[#c8922a]/50 shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        {/* Right side (RTL start): Logo + Navigation */}
+        {/* Right side (RTL start): Damascene Emblem + Navigation */}
         <div className="flex items-center gap-3 sm:gap-6">
           <button
             onClick={() => onNavigate('home')}
             className="flex items-center gap-2 cursor-pointer hover:opacity-90 transition-opacity"
-            title="الصفحة الرئيسية — سين جيم"
+            title="الصفحة الرئيسية — ليالي الشام"
           >
-            <SeenJeemLogo variant="gradient" size="sm" />
+            <ShamLogo variant="gold" size="sm" />
           </button>
 
-          <nav className="flex items-center gap-1.5 sm:gap-3">
+          <nav className="flex items-center gap-1 sm:gap-2">
             <button
               onClick={() => onNavigate('home')}
-              className={`px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3.5 sm:px-4 py-1.5 rounded-xl text-sm font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
                 route === 'home'
-                  ? 'bg-[#a90000] text-white shadow-sm'
-                  : 'text-[#241f1f] hover:bg-gray-200/70'
+                  ? 'bg-[#e6b44c] text-[#0b2a1e] shadow-sm'
+                  : 'text-[#faf6ee]/90 hover:bg-white/10'
               }`}
             >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>العب</span>
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>الديوان</span>
             </button>
 
             <button
               onClick={() => onNavigate('my-games')}
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3 sm:px-4 py-1.5 rounded-xl text-sm font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
                 route === 'my-games'
-                  ? 'bg-[#a90000] text-white shadow-sm'
-                  : 'text-[#241f1f] hover:bg-gray-200/70'
+                  ? 'bg-[#e6b44c] text-[#0b2a1e] shadow-sm'
+                  : 'text-[#faf6ee]/90 hover:bg-white/10'
               }`}
             >
               <BookmarkCheck className="w-4 h-4" />
-              <span>ألعابي</span>
+              <span>سهراتي</span>
               {savedGamesCount > 0 && (
                 <span
-                  className={`text-xs px-1.5 py-0.5 rounded-full font-extrabold ${
-                    route === 'my-games' ? 'bg-white text-[#a90000]' : 'bg-[#ff7445] text-white'
+                  className={`text-xs px-1.5 py-0.5 rounded-md font-black ${
+                    route === 'my-games' ? 'bg-[#0b3b28] text-[#f5d78e]' : 'bg-[#b84a39] text-white'
                   }`}
                 >
                   {savedGamesCount}
@@ -71,26 +71,26 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => onNavigate('creator')}
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition-all cursor-pointer hidden sm:flex items-center gap-1.5 ${
+              className={`px-3 sm:px-4 py-1.5 rounded-xl text-sm font-extrabold transition-all cursor-pointer hidden sm:flex items-center gap-1.5 ${
                 route === 'creator'
-                  ? 'bg-[#a90000] text-white shadow-sm'
-                  : 'text-[#241f1f] hover:bg-gray-200/70'
+                  ? 'bg-[#e6b44c] text-[#0b2a1e] shadow-sm'
+                  : 'text-[#faf6ee]/90 hover:bg-white/10'
               }`}
             >
               <PlusCircle className="w-4 h-4" />
-              <span>صانع الأسئلة</span>
+              <span>صانع الفئات</span>
             </button>
 
             <button
               onClick={() => onNavigate('rules')}
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition-all cursor-pointer hidden md:flex items-center gap-1.5 ${
+              className={`px-3 sm:px-4 py-1.5 rounded-xl text-sm font-extrabold transition-all cursor-pointer hidden md:flex items-center gap-1.5 ${
                 route === 'rules'
-                  ? 'bg-[#a90000] text-white shadow-sm'
-                  : 'text-[#241f1f] hover:bg-gray-200/70'
+                  ? 'bg-[#e6b44c] text-[#0b2a1e] shadow-sm'
+                  : 'text-[#faf6ee]/90 hover:bg-white/10'
               }`}
             >
               <HelpCircle className="w-4 h-4" />
-              <span>طريقة اللعب</span>
+              <span>قوانين السهرة</span>
             </button>
           </nav>
         </div>
@@ -99,23 +99,23 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => onNavigate('creator')}
-            className="sm:hidden p-2 rounded-full text-[#241f1f] hover:bg-gray-200 cursor-pointer"
-            title="صانع الأسئلة"
+            className="sm:hidden p-2 rounded-xl text-[#faf6ee] hover:bg-white/10 cursor-pointer"
+            title="صانع الفئات"
           >
             <PlusCircle className="w-5 h-5" />
           </button>
 
           <button
             onClick={() => onNavigate('rules')}
-            className="md:hidden p-2 rounded-full text-[#241f1f] hover:bg-gray-200 cursor-pointer"
-            title="طريقة اللعب"
+            className="md:hidden p-2 rounded-xl text-[#faf6ee] hover:bg-white/10 cursor-pointer"
+            title="قوانين السهرة"
           >
             <HelpCircle className="w-5 h-5" />
           </button>
 
           <button
             onClick={onToggleMute}
-            className="p-2 rounded-full bg-white border border-gray-200 text-[#241f1f] hover:border-[#ff7445] hover:text-[#a90000] transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-white/10 border border-[#e6b44c]/40 text-[#f5d78e] hover:bg-white/20 transition-colors cursor-pointer"
             title={muted ? 'تشغيل الأصوات' : 'كتم الأصوات'}
           >
             {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {canInstallPwa && (
             <button
               onClick={onInstallPwa}
-              className="px-3.5 py-1.5 rounded-full bg-[#1b804e] hover:bg-[#156a40] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-[#c8922a] hover:bg-[#b57e1f] text-[#0b2a1e] text-xs sm:text-sm font-black flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span className="hidden sm:inline">تثبيت التطبيق</span>

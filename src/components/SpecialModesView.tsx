@@ -25,8 +25,8 @@ export const SpecialModesView: React.FC<SpecialModesViewProps> = ({
   onStartSpecialGame,
 }) => {
   const [selectedSpecial, setSelectedSpecial] = useState<SpecialGameDefinition | null>(null);
-  const [team1Name, setTeam1Name] = useState('فريق أ');
-  const [team2Name, setTeam2Name] = useState('فريق ب');
+  const [team1Name, setTeam1Name] = useState('فريق الياسمين');
+  const [team2Name, setTeam2Name] = useState('فريق الأرز');
   const [team1Lifelines, setTeam1Lifelines] = useState<LifelineId[]>(DEFAULT_LIFELINES);
   const [team2Lifelines, setTeam2Lifelines] = useState<LifelineId[]>(DEFAULT_LIFELINES);
 
@@ -57,19 +57,19 @@ export const SpecialModesView: React.FC<SpecialModesViewProps> = ({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20">
       <div className="text-center mb-10">
-        <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#f4f5f7] text-[#a90000] text-xs font-black mb-3">
-          <Sparkles className="w-3.5 h-3.5" />
+        <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-xl bg-[#f2ead8] border border-[#d6c299] text-[#0b3b28] text-xs font-black mb-3">
+          <Sparkles className="w-3.5 h-3.5 text-[#c8922a]" />
           <span>مجانية وجاهزة للعب الفوري</span>
         </span>
-        <h2 className="text-3xl font-black text-[#100a0a] mb-2">
+        <h2 className="font-sham-display text-3xl sm:text-4xl font-bold text-[#0b3b28] mb-2">
           {mode === 'special'
-            ? 'مكتبة الألعاب الخاصة'
+            ? 'مكتبة السهرات الخاصة'
             : mode === 'ramadan'
-              ? 'ألعاب رمضانيات سين جيم'
-              : 'إصدارات كأس العالم'}
+              ? 'رمضانيات ليالي الشام 🌙'
+              : 'إصدارات كأس العالم ⚽'}
         </h2>
-        <p className="text-sm sm:text-base text-[#707070] font-semibold max-w-xl mx-auto">
-          كل لعبة مكونة من ١٨ سؤالاً متخصصاً بـ ٣ مستويات صعوبة (٢٠٠ - ٤٠٠ - ٦٠٠) مع لوحة سين جيم الكاملة ووسائل المساعدة!
+        <p className="text-sm sm:text-base text-[#5e5244] font-semibold max-w-xl mx-auto">
+          كل سهرة مكونة من ١٨ سؤالاً متخصصاً بـ ٣ مستويات صعوبة (٢٠٠ - ٤٠٠ - ٦٠٠) مع لوحة الديوان الشامية الكاملة ووسائل المساعدة!
         </p>
       </div>
 
@@ -81,31 +81,30 @@ export const SpecialModesView: React.FC<SpecialModesViewProps> = ({
               soundEngine.playClick();
               setSelectedSpecial(game);
             }}
-            className="group bg-white rounded-[26px] border-2 border-gray-200 hover:border-[#ff7445] overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col"
+            className="group bg-[#fffdf8] rounded-3xl border-2 border-[#dfd1b4] hover:border-[#c8922a] overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col"
           >
-            <div className="aspect-[16/10] bg-[#cfe2f3] relative overflow-hidden">
+            <div className="aspect-[16/10] bg-[#efe7d6] relative overflow-hidden">
               <CategoryArt artKey={game.artKey} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#1b804e] text-white text-xs font-black shadow-sm">
+              <span className="absolute top-3 right-3 px-3 py-1 rounded-xl bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a]/60 text-xs font-black shadow-sm">
                 مجاني • 18 سؤال
               </span>
-              <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#232333]/90 text-white text-xs font-bold">
+              <span className="absolute top-3 left-3 px-3 py-1 rounded-xl bg-[#0e1e24]/90 text-[#faf6ee] text-xs font-bold">
                 {game.tag}
               </span>
             </div>
             <div className="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 className="text-xl font-black text-[#100a0a] mb-1.5">{game.title}</h3>
-                <p className="text-sm text-[#707070] font-semibold leading-relaxed mb-4">
+                <h3 className="text-xl font-black text-[#0b3b28] mb-1.5">{game.title}</h3>
+                <p className="text-sm text-[#5e5244] font-semibold leading-relaxed mb-4">
                   {game.subtitle}
                 </p>
               </div>
               <button
                 type="button"
-                className="w-full py-2.5 rounded-full text-white font-black text-base flex items-center justify-center gap-2 transition-transform group-hover:scale-[1.02] cursor-pointer"
-                style={{ backgroundColor: game.accentColor }}
+                className="w-full py-2.5 rounded-xl sham-cta-emerald text-[#f5d78e] font-black text-base flex items-center justify-center gap-2 transition-transform group-hover:scale-[1.02] cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" />
-                <span>العب الآن</span>
+                <span>ابدأ السهرة</span>
               </button>
             </div>
           </div>
@@ -120,26 +119,23 @@ export const SpecialModesView: React.FC<SpecialModesViewProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-[30px] max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl animate-sj-pop my-8"
+            className="bg-[#fffdf8] rounded-3xl border-2 border-[#c8922a] max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl animate-sj-pop my-8"
           >
             <button
               onClick={() => setSelectedSpecial(null)}
-              className="absolute top-5 left-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center justify-center cursor-pointer"
+              className="absolute top-5 left-5 w-9 h-9 rounded-xl bg-[#efe7d6] hover:bg-[#e2d4b7] text-[#1e1b18] flex items-center justify-center cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="text-center mb-6">
-              <span
-                className="inline-block px-4 py-1 rounded-full text-white text-xs font-black mb-2"
-                style={{ backgroundColor: selectedSpecial.accentColor }}
-              >
+              <span className="inline-block px-4 py-1 rounded-xl bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] text-xs font-black mb-2">
                 {selectedSpecial.tag}
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-[#100a0a]">
+              <h3 className="font-sham-display text-2xl sm:text-3xl font-bold text-[#0b3b28]">
                 {selectedSpecial.title}
               </h3>
-              <p className="text-sm text-[#707070] font-semibold mt-1">
+              <p className="text-sm text-[#5e5244] font-semibold mt-1">
                 أدخل أسماء الفريقين واختر ٣ وسائل مساعدة لكل فريق
               </p>
             </div>
@@ -151,17 +147,26 @@ export const SpecialModesView: React.FC<SpecialModesViewProps> = ({
                 const setVal = isFirst ? setTeam1Name : setTeam2Name;
                 const lls = isFirst ? team1Lifelines : team2Lifelines;
                 return (
-                  <div key={idx} className="bg-[#f4f5f7] rounded-2xl p-4">
-                    <label className="block text-sm font-black text-[#a90000] mb-2">
+                  <div
+                    key={idx}
+                    className={`rounded-2xl p-4 border ${
+                      isFirst ? 'bg-[#eef7f1] border-[#0f5132]/30' : 'bg-[#fdf1ee] border-[#b84a39]/30'
+                    }`}
+                  >
+                    <label
+                      className={`block text-sm font-black mb-2 ${
+                        isFirst ? 'text-[#0b3b28]' : 'text-[#8f3426]'
+                      }`}
+                    >
                       {isFirst ? 'الفريق الأول' : 'الفريق الثاني'}
                     </label>
                     <input
                       type="text"
                       value={val}
                       onChange={(e) => setVal(e.target.value)}
-                      className="w-full py-2 px-4 rounded-full bg-white border border-gray-300 font-bold text-sm mb-3 focus:outline-none focus:border-[#ff7445]"
+                      className="w-full py-2 px-4 rounded-xl bg-white border border-[#d6c299] font-bold text-sm mb-3 focus:outline-none focus:border-[#0f5132]"
                     />
-                    <p className="text-xs font-bold text-gray-600 mb-2">
+                    <p className="text-xs font-bold text-[#5e5244] mb-2">
                       وسائل المساعدة ({lls.length}/3):
                     </p>
                     <div className="flex items-center justify-between gap-1.5">
@@ -173,7 +178,7 @@ export const SpecialModesView: React.FC<SpecialModesViewProps> = ({
                             type="button"
                             onClick={() => toggleLL(idx as 0 | 1, ll.id)}
                             title={ll.name}
-                            className={`w-10 h-10 rounded-full bg-white flex items-center justify-center border-2 transition-all cursor-pointer ${
+                            className={`w-10 h-10 rounded-xl bg-white flex items-center justify-center border-2 transition-all cursor-pointer ${
                               active ? 'scale-110 shadow-sm' : 'opacity-40 grayscale'
                             }`}
                             style={{ borderColor: ll.color }}
@@ -191,10 +196,10 @@ export const SpecialModesView: React.FC<SpecialModesViewProps> = ({
             <div className="text-center">
               <button
                 onClick={handleLaunch}
-                className="px-12 py-3.5 rounded-full sj-cta-gradient text-white font-black text-lg shadow-lg hover:scale-105 transition-all cursor-pointer inline-flex items-center gap-2"
+                className="px-12 py-3.5 rounded-2xl sham-cta-emerald text-[#f5d78e] font-black text-lg shadow-lg hover:scale-105 transition-all cursor-pointer inline-flex items-center gap-2"
               >
                 <Play className="w-5 h-5 fill-current" />
-                <span>ابدأ اللعب</span>
+                <span>ابدأ السهرة</span>
               </button>
             </div>
           </div>

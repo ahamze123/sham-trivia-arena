@@ -52,7 +52,7 @@ export function buildTournamentBracket(name: string, teamNames: string[], size: 
 
   return {
     id: `tourn-${Date.now()}`,
-    name: name.trim() || 'بطولة سين جيم',
+    name: name.trim() || 'بطولة ديوان الشام',
     size,
     teams: padded,
     matches,
@@ -105,24 +105,24 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20">
       {/* Create New Tournament Card */}
-      <div className="bg-[#f4f5f7] rounded-[30px] p-6 sm:p-8 border border-gray-200 mb-10">
+      <div className="bg-[#fffdf8] rounded-3xl p-6 sm:p-8 border-2 border-[#dfd1b4] shadow-sm mb-10">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#100a0a] flex items-center gap-2">
-              <Trophy className="w-7 h-7 text-[#a90000]" />
-              <span>إنشاء بطولة جديدة</span>
+            <h2 className="font-sham-display text-2xl sm:text-3xl font-bold text-[#0b3b28] flex items-center gap-2">
+              <Trophy className="w-7 h-7 text-[#c8922a]" />
+              <span>إنشاء بطولة جديدة في الديوان</span>
             </h2>
-            <p className="text-sm text-[#707070] font-semibold mt-1">
-              قرعة عشوائية تلقائية — والعب كل مباراة مباشرة بلوحة سين جيم الكاملة!
+            <p className="text-sm text-[#5e5244] font-semibold mt-1">
+              قرعة عشوائية تلقائية — والعب كل مباراة مباشرة بلوحة ليالي الشام الكاملة!
             </p>
           </div>
-          <div className="flex items-center gap-2 bg-white p-1 rounded-full border border-gray-200">
+          <div className="flex items-center gap-2 bg-[#f2ead8] p-1 rounded-xl border border-[#dfd1b4]">
             {([4, 8] as const).map((s) => (
               <button
                 key={s}
                 onClick={() => setSize(s)}
-                className={`px-4 py-1.5 rounded-full text-sm font-black cursor-pointer transition-colors ${
-                  size === s ? 'bg-[#a90000] text-white' : 'text-gray-600 hover:bg-gray-100'
+                className={`px-4 py-1.5 rounded-lg text-sm font-black cursor-pointer transition-colors ${
+                  size === s ? 'bg-[#0b3b28] text-[#f5d78e]' : 'text-[#5e5244] hover:bg-white'
                 }`}
               >
                 {s} فرق
@@ -138,7 +138,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               value={tournName}
               onChange={(e) => setTournName(e.target.value)}
               placeholder="اسم البطولة"
-              className="w-full py-2.5 px-5 rounded-full bg-white border border-gray-300 font-extrabold text-sm sm:text-base focus:outline-none focus:border-[#a90000]"
+              className="w-full py-2.5 px-5 rounded-xl bg-[#faf6ee] border border-[#d6c299] font-extrabold text-sm sm:text-base focus:outline-none focus:border-[#0f5132]"
             />
           </div>
           {Array.from({ length: size }, (_, i) => (
@@ -152,14 +152,14 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                 setTeams(next);
               }}
               placeholder={`اسم الفريق ${i + 1}`}
-              className="py-2.5 px-4 rounded-full bg-white border border-gray-300 font-bold text-sm focus:outline-none focus:border-[#ff7445]"
+              className="py-2.5 px-4 rounded-xl bg-white border border-[#d6c299] font-bold text-sm focus:outline-none focus:border-[#0f5132]"
             />
           ))}
         </div>
 
         <button
           onClick={handleCreate}
-          className="px-8 py-3 rounded-full sj-cta-gradient text-white font-black text-base shadow-md hover:scale-105 transition-all cursor-pointer inline-flex items-center gap-2"
+          className="px-8 py-3 rounded-2xl sham-cta-emerald text-[#f5d78e] font-black text-base shadow-md hover:scale-105 transition-all cursor-pointer inline-flex items-center gap-2"
         >
           <Plus className="w-5 h-5" />
           <span>إجراء القرعة وإنشاء البطولة</span>
@@ -173,10 +173,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
             {tournaments.map((t) => (
               <div
                 key={t.id}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-black cursor-pointer transition-all ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-black cursor-pointer transition-all ${
                   activeTourn.id === t.id
-                    ? 'bg-[#232333] text-white border-[#232333]'
-                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#ff7445]'
+                    ? 'bg-[#0b3b28] text-[#f5d78e] border-[#c8922a]'
+                    : 'bg-[#fffdf8] text-[#1e1b18] border-[#dfd1b4] hover:border-[#c8922a]'
                 }`}
                 onClick={() => setSelectedTournId(t.id)}
               >
@@ -197,10 +197,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
 
           {/* Champion Banner */}
           {finalMatch?.winner && (
-            <div className="mb-8 p-6 rounded-[28px] bg-gradient-to-l from-[#ffbe27] via-[#ff8b1f] to-[#e61e25] text-white text-center shadow-xl animate-sj-pop">
-              <Crown className="w-12 h-12 mx-auto mb-2 text-yellow-200" />
-              <p className="text-sm font-bold opacity-90">بطل {activeTourn.name}</p>
-              <h3 className="text-3xl sm:text-4xl font-black mt-1">🏆 {finalMatch.winner} 🏆</h3>
+            <div className="mb-8 p-6 rounded-3xl sham-hero-courtyard border-2 border-[#c8922a] text-[#faf6ee] text-center shadow-xl animate-sj-pop">
+              <Crown className="w-12 h-12 mx-auto mb-2 text-[#f5d78e]" />
+              <p className="text-sm font-bold text-[#f5d78e]">بطل {activeTourn.name}</p>
+              <h3 className="font-sham-display text-3xl sm:text-4xl font-bold mt-1">🏆 {finalMatch.winner} 🏆</h3>
             </div>
           )}
 
@@ -213,7 +213,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
               const roundMatches = activeTourn.matches.filter((m) => m.round === roundIdx);
               return (
                 <div key={roundIdx} className="space-y-4">
-                  <div className="text-center py-2 px-4 rounded-full bg-[#ff7445] text-white font-black text-sm">
+                  <div className="text-center py-2 px-4 rounded-xl bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] font-black text-sm">
                     {getRoundLabel(roundIdx, activeTourn.size)}
                   </div>
 
@@ -222,7 +222,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                     return (
                       <div
                         key={m.id}
-                        className="bg-white rounded-3xl border-2 border-gray-200 p-4 shadow-sm"
+                        className="bg-[#fffdf8] rounded-2xl border-2 border-[#dfd1b4] p-4 shadow-sm"
                       >
                         <div className="space-y-2 mb-3">
                           {[
@@ -233,10 +233,10 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                             return (
                               <div
                                 key={i}
-                                className={`flex items-center justify-between px-4 py-2.5 rounded-2xl font-extrabold text-sm ${
+                                className={`flex items-center justify-between px-4 py-2.5 rounded-xl font-extrabold text-sm ${
                                   isWinner
-                                    ? 'bg-green-50 border border-green-400 text-[#186a24]'
-                                    : 'bg-[#f4f5f7] text-[#241f1f]'
+                                    ? 'bg-[#eef7f1] border border-[#0f5132] text-[#0b3b28]'
+                                    : 'bg-[#f4eee0] text-[#1e1b18]'
                                 }`}
                               >
                                 <span className="truncate">
@@ -254,7 +254,7 @@ export const TournamentView: React.FC<TournamentViewProps> = ({
                         {ready && (
                           <button
                             onClick={() => onPlayMatch(activeTourn.id, m)}
-                            className="w-full py-2 rounded-full bg-[#a90000] hover:bg-[#880000] text-white font-black text-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                            className="w-full py-2 rounded-xl bg-[#0f5132] hover:bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a]/60 font-black text-sm flex items-center justify-center gap-1.5 cursor-pointer"
                           >
                             <Play className="w-4 h-4 fill-current" />
                             <span>ابدأ المباراة</span>

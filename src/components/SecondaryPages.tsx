@@ -45,24 +45,24 @@ export const MyGamesView: React.FC<MyGamesViewProps> = ({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-black text-[#100a0a]">ألعابي المحفوظة</h1>
-          <p className="text-sm text-[#707070] font-semibold mt-1">
-            كل ألعابك تُحفظ تلقائياً على جهازك للعودة وإكمال التحدي في أي وقت
+          <h1 className="font-sham-display text-3xl sm:text-4xl font-bold text-[#0b3b28]">سهراتي المحفوظة</h1>
+          <p className="text-sm text-[#5e5244] font-semibold mt-1">
+            كل سهراتك تُحفظ تلقائياً على جهازك للعودة وإكمال التحدي في أي وقت
           </p>
         </div>
         <button
           onClick={onGoCreate}
-          className="px-6 py-2.5 rounded-full sj-cta-gradient text-white font-black text-sm shadow-md flex items-center gap-2 cursor-pointer"
+          className="px-6 py-2.5 rounded-xl sham-cta-emerald text-[#f5d78e] font-black text-sm shadow-md flex items-center gap-2 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          <span>إنشاء لعبة جديدة</span>
+          <span>سهرة جديدة</span>
         </button>
       </div>
 
       {/* Non-Repeating Question Bank Stats Bar */}
-      <div className="mb-8 p-4 sm:p-5 rounded-3xl bg-[#232333] text-white flex flex-wrap items-center justify-between gap-4 shadow-md">
+      <div className="mb-8 p-4 sm:p-5 rounded-3xl bg-[#0b3b28] border-2 border-[#c8922a] text-[#faf6ee] flex flex-wrap items-center justify-between gap-4 shadow-md">
         <div>
-          <p className="text-xs font-bold text-[#ffbe27]">سجل منع تكرار الأسئلة التلقائي</p>
+          <p className="text-xs font-bold text-[#f5d78e]">سجل منع تكرار الأسئلة التلقائي</p>
           <p className="text-base sm:text-lg font-black mt-0.5">
             تم لعب {playedCount.toLocaleString('ar-EG')} سؤال فريد من أصل{' '}
             {TOTAL_BANK_QUESTIONS.toLocaleString('ar-EG')} سؤال في البنك
@@ -71,27 +71,27 @@ export const MyGamesView: React.FC<MyGamesViewProps> = ({
         {playedCount > 0 && (
           <button
             onClick={handleResetHistory}
-            className="px-4 py-2 rounded-full bg-white/15 hover:bg-[#a90000] text-white text-xs font-black cursor-pointer transition-colors"
+            className="px-4 py-2 rounded-xl bg-white/15 hover:bg-[#b84a39] text-[#faf6ee] text-xs font-black cursor-pointer transition-colors"
           >
-            تصفير سجل الأسئلة الملعبوة
+            تصفير سجل الأسئلة الملعوبة
           </button>
         )}
       </div>
 
       {games.length === 0 ? (
-        <div className="bg-[#f4f5f7] rounded-[30px] p-12 text-center border border-gray-200">
-          <div className="w-16 h-16 rounded-full bg-white mx-auto mb-4 flex items-center justify-center shadow-sm text-3xl">
-            🎮
+        <div className="bg-[#fffdf8] rounded-3xl p-12 text-center border-2 border-[#dfd1b4] shadow-xs">
+          <div className="w-16 h-16 rounded-2xl bg-[#f2ead8] mx-auto mb-4 flex items-center justify-center shadow-sm text-3xl">
+            🌿
           </div>
-          <h2 className="text-xl font-black text-[#100a0a] mb-2">لا توجد ألعاب محفوظة بعد</h2>
-          <p className="text-sm text-[#707070] font-semibold mb-6">
-            ابدأ أول لعبة لك الآن وستظهر هنا تلقائياً مع حفظ النقاط والفئات!
+          <h2 className="font-sham-display text-2xl font-bold text-[#0b3b28] mb-2">لا توجد سهرات محفوظة بعد</h2>
+          <p className="text-sm text-[#5e5244] font-semibold mb-6">
+            ابدأ أول سهرة لك الآن وستظهر هنا تلقائياً مع حفظ النقاط والفئات!
           </p>
           <button
             onClick={onGoCreate}
-            className="px-8 py-3 rounded-full bg-[#ff7445] hover:bg-[#e55d2f] text-white font-black cursor-pointer"
+            className="px-8 py-3 rounded-xl sham-cta-emerald text-[#f5d78e] font-black cursor-pointer"
           >
-            ابدأ لعبتك الأولى
+            ابدأ سهرتك الأولى
           </button>
         </div>
       ) : (
@@ -110,7 +110,7 @@ export const MyGamesView: React.FC<MyGamesViewProps> = ({
             return (
               <div
                 key={g.id}
-                className="bg-white rounded-[26px] border-2 border-gray-200 hover:border-[#ff7445] p-5 shadow-xs transition-all flex flex-col justify-between"
+                className="bg-[#fffdf8] rounded-3xl border-2 border-[#dfd1b4] hover:border-[#c8922a] p-5 shadow-xs transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3">
@@ -150,18 +150,18 @@ export const MyGamesView: React.FC<MyGamesViewProps> = ({
                     {g.teams.map((t) => (
                       <div
                         key={t.id}
-                        className="bg-[#f4f5f7] rounded-2xl p-3 text-center border border-gray-200/70"
+                        className="bg-[#f4eee0] rounded-2xl p-3 text-center border border-[#dfd1b4]"
                       >
-                        <p className="text-xs font-extrabold text-gray-600 truncate">{t.name}</p>
-                        <p className="text-2xl font-black text-[#a90000] mt-0.5">{t.score}</p>
+                        <p className="text-xs font-extrabold text-[#5e5244] truncate">{t.name}</p>
+                        <p className="text-2xl font-black text-[#0b3b28] mt-0.5">{t.score}</p>
                       </div>
                     ))}
                   </div>
 
                   {/* Progress bar */}
-                  <div className="w-full h-2 rounded-full bg-gray-100 overflow-hidden mb-4">
+                  <div className="w-full h-2 rounded-full bg-[#efe7d6] overflow-hidden mb-4">
                     <div
-                      className="h-full bg-gradient-to-l from-[#e61e25] to-[#ffbe27] transition-all"
+                      className="h-full bg-gradient-to-l from-[#0f5132] to-[#c8922a] transition-all"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -172,7 +172,7 @@ export const MyGamesView: React.FC<MyGamesViewProps> = ({
                     soundEngine.playClick();
                     onResumeGame(g);
                   }}
-                  className="w-full py-2.5 rounded-full bg-[#a90000] hover:bg-[#880000] text-white font-black text-sm flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 rounded-xl bg-[#0f5132] hover:bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a]/60 font-black text-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>{g.completed ? 'عرض النتيجة النهائية' : 'متابعة اللعب'}</span>
@@ -489,25 +489,27 @@ export const RulesAndFaqView: React.FC<{ onStartPlay: () => void }> = ({ onStart
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-16">
       {/* Intro Banner */}
-      <section className="sj-hero-gradient rounded-[34px] p-8 sm:p-12 text-white text-center shadow-lg">
-        <h1 className="text-3xl sm:text-5xl font-black mb-3">الجواب عليك، و السؤال علينا</h1>
-        <p className="text-base sm:text-xl font-bold text-white/95 max-w-2xl mx-auto mb-6">
-          لعبة أسئلة جماعية ممتعة لسهرات الأصدقاء والعائلة — ٦ فئات، ٣٦ سؤال بمستويات ٢٠٠ و٤٠٠ و٦٠٠ نقطة، مع ٣ وسائل مساعدة تزيد الحماس!
+      <section className="sham-hero-courtyard border-2 border-[#c8922a] rounded-3xl p-8 sm:p-12 text-[#faf6ee] text-center shadow-lg">
+        <h1 className="font-sham-display text-3xl sm:text-5xl font-bold text-[#f5d78e] mb-3">
+          ديوان ليالي الشام للمسابقات
+        </h1>
+        <p className="text-base sm:text-xl font-bold text-[#faf6ee]/95 max-w-2xl mx-auto mb-6">
+          لعبة مسابقات وسهرات تفاعلية بروح بلاد الشام — ٦ فئات، ٣٦ سؤالاً بمستويات ٢٠٠ و٤٠٠ و٦٠٠ نقطة، مع ٣ وسائل مساعدة تزيد الحماس!
         </p>
         <button
           onClick={onStartPlay}
-          className="px-10 py-3.5 rounded-full bg-white text-[#a90000] hover:bg-gray-100 font-black text-lg shadow-md cursor-pointer transition-transform hover:scale-105"
+          className="px-10 py-3.5 rounded-2xl sham-cta-brass text-[#0b2a1e] font-black text-lg shadow-md cursor-pointer transition-transform hover:scale-105"
         >
-          ابدأ لعبتك الآن
+          ابدأ سهرتك الآن
         </button>
       </section>
 
-      {/* Official 5 Lifelines Showcase (Exact seenjeemkw.com Homepage Section!) */}
+      {/* 5 Lifelines Showcase */}
       <section>
         <div className="text-center mb-8">
-          <h2 className="text-3xl sm:text-4xl font-black text-[#100a0a] mb-2">وسائل المساعدة</h2>
-          <p className="text-sm sm:text-base text-[#707070] font-semibold">
-            يختار كل فريق ٣ من أصل ٥ وسائل مساعدة قبل بداية اللعبة لاستخدامها بذكاء في اللحظات الحاسمة
+          <h2 className="font-sham-display text-3xl sm:text-4xl font-bold text-[#0b3b28] mb-2">وسائل المساعدة</h2>
+          <p className="text-sm sm:text-base text-[#5e5244] font-semibold">
+            يختار كل فريق ٣ من أصل ٥ وسائل مساعدة قبل بداية السهرة لاستخدامها بذكاء في اللحظات الحاسمة
           </p>
         </div>
 
@@ -515,28 +517,30 @@ export const RulesAndFaqView: React.FC<{ onStartPlay: () => void }> = ({ onStart
           {LIFELINES.map((ll) => (
             <div
               key={ll.id}
-              className="relative bg-[#f4f5f7] rounded-[26px] p-5 text-center flex flex-col items-center justify-between border border-gray-200/80 shadow-xs hover:shadow-md transition-shadow"
+              className="relative bg-[#fffdf8] rounded-3xl p-5 text-center flex flex-col items-center justify-between border-2 border-[#dfd1b4] shadow-xs hover:border-[#c8922a] transition-all"
             >
               {ll.isNew && (
-                <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#e61e25] text-white text-[11px] font-black">
+                <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-lg bg-[#b84a39] text-white text-[11px] font-black">
                   جديد
                 </span>
               )}
               <div className="flex flex-col items-center">
                 <div
-                  className="w-16 h-16 rounded-full bg-white border-[3px] flex items-center justify-center shadow-sm mb-3 mt-2"
+                  className="w-16 h-16 rounded-2xl bg-[#faf6ee] border-[3px] flex items-center justify-center shadow-sm mb-3 mt-2"
                   style={{ borderColor: ll.color }}
                 >
                   <LifelineIconSvg id={ll.id} className="w-8 h-8" />
                 </div>
-                <h3 className="text-xl font-black text-[#100a0a] mb-2">{ll.name}</h3>
-                <p className="text-xs sm:text-sm font-bold text-[#555050] leading-relaxed mb-4">
+                <h3 className="text-xl font-black text-[#0b3b28] mb-2">{ll.name}</h3>
+                <p className="text-xs sm:text-sm font-bold text-[#5e5244] leading-relaxed mb-4">
                   {ll.description}
                 </p>
               </div>
               <span
-                className={`w-full py-1.5 px-3 rounded-full text-[11px] font-extrabold text-white ${
-                  ll.timing === 'before' ? 'bg-[#ff7445]' : 'bg-[#232333]'
+                className={`w-full py-1.5 px-3 rounded-xl text-[11px] font-extrabold ${
+                  ll.timing === 'before'
+                    ? 'bg-[#c8922a] text-[#0b2a1e]'
+                    : 'bg-[#0b3b28] text-[#f5d78e]'
                 }`}
               >
                 {ll.timingLabel}
@@ -546,33 +550,33 @@ export const RulesAndFaqView: React.FC<{ onStartPlay: () => void }> = ({ onStart
         </div>
       </section>
 
-      {/* Official FAQ Accordion */}
+      {/* FAQ Accordion */}
       <section className="max-w-3xl mx-auto">
-        <h2 className="text-3xl font-black text-center text-[#100a0a] mb-6">الأسئلة الشائعة</h2>
+        <h2 className="font-sham-display text-3xl font-bold text-center text-[#0b3b28] mb-6">الأسئلة الشائعة</h2>
         <div className="space-y-3">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-2xs"
+                className="bg-[#fffdf8] rounded-2xl border-2 border-[#dfd1b4] overflow-hidden shadow-2xs"
               >
                 <button
                   onClick={() => {
                     soundEngine.playClick();
                     setOpenFaq(isOpen ? null : idx);
                   }}
-                  className="w-full px-5 py-4 flex items-center justify-between gap-3 text-right font-black text-sm sm:text-base text-[#100a0a] hover:bg-gray-50 cursor-pointer"
+                  className="w-full px-5 py-4 flex items-center justify-between gap-3 text-right font-black text-sm sm:text-base text-[#0b3b28] hover:bg-[#f7f1e3] cursor-pointer"
                 >
                   <span>{item.q}</span>
                   {isOpen ? (
-                    <ChevronUp className="w-5 h-5 text-[#a90000] shrink-0" />
+                    <ChevronUp className="w-5 h-5 text-[#c8922a] shrink-0" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-gray-400 shrink-0" />
+                    <ChevronDown className="w-5 h-5 text-[#8f7f6a] shrink-0" />
                   )}
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-sm font-bold text-[#555050] leading-relaxed border-t border-gray-100 pt-3">
+                  <div className="px-5 pb-4 text-sm font-bold text-[#5e5244] leading-relaxed border-t border-[#efe7d6] pt-3">
                     {item.a}
                   </div>
                 )}

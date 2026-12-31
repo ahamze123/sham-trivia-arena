@@ -701,7 +701,7 @@ export const VisualChallengeCard: React.FC<{
 
   return (
     <div className="my-4 flex flex-col items-center">
-      <div className="relative w-64 h-48 sm:w-80 sm:h-60 rounded-3xl overflow-hidden border-4 border-[#232333] shadow-xl bg-white">
+      <div className="relative w-64 h-48 sm:w-80 sm:h-60 rounded-3xl overflow-hidden border-4 border-[#c8922a] shadow-xl bg-[#fffdf8]">
         <div
           className="w-full h-full transition-all duration-700 ease-out"
           style={{
@@ -714,7 +714,7 @@ export const VisualChallengeCard: React.FC<{
         </div>
 
         {/* Mode HUD Pill */}
-        <span className="absolute top-2.5 right-2.5 px-3 py-1 rounded-full bg-[#232333]/85 text-white text-[11px] font-black flex items-center gap-1 shadow-sm">
+        <span className="absolute top-2.5 right-2.5 px-3 py-1 rounded-xl bg-[#0b3b28]/90 border border-[#c8922a]/70 text-[#f5d78e] text-[11px] font-black flex items-center gap-1 shadow-sm">
           {revealed ? (
             <>
               <Sparkles className="w-3.5 h-3.5 text-[#ffbe27]" />
@@ -741,7 +741,7 @@ export const VisualChallengeCard: React.FC<{
         <button
           type="button"
           onClick={() => setHintStep((s) => Math.min(2, s + 1))}
-          className="mt-2.5 px-4 py-1.5 rounded-full bg-[#ff7445]/15 hover:bg-[#ff7445]/25 text-[#a90000] border border-[#ff7445]/40 text-xs font-black cursor-pointer transition-colors"
+          className="mt-2.5 px-4 py-1.5 rounded-xl bg-[#fbf4e2] hover:bg-[#f4e5be] text-[#0b3b28] border border-[#c8922a] text-xs font-black cursor-pointer transition-colors"
         >
           🔍 وضّح شوي أكثر ({2 - hintStep} تلميح متبقي)
         </button>
@@ -759,7 +759,7 @@ export const VisualGridCard: React.FC<{
     <div className="my-4 flex justify-center">
       <div
         dir="ltr"
-        className="inline-grid gap-1.5 sm:gap-2 p-3 sm:p-4 rounded-3xl bg-[#f4f5f7] border-2 border-[#232333]/20 shadow-inner"
+        className="inline-grid gap-1.5 sm:gap-2 p-3 sm:p-4 rounded-3xl bg-[#f2ead8] border-2 border-[#c8922a]/50 shadow-inner"
         style={{ gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))` }}
       >
         {spec.cells.map((cell, idx) => {

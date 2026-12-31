@@ -42,7 +42,7 @@ import { SpecialModesView } from './components/SpecialModesView';
 import { TournamentView } from './components/TournamentView';
 import { GamePlayView } from './components/GamePlayView';
 import { CustomCreatorView, MyGamesView, RulesAndFaqView } from './components/SecondaryPages';
-import { SeenJeemLogo } from './components/Icons';
+import { ShamLogo } from './components/Icons';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -231,7 +231,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#241f1f]">
+    <div className="min-h-screen flex flex-col sham-pattern-bg text-[#1e1b18]">
       <Navbar
         route={route}
         onNavigate={(r) => {
@@ -343,31 +343,32 @@ export function App() {
         )}
       </div>
 
-      {/* Footer matching seenjeemkw.com slate bar */}
-      <footer className="bg-[#676d78] text-white py-6 px-4 sm:px-8 mt-auto">
+      {/* Shami Damascene Footer */}
+      <div className="sham-ablaq-strip w-full mt-auto" />
+      <footer className="bg-[#0b3b28] text-[#faf6ee] py-6 px-4 sm:px-8 border-t border-[#c8922a]/40">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <SeenJeemLogo variant="white" size="sm" />
+            <ShamLogo variant="gold" size="sm" />
             <div className="text-right">
-              <p className="text-sm font-black">سين جيم — الجواب عليك، والسؤال علينا</p>
-              <p className="text-xs text-white/80 font-semibold">
-                تطبيق ويب تفاعلي (PWA) يعمل على الجوال والآيباد والكمبيوتر
+              <p className="text-sm font-black text-[#f5d78e]">ليالي الشام — ديوان المسابقات والتحدّي</p>
+              <p className="text-xs text-[#faf6ee]/80 font-semibold">
+                تطبيق ويب تفاعلي (PWA) بروح بلاد الشام للجوال والآيباد والكمبيوتر
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-bold text-white/90">
+          <div className="flex items-center gap-4 text-xs font-bold text-[#f5d78e]">
             <button onClick={() => setRoute('home')} className="hover:underline cursor-pointer">
-              إنشاء لعبة
+              الديوان
             </button>
             <button onClick={() => setRoute('my-games')} className="hover:underline cursor-pointer">
-              ألعابي
+              سهراتي
             </button>
             <button onClick={() => setRoute('creator')} className="hover:underline cursor-pointer">
-              صانع الأسئلة
+              صانع الفئات
             </button>
             <button onClick={() => setRoute('rules')} className="hover:underline cursor-pointer">
-              طريقة اللعب
+              قوانين السهرة
             </button>
           </div>
         </div>
