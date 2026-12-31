@@ -3,7 +3,8 @@ import { CATEGORIES_PART_2 } from './categoriesPart2';
 import { CATEGORIES_PART_3 } from './categoriesPart3';
 import { CATEGORIES_PART_4 } from './categoriesPart4';
 import { KIDS_CATEGORIES as RAW_KIDS_CATEGORIES } from './kidsCategories';
-import { SPECIAL_GAMES } from './modesData';
+import { CURATION } from './curation';
+import { SPECIAL_GAMES as RAW_SPECIAL_GAMES } from './modesData';
 import {
   generateBiladAlShamBlendedQuestions,
   generateKidsShamQuestions,
@@ -111,6 +112,17 @@ import type {
 } from '../types/game';
 import { loadPlayedQuestionIds } from '../utils/storage';
 
+/** Applies the editorial clean-up: drops repeated/unclear items, fixes wording, adds new items. */
+function curate(id: string, items: QuestionItem[]): QuestionItem[] {
+  const c = CURATION[id];
+  if (!c) return items;
+  const removed = new Set(c.remove);
+  const kept = items
+    .filter((q) => !removed.has(q.id))
+    .map((q) => (c.edit?.[q.id] ? { ...q, ...c.edit[q.id] } : q));
+  return c.add ? [...kept, ...c.add] : kept;
+}
+
 function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
   const q = cat.questions;
   let expanded: QuestionItem[] = q;
@@ -197,7 +209,7 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
   expanded = applyVarietyBoost(cat.id, expanded);
 
   // Namespace every question ID by category so played-question history is 100% collision-free
-  const namespaced = expanded.map((item) => ({
+  const namespaced = curate(cat.id, expanded).map((item) => ({
     ...item,
     id: `${cat.id}:${item.id}`,
   }));
@@ -235,7 +247,10 @@ export const SHAM_CATEGORIES: CategoryDefinition[] = SHAM_MODE_IDS.map((id) =>
   .filter((c): c is CategoryDefinition => Boolean(c))
   .map((c) => ({ ...c, accentColor: 'emerald' as const }));
 
-export { SPECIAL_GAMES };
+export const SPECIAL_GAMES: SpecialGameDefinition[] = RAW_SPECIAL_GAMES.map((g) => ({
+  ...g,
+  questions: curate(g.id, g.questions),
+}));
 
 export const TOTAL_BANK_QUESTIONS: number =
   CLASSIC_CATEGORIES.reduce((sum, c) => sum + c.questions.length, 0) +
@@ -321,60 +336,126 @@ export const FAQ_ITEMS = [
   },
 ];
 
+function normalizeAnswer(answer: string): string {
+  return answer
+    .replace(/\(.*?\)/g, '')
+    .split(/[—/]/)[0]
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/(عليه السلام|رضي الله عن(ه|ها)|رحمه الله)/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+/** Generator families where the last ID part is the same subject seen from another angle. */
+const SUBJECT_ID = /^(wgeo|jh|mrv|mov|cars?|brnd|wfb|bfw-ucl|fleg|wc|anm|vg|qr|isl-bt|kan|kfb)-[a-z]+-([A-Z]{2}|\d+)$/;
+
+/** Everything that would make two questions feel like a repeat: same subject, picture, flag or answer. */
+function repeatKeys(q: QuestionItem): string[] {
+  const keys: string[] = [];
+  const rawId = q.id.slice(q.id.indexOf(':') + 1);
+  const subject = rawId.match(SUBJECT_ID);
+  if (subject) keys.push(`subject:${subject[1]}:${subject[2]}`);
+  if (q.visualChallenge) keys.push(`art:${q.visualChallenge.artId}`);
+  if (q.visualBadge && /^\p{RI}{2}$/u.test(q.visualBadge)) keys.push(`flag:${q.visualBadge}`);
+  if (!q.visualGrid && !/^(أمثلة|إنسان:)/.test(q.answer)) keys.push(`answer:${normalizeAnswer(q.answer)}`);
+  return keys;
+}
+
+let bankIndex: { byId: Map<string, QuestionItem>; common: Set<string> } | null = null;
+
+/** Lazy index of the whole bank; "common" answers (اليابان، 4، الأحمر…) are ignored in play history. */
+function getBankIndex() {
+  if (!bankIndex) {
+    const byId = new Map<string, QuestionItem>();
+    const counts = new Map<string, number>();
+    [...CLASSIC_CATEGORIES, ...KIDS_CATEGORIES].forEach((c) =>
+      c.questions.forEach((q) => {
+        byId.set(q.id, q);
+        repeatKeys(q).forEach((k) => counts.set(k, (counts.get(k) || 0) + 1));
+      })
+    );
+    const common = new Set([...counts].filter(([k, n]) => k.startsWith('answer:') && n > 6).map(([k]) => k));
+    bankIndex = { byId, common };
+  }
+  return bankIndex;
+}
+
+function collectSeenKeys(playedIds: Set<string>): Set<string> {
+  const { byId, common } = getBankIndex();
+  const seen = new Set<string>();
+  playedIds.forEach((id) => {
+    const q = byId.get(id);
+    if (q) repeatKeys(q).forEach((k) => !common.has(k) && seen.add(k));
+  });
+  return seen;
+}
+
 /**
- * Extracts template family prefix from namespaced question ID (e.g. "cars:car-ct-12" -> "car-ct")
- * so every 6-question round maximizes variety and avoids picking repetitive templates back-to-back!
+ * Generator template of a question ("ما هي عاصمة…", "علم أي دولة…"). One round should mix templates.
+ * Hand-written questions have no template, so each one counts as unique.
  */
 function getQuestionTemplateFamily(id: string): string {
-  const local = id.includes(':') ? id.split(':').slice(1).join(':') : id;
-  // Hand-crafted unique questions (e.g. mrv-q-5, hp-12, vbst-..., lotr-3) count as unique families
+  const local = id.slice(id.indexOf(':') + 1);
   if (/^(vbst-|mrv-q-|hp-|rvn-|njg-|kdh-|znc-|lotr-|bsham-|sdrm-|trkd-|kshm-|khr-|kgm-|kspc-)/.test(local)) {
     return `unique-${local}`;
   }
-  return local.replace(/-\d+$/, '');
+  return local.replace(/-([A-Z]{2}|\d+)$/, '');
 }
 
+/**
+ * Picks fresh, varied questions for one tier ('ANY' = every tier). Order of preference:
+ * 1. no clash (same subject, picture or answer) with anything already on this board,
+ * 2. never played — an already played question never beats a fresh one,
+ * 3. a question template not used yet in this category's round,
+ * 4. subject/picture/answer not met in earlier games (in any category).
+ * Once a tier is exhausted, the least recently played questions come back first.
+ */
 function pickDiverseTierQuestions(
   pool: QuestionItem[],
   tier: PointValue | 'ANY',
   count: number,
   playedIds: Set<string>,
-  usedFamilies: Map<string, number>
+  usedFamilies: Map<string, number>,
+  seenKeys: Set<string>,
+  usedKeys: Set<string>
 ): QuestionItem[] {
+  const { common } = getBankIndex();
+  const playedOrder = new Map([...playedIds].map((id, idx) => [id, idx]));
   const tierPool = tier === 'ANY' ? pool : pool.filter((q) => q.points === tier);
-  const unplayed = shuffle(tierPool.filter((q) => !playedIds.has(q.id)));
-  const played = shuffle(tierPool.filter((q) => playedIds.has(q.id)));
-  const ordered = [...unplayed, ...played];
+  const candidates = shuffle(tierPool).map((q) => ({
+    q,
+    keys: repeatKeys(q),
+    family: getQuestionTemplateFamily(q.id),
+    age: playedOrder.get(q.id) ?? -1,
+  }));
 
   const picked: QuestionItem[] = [];
-  const pickedIds = new Set<string>();
-
-  // Pass 1: strictly prefer unused template families (max 1 per template family per round!)
-  for (const item of ordered) {
-    if (picked.length >= count) break;
-    const fam = getQuestionTemplateFamily(item.id);
-    if ((usedFamilies.get(fam) || 0) === 0) {
-      picked.push(item);
-      pickedIds.add(item.id);
-      usedFamilies.set(fam, 1);
-    }
+  while (picked.length < count && candidates.length > 0) {
+    let best = 0;
+    let bestScore = Infinity;
+    candidates.forEach(({ keys, family, age }, idx) => {
+      const score =
+        (keys.some((k) => usedKeys.has(k) && !common.has(k)) ? 1e9 : 0) +
+        (age >= 0 ? 1e6 + age * 10 : 0) +
+        (keys.some((k) => usedKeys.has(k) && common.has(k)) ? 5000 : 0) +
+        (usedFamilies.get(family) || 0) * 1000 +
+        (keys.some((k) => seenKeys.has(k)) ? 1 : 0);
+      if (score < bestScore) {
+        bestScore = score;
+        best = idx;
+      }
+    });
+    const [choice] = candidates.splice(best, 1);
+    choice.keys.forEach((k) => usedKeys.add(k));
+    usedFamilies.set(choice.family, (usedFamilies.get(choice.family) || 0) + 1);
+    picked.push(choice.q);
   }
 
-  // Pass 2: if still short, allow least-used template families
-  if (picked.length < count) {
-    const remaining = ordered
-      .filter((item) => !pickedIds.has(item.id))
-      .sort((a, b) => (usedFamilies.get(getQuestionTemplateFamily(a.id)) || 0) - (usedFamilies.get(getQuestionTemplateFamily(b.id)) || 0));
-    for (const item of remaining) {
-      if (picked.length >= count) break;
-      const fam = getQuestionTemplateFamily(item.id);
-      picked.push(item);
-      pickedIds.add(item.id);
-      usedFamilies.set(fam, (usedFamilies.get(fam) || 0) + 1);
-    }
-  }
-
-  // Pass 3: safety fallback if tiny custom category
+  // Safety fallback if tiny custom category
   while (picked.length < count && pool.length > 0) {
     const fallback = pool[picked.length % pool.length];
     picked.push({ ...fallback, points: tier === 'ANY' ? fallback.points : tier });
@@ -406,6 +487,8 @@ export function createClassicGameSession(params: {
   tournamentMatchId?: string;
 }): ActiveGameSession {
   const playedIds = new Set(loadPlayedQuestionIds());
+  const seenKeys = collectSeenKeys(playedIds);
+  const usedKeys = new Set<string>();
   const tiles: BoardTile[] = [];
 
   params.categories.slice(0, 6).forEach((cat) => {
@@ -413,7 +496,7 @@ export function createClassicGameSession(params: {
 
     // Special scoring rule for "وضّح شوي": ALL 6 tiles start at 600 points and drop -200 per clarify click!
     if (cat.id === 'waddeh-shway') {
-      const sixBlur = pickDiverseTierQuestions(cat.questions, 'ANY', 6, playedIds, usedFamilies);
+      const sixBlur = pickDiverseTierQuestions(cat.questions, 'ANY', 6, playedIds, usedFamilies, seenKeys, usedKeys);
       const sides: Array<'right' | 'left'> = ['right', 'left'];
       [0, 1, 2].forEach((rowIdx) => {
         sides.forEach((side, sideIdx) => {
@@ -433,9 +516,9 @@ export function createClassicGameSession(params: {
       return;
     }
 
-    const q200 = pickDiverseTierQuestions(cat.questions, 200, 2, playedIds, usedFamilies);
-    const q400 = pickDiverseTierQuestions(cat.questions, 400, 2, playedIds, usedFamilies);
-    const q600 = pickDiverseTierQuestions(cat.questions, 600, 2, playedIds, usedFamilies);
+    const q200 = pickDiverseTierQuestions(cat.questions, 200, 2, playedIds, usedFamilies, seenKeys, usedKeys);
+    const q400 = pickDiverseTierQuestions(cat.questions, 400, 2, playedIds, usedFamilies, seenKeys, usedKeys);
+    const q600 = pickDiverseTierQuestions(cat.questions, 600, 2, playedIds, usedFamilies, seenKeys, usedKeys);
 
     const sides: Array<'right' | 'left'> = ['right', 'left'];
     sides.forEach((side, idx) => {

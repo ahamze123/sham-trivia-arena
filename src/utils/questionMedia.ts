@@ -91,85 +91,80 @@ const NEW_FANDOM_Q_PHOTO: Record<string, string> = {
  * in public/images/clues/ and public/images/cats/.
  */
 const PHOTO_RULES: PhotoRule[] = [
-  // New Fandoms (Harry Potter, Ninjago, K-Pop Demon Hunters, That's So Raven, Zack & Cody)
-  { relPath: 'clues/castle.jpg', caption: 'قلعة هوغوورتس وعالم السحر', keywords: ['هوغوورتس', 'هاري بوتر', 'دمبلدور', 'غريفندور', 'سليذرين', 'فولدمورت', 'هوركروكس', 'دير السبينجيتسو', 'hogwarts', 'harry potter', 'voldemort', 'dumbledore', 'gryffindor', 'horcrux'] },
-  { relPath: 'clues/fanous.jpg', caption: 'سحر وتعويذات مضيئة', keywords: ['لوموس', 'باترونوم', 'عصا', 'تعويذة', 'مقدسات الموت', 'أوليفاندر', 'رؤية', 'المستقبل', 'lumos', 'patronus', 'wand', 'visions'] },
-  { relPath: 'clues/piano_keys.jpg', caption: 'موسيقى وحفلات K-Pop', keywords: ['هانتريكس', 'ساجا بويز', 'هونمون', 'رومي', 'جينو', 'توايس', 'huntr/x', 'saja', 'honmoon', 'golden', 'takedown', 'soda pop', 'kpop', 'twice'] },
-  { relPath: 'clues/thor_hammer.jpg', caption: 'الأسلحة الذهبية والسبينجيتسو', keywords: ['نينجاغو', 'سبينجيتسو', 'لويد', 'غارمادون', 'المعلم وو', 'الأسلحة الذهبية', 'مورو', 'بايثور', 'ninjago', 'spinjitzu', 'lloyd', 'garmadon'] },
-  { relPath: 'clues/dallah.jpg', caption: 'فندق تيبتون والمطعم', keywords: ['تيبتون', 'موسبي', 'زاك', 'كودي', 'إستيبان', 'تشيل غريل', 'باكستر', 'رايفن', 'tipton', 'moseby', 'zack', 'cody', 'chill grill', 'raven'] },
+  { relPath: 'clues/castle.jpg', caption: 'قلعة هوغوورتس وعالم السحر', keywords: ['هوغوورتس', 'هاري بوتر', 'hogwarts', 'harry potter'] },
 
   // Landmarks & Bilad al-Sham
   { relPath: 'clues/petra.jpg', caption: 'البتراء — الأردن', keywords: ['البتراء', 'الخزنة', 'المدينة الوردية', 'petra'] },
-  { relPath: 'clues/dome_rock.jpg', caption: 'قبة الصخرة — القدس', keywords: ['قبة الصخرة', 'المسجد الأقصى', 'الأقصى', 'القدس', 'jerusalem', 'aqsa'] },
-  { relPath: 'clues/pyramids.jpg', caption: 'أهرامات الجيزة', keywords: ['الأهرام', 'أهرامات', 'الهرم', 'الجيزة', 'أبو الهول', 'مصر', 'القاهرة', 'pyramid', 'egypt'] },
-  { relPath: 'clues/eiffel_tower.jpg', caption: 'برج إيفل — باريس', keywords: ['برج إيفل', 'إيفل', 'باريس', 'فرنسا', 'eiffel', 'paris', 'france'] },
-  { relPath: 'clues/istanbul.jpg', caption: 'إسطنبول', keywords: ['إسطنبول', 'اسطنبول', 'البوسفور', 'تركيا', 'التركي', 'التركية', 'istanbul', 'turkey'] },
-  { relPath: 'clues/castle.jpg', caption: 'قلعة تاريخية', keywords: ['قلعة', 'حصن', 'قصر', 'حلب', 'بعلبك', 'عجلون', 'الكرك', 'castle'] },
-  { relPath: 'hero-courtyard.jpg', caption: 'البيت الدمشقي القديم', keywords: ['دمشق', 'الشام', 'الجامع الأموي', 'الأموي', 'باب الحارة', 'الياسمين', 'damascus'] },
+  { relPath: 'clues/dome_rock.jpg', caption: 'قبة الصخرة — القدس', keywords: ['قبة الصخرة', 'المسجد الأقصى', 'الأقصى', 'القدس', 'jerusalem'] },
+  { relPath: 'clues/pyramids.jpg', caption: 'أهرامات الجيزة', keywords: ['الأهرامات', 'أهرامات', 'الهرم الأكبر', 'أبو الهول', 'pyramids', 'pyramid'] },
+  { relPath: 'clues/eiffel_tower.jpg', caption: 'برج إيفل — باريس', keywords: ['برج إيفل', 'باريس', 'eiffel', 'paris'] },
+  { relPath: 'clues/istanbul.jpg', caption: 'إسطنبول', keywords: ['إسطنبول', 'اسطنبول', 'البوسفور', 'istanbul'] },
+  { relPath: 'clues/castle.jpg', caption: 'قلعة تاريخية', keywords: ['قلعة الأميرة', 'ديزني لاند', 'disneyland'] },
+  { relPath: 'hero-courtyard.jpg', caption: 'البيت الدمشقي القديم', keywords: ['باب الحارة', 'حارة الضبع', 'البيت الدمشقي'] },
 
   // Country Flags (high-res realistic waving flags)
-  { relPath: 'clues/syria_flag.jpg', caption: 'علم سوريا', keywords: ['سوريا', 'السورية', 'السوري', 'syria', '🇸🇾'] },
-  { relPath: 'clues/lebanon_flag.jpg', caption: 'علم لبنان', keywords: ['لبنان', 'اللبناني', 'اللبنانية', 'بيروت', 'الأرز', 'lebanon', '🇱🇧'] },
-  { relPath: 'clues/jordan_flag.jpg', caption: 'علم الأردن', keywords: ['الأردن', 'الاردن', 'الأردني', 'عمّان', 'عمان', 'jordan', '🇯🇴'] },
-  { relPath: 'clues/palestine_flag.jpg', caption: 'علم فلسطين', keywords: ['فلسطين', 'الفلسطيني', 'الفلسطينية', 'نابلس', 'يافا', 'حيفا', 'غزة', 'palestine', '🇵🇸'] },
-  { relPath: 'clues/japan_flag.jpg', caption: 'علم اليابان', keywords: ['اليابان', 'الياباني', 'طوكيو', 'شينكانسن', 'japan', 'tokyo', '🇯🇵'] },
-  { relPath: 'clues/brazil_flag.jpg', caption: 'علم البرازيل', keywords: ['البرازيل', 'البرازيلي', 'بيليه', 'نيمار', 'رونالدو الظاهرة', 'brazil', '🇧🇷'] },
+  { relPath: 'clues/syria_flag.jpg', caption: 'علم سوريا', keywords: ['علم سوريا', 'منتخب سوريا', '🇸🇾'] },
+  { relPath: 'clues/lebanon_flag.jpg', caption: 'علم لبنان', keywords: ['علم لبنان', 'العلم اللبناني', 'شجرة الأرز', '🇱🇧'] },
+  { relPath: 'clues/jordan_flag.jpg', caption: 'علم الأردن', keywords: ['علم الأردن', 'منتخب الأردن', 'المملكة الأردنية الهاشمية', '🇯🇴'] },
+  { relPath: 'clues/palestine_flag.jpg', caption: 'علم فلسطين', keywords: ['علم فلسطين', '🇵🇸'] },
+  { relPath: 'clues/japan_flag.jpg', caption: 'علم اليابان', keywords: ['علم اليابان', '🇯🇵'] },
+  { relPath: 'clues/brazil_flag.jpg', caption: 'علم البرازيل', keywords: ['علم البرازيل', 'منتخب البرازيل', '🇧🇷'] },
 
   // Marvel, LOTR & Cartoons
   { relPath: 'clues/spiderman_mask.jpg', caption: 'سبايدرمان (Spider-Man)', keywords: ['سبايدرمان', 'الرجل العنكبوت', 'بيتر باركر', 'spider-man', 'spiderman'] },
   { relPath: 'clues/ironman_mask.jpg', caption: 'آيرون مان (Iron Man)', keywords: ['آيرون مان', 'الرجل الحديدي', 'توني ستارك', 'iron man', 'tony stark'] },
   { relPath: 'clues/captain_shield.jpg', caption: 'درع كابتن أمريكا', keywords: ['كابتن أمريكا', 'ستيف روجرز', 'الفيبرانيوم', 'captain america', 'vibranium'] },
-  { relPath: 'clues/thor_hammer.jpg', caption: 'مطرقة ثور (ميولنير)', keywords: ['ثور', 'ميولنير', 'أسغارد', 'thor', 'mjolnir', 'asgard'] },
-  { relPath: 'clues/the_one_ring.jpg', caption: 'الخاتم الأوحد — Lord of the Rings', keywords: ['الخاتم', 'فرودو', 'غاندالف', 'أراغورن', 'موردور', 'سيد الخواتم', 'سميغول', 'غولوم', 'ring', 'frodo', 'gandalf', 'mordor', 'sauron', 'aragorn', 'legolas', 'shire'] },
-  { relPath: 'clues/spongebob.jpg', caption: 'سبونج بوب', keywords: ['سبونج بوب', 'بسيط', 'شفيق', 'مقرمش', 'spongebob'] },
+  { relPath: 'clues/thor_hammer.jpg', caption: 'مطرقة ثور (ميولنير)', keywords: ['ميولنير', 'ستورمبريكر', 'mjolnir', 'thor'] },
+  { relPath: 'clues/the_one_ring.jpg', caption: 'الخاتم الأوحد — Lord of the Rings', keywords: ['خاتم القوة', 'الخاتم الأوحد', 'سيد الخواتم', 'موردور', 'lord of the rings', 'mordor'] },
+  { relPath: 'clues/spongebob.jpg', caption: 'سبونج بوب', keywords: ['سبونج بوب', 'بسيط نجم', 'شفيق حبار', 'مقرمش سلطع', 'spongebob'] },
   { relPath: 'clues/minion.jpg', caption: 'مينيون (Minion)', keywords: ['مينيون', 'مينيونز', 'minion'] },
   { relPath: 'clues/pikachu.jpg', caption: 'بيكاتشو (Pikachu)', keywords: ['بيكاتشو', 'pikachu'] },
   { relPath: 'clues/pokeball.jpg', caption: 'كرة بوكيمون', keywords: ['بوكيمون', 'pokemon', 'pokeball'] },
-  { relPath: 'clues/creeper.jpg', caption: 'ماينكرافت (Minecraft)', keywords: ['ماينكرافت', 'كريبر', 'النيذرايت', 'minecraft', 'creeper', 'netherite'] },
-  { relPath: 'clues/controller.jpg', caption: 'ألعاب الفيديو', keywords: ['بلايستيشن', 'إكس بوكس', 'نينتندو', 'فيفا', 'فورتنايت', 'روبلوكس', 'ماريو', 'سونيك', 'playstation', 'nintendo', 'xbox', 'fortnite', 'mario', 'sonic', 'roblox'] },
+  { relPath: 'clues/creeper.jpg', caption: 'ماينكرافت (Minecraft)', keywords: ['ماينكرافت', 'كريبر', 'الكريبر', 'minecraft', 'creeper'] },
+  { relPath: 'clues/controller.jpg', caption: 'ألعاب الفيديو', keywords: ['بلايستيشن', 'إكس بوكس', 'نينتندو سويتش', 'playstation', 'xbox', 'nintendo switch'] },
 
   // Food & Sweets & Drinks
-  { relPath: 'clues/kunafa.jpg', caption: 'كنافة نابلسية وشامية', keywords: ['كنافة', 'الكنافة', 'نابلسية', 'حلويات', 'قطايف', 'بقلاوة', 'معمول', 'kunafa'] },
-  { relPath: 'clues/pizza.jpg', caption: 'بيتزا إيطالية', keywords: ['بيتزا', 'البيتزا', 'إيطالي', 'باستا', 'معكرونة', 'pizza'] },
-  { relPath: 'clues/donut.jpg', caption: 'دونات وحلويات', keywords: ['دونات', 'كيك', 'شوكولاتة', 'بوظة', 'آيس كريم', 'donut', 'chocolate', 'cake'] },
-  { relPath: 'clues/apple_fruit.jpg', caption: 'تفاحة', keywords: ['تفاح', 'تفاحة', 'apple', '🍎'] },
+  { relPath: 'clues/kunafa.jpg', caption: 'كنافة نابلسية وشامية', keywords: ['كنافة', 'الكنافة', 'kunafa'] },
+  { relPath: 'clues/pizza.jpg', caption: 'بيتزا إيطالية', keywords: ['بيتزا', 'البيتزا', 'pizza'] },
+  { relPath: 'clues/donut.jpg', caption: 'دونات وحلويات', keywords: ['دونات', 'الدونات', 'donut'] },
+  { relPath: 'clues/apple_fruit.jpg', caption: 'تفاحة', keywords: ['تفاح', 'تفاحة', 'التفاح', '🍎'] },
   { relPath: 'clues/watermelon.jpg', caption: 'بطيخ', keywords: ['بطيخ', 'البطيخ', 'جبس', 'watermelon', '🍉'] },
   { relPath: 'clues/pineapple.jpg', caption: 'أناناس', keywords: ['أناناس', 'الأناناس', 'pineapple', '🍍'] },
-  { relPath: 'clues/dallah.jpg', caption: 'قهوة عربية وضيافة', keywords: ['قهوة', 'القهوة', 'دلة', 'فنجان', 'هيل', 'شاي', 'متة', 'coffee', 'tea'] },
-  { relPath: 'clues/grocery_cart.jpg', caption: 'سوبر ماركت ومشتريات', keywords: ['سوبر ماركت', 'المراعي', 'نادك', 'بندة', 'كارفور', 'الدانوب', 'التميمي', 'البيك', 'شيبس', 'بسكويت', 'عصير', 'حليب', 'لبن', 'جبنة', 'زيتون', 'مكدوس', 'زعتر', 'supermarket'] },
+  { relPath: 'clues/dallah.jpg', caption: 'قهوة عربية وضيافة', keywords: ['قهوة', 'القهوة', 'دلة القهوة', 'دلّة القهوة', 'coffee'] },
+  { relPath: 'clues/grocery_cart.jpg', caption: 'سوبر ماركت ومشتريات', keywords: ['سوبر ماركت', 'السوبر ماركت', 'supermarket'] },
 
   // Animals & Nature & Space
-  { relPath: 'clues/panda.jpg', caption: 'دب الباندا', keywords: ['باندا', 'الباندا', 'خيزران', 'panda', '🐼'] },
+  { relPath: 'clues/panda.jpg', caption: 'دب الباندا', keywords: ['الباندا', 'كونغ فو باندا', '🐼'] },
   { relPath: 'clues/giraffe.jpg', caption: 'الزرافة', keywords: ['زرافة', 'الزرافة', 'giraffe', '🦒'] },
   { relPath: 'clues/zebra.jpg', caption: 'الحمار الوحشي', keywords: ['الحمار الوحشي', 'حمار وحشي', 'zebra', '🦓'] },
-  { relPath: 'clues/ladybug.jpg', caption: 'دعسوقة', keywords: ['دعسوقة', 'الدعسوقة', 'حشرة', 'فراشة', 'نحلة', 'ladybug', '🐞'] },
-  { relPath: 'clues/sunflower.jpg', caption: 'زهرة عبّاد الشمس', keywords: ['عباد الشمس', 'عبّاد الشمس', 'دوار الشمس', 'زهرة', 'وردة', 'نبات', 'شجرة', 'sunflower', '🌻'] },
-  { relPath: 'clues/planets.jpg', caption: 'الفضاء والكواكب', keywords: ['كوكب', 'الكواكب', 'المريخ', 'المشتري', 'زحل', 'الشمس', 'القمر', 'مجرة', 'الفضاء', 'planet', 'mars', 'saturn', 'moon', 'space'] },
-  { relPath: 'clues/rocket.jpg', caption: 'صاروخ فضائي', keywords: ['صاروخ', 'الصاروخ', 'رواد الفضاء', 'ناسا', 'rocket', 'nasa', '🚀'] },
+  { relPath: 'clues/ladybug.jpg', caption: 'دعسوقة', keywords: ['دعسوقة', 'الدعسوقة', 'ladybug', '🐞'] },
+  { relPath: 'clues/sunflower.jpg', caption: 'زهرة عبّاد الشمس', keywords: ['عباد الشمس', 'عبّاد الشمس', 'دوار الشمس', 'sunflower', '🌻'] },
+  { relPath: 'clues/planets.jpg', caption: 'الفضاء والكواكب', keywords: ['كوكب المريخ', 'كوكب المشتري', 'زحل', 'الكواكب', 'مجرة', 'saturn', 'planets'] },
+  { relPath: 'clues/rocket.jpg', caption: 'صاروخ فضائي', keywords: ['صاروخ', 'الصاروخ', 'الصاروخ الفضائي', 'مكوك فضائي'] },
 
   // Sports
-  { relPath: 'clues/soccer_ball.jpg', caption: 'كرة القدم', keywords: ['كرة القدم', 'ميسي', 'رونالدو', 'مبابي', 'هالاند', 'صلاح', 'ريال مدريد', 'برشلونة', 'دوري أبطال', 'هدف', 'مرمى', 'football', 'soccer', 'messi', 'ronaldo', '⚽'] },
-  { relPath: 'clues/basketball.jpg', caption: 'كرة السلة', keywords: ['كرة السلة', 'السلة', 'جوردان', 'ليبرون', 'nba', 'basketball', '🏀'] },
-  { relPath: 'clues/olympic_rings.jpg', caption: 'الألعاب الأولمبية', keywords: ['أولمبي', 'أولمبياد', 'الأولمبية', 'ميدالية', 'سباحة', 'تنس', 'ملاكمة', 'olympic'] },
-  { relPath: 'clues/trophy.jpg', caption: 'كأس البطولة', keywords: ['كأس العالم', 'المونديال', 'بطل العالم', 'الكأس الذهبية', 'بطولة', 'نهائي', 'world cup', 'trophy', '🏆'] },
+  { relPath: 'clues/soccer_ball.jpg', caption: 'كرة القدم', keywords: ['كرة القدم', 'كرة قدم', 'هاتريك', 'football', 'soccer'] },
+  { relPath: 'clues/basketball.jpg', caption: 'كرة السلة', keywords: ['كرة السلة', 'كرة سلة', 'nba', 'basketball', '🏀'] },
+  { relPath: 'clues/olympic_rings.jpg', caption: 'الألعاب الأولمبية', keywords: ['أولمبياد', 'الأولمبياد', 'الأولمبية', 'olympic', 'olympics'] },
+  { relPath: 'clues/trophy.jpg', caption: 'كأس البطولة', keywords: ['كأس العالم', 'المونديال', 'مونديال', 'world cup', '🏆'] },
 
   // Cars & Brands
-  { relPath: 'clues/ferrari_car.jpg', caption: 'سيارة رياضية — فيراري', keywords: ['فيراري', 'لامبورغيني', 'بورش', 'بوغاتي', 'تويوتا', 'مرسيدس', 'سيارة', 'فورمولا', 'ferrari', 'porsche', 'mercedes', 'toyota', 'car'] },
+  { relPath: 'clues/ferrari_car.jpg', caption: 'سيارة رياضية — فيراري', keywords: ['فيراري', 'ferrari'] },
   { relPath: 'clues/bmw_logo.jpg', caption: 'شعار BMW', keywords: ['بي إم دبليو', 'بي ام دبليو', 'bmw'] },
   { relPath: 'clues/audi_rings.jpg', caption: 'شعار Audi', keywords: ['أودي', 'اودي', 'audi'] },
-  { relPath: 'clues/google_g.jpg', caption: 'جوجل (Google)', keywords: ['جوجل', 'غوغل', 'أندرويد', 'كروم', 'google'] },
+  { relPath: 'clues/google_g.jpg', caption: 'جوجل (Google)', keywords: ['جوجل', 'غوغل', 'google'] },
   { relPath: 'clues/youtube_logo.jpg', caption: 'يوتيوب (YouTube)', keywords: ['يوتيوب', 'youtube'] },
   { relPath: 'clues/ikea_logo.jpg', caption: 'إيكيا (IKEA)', keywords: ['إيكيا', 'ايكيا', 'ikea'] },
-  { relPath: 'clues/mastercard.jpg', caption: 'ماستركارد (Mastercard)', keywords: ['ماستركارد', 'فيزا', 'بنك', 'بطاقة', 'mastercard'] },
+  { relPath: 'clues/mastercard.jpg', caption: 'ماستركارد (Mastercard)', keywords: ['ماستركارد', 'بطاقة ائتمان', 'mastercard'] },
 
   // Music, Cinema, Puzzles, Islamic & Traffic
-  { relPath: 'clues/piano_keys.jpg', caption: 'موسيقى وألحان', keywords: ['بيانو', 'عود', 'كمان', 'غيتار', 'أغنية', 'موسيقى', 'فيروز', 'أم كلثوم', 'عبد الحليم', 'صباح فخري', 'أصالة', 'جورج وسوف', 'piano', 'music', 'guitar', '🎵'] },
-  { relPath: 'clues/cinema.jpg', caption: 'عالم السينما والأفلام', keywords: ['فيلم', 'سينما', 'أوسكار', 'مسلسل', 'مخرج', 'ممثل', 'هوليوود', 'ديزني', 'cinema', 'movie', 'oscar', 'film', '🎬'] },
-  { relPath: 'clues/chess_puzzle.jpg', caption: 'شطرنج وذكاء', keywords: ['شطرنج', 'الشطرنج', 'لغز', 'ذكاء', 'تفكير', 'منطق', 'chess', 'puzzle', 'riddle'] },
-  { relPath: 'clues/rubiks_cube.jpg', caption: 'مكعب روبيك وألوان', keywords: ['روبيك', 'مكعب', 'لون', 'ألوان', 'قوس قزح', 'rubik', 'color'] },
-  { relPath: 'clues/traffic_light.jpg', caption: 'إشارة المرور', keywords: ['إشارة المرور', 'إشارات المرور', 'traffic light'] },
-  { relPath: 'clues/fanous.jpg', caption: 'فانوس رمضاني شامي', keywords: ['رمضان', 'فانوس', 'مسحراتي', 'إفطار', 'سحور', 'تراويح', 'عيد', 'هلال', 'ramadan'] },
-  { relPath: 'clues/quran_book.jpg', caption: 'المصحف الشريف', keywords: ['قرآن', 'القرآن', 'سورة', 'آية', 'النبي', 'الرسول', 'موسى', 'يوسف', 'إبراهيم', 'سليمان', 'نوح', 'يونس', 'الكعبة', 'مكة', 'المدينة', 'الصحابة', 'quran'] },
+  { relPath: 'clues/piano_keys.jpg', caption: 'موسيقى وألحان', keywords: ['بيانو', 'البيانو', 'piano'] },
+  { relPath: 'clues/cinema.jpg', caption: 'عالم السينما والأفلام', keywords: ['سينما', 'السينما', 'أوسكار', 'الأوسكار', 'هوليوود', 'cinema', 'oscar', 'hollywood'] },
+  { relPath: 'clues/chess_puzzle.jpg', caption: 'شطرنج وذكاء', keywords: ['شطرنج', 'الشطرنج', 'chess'] },
+  { relPath: 'clues/rubiks_cube.jpg', caption: 'مكعب روبيك وألوان', keywords: ['روبيك', 'مكعب روبيك', 'rubik'] },
+  { relPath: 'clues/traffic_light.jpg', caption: 'إشارة المرور', keywords: ['إشارة المرور', 'traffic light', '🚦'] },
+  { relPath: 'clues/fanous.jpg', caption: 'فانوس رمضاني شامي', keywords: ['شهر رمضان', 'في رمضان', 'رمضان المبارك', 'فانوس', 'الفانوس', 'المسحراتي', 'السحور', 'التراويح', 'ramadan'] },
+  { relPath: 'clues/quran_book.jpg', caption: 'المصحف الشريف', keywords: ['القرآن', 'قرآن', 'المصحف', 'quran'] },
 ];
 
 /**
@@ -224,9 +219,9 @@ const CATEGORY_ANSWER_FALLBACK: Record<string, { relPath: string; caption: strin
   kids_food: { relPath: 'clues/kunafa.jpg', caption: 'أكلات وحلويات لذيذة' },
   kids_islamic: { relPath: 'clues/quran_book.jpg', caption: 'قصص الأنبياء' },
   ramadan: { relPath: 'clues/fanous.jpg', caption: 'رمضانيات بلاد الشام' },
-  harry_potter: { relPath: 'clues/the_one_ring.jpg', caption: 'عالم هاري بوتر السحري' },
+  harry_potter: { relPath: 'clues/castle.jpg', caption: 'عالم هاري بوتر السحري' },
   kpop_dh: { relPath: 'celebration-bg.jpg', caption: 'حفل K-Pop Demon Hunters' },
-  ninjago: { relPath: 'clues/castle.jpg', caption: 'أساتذة السبينجيتسو — نينجاغو' },
+  ninjago: { relPath: 'cats/anime.jpg', caption: 'أساتذة السبينجيتسو — نينجاغو' },
   raven: { relPath: 'clues/cinema.jpg', caption: 'ذاتس سو ريفن — That\'s So Raven' },
   zack_cody: { relPath: 'celebration-bg.jpg', caption: 'فندق تيبتون — Zack & Cody' },
   custom: { relPath: 'celebration-bg.jpg', caption: 'فئة مخصصة' },
@@ -278,8 +273,27 @@ function normalize(text: string): string {
   return text.toLowerCase().trim();
 }
 
+const LETTER = /[\p{L}\p{M}\p{N}]/u;
+
+/**
+ * Whole-word keyword search. A keyword inside a longer word is NOT a match:
+ * "عود" must not fire on "السعودية", nor "مصر" on "المصري", nor "car" on "Oscar".
+ * Only attached Arabic conjunctions/prepositions (و، ف، ب، ل، ك) are allowed in front.
+ */
+function hasWord(text: string, keyword: string): boolean {
+  if (!LETTER.test(keyword[0])) return text.includes(keyword);
+  for (let at = text.indexOf(keyword); at !== -1; at = text.indexOf(keyword, at + 1)) {
+    const end = at + keyword.length;
+    if (end < text.length && LETTER.test(text[end])) continue;
+    let start = at;
+    while (start > 0 && LETTER.test(text[start - 1])) start--;
+    if (/^[وفبلك]{0,2}$/.test(text.slice(start, at))) return true;
+  }
+  return false;
+}
+
 function ruleMatchesText(rule: PhotoRule, textLower: string): boolean {
-  return rule.keywords.some((kw) => textLower.includes(kw.toLowerCase()));
+  return rule.keywords.some((kw) => hasWord(textLower, kw.toLowerCase()));
 }
 
 /**
@@ -315,7 +329,7 @@ export function resolveQuestionPhoto(
   // Special case: Flag identification questions — showing the waving flag photo IS the visual question clue!
   if (category?.id === 'flags' || category?.id === 'kids-flags') {
     const flagRules = PHOTO_RULES.filter((r) => r.relPath.endsWith('_flag.jpg'));
-    const flagMatch = flagRules.find((r) => ruleMatchesText(r, `${qLower} ${aLower}`));
+    const flagMatch = flagRules.find((r) => ruleMatchesText(r, qLower));
     if (flagMatch) {
       return {
         relPath: flagMatch.relPath,
@@ -373,9 +387,9 @@ export function resolveAnswerPhoto(
     return { relPath: hit.relPath, caption: hit.caption, isSpecific: true };
   }
 
-  const aLower = normalize(`${question.answer} ${question.explanation || ''}`);
+  const aLower = normalize(question.answer);
 
-  // 2. Specific match against Answer & Explanation (preferring a photo different from the Question photo)
+  // 2. Specific match against the Answer (preferring a photo different from the Question photo)
   const answerMatches = PHOTO_RULES.filter((rule) => ruleMatchesText(rule, aLower));
   const distinctAnswerMatch = answerMatches.find((r) => r.relPath !== questionPhotoRelPath);
   if (distinctAnswerMatch) {

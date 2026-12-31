@@ -1,5 +1,5 @@
 import type { PointValue, QuestionItem } from '../../types/game';
-import { dedupeQuestions, makeQ } from './types';
+import { createSeededRng, dedupeQuestions, makeQ } from './types';
 
 /* ============================================================================
  * 1. خمّن الصوت (Guess the Sound — Interactive Web Audio + Sound Culture!)
@@ -495,8 +495,8 @@ export function generateIbhasShwayQuestions(base: QuestionItem[]): QuestionItem[
     const cols = tier === 1 ? 5 : tier === 2 ? 6 : 7;
     const total = cols * cols;
     const pts: PointValue = tier === 1 ? 200 : tier === 2 ? 400 : 600;
-    const seed = seededNext(7919 + i * 313);
-    const targetIdx = seed % total;
+    // Well-mixed seed: the hiding spot must not follow a pattern between grids
+    const targetIdx = Math.floor(createSeededRng((i + 1) * 2654435761)() * total);
     const row = Math.floor(targetIdx / cols) + 1;
     const col = (targetIdx % cols) + 1;
 

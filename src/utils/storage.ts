@@ -82,7 +82,12 @@ export function loadPlayedQuestionIds(): string[] {
 }
 
 export function markQuestionsPlayed(ids: string[]): void {
-  const set = new Set([...loadPlayedQuestionIds(), ...ids]);
+  // Re-insert replayed IDs at the end so the list stays ordered from oldest to most recent
+  const set = new Set(loadPlayedQuestionIds());
+  ids.forEach((id) => {
+    set.delete(id);
+    set.add(id);
+  });
   localStorage.setItem(KEYS.PLAYED_QUESTIONS, JSON.stringify(Array.from(set).slice(-30000)));
 }
 
