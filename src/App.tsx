@@ -353,7 +353,7 @@ export function App() {
 
       {/* Shami Damascene Footer */}
       <div className="sham-ablaq-strip w-full mt-auto" />
-      <footer className="bg-[#0b3b28] text-[#faf6ee] py-6 px-4 sm:px-8 border-t border-[#c8922a]/40">
+      <footer className="bg-[#0b3b28] text-[#faf6ee] pt-6 pb-24 px-4 sm:px-8 border-t border-[#c8922a]/40">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <ShamLogo variant="gold" size="sm" />

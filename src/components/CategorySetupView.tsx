@@ -21,9 +21,10 @@ import {
 } from 'lucide-react';
 import type { CategoryDefinition, CountryFilter, GameModeTab, LifelineId } from '../types/game';
 import { CategoryArt } from './CategoryArt';
-import { VisualChallengeCard, VisualGridCard } from './VisualClueRenderer';
+import { QuestionAnswerPhoto, VisualChallengeCard, VisualGridCard } from './VisualClueRenderer';
 import { LIFELINES, LifelineIconSvg } from './Icons';
 import { getCategoryFreshStats, shuffle } from '../data/catalog';
+import { resolveAnswerPhoto, resolveQuestionPhoto } from '../utils/questionMedia';
 import { loadPlayedQuestionIds } from '../utils/storage';
 import { soundEngine } from '../utils/sound';
 
@@ -390,9 +391,9 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
                 </div>
               )}
 
-              {/* Subtle badge centered on bottom edge */}
+              {/* Clean bottom-right emblem badge inside image bounds (never clipped!) */}
               {cat.flagEmoji && (
-                <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 z-10 w-7 h-7 rounded-xl bg-[#fffdf8] shadow-sm border border-[#d6c299] flex items-center justify-center text-sm">
+                <div className="absolute bottom-2 right-2 z-10 w-7 h-7 rounded-lg bg-[#fffdf8]/95 shadow-sm border border-[#d6c299] flex items-center justify-center text-sm">
                   {cat.flagEmoji}
                 </div>
               )}
@@ -465,7 +466,7 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16 relative">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-28 relative">
       {/* Header Title */}
       <div className="text-center mb-6">
         <h2 className="font-sham-display text-3xl sm:text-4xl font-bold text-[#0b3b28] mb-2">
@@ -728,33 +729,35 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
           </div>
         </div>
       ) : (
-        <div className="space-y-9">
+        <div className="space-y-6">
           {groupedCategories.map(([groupName, groupCats]) => {
             const isCollapsed = collapsedGroups[groupName];
             return (
               <div
                 key={groupName}
-                className="relative bg-[#fffdf8]/90 rounded-3xl pt-8 pb-6 px-4 sm:px-7 border-2 border-[#dfd1b4] shadow-xs"
+                className="bg-[#fffdf8]/90 rounded-3xl p-4 sm:p-6 border-2 border-[#dfd1b4] shadow-xs"
               >
-                {/* Damascene Brass-Trimmed Ribbon Header */}
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#0b3b28] text-[#f5d78e] border-2 border-[#c8922a] px-6 py-1 rounded-xl font-black text-sm sm:text-base shadow-sm whitespace-nowrap flex items-center gap-2">
-                  <span className="text-[10px]">◆</span>
-                  <span>{groupName}</span>
-                  <span className="text-[10px]">◆</span>
+                {/* In-Flow Damascene Group Header Row (Zero Overlap on Any Screen Width!) */}
+                <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[#e6d8bd]">
+                  <div className="inline-flex items-center gap-2 bg-[#0b3b28] text-[#f5d78e] border-2 border-[#c8922a] px-4 py-1.5 rounded-xl font-black text-xs sm:text-base shadow-xs min-w-0">
+                    <span className="text-[10px] shrink-0">◆</span>
+                    <span className="truncate">{groupName}</span>
+                    <span className="text-[10px] shrink-0">◆</span>
+                  </div>
+
+                  <button
+                    onClick={() =>
+                      setCollapsedGroups((prev) => ({ ...prev, [groupName]: !prev[groupName] }))
+                    }
+                    className="w-8 h-8 rounded-xl bg-[#efe7d6] hover:bg-[#c8922a] text-[#0b3b28] flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                    title={isCollapsed ? 'إظهار المجموعة' : 'طي المجموعة'}
+                  >
+                    {isCollapsed ? <Plus className="w-4 h-4" /> : <Minus className="w-4 h-4" />}
+                  </button>
                 </div>
 
-                <button
-                  onClick={() =>
-                    setCollapsedGroups((prev) => ({ ...prev, [groupName]: !prev[groupName] }))
-                  }
-                  className="absolute top-3.5 left-4 w-7 h-7 rounded-lg bg-[#efe7d6] hover:bg-[#c8922a] text-[#0b3b28] flex items-center justify-center cursor-pointer transition-colors"
-                  title={isCollapsed ? 'إظهار المجموعة' : 'طي المجموعة'}
-                >
-                  {isCollapsed ? <Plus className="w-4 h-4" /> : <Minus className="w-4 h-4" />}
-                </button>
-
                 {!isCollapsed && (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mt-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
                     {groupCats.map(renderCategoryCard)}
                   </div>
                 )}
@@ -764,9 +767,9 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
         </div>
       )}
 
-      {/* Floating Selected Categories Dock */}
+      {/* Bottom-Centered Floating Selected Categories Bar (Never overlaps right-hand desktop cards!) */}
       {selectedCategories.length > 0 && (
-        <aside className="fixed bottom-4 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-3 lg:top-1/2 lg:-translate-y-1/2 lg:bottom-auto z-30 bg-[#0b3b28]/95 backdrop-blur-md border-2 border-[#c8922a] rounded-2xl p-2 shadow-2xl flex lg:flex-col items-center gap-2 max-w-[95vw]">
+        <aside className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 bg-[#0b3b28]/95 backdrop-blur-md border-2 border-[#c8922a] rounded-2xl p-2 shadow-2xl flex items-center gap-2 max-w-[95vw]">
           <button
             onClick={handleRandomPick}
             title="إعادة قرعة عشوائية"
@@ -775,20 +778,20 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
             <RefreshCw className="w-4 h-4" />
           </button>
 
-          <div className="flex lg:flex-col items-center gap-1.5 overflow-x-auto lg:overflow-visible py-0.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto py-0.5">
             {selectedCategories.map((cat) => {
               const isT1 = team1CatIds.includes(cat.id);
               return (
                 <div
                   key={cat.id}
-                  className={`relative shrink-0 w-12 h-12 rounded-xl overflow-hidden border-2 shadow-xs ${
+                  className={`relative shrink-0 w-11 h-11 rounded-xl overflow-hidden border-2 shadow-xs ${
                     isT1 ? 'border-[#6ee7b7]' : 'border-[#fca5a5]'
                   }`}
                 >
                   <CategoryArt artKey={cat.artKey} className="w-full h-full object-cover" />
                   <button
                     onClick={() => toggleSelectCategory(cat.id)}
-                    className="absolute -top-0.5 -left-0.5 w-4 h-4 rounded-md bg-[#0e1e24] text-[#f5d78e] flex items-center justify-center cursor-pointer"
+                    className="absolute top-0 left-0 w-4 h-4 rounded-br-md bg-[#0e1e24]/90 text-[#f5d78e] flex items-center justify-center cursor-pointer"
                     title={`إزالة ${cat.name}`}
                   >
                     <X className="w-2.5 h-2.5" />
@@ -865,7 +868,7 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
                   اختر ٣ وسائل مساعدة ({selectedLs.length}/3)
                 </p>
 
-                <div className="grid grid-cols-5 gap-2">
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 pt-1">
                   {LIFELINES.map((ll) => {
                     const active = selectedLs.includes(ll.id);
                     return (
@@ -874,19 +877,19 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
                         type="button"
                         onClick={() => toggleTeamLifeline(teamIdx as 0 | 1, ll.id)}
                         title={`${ll.name}: ${ll.description}`}
-                        className={`relative rounded-xl p-2 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer border-2 ${
+                        className={`rounded-xl p-2 flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer border-2 ${
                           active
                             ? 'bg-white border-[#c8922a] shadow-sm scale-[1.03]'
                             : 'bg-[#efe7d6]/60 border-transparent opacity-55 hover:opacity-90'
                         }`}
                       >
-                        {ll.isNew && (
-                          <span className="absolute -top-2 -right-1 bg-[#b84a39] text-white text-[9px] font-black px-1.5 py-0.5 rounded-md">
-                            جديد
-                          </span>
-                        )}
                         <span className="text-[10px] sm:text-[11px] font-extrabold text-[#1e1b18] leading-tight text-center">
                           {ll.name}
+                          {ll.isNew && (
+                            <span className="mr-1 inline-block bg-[#b84a39] text-white text-[8px] font-black px-1 py-0.5 rounded">
+                              جديد
+                            </span>
+                          )}
                         </span>
                         <div
                           className="w-9 h-9 rounded-xl bg-[#faf6ee] flex items-center justify-center border-2"
@@ -1029,8 +1032,15 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
         </div>
       </div>
 
-      {/* Category Live Preview Modal (تجربة الفئة) */}
-      {previewCat && (
+      {/* Category Live Preview Modal (تجربة الفئة) — Clean In-Flow Header + Q&A Photos */}
+      {previewCat && (() => {
+        const sampleQ = previewCat.questions[0];
+        const previewQPhoto = sampleQ ? resolveQuestionPhoto(sampleQ, previewCat) : null;
+        const previewAPhoto = sampleQ
+          ? resolveAnswerPhoto(sampleQ, previewCat, previewQPhoto?.relPath)
+          : null;
+
+        return (
         <div
           onClick={() => {
             soundEngine.stopGuessSound();
@@ -1040,73 +1050,91 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#fffdf8] rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto border-2 border-[#c8922a] p-6 sm:p-8 relative shadow-2xl animate-sj-pop"
+            className="bg-[#fffdf8] rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto border-2 border-[#c8922a] p-5 sm:p-7 shadow-2xl animate-sj-pop"
           >
-            <div className="absolute -top-4 right-6 bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] px-4 py-1 rounded-xl text-xs font-black">
-              تجربة الفئة • {previewCat.name} ({previewCat.questions.length} سؤال)
+            {/* Clean In-Flow Modal Header (never clipped!) */}
+            <div className="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[#e6d8bd]">
+              <div className="bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] px-3.5 py-1.5 rounded-xl text-xs font-black truncate">
+                تجربة الفئة • {previewCat.name} ({previewCat.questions.length} سؤال)
+              </div>
+              <button
+                onClick={() => {
+                  soundEngine.stopGuessSound();
+                  setPreviewCat(null);
+                }}
+                className="w-8 h-8 rounded-xl bg-[#b84a39] hover:bg-[#943627] text-white flex items-center justify-center cursor-pointer shadow-sm shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-            <button
-              onClick={() => {
-                soundEngine.stopGuessSound();
-                setPreviewCat(null);
-              }}
-              className="absolute -top-4 left-6 w-8 h-8 rounded-xl bg-[#b84a39] text-white flex items-center justify-center cursor-pointer shadow-md"
-            >
-              <X className="w-4 h-4" />
-            </button>
 
-            <div className="text-center py-4">
-              <span className="inline-block px-3 py-1 rounded-lg bg-[#f2ead8] text-[#0b3b28] text-xs font-black mb-3">
-                مثال سؤال ({previewCat.questions[0]?.points || 200} نقطة)
+            {sampleQ && (
+            <div className="text-center flex flex-col items-center gap-3.5 pb-4">
+              <span className="inline-block px-3 py-1 rounded-lg bg-[#f2ead8] text-[#0b3b28] text-xs font-black">
+                مثال سؤال ({sampleQ.points || 200} نقطة)
               </span>
-              {previewCat.questions[0]?.visualBadge && (
-                <div className="text-6xl mb-3">{previewCat.questions[0].visualBadge}</div>
-              )}
-              {previewCat.questions[0]?.soundKey && (
-                <div className="my-3 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => soundEngine.playGuessSound(previewCat.questions[0].soundKey!)}
-                    className="px-6 py-2.5 rounded-xl bg-[#153b47] hover:bg-[#0e2a33] text-[#f5d78e] border border-[#c8922a] font-black text-sm shadow-md flex items-center gap-2 cursor-pointer hover:scale-105 transition-transform"
-                  >
-                    <Volume2 className="w-4 h-4" />
-                    <span>تشغيل الصوت التفاعلي 🔊</span>
-                  </button>
-                </div>
-              )}
-              {previewCat.questions[0]?.visualChallenge && (
+
+              {sampleQ.visualChallenge ? (
                 <VisualChallengeCard
                   key={`${previewCat.id}-${previewShowAnswer ? 'ans' : 'q'}`}
-                  spec={previewCat.questions[0].visualChallenge}
+                  spec={sampleQ.visualChallenge}
                   revealed={previewShowAnswer}
                 />
-              )}
-              {previewCat.questions[0]?.visualGrid && (
+              ) : sampleQ.visualGrid ? (
                 <VisualGridCard
-                  spec={previewCat.questions[0].visualGrid}
+                  spec={sampleQ.visualGrid}
                   revealed={previewShowAnswer}
                 />
+              ) : previewShowAnswer && previewAPhoto ? (
+                <QuestionAnswerPhoto
+                  relPath={previewAPhoto.relPath}
+                  caption={previewAPhoto.caption}
+                  variant="answer"
+                />
+              ) : previewQPhoto ? (
+                <QuestionAnswerPhoto
+                  relPath={previewQPhoto.relPath}
+                  caption={previewQPhoto.caption}
+                  variant="question"
+                />
+              ) : null}
+
+              {sampleQ.visualBadge && (
+                <div className="text-5xl leading-none">{sampleQ.visualBadge}</div>
               )}
+
+              {sampleQ.soundKey && (
+                <button
+                  type="button"
+                  onClick={() => soundEngine.playGuessSound(sampleQ.soundKey!)}
+                  className="px-6 py-2.5 rounded-xl bg-[#153b47] hover:bg-[#0e2a33] text-[#f5d78e] border border-[#c8922a] font-black text-sm shadow-md flex items-center gap-2 cursor-pointer hover:scale-105 transition-transform"
+                >
+                  <Volume2 className="w-4 h-4" />
+                  <span>تشغيل الصوت التفاعلي 🔊</span>
+                </button>
+              )}
+
               <p
-                dir={previewCat.questions[0]?.isEnglish ? 'ltr' : undefined}
-                className="text-xl sm:text-2xl font-black text-[#1e1b18] leading-relaxed mb-4"
+                dir={sampleQ.isEnglish ? 'ltr' : undefined}
+                className="text-lg sm:text-2xl font-black text-[#1e1b18] leading-relaxed"
               >
-                {previewCat.questions[0]?.question}
+                {sampleQ.question}
               </p>
-              {previewCat.questions[0]?.quoteText && (
-                <div className="my-3 p-4 rounded-2xl bg-[#fbf5e6] text-[#1a1510] border border-[#d6c299] font-black text-xl">
-                  {previewCat.questions[0].quoteText}
+
+              {sampleQ.quoteText && (
+                <div className="w-full p-4 rounded-2xl bg-[#fbf5e6] text-[#1a1510] border border-[#d6c299] font-black text-lg">
+                  {sampleQ.quoteText}
                 </div>
               )}
 
               {previewShowAnswer ? (
-                <div className="bg-[#eef7f1] border-2 border-[#0f5132] rounded-2xl p-4 mb-4 animate-sj-pop">
+                <div className="w-full bg-[#eef7f1] border-2 border-[#0f5132] rounded-2xl p-4 animate-sj-pop">
                   <p className="text-xs font-bold text-[#0f5132] mb-1">الإجابة الصحيحة:</p>
                   <p
-                    dir={previewCat.questions[0]?.isEnglish ? 'ltr' : undefined}
+                    dir={sampleQ.isEnglish ? 'ltr' : undefined}
                     className="text-xl font-black text-[#0b3b28]"
                   >
-                    {previewCat.questions[0]?.answer}
+                    {sampleQ.answer}
                   </p>
                 </div>
               ) : (
@@ -1116,14 +1144,15 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
                     soundEngine.playRevealAnswer();
                     setPreviewShowAnswer(true);
                   }}
-                  className="px-8 py-2.5 rounded-xl bg-[#0f5132] hover:bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] font-black text-base cursor-pointer shadow-md mt-2"
+                  className="px-8 py-2.5 rounded-xl bg-[#0f5132] hover:bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] font-black text-base cursor-pointer shadow-md"
                 >
                   كشف الإجابة
                 </button>
               )}
             </div>
+            )}
 
-            <div className="flex items-center justify-between pt-3 border-t border-[#efe7d6]">
+            <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#efe7d6]">
               <button
                 onClick={() => {
                   soundEngine.stopGuessSound();
@@ -1148,7 +1177,8 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 };

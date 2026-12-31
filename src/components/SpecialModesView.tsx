@@ -121,23 +121,24 @@ export const SpecialModesView: React.FC<SpecialModesViewProps> = ({
             onClick={(e) => e.stopPropagation()}
             className="bg-[#fffdf8] rounded-3xl border-2 border-[#c8922a] max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl animate-sj-pop my-8"
           >
-            <button
-              onClick={() => setSelectedSpecial(null)}
-              className="absolute top-5 left-5 w-9 h-9 rounded-xl bg-[#efe7d6] hover:bg-[#e2d4b7] text-[#1e1b18] flex items-center justify-center cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="text-center mb-6">
-              <span className="inline-block px-4 py-1 rounded-xl bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] text-xs font-black mb-2">
-                {selectedSpecial.tag}
-              </span>
-              <h3 className="font-sham-display text-2xl sm:text-3xl font-bold text-[#0b3b28]">
-                {selectedSpecial.title}
-              </h3>
-              <p className="text-sm text-[#5e5244] font-semibold mt-1">
-                أدخل أسماء الفريقين واختر ٣ وسائل مساعدة لكل فريق
-              </p>
+            <div className="flex items-start justify-between gap-3 mb-5 pb-3 border-b border-[#e6d8bd]">
+              <div className="text-right min-w-0">
+                <span className="inline-block px-3.5 py-1 rounded-xl bg-[#0b3b28] text-[#f5d78e] border border-[#c8922a] text-xs font-black mb-1.5">
+                  {selectedSpecial.tag}
+                </span>
+                <h3 className="font-sham-display text-2xl sm:text-3xl font-bold text-[#0b3b28] leading-tight">
+                  {selectedSpecial.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#5e5244] font-semibold mt-1">
+                  أدخل أسماء الفريقين واختر ٣ وسائل مساعدة لكل فريق
+                </p>
+              </div>
+              <button
+                onClick={() => setSelectedSpecial(null)}
+                className="w-9 h-9 rounded-xl bg-[#efe7d6] hover:bg-[#e2d4b7] text-[#1e1b18] flex items-center justify-center cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
