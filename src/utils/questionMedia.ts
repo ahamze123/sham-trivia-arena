@@ -91,7 +91,7 @@ const NEW_FANDOM_Q_PHOTO: Record<string, string> = {
  * in public/images/clues/ and public/images/cats/.
  */
 const PHOTO_RULES: PhotoRule[] = [
-  { relPath: 'clues/castle.jpg', caption: 'قلعة هوغوورتس وعالم السحر', keywords: ['هوغوورتس', 'هاري بوتر', 'hogwarts', 'harry potter'] },
+  { relPath: 'real/alnwick.jpg', caption: 'قلعة هوغوورتس وعالم السحر', keywords: ['هوغوورتس', 'هاري بوتر', 'hogwarts', 'harry potter'] },
 
   // Landmarks & Bilad al-Sham
   { relPath: 'clues/petra.jpg', caption: 'البتراء — الأردن', keywords: ['البتراء', 'الخزنة', 'المدينة الوردية', 'petra'] },

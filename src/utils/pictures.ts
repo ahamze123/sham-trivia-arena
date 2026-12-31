@@ -1,6 +1,7 @@
 import type { CategoryDefinition, QuestionItem } from '../types/game';
 import { PAIR_PICTURES, WORD_PICTURES, baseForms, normalizeArabic } from '../data/emojiWords';
 import { resolveAnswerPhoto, resolveQuestionPhoto } from './questionMedia';
+import { photoOfEmoji, realAnswerPhoto, realCategoryPhoto, realQuestionPhoto, showsRealPhotos } from '../data/realPhotos';
 import { COUNTRY_FLAGS } from '../data/generators/worldGeoEngine';
 
 /** The one picture shown with a question or an answer. */
@@ -94,27 +95,41 @@ function badgeIsSafe(question: QuestionItem, categoryId?: string): boolean {
 }
 
 const base = () => import.meta.env.BASE_URL || './';
+const photoAt = (relPath: string, caption = ''): Picture => ({ kind: 'photo', src: `${base()}images/${relPath}`, caption });
+
+/** A single 3D picture is swapped for a real photo when there is one. */
+function realOrEmoji(emojis: string[], category?: CategoryDefinition | null): Picture {
+  const photo = emojis.length === 1 && photoOfEmoji(emojis[0], category?.id);
+  return photo ? photoAt(photo) : { kind: 'emoji', emojis };
+}
 
 export function questionPicture(question: QuestionItem, category?: CategoryDefinition | null): Picture | null {
   if (question.imageUrl) return { kind: 'photo', src: question.imageUrl, caption: '' };
   if (question.soundKey || question.visualChallenge || question.visualGrid || question.words) return null;
 
   const badge = question.visualBadge?.trim();
+  if (category && showsRealPhotos(category.id)) {
+    const named = realQuestionPhoto(category.id, question.question, question.answer);
+    if (named) return photoAt(named);
+    const older = resolveQuestionPhoto({ ...question, visualBadge: undefined }, category);
+    if (older.isSpecific) return photoAt(older.relPath, older.caption);
+    return photoAt(realCategoryPhoto(category.id, question.id, question.answer));
+  }
   if (badge && badgeIsSafe(question, category?.id)) {
     if (isFlag(badge)) return { kind: 'flag', flag: badge };
     const letter = badge.match(/^\S+\s+([\u0621-\u064A]\u0640?)$/);
     if (letter) return { kind: 'letter', letter: letter[1] };
     const emojis = splitEmojis(badge);
-    if (emojis.length) return { kind: 'emoji', emojis };
+    if (emojis.length) return realOrEmoji(emojis, category);
   }
 
   const plain = { ...question, visualBadge: undefined };
   if (category && !NO_QUESTION_WORDS.has(category.id)) {
     const photo = resolveQuestionPhoto(plain, category);
-    if (photo.isSpecific) return { kind: 'photo', src: `${base()}images/${photo.relPath}`, caption: photo.caption };
+    if (photo.isSpecific) return photoAt(photo.relPath, photo.caption);
     const spoilers = new Set([...wordPictures(question.answer), ...(badge ? splitEmojis(badge) : [])]);
     const hit = wordPictures(question.question, category.id).find((e) => !spoilers.has(e));
-    if (hit) return { kind: 'emoji', emojis: [hit] };
+    if (hit) return realOrEmoji([hit], category);
   }
   return { kind: 'emoji', emojis: [categoryEmoji(category)] };
 }
@@ -127,22 +142,30 @@ export function answerPicture(question: QuestionItem, category?: CategoryDefinit
   const badge = question.visualBadge?.trim();
   const shown = questionPicture(question, category);
   if (shown?.kind === 'flag' || shown?.kind === 'letter') return shown;
+  if (category && showsRealPhotos(category.id)) {
+    const own = realAnswerPhoto(category.id, question.answer);
+    if (own) return photoAt(own);
+    const older = resolveAnswerPhoto(question, category, undefined);
+    if (older.isSpecific) return photoAt(older.relPath, older.caption);
+    const flag = COUNTRY_FLAGS.get(question.answer.replace(/\s*\(.*\)\s*/g, ' ').trim());
+    return flag ? { kind: 'flag', flag } : shown;
+  }
   if (category?.id !== 'jamad-hayawan') {
     if (!question.soundKey) {
       const photo = resolveAnswerPhoto(question, category, undefined);
-      if (photo.isSpecific) return { kind: 'photo', src: `${base()}images/${photo.relPath}`, caption: photo.caption };
+      if (photo.isSpecific) return photoAt(photo.relPath, photo.caption);
       const flag = COUNTRY_FLAGS.get(question.answer.replace(/\s*\(.*\)\s*/g, ' ').trim());
       if (flag) return { kind: 'flag', flag };
     }
     if (badge && !badgeIsSafe(question, category?.id) && !isFlag(badge)) {
-      return { kind: 'emoji', emojis: splitEmojis(badge) };
+      return realOrEmoji(splitEmojis(badge), category);
     }
     if (badge && category?.id === 'kids-emoji') return { kind: 'emoji', emojis: splitEmojis(badge) };
     // Only the main part of the answer: what is in brackets is often an aside
     const hit =
       wordPictures(question.answer.replace(/\(.*?\)/g, ' '), category?.id)[0] ||
       wordPictures(question.answer, category?.id)[0];
-    if (hit) return { kind: 'emoji', emojis: [hit] };
+    if (hit) return realOrEmoji([hit], category);
   }
   return shown;
 }

@@ -4,8 +4,8 @@ import { Check, Menu, MoreHorizontal, Pause, Play, Square } from 'lucide-react';
 import type { ActiveGameSession, BoardTile, LifelineId, TeamState } from '../types/game';
 import { VisualChallengeCard, VisualGridCard, WordBoxes } from './VisualClueRenderer';
 import { getLifelineDef } from '../data/lifelines';
-import { Pic, PictureView, Sheet } from './ui';
-import { answerPicture, categoryEmoji, questionPicture } from '../utils/pictures';
+import { CategoryPic, Pic, PictureView, Sheet } from './ui';
+import { answerPicture, questionPicture } from '../utils/pictures';
 import { pickReplacementQuestion } from '../data/catalog';
 import { markQuestionsPlayed, reportQuestion } from '../utils/storage';
 import { soundEngine } from '../utils/sound';
@@ -795,7 +795,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         {special ? (
           <div className="card p-4">
             <h2 className="mb-4 flex items-center justify-center gap-3 text-2xl font-extrabold">
-              <Pic e={categoryEmoji(session.categories[0])} size={48} /> {shortName(session.name)}
+              <CategoryPic category={session.categories[0]} size={48} /> {shortName(session.name)}
             </h2>
             <div className="grid gap-5">
               {[200, 400, 600].map((p) => (
@@ -814,7 +814,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               return (
                 <section key={c.id} className="card p-2.5 pb-3.5" aria-label={c.name}>
                   <h2 className="cat-head flex items-center gap-2 lg:justify-center">
-                    <Pic e={categoryEmoji(c)} size={42} className="shrink-0" />
+                    <CategoryPic category={c} size={42} className="shrink-0" />
                     <span className="line-clamp-2 text-lg font-bold leading-tight">{shortName(c.name)}</span>
                   </h2>
                   <div className="grid grid-cols-3 gap-x-2 gap-y-2.5">

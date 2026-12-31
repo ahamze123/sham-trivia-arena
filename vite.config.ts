@@ -4,6 +4,7 @@ import { join, relative } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { USED_CATEGORY_PICTURES } from './src/data/realPhotos'
 
 /** Writes dist/sw.js with the list of files to keep for offline play. */
 function offlinePlugin(): Plugin {
@@ -31,8 +32,9 @@ function offlinePlugin(): Plugin {
         return h.digest('hex').slice(0, 10)
       }
       const core = files.filter((f) => !isMedia(f))
-      // images/cats are the older category photos, no longer shown
-      const media = files.filter((f) => isMedia(f) && !f.startsWith('images/cats/'))
+      // Of the older category photos in images/cats only a few are still shown
+      const shown = new Set(USED_CATEGORY_PICTURES.map((p) => `images/${p}`))
+      const media = files.filter((f) => isMedia(f) && (!f.startsWith('images/cats/') || shown.has(f)))
       const code = readFileSync('service-worker.js', 'utf8')
         .replace('__CORE__', () => JSON.stringify(core))
         .replace('__MEDIA__', () => JSON.stringify(media))

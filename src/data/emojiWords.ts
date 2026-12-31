@@ -4,7 +4,7 @@
  * Words are matched whole, with or without "ال" and attached و/ف/ب/ل/ك.
  */
 const LINES = `
-🦁|أسد شبل زئير لبؤة عرين ليث
+🦁|أسد شبل زئير لبؤة عرين 
 🐯|نمر ببر
 🐆|فهد
 🐘|فيل نهيم دغفل

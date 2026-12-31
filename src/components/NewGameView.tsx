@@ -1,11 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, Heart, Search, X } from 'lucide-react';
 import type { CategoryDefinition, CountryFilter, GameModeTab, LifelineId } from '../types/game';
-import { PageTop, Pic, Sheet } from './ui';
+import { CategoryPic, PageTop, Pic, Sheet } from './ui';
 import { LIFELINES } from '../data/lifelines';
 import { LIFELINE_PIC, SHORT_HELP, shortName } from './GamePlayView';
 import { shuffle } from '../data/catalog';
-import { categoryEmoji } from '../utils/pictures';
 import { loadTeamNames, saveTeamNames } from '../utils/storage';
 import { soundEngine } from '../utils/sound';
 
@@ -246,7 +245,7 @@ export const NewGameView: React.FC<{
                   const c = byId.get(picked[t][i] || '');
                   return c ? (
                     <button key={i} type="button" onClick={() => toggle(c.id)} aria-label={`شيل ${c.name}`} className="pop grid h-11 w-11 place-items-center rounded-xl bg-white">
-                      <Pic e={categoryEmoji(c)} size={34} />
+                      <CategoryPic category={c} size={36} />
                     </button>
                   ) : (
                     <span key={i} className="h-11 w-11 rounded-xl border-2 border-dashed border-white/60" />
@@ -293,7 +292,7 @@ export const NewGameView: React.FC<{
                   onClick={() => toggle(c.id)}
                   className={`key !flex h-full w-full flex-col !justify-start !gap-1.5 !px-1.5 !pb-2.5 !pt-3.5 text-center ${owner === 0 ? 'key-t1' : owner === 1 ? 'key-t2' : ''}`}
                 >
-                  <Pic e={categoryEmoji(c)} size={62} />
+                  <CategoryPic category={c} size={62} />
                   <span className="grid min-h-11 place-items-center text-base font-bold leading-tight">{shortName(c.name)}</span>
                 </button>
                 {(owner !== null || fav) && (

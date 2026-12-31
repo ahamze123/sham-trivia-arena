@@ -25,6 +25,7 @@ npm run build
 - `src/data/curation.ts`: كل تعديل على الأسئلة (حذف، تصحيح، تغيير الصعوبة، إضافة) برقم السؤال.
 - `src/data/generators/soundGame.ts`: أسئلة «خمّن الصوت»، والملفات في `public/sounds`.
 - `src/utils/pictures.ts` و`src/data/emojiWords.ts`: اختيار الصورة المناسبة لكل سؤال وجواب من غير ما تكشف الجواب. الصور في `public/e3d` (اسم الملف = رمز الإيموجي).
+- `src/data/realPhotos.ts`: الصور الحقيقية لفئات الأفلام والكرتون والأنمي والألعاب، وكل سطر فيه صورة والكلمات اللي بتطلعها. الصور في `public/images/real`.
 - `service-worker.js`: التشغيل بلا إنترنت. قائمة الملفات تُكتب تلقائياً عند البناء.
 
 مصادر الصور والأصوات والخطوط في [CREDITS.md](CREDITS.md).

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { emojiFile, type Picture } from '../utils/pictures';
+import { categoryEmoji, emojiFile, type Picture } from '../utils/pictures';
+import { categoryThumb } from '../data/realPhotos';
 
 const isFlag = (s: string) => /^\p{RI}{2}$/u.test(s) || s.startsWith('🏴');
 
@@ -34,6 +35,27 @@ export const Pic: React.FC<{ e: string; size: number; className?: string; /** ne
   );
 };
 
+/** The picture of a category: a real photo for films, cartoons, anime and games, a 3D picture for the rest. */
+export const CategoryPic: React.FC<{ category: { id: string; flagEmoji?: string }; size: number; className?: string }> = ({
+  category,
+  size,
+  className = '',
+}) => {
+  const thumb = categoryThumb(category.id);
+  if (!thumb) return <Pic e={categoryEmoji(category)} size={size} className={className} />;
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}images/${thumb}`}
+      alt=""
+      width={size}
+      height={size}
+      draggable={false}
+      className={`object-cover ${className}`}
+      style={{ width: size, height: size, borderRadius: size * 0.26 }}
+    />
+  );
+};
+
 /** The picture area of a question or an answer. */
 export const PictureView: React.FC<{ picture: Picture; big?: boolean }> = ({ picture, big }) => {
   if (picture.kind === 'photo') {
@@ -41,8 +63,9 @@ export const PictureView: React.FC<{ picture: Picture; big?: boolean }> = ({ pic
       <img
         src={picture.src}
         alt={picture.caption}
-        className="mx-auto w-full max-w-sm max-h-[27dvh] rounded-3xl object-cover"
-        style={{ aspectRatio: '16 / 10' }}
+        className="mx-auto max-w-full rounded-3xl object-cover"
+        // Keeps its shape and gets smaller on short screens, so the buttons stay in view
+        style={{ aspectRatio: '16 / 10', height: 'min(27dvh, 45dvh - 145px, (100vw - 2rem) / 1.6, 15rem)' }}
       />
     );
   }
