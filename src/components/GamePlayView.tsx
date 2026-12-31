@@ -9,6 +9,7 @@ import { answerPicture, questionPicture } from '../utils/pictures';
 import { pickReplacementQuestion } from '../data/catalog';
 import { markQuestionsPlayed, reportQuestion } from '../utils/storage';
 import { soundEngine } from '../utils/sound';
+import { LanguageSwitch, useEnglish } from '../utils/english';
 
 interface GamePlayViewProps {
   session: ActiveGameSession;
@@ -49,6 +50,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   onPlayAgain,
   onTournamentComplete,
 }) => {
+  const { english, textOf, nameOf } = useEnglish();
   const [elapsed, setElapsed] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stealMode, setStealMode] = useState(false);
@@ -451,11 +453,11 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   if (tile && question && (stage === 'question' || showAnswer)) {
     const help = session.activeQuestionLifeline;
     const turn = session.currentTurn;
-    const ltr = question.isEnglish;
+    const text = textOf(question);
+    const dir = text.ltr ? 'ltr' : 'rtl';
     const pic = showAnswer ? answerPicture(question, category) : questionPicture(question, category);
     const timeUp = left === 0;
     const answering: 0 | 1 = stealMode ? other(turn) : help?.lifeline === 'trap' ? other(help.teamIndex) : turn;
-    const answerLong = question.answer.length > 60;
     const helpText = !help
       ? ''
       : help.lifeline === 'rest'
@@ -475,7 +477,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pb-3">
             <span className="rounded-xl bg-white/20 px-3 py-1 text-2xl font-extrabold tabular-nums">{points}</span>
             <span className="min-w-0 flex-1 leading-tight">
-              <span className="block truncate text-lg font-bold">{shortName(category?.name || '')}</span>
+              <span dir="auto" className="block truncate text-right text-lg font-bold">{shortName(nameOf(category?.id || '', category?.name || ''))}</span>
               <span className="block truncate text-base opacity-90">{teams[answering].name}</span>
             </span>
             {!showAnswer && (
@@ -530,9 +532,13 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           {question.visualGrid && <VisualGridCard spec={question.visualGrid} revealed={showAnswer} />}
           {question.words && (
             <>
-              <h1 className="text-3xl font-bold">{question.question}</h1>
-              <WordBoxes words={question.words} revealed={showAnswer} />
-              {!showAnswer && <p className="text-lg text-[var(--soft)]">أي كلمة بتركب بالمربعات بتنحسب صح</p>}
+              <h1 dir={dir} className="text-3xl font-bold">{text.question}</h1>
+              <WordBoxes words={question.words} revealed={showAnswer} english={text.words} />
+              {!showAnswer && (
+                <p dir={dir} className="text-lg text-[var(--soft)]">
+                  {text.words ? 'Any word that fits the boxes counts' : 'أي كلمة بتركب بالمربعات بتنحسب صح'}
+                </p>
+              )}
             </>
           )}
           {pic && !(callState === 'ready' || callState === 'running') && (
@@ -556,19 +562,19 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                   )}
                   <span className="flex items-center gap-2">
                     {soundPlaying ? <Square className="h-5 w-5 fill-current" /> : <Play className="h-5 w-5 fill-current" />}
-                    {soundPlaying ? 'وقّف' : 'اسمع الصوت'}
+                    {english ? (soundPlaying ? 'Stop' : 'Play the sound') : soundPlaying ? 'وقّف' : 'اسمع الصوت'}
                   </span>
                 </button>
               )}
               {!question.words && <h1
-                dir={ltr ? 'ltr' : 'rtl'}
-                className={`text-balance font-bold leading-snug ${question.question.length > 130 ? 'text-xl sm:text-2xl' : question.question.length > 70 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'}`}
+                dir={dir}
+                className={`text-balance font-bold leading-snug ${text.question.length > 130 ? 'text-xl sm:text-2xl' : text.question.length > 70 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'}`}
               >
-                {question.question}
+                {text.question}
               </h1>}
-              {question.quoteText && (
-                <blockquote dir={ltr ? 'ltr' : 'rtl'} className="card w-full max-w-lg p-4 text-2xl font-bold leading-relaxed">
-                  {question.quoteText}
+              {text.quoteText && (
+                <blockquote dir={dir} className="card w-full max-w-lg p-4 text-2xl font-bold leading-relaxed">
+                  {text.quoteText}
                 </blockquote>
               )}
               {question.clues && question.clues.length > 0 && (
@@ -578,31 +584,34 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                   ))}
                 </div>
               )}
-              {question.yearTolerance && <p className="text-lg text-[var(--soft)]">مسموح الفرق: {question.yearTolerance}</p>}
+              {text.yearTolerance && <p dir={dir} className="text-lg text-[var(--soft)]">{text.yearTolerance}</p>}
             </>
           ) : (
             <>
               {question.soundKey && (
                 <button type="button" onClick={playSound} className="key">
                   {soundPlaying ? <Square className="h-5 w-5 fill-current" /> : <Play className="h-5 w-5 fill-current" />}
-                  {soundPlaying ? 'وقّف' : 'اسمعه مرة ثانية'}
+                  {english ? (soundPlaying ? 'Stop' : 'Play it again') : soundPlaying ? 'وقّف' : 'اسمعه مرة ثانية'}
                 </button>
               )}
-              {!question.words && <p dir={ltr ? 'ltr' : 'rtl'} className="text-lg text-[var(--soft)]">{question.question}</p>}
-              {!question.words && <p dir={ltr ? 'ltr' : 'rtl'} className={`text-balance whitespace-pre-line font-extrabold leading-snug ${answerLong ? 'text-2xl sm:text-3xl' : 'text-4xl sm:text-5xl'}`}>
-                {question.answer}
+              {!question.words && <p dir={dir} className="text-lg text-[var(--soft)]">{text.question}</p>}
+              {!question.words && <p dir={dir} className={`text-balance whitespace-pre-line font-extrabold leading-snug ${text.answer.length > 60 ? 'text-2xl sm:text-3xl' : text.answer.length > 28 ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl'}`}>
+                {text.answer}
               </p>}
-              {question.explanation && <p dir={ltr ? 'ltr' : 'rtl'} className="max-w-lg text-lg text-[var(--soft)]">{question.explanation}</p>}
+              {text.explanation && <p dir={dir} className="max-w-lg text-lg text-[var(--soft)]">{text.explanation}</p>}
             </>
           )}
 
-          {reportedId === question.id ? (
-            <p role="status" className="text-lg font-bold text-[var(--t1-text)]">تمام، ما رح يطلع هالسؤال مرة ثانية</p>
-          ) : (
-            <button type="button" onClick={report} className="min-h-11 px-3 text-base text-[var(--soft)] underline underline-offset-4">
-              السؤال فيه مشكلة؟
-            </button>
-          )}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <LanguageSwitch />
+            {reportedId === question.id ? (
+              <p role="status" className="text-lg font-bold text-[var(--t1-text)]">تمام، ما رح يطلع هالسؤال مرة ثانية</p>
+            ) : (
+              <button type="button" onClick={report} className="min-h-11 px-3 text-base text-[var(--soft)] underline underline-offset-4">
+                السؤال فيه مشكلة؟
+              </button>
+            )}
+          </div>
         </main>
 
         {/* actions */}
@@ -795,7 +804,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         {special ? (
           <div className="card p-4">
             <h2 className="mb-4 flex items-center justify-center gap-3 text-2xl font-extrabold">
-              <CategoryPic category={session.categories[0]} size={48} /> {shortName(session.name)}
+              <CategoryPic category={session.categories[0]} size={48} /> {shortName(nameOf(session.categories[0]?.id || '', session.name))}
             </h2>
             <div className="grid gap-5">
               {[200, 400, 600].map((p) => (
@@ -812,10 +821,10 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               const right = tiles.filter((t) => t.side === 'right');
               const left2 = tiles.filter((t) => t.side === 'left');
               return (
-                <section key={c.id} className="card p-2.5 pb-3.5" aria-label={c.name}>
+                <section key={c.id} className="card p-2.5 pb-3.5" aria-label={nameOf(c.id, c.name)}>
                   <h2 className="cat-head flex items-center gap-2 lg:justify-center">
                     <CategoryPic category={c} size={42} className="shrink-0" />
-                    <span className="line-clamp-2 text-lg font-bold leading-tight">{shortName(c.name)}</span>
+                    <span dir="auto" className="line-clamp-2 text-right text-lg font-bold leading-tight">{shortName(nameOf(c.id, c.name))}</span>
                   </h2>
                   <div className="grid grid-cols-3 gap-x-2 gap-y-2.5">
                     {right.map((t) => tileKey(t))}

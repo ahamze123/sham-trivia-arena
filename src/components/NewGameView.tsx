@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChevronDown, Heart, Search, X } from 'lucide-react';
 import type { CategoryDefinition, CountryFilter, GameLevel, GameModeTab, LifelineId } from '../types/game';
 import { CategoryPic, PageTop, Pic, Sheet } from './ui';
+import { useEnglish } from '../utils/english';
 import { LIFELINES } from '../data/lifelines';
 import { LIFELINE_PIC, SHORT_HELP, shortName } from './GamePlayView';
 import { shuffle } from '../data/catalog';
@@ -187,6 +188,7 @@ export const NewGameView: React.FC<{
   onBack: () => void;
 }> = ({ mode, categories, initialSelectedIds = [], favorites, onToggleFavorite, onStartGame, onBack }) => {
   const [picked, setPicked] = useState<[string[], string[]]>([initialSelectedIds.slice(0, 3), initialSelectedIds.slice(3, 6)]);
+  const { nameOf } = useEnglish();
   const [filter, setFilter] = useState<Filter>('ALL');
   const [age, setAge] = useState<string>('ALL');
   const [search, setSearch] = useState<string | null>(null);
@@ -204,7 +206,7 @@ export const NewGameView: React.FC<{
   const shown = useMemo(() => {
     const q = (search || '').trim().toLowerCase();
     return categories.filter((c) => {
-      if (q) return `${c.name} ${c.group}`.toLowerCase().includes(q);
+      if (q) return `${c.name} ${nameOf(c.id, c.name)} ${c.group}`.toLowerCase().includes(q);
       if (mode === 'kids') return age === 'ALL' || c.kidsAgeGroup === age;
       if (filter === 'ALL') return true;
       if (filter === 'FAV') return favorites.includes(c.id);
@@ -212,7 +214,7 @@ export const NewGameView: React.FC<{
       if (filter === 'KIDS') return Boolean(c.isKids);
       return c.country === filter;
     });
-  }, [categories, search, mode, age, filter, favorites]);
+  }, [categories, search, mode, age, filter, favorites, nameOf]);
 
   const toggle = (id: string) => {
     const owner = picked[0].includes(id) ? 0 : picked[1].includes(id) ? 1 : null;
@@ -317,7 +319,7 @@ export const NewGameView: React.FC<{
                   className={`key !flex h-full w-full flex-col !justify-start !gap-1.5 !px-1.5 !pb-2.5 !pt-3.5 text-center ${owner === 0 ? 'key-t1' : owner === 1 ? 'key-t2' : ''}`}
                 >
                   <CategoryPic category={c} size={62} />
-                  <span className="grid min-h-11 place-items-center text-base font-bold leading-tight">{shortName(c.name)}</span>
+                  <span className="grid min-h-11 place-items-center text-base font-bold leading-tight">{shortName(nameOf(c.id, c.name))}</span>
                 </button>
                 {(owner !== null || fav) && (
                   <button

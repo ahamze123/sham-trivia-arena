@@ -1,6 +1,7 @@
 import React from 'react';
 import type { ActiveGameSession, AppRoute } from '../types/game';
 import { Pic } from './ui';
+import { LanguageSwitch } from '../utils/english';
 
 export const HomeView: React.FC<{
   lastGame: ActiveGameSession | null;
@@ -14,10 +15,11 @@ export const HomeView: React.FC<{
   onInstall: () => void;
 }> = ({ lastGame, muted, darkMode, onToggleMute, onToggleDarkMode, onGo, onResume, canInstall, onInstall }) => (
   <div className="night flex min-h-[100dvh] flex-col px-5 safe-top safe-bottom">
-    <div className="flex justify-between">
+    <div className="flex items-start justify-between">
       <button type="button" onClick={onToggleMute} aria-label={muted ? 'شغّل الصوت' : 'اكتم الصوت'} className="grid h-12 w-12 place-items-center">
         <Pic e={muted ? '🔇' : '🔊'} size={32} />
       </button>
+      <LanguageSwitch />
       <button type="button" onClick={onToggleDarkMode} aria-label={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'} className="grid h-12 w-12 place-items-center">
         <Pic e={darkMode ? '☀️' : '🌙'} size={32} />
       </button>

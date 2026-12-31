@@ -8,6 +8,7 @@ import {
   loadReportedQuestions,
   restoreReportedQuestion,
 } from '../utils/storage';
+import { useEnglish } from '../utils/english';
 import { LIFELINES } from '../data/lifelines';
 import { LIFELINE_PIC, SHORT_HELP } from './GamePlayView';
 import { PageTop, Pic, Sheet } from './ui';
@@ -85,6 +86,7 @@ export const MyGamesView: React.FC<{
 
 /* ==================== REPORTED QUESTIONS ==================== */
 export const ReportsView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+  const { textOf } = useEnglish();
   const [list, setList] = useState(loadReportedQuestions);
   const [copied, setCopied] = useState(false);
 
@@ -117,8 +119,8 @@ export const ReportsView: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             {list.map((r) => (
               <div key={r.id} className="card grid gap-1 p-4 text-lg">
                 <p className="text-base text-[var(--soft)]">{r.category}، {r.points}</p>
-                <p className="font-bold">{r.question}</p>
-                <p>{r.answer}</p>
+                <p className="whitespace-pre-line font-bold">{textOf(r).question}</p>
+                <p className="whitespace-pre-line">{textOf(r).answer}</p>
                 <button type="button" className="min-h-11 justify-self-start text-base underline underline-offset-4" onClick={() => setList(restoreReportedQuestion(r.id))}>
                   رجّعه للّعب
                 </button>

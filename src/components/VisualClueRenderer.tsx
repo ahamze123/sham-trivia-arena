@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { VisualChallengeSpec, VisualGridSpec, WordKind, WordPuzzleItem } from '../types/game';
 import { Pic } from './ui';
 import { wordPicture } from '../utils/pictures';
+import { KIND_ENGLISH, useEnglish } from '../utils/english';
 
 /** Picture games: zoomed in, without colours, or blurred. The answer shows the whole picture. */
 export const VisualChallengeCard: React.FC<{
@@ -11,6 +12,7 @@ export const VisualChallengeCard: React.FC<{
   blurStep?: number;
   onBlurStepChange?: (nextStep: number) => void;
 }> = ({ spec, revealed, blurStep, onBlurStepChange }) => {
+  const { english } = useEnglish();
   const [ownStep, setOwnStep] = useState(0);
   const step = blurStep ?? ownStep;
   const clearer = () => (onBlurStepChange ? onBlurStepChange(Math.min(2, step + 1)) : setOwnStep(Math.min(2, step + 1)));
@@ -35,7 +37,7 @@ export const VisualChallengeCard: React.FC<{
       </div>
       {spec.mode === 'blur' && !revealed && step < 2 && (
         <button type="button" onClick={clearer} className="key">
-          وضّح شوي <span className="text-[var(--t2-text)]" dir="ltr">−200</span>
+          {english ? 'Make it clearer' : 'وضّح شوي'} <span className="text-[var(--t2-text)]" dir="ltr">−200</span>
         </button>
       )}
     </div>
@@ -48,7 +50,7 @@ export const VisualGridCard: React.FC<{ spec: VisualGridSpec; revealed: boolean 
   return (
     <div
       dir="ltr"
-      className="card grid w-full max-w-md gap-1 p-3"
+      className="card grid w-full max-w-md gap-1 p-3 sm:max-w-[min(28rem,40dvh)]"
       style={{ gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))` }}
     >
       {spec.cells.map((cell, i) => (
@@ -69,24 +71,31 @@ export const VisualGridCard: React.FC<{ spec: VisualGridSpec; revealed: boolean 
 const KIND_PIC: Record<WordKind, string> = { إنسان: '🙂', حيوان: '🐾', جماد: '🪑', نبات: '🌿', بلاد: '🗺️' };
 
 /** "إنسان حيوان جماد نبات": letter boxes with a few letters open; the answer opens them all. */
-export const WordBoxes: React.FC<{ words: WordPuzzleItem[]; revealed: boolean }> = ({ words, revealed }) => (
-  <div className="grid w-full max-w-lg gap-5">
-    {words.map(({ kind, word, show }) => {
+export const WordBoxes: React.FC<{
+  words: WordPuzzleItem[];
+  revealed: boolean;
+  /** The English words and their open letters, in the same order */
+  english?: Array<[string, number[]]>;
+}> = ({ words, revealed, english }) => (
+  <div dir={english ? 'ltr' : 'rtl'} className="grid w-full max-w-lg gap-5">
+    {words.map(({ kind, word: arabic, show }, at) => {
+      const word = english?.[at]?.[0] || arabic;
       const letters = [...word];
-      const open = new Set(show);
+      const open = new Set(english?.[at]?.[1] || show);
       return (
         <div key={word} className="grid justify-items-center gap-2">
           <span className="flex items-center gap-2 text-xl font-bold">
-            <Pic e={(revealed && kind !== 'إنسان' && wordPicture(word)) || KIND_PIC[kind]} size={revealed ? 44 : 34} />
-            {kind}
+            <Pic e={(revealed && kind !== 'إنسان' && wordPicture(arabic)) || KIND_PIC[kind]} size={revealed ? 44 : 34} />
+            {english ? KIND_ENGLISH[kind] : kind}
           </span>
-          <div className="flex w-full justify-center gap-1.5" role="img" aria-label={revealed ? word : letters.map((l, i) => (open.has(i) ? l : 'فراغ')).join(' ')}>
+          <div className="flex w-full justify-center gap-1.5" role="img" aria-label={revealed ? word : letters.map((l, i) => (open.has(i) ? l : english ? 'blank' : 'فراغ')).join(' ')}>
             {letters.map((letter, i) => {
+              if (letter === ' ') return <span key={i} className="w-2 shrink-0" />;
               const given = open.has(i);
               return (
                 <span
                   key={i}
-                  className={`grid h-[min(56px,8dvh)] min-w-0 max-w-12 flex-1 place-items-center rounded-xl text-[min(30px,4.6dvh)] font-extrabold leading-none ${
+                  className={`grid h-[min(56px,8dvh)] min-w-0 max-w-12 flex-1 place-items-center rounded-xl font-extrabold uppercase leading-none ${letters.length > 9 ? 'text-[min(22px,4.6dvh)]' : 'text-[min(30px,4.6dvh)]'} ${
                     given
                       ? 'bg-[var(--blue)] text-white'
                       : revealed

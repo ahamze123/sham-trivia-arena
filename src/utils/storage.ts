@@ -10,6 +10,7 @@ const KEYS = {
   REPORTED: 'sham_reported_questions_v1',
   TEAM_NAMES: 'sham_team_names_v1',
   LEVEL: 'sham_level_v1',
+  ENGLISH: 'sham_english_v1',
 };
 
 export interface UserPrefs {
@@ -24,6 +25,14 @@ function safeParse<T>(raw: string | null, fallback: T): T {
   } catch {
     return fallback;
   }
+}
+
+export function loadEnglish(): boolean {
+  return localStorage.getItem(KEYS.ENGLISH) === '1';
+}
+
+export function saveEnglish(on: boolean): void {
+  localStorage.setItem(KEYS.ENGLISH, on ? '1' : '0');
 }
 
 export function loadSavedGames(): ActiveGameSession[] {

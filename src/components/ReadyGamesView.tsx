@@ -5,6 +5,7 @@ import { TeamsSheet, type StartGameParams } from './NewGameView';
 import { shortName } from './GamePlayView';
 import { categoryEmoji } from '../utils/pictures';
 import { soundEngine } from '../utils/sound';
+import { useEnglish } from '../utils/english';
 
 export const ReadyGamesView: React.FC<{
   games: SpecialGameDefinition[];
@@ -12,6 +13,7 @@ export const ReadyGamesView: React.FC<{
   onSham: () => void;
   onBack: () => void;
 }> = ({ games, onStart, onSham, onBack }) => {
+  const { nameOf } = useEnglish();
   const [chosen, setChosen] = useState<SpecialGameDefinition | null>(null);
   return (
     <div>
@@ -28,13 +30,13 @@ export const ReadyGamesView: React.FC<{
           <button key={g.id} type="button" className="key !justify-start !p-4 text-start" onClick={() => { soundEngine.playClick(); setChosen(g); }}>
             <Pic e={categoryEmoji(g)} size={64} />
             <span>
-              <span className="block text-xl font-extrabold">{shortName(g.title)}</span>
+              <span className="block text-xl font-extrabold">{shortName(nameOf(g.id, g.title))}</span>
               <span className="block text-base font-medium text-[var(--soft)]">لعبة قصيرة، 18 سؤال</span>
             </span>
           </button>
         ))}
       </main>
-      {chosen && <TeamsSheet title={shortName(chosen.title)} onClose={() => setChosen(null)} onStart={(p) => onStart({ special: chosen, ...p })} />}
+      {chosen && <TeamsSheet title={shortName(nameOf(chosen.id, chosen.title))} onClose={() => setChosen(null)} onStart={(p) => onStart({ special: chosen, ...p })} />}
     </div>
   );
 };

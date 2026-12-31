@@ -152,6 +152,27 @@ button:disabled { cursor: default; }
 .chip.level { min-height: 48px; padding-inline: 4px; border: 2px solid var(--card-edge); }
 .chip[aria-pressed='true'] { background: var(--blue); border-color: var(--blue); color: #fff; }
 
+.lang-switch {
+  display: inline-grid;
+  grid-auto-flow: column;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 2px solid var(--card-edge);
+}
+.lang-switch button {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--soft);
+  font-weight: 700;
+  font-size: 16px;
+}
+.lang-switch button[aria-pressed='true'] { background: var(--blue); color: #fff; }
+.night .lang-switch { background: rgb(255 255 255 / 0.12); border-color: transparent; }
+.night .lang-switch button { color: #fff; }
+.night .lang-switch button[aria-pressed='true'] { background: #fff; color: #14213d; }
+
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }
 

@@ -180,6 +180,9 @@ export const COUNTRY_FLAGS: Map<string, string> = new Map([
   ['إنجلترا', '🏴󠁧󠁢󠁥󠁮󠁧󠁿'],
 ]);
 
+/** Countries whose money changed after the list above was written */
+const NEW_CURRENCY: Record<string, string> = { BG: 'اليورو', ZW: 'الذهب الزيمبابوي (ZiG)' };
+
 const tierToPoints = (tier: 1 | 2 | 3): PointValue => (tier === 1 ? 200 : tier === 2 ? 400 : 600);
 
 /**
@@ -197,7 +200,7 @@ export function generateWorldCapitalsQuestions(base: QuestionItem[]): QuestionIt
         pts,
         `ما هي عاصمة ${name}؟`,
         capital,
-        { explanation: `تقع ${name} في قارة ${continent} وعملتها ${currency}.`, visualBadge: flag }
+        { explanation: `تقع ${name} في قارة ${continent} وعملتها ${NEW_CURRENCY[code] || currency}.`, visualBadge: flag }
       )
     );
 
