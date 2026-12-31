@@ -61,6 +61,7 @@ const COUNTRY_FILTERS: Array<{ id: CountryFilter; label: string; emoji: string }
   { id: 'FUN', label: 'منوعات', emoji: '🔥' },
   { id: 'WORLD', label: 'سفر وعالم', emoji: '🌍' },
   { id: 'ISLAMIC', label: 'إسلامي', emoji: '🕌' },
+  { id: 'KIDS', label: 'فئات الصغار', emoji: '★' },
   { id: 'CUSTOM', label: 'فئاتي', emoji: '✨' },
 ];
 
@@ -115,9 +116,11 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
   const filteredCategories = useMemo(() => {
     return categories.filter((cat) => {
       if (viewMode === 'favorite' && !favorites.includes(cat.id)) return false;
-      if (mode === 'classic' && countryFilter !== 'ALL') {
+      if ((mode === 'classic' || mode === 'sham') && countryFilter !== 'ALL') {
         if (countryFilter === 'CUSTOM') {
           if (!cat.isCustom) return false;
+        } else if (countryFilter === 'KIDS') {
+          if (!cat.isKids) return false;
         } else if (cat.country !== countryFilter) {
           return false;
         }
@@ -325,18 +328,21 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
               toggleSelectCategory(cat.id);
             }
           }}
-          className={`relative rounded-t-[26px] rounded-b-[16px] overflow-hidden cursor-pointer select-none transition-all duration-200 bg-[#fffdf8] border-2 ${
+          className={`sham-card-sheen relative rounded-t-[26px] rounded-b-[16px] overflow-hidden cursor-pointer select-none transition-all duration-300 bg-[#fffdf8] border-2 ${
             owner === 0
-              ? 'border-[#0f5132] ring-4 ring-[#0f5132]/25 -translate-y-1 shadow-lg'
+              ? 'border-[#0f5132] ring-4 ring-[#0f5132]/25 -translate-y-1.5 shadow-xl'
               : owner === 1
-                ? 'border-[#b84a39] ring-4 ring-[#b84a39]/25 -translate-y-1 shadow-lg'
-                : 'border-[#dfd1b4] hover:border-[#c8922a] hover:-translate-y-1 hover:shadow-md shadow-2xs'
+                ? 'border-[#b84a39] ring-4 ring-[#b84a39]/25 -translate-y-1.5 shadow-xl'
+                : 'border-[#dfd1b4] hover:border-[#c8922a] hover:-translate-y-1.5 hover:shadow-xl shadow-xs'
           } ${isGrayedOut ? 'grayscale opacity-60 hover:opacity-80' : ''}`}
         >
-          {/* Top artwork inset with subtle arch feel */}
+          {/* Top realistic photo inset with smooth hover zoom VFX */}
           <div className="p-1.5 pb-0">
-            <div className="aspect-[4/3.1] w-full rounded-t-[20px] rounded-b-[8px] bg-[#efe7d6] relative overflow-hidden border border-[#e6d8bd]">
-              <CategoryArt artKey={cat.artKey} className="w-full h-full object-cover" />
+            <div className="aspect-[4/3.1] w-full rounded-t-[20px] rounded-b-[8px] bg-[#153b47] relative overflow-hidden border border-[#e6d8bd]">
+              <CategoryArt
+                artKey={cat.artKey}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+              />
 
               {/* Top-left brass info button */}
               <button
@@ -610,7 +616,7 @@ export const CategorySetupView: React.FC<CategorySetupViewProps> = ({
 
       {/* Filter Bar + View Switcher + Search in One Sleek Shami Toolbar */}
       <div className="flex flex-col items-center gap-3 mb-7">
-        {mode === 'classic' && (
+        {(mode === 'classic' || mode === 'sham') && (
           <div className="inline-flex flex-wrap items-center justify-center gap-1.5 bg-[#f2ead8] border border-[#dfd1b4] px-3 py-2 rounded-2xl">
             {COUNTRY_FILTERS.map((f) => {
               const active = countryFilter === f.id;

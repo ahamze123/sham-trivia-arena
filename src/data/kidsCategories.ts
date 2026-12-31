@@ -32,7 +32,7 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
     name: 'ديزني وكرتون',
     group: 'ركن الصغار',
     description: 'شخصيات الكرتون المحبوبة وأفلام ديزني وبيكسار وسبونج بوب وتوم وجيري',
-    artKey: 'kids_cartoon',
+    artKey: 'kids_cartoons',
     accentColor: 'gold',
     isKids: true,
     kidsAgeGroup: '6 - 8 سنوات',

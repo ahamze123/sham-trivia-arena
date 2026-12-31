@@ -16,6 +16,7 @@ import {
   AlertTriangle,
   ChevronRight,
   Trophy,
+  Crown,
   X,
   Zap,
   Square,
@@ -24,7 +25,7 @@ import {
 import type { ActiveGameSession, BoardTile, LifelineId } from '../types/game';
 import { CategoryArt } from './CategoryArt';
 import { VisualChallengeCard, VisualGridCard } from './VisualClueRenderer';
-import { getLifelineDef, LifelineIconSvg, ShamiLanternSvg, ShamLogo } from './Icons';
+import { getLifelineDef, LifelineIconSvg, ShamLogo } from './Icons';
 import { soundEngine } from '../utils/sound';
 
 interface GamePlayViewProps {
@@ -72,9 +73,32 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   const [varOpen, setVarOpen] = useState(false);
   const [endConfirmOpen, setEndConfirmOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [scoreBurst, setScoreBurst] = useState<{ label: string; sub: string; tone: 'emerald' | 'terracotta' | 'gold' } | null>(null);
+  const [soundPlaying, setSoundPlaying] = useState(false);
 
   const toastTimerRef = useRef<number | null>(null);
+  const burstTimerRef = useRef<number | null>(null);
+  const soundWaveTimerRef = useRef<number | null>(null);
   const confettiFiredRef = useRef(false);
+
+  const triggerScoreBurst = (label: string, sub: string, tone: 'emerald' | 'terracotta' | 'gold') => {
+    setScoreBurst({ label, sub, tone });
+    if (burstTimerRef.current) window.clearTimeout(burstTimerRef.current);
+    burstTimerRef.current = window.setTimeout(() => setScoreBurst(null), 2200);
+  };
+
+  const handlePlayInteractiveSound = (soundKey: string) => {
+    soundEngine.playGuessSound(soundKey);
+    setSoundPlaying(true);
+    if (soundWaveTimerRef.current) window.clearTimeout(soundWaveTimerRef.current);
+    soundWaveTimerRef.current = window.setTimeout(() => setSoundPlaying(false), 3200);
+  };
+
+  const handleStopInteractiveSound = () => {
+    soundEngine.stopGuessSound();
+    setSoundPlaying(false);
+    if (soundWaveTimerRef.current) window.clearTimeout(soundWaveTimerRef.current);
+  };
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -94,6 +118,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
   useEffect(() => {
     soundEngine.stopGuessSound();
+    setSoundPlaying(false);
     if (session.stage === 'question') {
       setElapsedSeconds(0);
       setTimerPaused(false);
@@ -336,8 +361,14 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         const opp: 0 | 1 = winner === 0 ? 1 : 0;
         teams[opp].score = Math.max(0, teams[opp].score - pts);
         feedbackMsg = `الحفرة نجحت! +${pts} لـ ${teams[winner].name} وخصم -${pts} من ${teams[opp].name}!`;
+        triggerScoreBurst(`⚡ +${pts} / -${pts}`, `الحفرة نجحت لـ ${teams[winner].name}!`, 'gold');
+        confetti({ particleCount: 55, spread: 70, origin: { y: 0.55 }, colors: ['#c8922a', '#f5d78e', '#0f5132'] });
       } else {
         feedbackMsg = `+${pts} نقطة لـ ${teams[winner].name}!`;
+        triggerScoreBurst(`+${pts}`, teams[winner].name, winner === 0 ? 'emerald' : 'terracotta');
+        if (pts === 600) {
+          confetti({ particleCount: 45, spread: 60, origin: { y: 0.6 }, colors: ['#0f5132', '#e6b44c', '#b84a39'] });
+        }
       }
     } else {
       soundEngine.playNoPoints();
@@ -345,6 +376,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         const opp: 0 | 1 = ll.teamIndex === 0 ? 1 : 0;
         teams[opp].score = Math.max(0, teams[opp].score - pts);
         feedbackMsg = `الفخ نجح! أخطأ ${teams[opp].name} وخسر -${pts} نقطة!`;
+        triggerScoreBurst(`💣 -${pts}`, `الفخ أصاب ${teams[opp].name}!`, 'gold');
       } else {
         feedbackMsg = 'لم يحصل أي فريق على النقاط.';
       }
@@ -381,8 +413,17 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     const winnerTeam = winnerIdx !== null ? session.teams[winnerIdx] : null;
     const playedCount = session.tiles.filter((t) => t.played).length;
 
+    const base = import.meta.env.BASE_URL || './';
     return (
-      <div className="min-h-screen sham-pattern-bg relative overflow-hidden flex flex-col items-center justify-center p-4 sm:p-8 select-none">
+      <div className="min-h-screen bg-[#0a1d24] relative overflow-hidden flex flex-col items-center justify-center p-4 sm:p-8 select-none">
+        {/* Realistic Festive Levantine Terrace & Lanterns Photography Backdrop */}
+        <img
+          src={`${base}images/celebration-bg.jpg`}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 w-full h-full object-cover opacity-50"
+        />
+        <div className="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#071e16]/70 via-[#0b2a1e]/55 to-[#08171d]/85" />
         <button
           onClick={onToggleMute}
           className="fixed top-5 left-5 z-20 w-10 h-10 rounded-xl bg-[#0b3b28] border border-[#c8922a] text-[#f5d78e] flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition-transform"
@@ -391,13 +432,9 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
         </button>
 
-        {/* Swaying Hanging Shami Brass Lanterns */}
-        <div className="pointer-events-none hidden md:block fixed top-0 left-12 animate-sham-lantern">
-          <ShamiLanternSvg className="w-16 h-36" />
-        </div>
-        <div className="pointer-events-none hidden md:block fixed top-0 right-12 animate-sham-lantern" style={{ animationDelay: '1.3s' }}>
-          <ShamiLanternSvg className="w-16 h-36" />
-        </div>
+        {/* Warm Golden Ambient Halos */}
+        <div className="pointer-events-none fixed -top-16 right-16 w-72 h-72 rounded-full bg-[#e6b44c]/25 blur-3xl animate-sham-glow" />
+        <div className="pointer-events-none fixed -top-16 left-16 w-72 h-72 rounded-full bg-[#e6b44c]/25 blur-3xl animate-sham-glow" style={{ animationDelay: '1.5s' }} />
 
         <div className="relative z-10 max-w-2xl w-full text-center animate-sj-pop bg-[#fffdf8]/95 border-2 border-[#c8922a] rounded-[34px] p-6 sm:p-10 shadow-2xl">
           <div className="flex justify-center mb-4">
@@ -423,18 +460,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                 <div key={idx} className="relative w-44 sm:w-52">
                   {isWinner && (
                     <div className="absolute -top-8 left-1/2 -translate-x-1/2 z-10 animate-sj-float">
-                      <svg viewBox="0 0 64 44" className="w-14 h-10 drop-shadow-md">
-                        <path
-                          d="M6 36 L12 12 L25 23 L32 6 L39 23 L52 12 L58 36 Z"
-                          fill="#e6b44c"
-                          stroke="#9c6c18"
-                          strokeWidth="3"
-                          strokeLinejoin="round"
-                        />
-                        <circle cx="32" cy="6" r="4" fill="#fef08a" />
-                        <circle cx="12" cy="12" r="3.5" fill="#fef08a" />
-                        <circle cx="52" cy="12" r="3.5" fill="#fef08a" />
-                      </svg>
+                      <Crown className="w-11 h-11 text-[#e6b44c] fill-[#f5d78e] drop-shadow-md" />
                     </div>
                   )}
 
@@ -684,6 +710,24 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         </div>
       </header>
 
+      {/* Floating Score Burst VFX Overlay */}
+      {scoreBurst && (
+        <div className="pointer-events-none fixed top-1/2 left-1/2 z-50 animate-sham-score-burst text-center">
+          <div
+            className={`px-8 py-4 rounded-3xl border-2 border-[#f5d78e] shadow-2xl backdrop-blur-md ${
+              scoreBurst.tone === 'emerald'
+                ? 'bg-[#0b3b28]/95 text-[#f5d78e]'
+                : scoreBurst.tone === 'terracotta'
+                  ? 'bg-[#943627]/95 text-[#faf6ee]'
+                  : 'bg-gradient-to-l from-[#b57e1f] to-[#e6b44c] text-[#0b2a1e]'
+            }`}
+          >
+            <div className="text-4xl sm:text-5xl font-black tracking-tight">{scoreBurst.label}</div>
+            <div className="text-sm sm:text-base font-extrabold mt-1 opacity-95">{scoreBurst.sub}</div>
+          </div>
+        </div>
+      )}
+
       {/* Floating Toast */}
       {toastMsg && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#0e1e24] text-[#f5d78e] px-6 py-2.5 rounded-2xl font-extrabold text-sm shadow-2xl border-2 border-[#c8922a] animate-sj-pop text-center max-w-[92vw]">
@@ -780,12 +824,12 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                                   key={tile.tileId}
                                   disabled={tile.played}
                                   onClick={() => handleOpenTile(tile)}
-                                  className={`py-2.5 px-3 rounded-xl border font-black transition-all flex items-center justify-between ${
+                                  className={`sham-card-sheen py-2.5 px-3 rounded-xl border font-black transition-all flex items-center justify-between ${
                                     tile.played
                                       ? darkMode
                                         ? 'bg-[#0e1e24]/60 text-[#4f656e] border-white/5 cursor-default'
                                         : 'bg-[#f1ece1] text-[#bfb5a3] border-[#e5decb] cursor-default'
-                                      : `${tierStyle} cursor-pointer hover:scale-[1.03] shadow-2xs`
+                                      : `${tierStyle} cursor-pointer hover:scale-[1.04] hover:shadow-md shadow-2xs`
                                   }`}
                                 >
                                   <span className="text-xl sm:text-2xl leading-none">{tile.points}</span>
@@ -1201,29 +1245,42 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                   </div>
                 )}
 
-                {/* Interactive "خمّن الصوت" Audio Player */}
+                {/* Interactive "خمّن الصوت" Audio Player with Live Equalizer VFX */}
                 {activeTile.question.soundKey && (
-                  <div className="my-4 flex flex-wrap items-center justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => soundEngine.playGuessSound(activeTile.question.soundKey!)}
-                      className="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-[#0f5132] to-[#153b47] hover:brightness-110 text-[#f5d78e] border-2 border-[#c8922a] font-black text-base sm:text-lg shadow-lg flex items-center gap-2.5 cursor-pointer transition-transform hover:scale-105 active:scale-95"
-                    >
-                      <Volume2 className="w-6 h-6 animate-pulse" />
-                      <span>تشغيل / إعادة الصوت 🔊</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => soundEngine.stopGuessSound()}
-                      className={`px-4 py-3 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer border transition-colors ${
-                        darkMode
-                          ? 'bg-white/10 hover:bg-white/20 text-white border-white/20'
-                          : 'bg-[#efe7d6] hover:bg-[#e4d5b7] text-[#1e1b18] border-[#d6c299]'
-                      }`}
-                    >
-                      <Square className="w-3.5 h-3.5 fill-current" />
-                      <span>إيقاف</span>
-                    </button>
+                  <div className="my-4 flex flex-col items-center gap-3">
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => handlePlayInteractiveSound(activeTile.question.soundKey!)}
+                        className="sham-card-sheen px-7 py-3.5 rounded-2xl bg-gradient-to-l from-[#0f5132] to-[#153b47] hover:brightness-110 text-[#f5d78e] border-2 border-[#c8922a] font-black text-base sm:text-lg shadow-xl flex items-center gap-2.5 cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                      >
+                        <Volume2 className={`w-6 h-6 ${soundPlaying ? 'animate-bounce' : 'animate-pulse'}`} />
+                        <span>{soundPlaying ? 'جاري تشغيل الصوت...' : 'تشغيل / إعادة الصوت 🔊'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleStopInteractiveSound}
+                        className={`px-4 py-3 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer border transition-colors ${
+                          darkMode
+                            ? 'bg-white/10 hover:bg-white/20 text-white border-white/20'
+                            : 'bg-[#efe7d6] hover:bg-[#e4d5b7] text-[#1e1b18] border-[#d6c299]'
+                        }`}
+                      >
+                        <Square className="w-3.5 h-3.5 fill-current" />
+                        <span>إيقاف</span>
+                      </button>
+                    </div>
+                    {soundPlaying && (
+                      <div className="flex items-end justify-center gap-1.5 h-8 px-4 py-1.5 rounded-full bg-[#0b3b28]/90 border border-[#c8922a]/60 shadow-inner">
+                        {[0, 0.12, 0.24, 0.08, 0.3, 0.16, 0.28, 0.05, 0.2].map((d, idx) => (
+                          <span
+                            key={idx}
+                            className="sham-eq-bar w-1.5 h-full rounded-full bg-gradient-to-t from-[#c8922a] to-[#fef08a]"
+                            style={{ animationDelay: `${d}s` }}
+                          />
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
 

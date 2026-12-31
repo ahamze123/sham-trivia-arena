@@ -106,9 +106,9 @@ export const CATEGORIES_PART_4: CategoryDefinition[] = [
       {
         id: 'lwn-b-3',
         points: 400,
-        question: 'لوّن شعار بيبسي! أي لون في الأعلى وأي لون في الأسفل؟',
-        answer: 'الأحمر في الأعلى والأزرق في الأسفل وبينهما موجة بيضاء',
-        visualChallenge: { mode: 'colorize', artId: 'pepsi_logo' },
+        question: 'لوّن شعار ماستركارد! ما لون الدائرة اليسرى وما لون الدائرة اليمنى وماذا ينتج عند تداخلهما؟',
+        answer: 'اليسرى حمراء واليمنى صفراء وينتج البرتقالي في الوسط',
+        visualChallenge: { mode: 'colorize', artId: 'mastercard' },
       },
       {
         id: 'lwn-b-4',
@@ -120,9 +120,9 @@ export const CATEGORIES_PART_4: CategoryDefinition[] = [
       {
         id: 'lwn-b-5',
         points: 600,
-        question: 'لوّن قفاز اللانهاية لثانوس! ما لون القفاز وما ألوان الأحجار الأبدية الستة؟',
-        answer: 'قفاز ذهبي، والأحجار: بنفسجي، أزرق، أحمر، برتقالي، أخضر، وأصفر',
-        visualChallenge: { mode: 'colorize', artId: 'infinity_gauntlet' },
+        question: 'لوّن قفاز ومطرقة أبطال مارفل! ما هي ألوان الأحجار الأبدية الستة في عالم مارفل؟',
+        answer: 'بنفسجي، أزرق، أحمر، برتقالي، أخضر، وأصفر',
+        visualChallenge: { mode: 'colorize', artId: 'thor_hammer' },
       },
       {
         id: 'lwn-b-6',
@@ -181,9 +181,9 @@ export const CATEGORIES_PART_4: CategoryDefinition[] = [
       {
         id: 'wdh-b-6',
         points: 600,
-        question: 'تشويش قوي جداً! ما هو شعار السيارة الإيطالية الخارقة هذا؟',
-        answer: 'شعار فيراري (Ferrari)',
-        visualChallenge: { mode: 'blur', artId: 'ferrari_shield', blurPx: 15 },
+        question: 'تشويش قوي جداً! ما هي هذه السيارة الرياضية الإيطالية الخارقة؟',
+        answer: 'سيارة رياضية إيطالية حمراء خارقة',
+        visualChallenge: { mode: 'blur', artId: 'ferrari_car', blurPx: 15 },
       },
     ],
   },

@@ -107,10 +107,18 @@ export function App() {
     });
   };
 
-  const allClassicCategories = useMemo(
-    () => [...customCategories, ...CLASSIC_CATEGORIES],
+  // Unified ALL categories pool (35 Classic + 16 Kids + Custom = 51+ categories pickable together!)
+  const allCategories = useMemo(
+    () => [...customCategories, ...CLASSIC_CATEGORIES, ...KIDS_CATEGORIES],
     [customCategories]
   );
+
+  // Shami quick-start mode: Shami favorites first, followed by ALL other categories so players can swap freely!
+  const allShamModeCategories = useMemo(() => {
+    const shamIds = new Set(SHAM_CATEGORIES.map((c) => c.id));
+    const rest = allCategories.filter((c) => !shamIds.has(c.id));
+    return [...SHAM_CATEGORIES, ...rest];
+  }, [allCategories]);
 
   const persistSession = (session: ActiveGameSession) => {
     setActiveSession(session);
@@ -154,7 +162,7 @@ export function App() {
   const handlePlayTournamentMatch = (tournamentId: string, match: TournamentMatch) => {
     if (!match.teamA || !match.teamB) return;
     setActiveTournamentId(tournamentId);
-    const random6 = shuffle(allClassicCategories).slice(0, 6);
+    const random6 = shuffle(allCategories).slice(0, 6);
     const session = createClassicGameSession({
       gameName: `${match.teamA} ضد ${match.teamB}`,
       categories: random6,
@@ -261,7 +269,7 @@ export function App() {
               <CategorySetupView
                 key="classic"
                 mode="classic"
-                categories={allClassicCategories}
+                categories={allCategories}
                 favorites={favorites}
                 onToggleFavorite={(id) => setFavorites(toggleFavoriteCategory(id))}
                 onStartGame={handleStartClassicGame}
@@ -283,7 +291,7 @@ export function App() {
               <CategorySetupView
                 key="sham"
                 mode="sham"
-                categories={SHAM_CATEGORIES}
+                categories={allShamModeCategories}
                 initialSelectedIds={['bilad-al-sham', 'sham-drama', 'sham-slang', 'supermarket', 'food-world', 'jamad-hayawan']}
                 favorites={favorites}
                 onToggleFavorite={(id) => setFavorites(toggleFavoriteCategory(id))}

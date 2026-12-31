@@ -1,6 +1,6 @@
 import React from 'react';
 import { Flame, Trophy, Star, Moon, Globe, Sparkles, Compass } from 'lucide-react';
-import { ShamiLanternSvg, ShamLogo } from './Icons';
+import { ShamLogo } from './Icons';
 import type { GameModeTab } from '../types/game';
 
 interface HeroModeHeaderProps {
@@ -11,9 +11,9 @@ interface HeroModeHeaderProps {
 const MODE_COPY: Record<GameModeTab, { eyebrow: string; title: string; subtitle: string; detail: string }> = {
   classic: {
     eyebrow: 'أهلاً وسهلاً بديوان السهرة',
-    title: 'سهرة ليالي الشام الكلاسيكية',
-    subtitle: 'فريقان — كل فريق يختار ٣ فئات (٦ فئات × ٦ أسئلة = ٣٦ سؤالاً)',
-    detail: '٣٥ فئة شاملة: بلاد الشام، خمّن الصوت، زوم، لوّن الصورة، وضّح شوي، ابحث شوي، LOTR، Marvel، سوبر ماركت، ولغات وألغاز منفصلة!',
+    title: 'سهرة ليالي الشام الشاملة',
+    subtitle: 'فريقان — اختر بحرية من جميع الـ ٥١ فئة (كلاسيك + صغار + تحديات تفاعلية)!',
+    detail: 'بلاد الشام، خمّن الصوت، زوم، لوّن الصورة، وضّح شوي، ابحث شوي، LOTR، Marvel، سوبر ماركت، لغات، ألغاز منفصلة، وفئات الصغار كلها معاً!',
   },
   sham: {
     eyebrow: 'على أصولها من الشام لبيروت لعمّان للقدس',
@@ -59,7 +59,7 @@ const MODE_CARDS: Array<{
   sub: string;
   icon: React.ReactNode;
 }> = [
-  { id: 'classic', label: 'السهرة الكلاسيك', sub: '٣٥ فئة شاملة', icon: <Compass className="w-4 h-4" /> },
+  { id: 'classic', label: 'كل الفئات', sub: '٥١ فئة شاملة', icon: <Compass className="w-4 h-4" /> },
   { id: 'sham', label: 'سهرة الشام 🌿', sub: 'جاهزة فوراً', icon: <Flame className="w-4 h-4" /> },
   { id: 'special', label: 'ألعاب خاصة', sub: '١٨ سؤالاً', icon: <Sparkles className="w-4 h-4" /> },
   { id: 'ramadan', label: 'رمضانيات', sub: 'فوانيس الشام', icon: <Moon className="w-4 h-4" /> },
@@ -70,6 +70,18 @@ const MODE_CARDS: Array<{
 
 export const HeroModeHeader: React.FC<HeroModeHeaderProps> = ({ activeTab, onSelectTab }) => {
   const copy = MODE_COPY[activeTab];
+  const base = import.meta.env.BASE_URL || './';
+  const heroBgUrl = `${base}images/hero-courtyard.jpg`;
+
+  const dustSpecs = [
+    { left: '12%', bottom: '8%', size: 5, dur: '5.5s', delay: '0s' },
+    { left: '24%', bottom: '12%', size: 4, dur: '6.8s', delay: '1.2s' },
+    { left: '38%', bottom: '6%', size: 6, dur: '5.2s', delay: '0.6s' },
+    { left: '54%', bottom: '10%', size: 4, dur: '7.1s', delay: '2.1s' },
+    { left: '68%', bottom: '8%', size: 5, dur: '5.8s', delay: '0.9s' },
+    { left: '80%', bottom: '14%', size: 6, dur: '6.4s', delay: '1.8s' },
+    { left: '90%', bottom: '10%', size: 4, dur: '5.4s', delay: '2.6s' },
+  ];
 
   const heroClass =
     activeTab === 'special'
@@ -88,27 +100,39 @@ export const HeroModeHeader: React.FC<HeroModeHeaderProps> = ({ activeTab, onSel
 
   return (
     <section className="relative overflow-hidden">
-      {/* Main Damascene Courtyard Banner */}
-      <div className={`relative ${heroClass} text-[#faf6ee] pt-8 pb-10 sm:pt-10 sm:pb-12 transition-all duration-500`}>
-        {/* Translucent Damascene Geometric Overlay */}
+      {/* Main Photorealistic Damascene Courtyard Banner with Floating Golden VFX */}
+      <div className={`relative ${heroClass} text-[#faf6ee] pt-9 pb-11 sm:pt-12 sm:pb-14 transition-all duration-500 overflow-hidden`}>
+        {/* Realistic Old Damascus Courtyard Photography Backdrop */}
+        <img
+          src={heroBgUrl}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-50 scale-105"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07261a]/65 via-[#0b3b28]/55 to-[#081d22]/85" />
+
+        {/* Ambient Breathing Warm Golden Lantern Glows */}
+        <div className="pointer-events-none absolute -top-12 right-10 w-64 h-64 rounded-full bg-[#e6b44c]/30 blur-3xl animate-sham-glow" />
         <div
-          className="pointer-events-none absolute inset-0 opacity-15"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f5d78e' stroke-width='1.1'%3E%3Cpath d='M40 6 L48 32 L74 40 L48 48 L40 74 L32 48 L6 40 L32 32 Z'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E\")",
-          }}
+          className="pointer-events-none absolute -top-12 left-10 w-64 h-64 rounded-full bg-[#e6b44c]/30 blur-3xl animate-sham-glow"
+          style={{ animationDelay: '1.8s' }}
         />
 
-        {/* Hanging Shami Brass Lanterns on Left & Right */}
-        <div className="pointer-events-none hidden md:block absolute top-0 right-10 lg:right-20 animate-sham-lantern opacity-90">
-          <ShamiLanternSvg className="w-12 h-24 lg:w-14 lg:h-28" />
-        </div>
-        <div
-          className="pointer-events-none hidden md:block absolute top-0 left-10 lg:left-20 animate-sham-lantern opacity-90"
-          style={{ animationDelay: '1.4s' }}
-        >
-          <ShamiLanternSvg className="w-12 h-24 lg:w-14 lg:h-28" />
-        </div>
+        {/* Floating Golden Lantern Dust Particles VFX */}
+        {dustSpecs.map((p, idx) => (
+          <span
+            key={idx}
+            className="sham-dust-particle"
+            style={{
+              left: p.left,
+              bottom: p.bottom,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              animationDuration: p.dur,
+              animationDelay: p.delay,
+            }}
+          />
+        ))}
 
         {/* Center Ornate Arch Content */}
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">

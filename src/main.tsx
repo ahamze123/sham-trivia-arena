@@ -3,20 +3,18 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
 
-// Register network-first PWA Service Worker and auto-recover from stale SW caches
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => {
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (refreshing) return;
-      refreshing = true;
-      window.location.reload();
-    });
-    navigator.serviceWorker
-      .register('./sw.js', { updateViaCache: 'none' })
-      .then((reg) => reg.update().catch(() => {}))
-      .catch(() => {});
-  });
+// Actively unregister any legacy Service Workers & clear stale caches so deployments always load fresh
+if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker
+    .getRegistrations()
+    .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+    .catch(() => {});
+}
+if (typeof window !== 'undefined' && 'caches' in window) {
+  caches
+    .keys()
+    .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+    .catch(() => {});
 }
 
 createRoot(document.getElementById('root')!).render(

@@ -14,6 +14,7 @@ export type CountryFilter =
   | 'FUN'
   | 'WORLD'
   | 'ISLAMIC'
+  | 'KIDS'
   | 'CUSTOM';
 
 export type GameModeTab =
