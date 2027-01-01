@@ -292,6 +292,7 @@ export const UI_ENGLISH: Record<string, string> = {
   'تعذّر الاتصال بخادم الغرف — تأكد من الإنترنت وحاول مجدداً.': 'Could not reach room server — check your internet and try again.',
   'أدخل كود الغرفة الصحيح (6 أحرف/أرقام).': 'Enter a valid 6-character room code.',
   'الغرفة غير موجودة أو أغلقها المضيف. تأكد من الكود.': 'Room not found or closed by host. Check the code.',
+  'أغلق المضيف الغرفة.': 'The host closed the room.',
   'انقطع الاتصال بغرفة المضيف.': 'Disconnected from host room.',
   'لم يتم العثور على الغرفة أو انتهت المهلة. تأكد أن المضيف فاتح اللعبة.': 'Room not found or timed out. Make sure the host has the game open.',
   'تعذّر الاتصال بالإنترنت أو بخادم الغرف.': 'Could not connect to the internet or room server.',
