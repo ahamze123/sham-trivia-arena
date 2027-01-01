@@ -2699,9 +2699,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "جبنة",
       "حليب",
       "لبن",
-      "المراعي",
-      "نادك",
-      "الصافي",
       "لونا",
       "cheese",
       "🧀"

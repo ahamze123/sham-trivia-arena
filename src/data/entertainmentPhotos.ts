@@ -537,9 +537,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "بلاك بانثر",
       "البلاك بانثر",
       "تي تشالا",
-      "black panther",
-      "شوري",
-      "كيلمونغر"
+      "black panther"
     ]
   },
   {
@@ -692,9 +690,9 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "نيك فيوري",
+      "nick fury",
       "شيلد",
-      "s.h.i.e.l.d",
-      "nick fury"
+      "s.h.i.e.l.d"
     ]
   },
   {
@@ -721,9 +719,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "ريد سكال",
       "الجمجمة الحمراء",
-      "red skull",
-      "هايدرا",
-      "hydra"
+      "red skull"
     ]
   },
   {
@@ -785,8 +781,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "ماغنيتو",
-      "magneto",
-      "بروفيسور إكس"
+      "magneto"
     ]
   },
   {
@@ -873,8 +868,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "غالاكتوس",
-      "galactus",
-      "سيلفر سيرفر"
+      "galactus"
     ]
   },
   {
@@ -922,9 +916,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "marvel"
     ],
     "keywords": [
-      "no way home",
-      "توبي ماغواير",
-      "أندرو غارفيلد"
+      "no way home"
     ]
   },
   {
@@ -936,10 +928,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "حراس المجرة",
-      "يوندو",
-      "تاسرفيس",
-      "نووير",
-      "إيغو"
+      "guardians of the galaxy"
     ]
   },
   {
@@ -966,8 +955,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "فولدمورت",
       "توم ريدل",
       "توم مارفولو ريدل",
-      "voldemort",
-      "الهوركروكسات"
+      "voldemort"
     ]
   },
   {
@@ -1003,9 +991,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "رون ويزلي",
-      "ron weasley",
-      "فريد وجورج",
-      "مولي ويزلي"
+      "ron weasley"
     ]
   },
   {
@@ -1057,8 +1043,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "سيريوس بلاك",
       "سيريوس",
-      "sirius black",
-      "ريغولوس"
+      "sirius black"
     ]
   },
   {
@@ -1264,8 +1249,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "ساورون",
       "sauron",
-      "باراد-دور",
-      "البوابة السوداء"
+      "باراد-دور"
     ]
   },
   {
@@ -1386,10 +1370,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "kpop"
     ],
     "keywords": [
-      "kpop demon hunters",
-      "هانتريكس",
-      "ساجا بويز",
-      "غوي-ما"
+      "kpop demon hunters"
     ]
   },
   {
@@ -1400,10 +1381,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "raven"
     ],
     "keywords": [
-      "that's so raven",
-      "رايفن باكستر",
-      "بايسايد",
-      "أوه سناب"
+      "that's so raven"
     ]
   },
   {
@@ -1797,10 +1775,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "ون بيس",
-      "one piece",
-      "غوينغ ميري",
-      "لاف تيل",
-      "غول دي روجر"
+      "one piece"
     ]
   },
   {
@@ -1869,8 +1844,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "ناروتو أوزوماكي",
       "ناروتو",
-      "naruto uzumaki",
-      "ميناتو"
+      "naruto uzumaki"
     ]
   },
   {
@@ -1897,11 +1871,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "المحقق كونان",
-      "كونان",
-      "ران موري",
-      "أغاسا",
-      "هيبارا",
-      "كايتو كيد"
+      "كونان"
     ]
   },
   {
@@ -1965,10 +1935,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "هنتر × هنتر",
       "القناص",
-      "hunter x hunter",
-      "النين",
-      "هيسوكا",
-      "كرولو"
+      "hunter x hunter"
     ]
   },
   {
@@ -2158,12 +2125,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "الكابتن ماجد",
-      "ماجد كامل",
-      "بسام",
-      "وليد",
-      "رمية النمر",
-      "فواز",
-      "أنور ومنير"
+      "ماجد كامل"
     ]
   },
   {
@@ -2459,12 +2421,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "الأسد الملك",
-      "the lion king",
-      "موفاسا",
-      "سكار",
-      "رافيكي",
-      "نالا",
-      "زازو"
+      "the lion king"
     ]
   },
   {
@@ -2787,10 +2744,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "علاء الدين",
-      "aladdin",
-      "الأميرة ياسمين",
-      "آبو",
-      "إياغو"
+      "aladdin"
     ]
   },
   {
@@ -2802,10 +2756,8 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "برق بنزين",
-      "ماطر",
-      "مايتر",
-      "سالي",
-      "lightning mcqueen"
+      "lightning mcqueen",
+      "فيلم cars"
     ]
   },
   {
@@ -3059,9 +3011,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "وودي",
-      "باز يطير",
-      "جيسي",
-      "ريكس"
+      "woody"
     ]
   },
   {
@@ -3136,11 +3086,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "ميراكولوس",
       "الدعسوقة",
-      "القط الأسود",
-      "مارينيت",
-      "تيكي",
-      "بلاغ",
-      "هوك موث"
+      "مارينيت"
     ]
   },
   {
@@ -3153,11 +3099,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "بن تن",
       "ben 10",
-      "أومنيتريكس",
-      "غوين",
-      "هيت بلاست",
-      "فور آرمز",
-      "xlr8"
+      "أومنيتريكس"
     ]
   },
   {
@@ -3170,10 +3112,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "سونيك",
-      "sonic",
-      "تيلز",
-      "ناكلز",
-      "إيغمان"
+      "sonic"
     ]
   },
   {
@@ -3185,11 +3124,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "أبطال خارقون",
-      "the incredibles",
-      "فروزون",
-      "إدنا مود",
-      "جاك-جاك",
-      "المطاطية"
+      "the incredibles"
     ]
   },
   {
@@ -3202,10 +3137,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "دورية المخلب",
       "باو باترول",
-      "paw patrol",
-      "تشيس",
-      "رايدر",
-      "مارشال"
+      "paw patrol"
     ]
   },
   {
@@ -3764,8 +3696,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "غيملي",
-      "gimli",
-      "بالين"
+      "gimli"
     ]
   },
   {
@@ -3777,8 +3708,8 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "ساموايز",
-      "روزي كوتون",
-      "samwise"
+      "samwise",
+      "سام"
     ]
   },
   {
@@ -3790,9 +3721,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "بورومير",
-      "boromir",
-      "فارامير",
-      "دينيثور"
+      "boromir"
     ]
   },
   {
@@ -3828,9 +3757,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "إيوين",
-      "eowyn",
-      "ثيودن",
-      "إيومير"
+      "eowyn"
     ]
   },
   {
@@ -3855,9 +3782,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "دراغون بول",
-      "dragon ball",
-      "كرات التنين",
-      "كامي هامي ها"
+      "dragon ball"
     ]
   },
   {
@@ -4015,8 +3940,6 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "zack & cody",
-      "زاك وكودي",
-      "فندق تيبتون",
       "the suite life"
     ]
   },
@@ -4564,6 +4487,894 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "باب الحارة",
       "حارة الضبع"
+    ]
+  },
+  {
+    "id": "lotr_eomer",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Karl_Urban_by_Gage_Skidmore_3.jpg/330px-Karl_Urban_by_Gage_Skidmore_3.jpg",
+    "caption": "إيومير — Karl Urban (Éomer)",
+    "tags": [
+      "lotr"
+    ],
+    "keywords": [
+      "إيومير",
+      "eomer"
+    ]
+  },
+  {
+    "id": "lotr_theoden",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Bernard_Hill2_%28cropped%29.jpg/330px-Bernard_Hill2_%28cropped%29.jpg",
+    "caption": "الملك ثيودن — Bernard Hill (Théoden)",
+    "tags": [
+      "lotr"
+    ],
+    "keywords": [
+      "ثيودن",
+      "theoden"
+    ]
+  },
+  {
+    "id": "lotr_faramir",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/David_Wenham_April_2016.jpg/330px-David_Wenham_April_2016.jpg",
+    "caption": "فارامير — David Wenham (Faramir)",
+    "tags": [
+      "lotr"
+    ],
+    "keywords": [
+      "فارامير",
+      "faramir"
+    ]
+  },
+  {
+    "id": "lotr_denethor",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/John_Noble_by_Gage_Skidmore_2.jpg/330px-John_Noble_by_Gage_Skidmore_2.jpg",
+    "caption": "دينيثور — John Noble (Denethor)",
+    "tags": [
+      "lotr"
+    ],
+    "keywords": [
+      "دينيثور",
+      "denethor"
+    ]
+  },
+  {
+    "id": "lotr_merry",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Dominic_Monaghan_by_Gage_Skidmore.jpg/330px-Dominic_Monaghan_by_Gage_Skidmore.jpg",
+    "caption": "ميري — Dominic Monaghan (Merry)",
+    "tags": [
+      "lotr"
+    ],
+    "keywords": [
+      "ميري وبيبين",
+      "ميري",
+      "merry"
+    ]
+  },
+  {
+    "id": "lotr_pippin",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Billy_Boyd_%2855222129722%29_%28cropped%29.jpg/330px-Billy_Boyd_%2855222129722%29_%28cropped%29.jpg",
+    "caption": "بيبين — Billy Boyd (Pippin)",
+    "tags": [
+      "lotr"
+    ],
+    "keywords": [
+      "بيبين",
+      "pippin"
+    ]
+  },
+  {
+    "id": "lotr_grima",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Brad_Dourif_2002.jpg/330px-Brad_Dourif_2002.jpg",
+    "caption": "غريما وورمتونغ — Brad Dourif",
+    "tags": [
+      "lotr"
+    ],
+    "keywords": [
+      "غريما",
+      "وورمتونغ",
+      "wormtongue"
+    ]
+  },
+  {
+    "id": "lotr_howard_shore",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Howard_Shore%2C_Canadian_Film_Centre%2C_2013-1.jpg/330px-Howard_Shore%2C_Canadian_Film_Centre%2C_2013-1.jpg",
+    "caption": "هوارد شور (Howard Shore)",
+    "tags": [
+      "lotr"
+    ],
+    "keywords": [
+      "هوارد شور",
+      "howard shore"
+    ]
+  },
+  {
+    "id": "hp_fred_george",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/James_and_Oliver_Phelps_-_Lucca_Comics_and_Games_2011_-_2.jpg/330px-James_and_Oliver_Phelps_-_Lucca_Comics_and_Games_2011_-_2.jpg",
+    "caption": "فريد وجورج ويزلي (Fred & George)",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "فريد وجورج",
+      "fred & george"
+    ]
+  },
+  {
+    "id": "hp_molly",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Julie_Walters_2014_%28cropped%29.jpg",
+    "caption": "مولي ويزلي — Julie Walters (Molly Weasley)",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "مولي ويزلي",
+      "molly weasley"
+    ]
+  },
+  {
+    "id": "hp_pettigrew",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Timothy_Spall_World_Premiere_The_Party_Berlinale_2017_02.jpg/330px-Timothy_Spall_World_Premiere_The_Party_Berlinale_2017_02.jpg",
+    "caption": "بيتر بيتيغرو — Timothy Spall (Wormtail)",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "بيتر بيتيغرو",
+      "بيتيغرو",
+      "pettigrew"
+    ]
+  },
+  {
+    "id": "hp_cedric",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Robert_Pattinson_Venice_Film_Festival_%283x4_cropped%29.jpg/330px-Robert_Pattinson_Venice_Film_Festival_%283x4_cropped%29.jpg",
+    "caption": "سيدريك ديغوري — Robert Pattinson",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "سيدريك ديغوري",
+      "سيدريك",
+      "cedric"
+    ]
+  },
+  {
+    "id": "hp_moody",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/BansheesBFI131022_%2811_of_22%29_%2852448245670%29_%28Brendan_Gleeson%29.jpg/330px-BansheesBFI131022_%2811_of_22%29_%2852448245670%29_%28Brendan_Gleeson%29.jpg",
+    "caption": "الأستاذ مودي (Mad-Eye Moody)",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "مودي",
+      "mad-eye"
+    ]
+  },
+  {
+    "id": "hp_ollivander",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/John_Hurt_at_the_2009_Tribeca_Film_Festival.jpg/330px-John_Hurt_at_the_2009_Tribeca_Film_Festival.jpg",
+    "caption": "غاريك أوليفاندر — John Hurt",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "غاريك أوليفاندر",
+      "أوليفاندر",
+      "ollivander"
+    ]
+  },
+  {
+    "id": "hp_quirrell",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Ian_Hart_2016.png/330px-Ian_Hart_2016.png",
+    "caption": "الأستاذ كويريل — Ian Hart",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "كويريل",
+      "quirrell"
+    ]
+  },
+  {
+    "id": "hp_krum",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Stanislav_Ianevski_%281%29.jpg/330px-Stanislav_Ianevski_%281%29.jpg",
+    "caption": "فيكتور كرام (Viktor Krum)",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "فيكتور كرام",
+      "viktor krum"
+    ]
+  },
+  {
+    "id": "hp_barty",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/David_Tennant_-_Los_Angeles_Comic_Con_2025.jpg/330px-David_Tennant_-_Los_Angeles_Comic_Con_2025.jpg",
+    "caption": "بارتي كراوتش الابن — David Tennant",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "بارتي كراوتش",
+      "barty crouch"
+    ]
+  },
+  {
+    "id": "hp_myrtle",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Shirley_Henderson_2.jpg/330px-Shirley_Henderson_2.jpg",
+    "caption": "ميرتل الباكية (Moaning Myrtle)",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "ميرتل الباكية",
+      "ميرتل",
+      "moaning myrtle"
+    ]
+  },
+  {
+    "id": "hp_aberforth",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Ciar%C3%A1n_Hinds_in_2022.jpg/330px-Ciar%C3%A1n_Hinds_in_2022.jpg",
+    "caption": "أبيرفورث دمبلدور (Aberforth)",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "أبيرفورث",
+      "aberforth"
+    ]
+  },
+  {
+    "id": "hp_buckbeak",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Roger_d%C3%A9livrant_Ang%C3%A9lique_by_Louis-%C3%89douard_Rioult.jpg/330px-Roger_d%C3%A9livrant_Ang%C3%A9lique_by_Louis-%C3%89douard_Rioult.jpg",
+    "caption": "بكبيك — الهيبوغريف (Buckbeak)",
+    "tags": [
+      "hp"
+    ],
+    "keywords": [
+      "بكبيك",
+      "buckbeak",
+      "الهيبوغريف"
+    ]
+  },
+  {
+    "id": "mrv_shuri",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Letitia_Wright_at_2025_SXSW_London_%28cropped%29.jpg/330px-Letitia_Wright_at_2025_SXSW_London_%28cropped%29.jpg",
+    "caption": "شوري — Letitia Wright (Shuri)",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "شوري",
+      "shuri"
+    ]
+  },
+  {
+    "id": "mrv_killmonger",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Michael_B_Jordan_-_Sinners_%28cropped%29.jpg/330px-Michael_B_Jordan_-_Sinners_%28cropped%29.jpg",
+    "caption": "إريك كيلمونغر — Michael B. Jordan",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "كيلمونغر",
+      "killmonger"
+    ]
+  },
+  {
+    "id": "mrv_profx",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Patrick_Stewart_1999_%28retouch%29.jpg/330px-Patrick_Stewart_1999_%28retouch%29.jpg",
+    "caption": "بروفيسور إكس — Patrick Stewart",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "بروفيسور إكس",
+      "تشارلز إكزافيير",
+      "professor x"
+    ]
+  },
+  {
+    "id": "mrv_quicksilver",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Aaron_Taylor-Johnson_smiles_at_the_Kraven%27s_premiere_in_Mexico_City_2024_%28cropped%29.jpg/330px-Aaron_Taylor-Johnson_smiles_at_the_Kraven%27s_premiere_in_Mexico_City_2024_%28cropped%29.jpg",
+    "caption": "كويك سيلفر (بيترو ماكسيموف)",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "كويك سيلفر",
+      "بيترو ماكسيموف"
+    ]
+  },
+  {
+    "id": "mrv_yondu",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Michael_Rooker_Photo_Op_GalaxyCon_Raleigh_2025.jpg/330px-Michael_Rooker_Photo_Op_GalaxyCon_Raleigh_2025.jpg",
+    "caption": "يوندو أودونتا — Michael Rooker",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "يوندو",
+      "yondu"
+    ]
+  },
+  {
+    "id": "mrv_ego",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Kurt_Russell_by_Gage_Skidmore_2.jpg/330px-Kurt_Russell_by_Gage_Skidmore_2.jpg",
+    "caption": "إيغو الكوكب الحي — Kurt Russell",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "إيغو",
+      "ego the living"
+    ]
+  },
+  {
+    "id": "mrv_pepper",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Gwyneth_Paltrow_-_Marty_Supreme.jpg/330px-Gwyneth_Paltrow_-_Marty_Supreme.jpg",
+    "caption": "بيبر بوتس — Gwyneth Paltrow",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "بيبر بوتس",
+      "pepper potts"
+    ]
+  },
+  {
+    "id": "mrv_zemo",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/MJK_68238_Daniel_Br%C3%BChl_%28Berlinale_2020%29.jpg/330px-MJK_68238_Daniel_Br%C3%BChl_%28Berlinale_2020%29.jpg",
+    "caption": "هيلموت زيمو — Daniel Brühl",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "زيمو",
+      "zemo"
+    ]
+  },
+  {
+    "id": "mrv_agatha",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Kathryn_Hahn_Agatha_All_Along_Premiere_01.png/330px-Kathryn_Hahn_Agatha_All_Along_Premiere_01.png",
+    "caption": "أغاثا هاركنس — Kathryn Hahn",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "أغاثا هاركنس",
+      "أغاثا",
+      "agatha"
+    ]
+  },
+  {
+    "id": "mrv_silversurfer",
+    "url": "https://upload.wikimedia.org/wikipedia/en/3/34/Silver_Surfer.png",
+    "caption": "سيلفر سيرفر (Silver Surfer)",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "سيلفر سيرفر",
+      "silver surfer"
+    ]
+  },
+  {
+    "id": "mrv_odin",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Anthony_Hopkins_Red_Sea_Festival_2025_Portrait_%28cropped%29.jpg/330px-Anthony_Hopkins_Red_Sea_Festival_2025_Portrait_%28cropped%29.jpg",
+    "caption": "أودين — Anthony Hopkins (Odin)",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "أودين",
+      "odin"
+    ]
+  },
+  {
+    "id": "mrv_eitri",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Peter_Dinklage_by_Gage_Skidmore_2.jpg/330px-Peter_Dinklage_by_Gage_Skidmore_2.jpg",
+    "caption": "إيتري — Peter Dinklage (Eitri)",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "إيتري",
+      "eitri"
+    ]
+  },
+  {
+    "id": "mrv_whiplash",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Mickey_Rourke_10_December_2010_%28cropped%29.jpeg/330px-Mickey_Rourke_10_December_2010_%28cropped%29.jpeg",
+    "caption": "إيفان فانكو — ويبلاش (Whiplash)",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "ويبلاش",
+      "إيفان فانكو",
+      "whiplash"
+    ]
+  },
+  {
+    "id": "mrv_obadiah",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Jeff_Bridges_by_Gage_Skidmore_4.jpg/330px-Jeff_Bridges_by_Gage_Skidmore_4.jpg",
+    "caption": "أوباديا ستين — Jeff Bridges",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "أوباديا ستين",
+      "أوباديا",
+      "obadiah"
+    ]
+  },
+  {
+    "id": "mrv_cassandra",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Emma_Corrin_at_the_83rd_Venice_International_Film_Festival.jpg/330px-Emma_Corrin_at_the_83rd_Venice_International_Film_Festival.jpg",
+    "caption": "كاساندرا نوفا — Emma Corrin",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "كاساندرا نوفا",
+      "cassandra nova"
+    ]
+  },
+  {
+    "id": "mrv_howard_stark",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Dominic_Cooper_by_Gage_Skidmore.jpg/330px-Dominic_Cooper_by_Gage_Skidmore.jpg",
+    "caption": "هوارد ستارك — Dominic Cooper",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "هوارد ستارك",
+      "howard stark"
+    ]
+  },
+  {
+    "id": "mrv_tobey",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Tobey_Maguire_2014.jpg/330px-Tobey_Maguire_2014.jpg",
+    "caption": "توبي ماغواير (Spider-Man)",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "توبي ماغواير",
+      "tobey maguire"
+    ]
+  },
+  {
+    "id": "mrv_andrew",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Andrew_Garfield_at_the_2026_New_York_Film_Festival-18_%28cropped%29.jpg/330px-Andrew_Garfield_at_the_2026_New_York_Film_Festival-18_%28cropped%29.jpg",
+    "caption": "أندرو غارفيلد (Spider-Man)",
+    "tags": [
+      "marvel"
+    ],
+    "keywords": [
+      "أندرو غارفيلد",
+      "andrew garfield"
+    ]
+  },
+  {
+    "id": "rav_raven_cast",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Mason_Ewing_and_Raven-Simon%C3%A9_at_Hollyrod_2023_Design_Care_gala_%28cropped%29.jpg/330px-Mason_Ewing_and_Raven-Simon%C3%A9_at_Hollyrod_2023_Design_Care_gala_%28cropped%29.jpg",
+    "caption": "رايفن باكستر — Raven-Symoné",
+    "tags": [
+      "raven"
+    ],
+    "keywords": [
+      "رايفن باكستر",
+      "رايفن سيمون",
+      "رايفن",
+      "raven baxter",
+      "raven-symone"
+    ]
+  },
+  {
+    "id": "rav_chelsea",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Anneliese_van_der_pol_2019_1.jpg/330px-Anneliese_van_der_pol_2019_1.jpg",
+    "caption": "تشيلسي دانيلز — Anneliese van der Pol",
+    "tags": [
+      "raven"
+    ],
+    "keywords": [
+      "تشيلسي",
+      "chelsea",
+      "أناليز"
+    ]
+  },
+  {
+    "id": "rav_tanya",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/T%27Keyah_Crystal_Keym%C3%A1h_by_Glenn_Francis.jpg/330px-T%27Keyah_Crystal_Keym%C3%A1h_by_Glenn_Francis.jpg",
+    "caption": "تانيا باكستر — T'Keyah Crystal Keymáh",
+    "tags": [
+      "raven"
+    ],
+    "keywords": [
+      "تانيا",
+      "tanya",
+      "تيكيا"
+    ]
+  },
+  {
+    "id": "rav_vivian",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Jenifer_Lewis.jpg/330px-Jenifer_Lewis.jpg",
+    "caption": "الجدة فيفيان — Jenifer Lewis",
+    "tags": [
+      "raven"
+    ],
+    "keywords": [
+      "فيفيان",
+      "جينيفر لويس",
+      "jenifer lewis"
+    ]
+  },
+  {
+    "id": "rav_tess",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Sky_katz_2022_1.jpg/330px-Sky_katz_2022_1.jpg",
+    "caption": "تيس — Raven's Home",
+    "tags": [
+      "raven"
+    ],
+    "keywords": [
+      "تيس",
+      "tess"
+    ]
+  },
+  {
+    "id": "rav_alana",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Adrienne_Houghton_during_an_interview_in_July_2013_02.png/330px-Adrienne_Houghton_during_an_interview_in_July_2013_02.png",
+    "caption": "ألانا — Adrienne Bailon",
+    "tags": [
+      "raven"
+    ],
+    "keywords": [
+      "ألانا",
+      "alana"
+    ]
+  },
+  {
+    "id": "rav_donna",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Anne-Marie_Johnson.jpg",
+    "caption": "دونا كابونا — Anne-Marie Johnson",
+    "tags": [
+      "raven"
+    ],
+    "keywords": [
+      "دونا كابونا",
+      "donna cabonna"
+    ]
+  },
+  {
+    "id": "rav_larry",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/David_Henrie_2023.png",
+    "caption": "لاري — David Henrie",
+    "tags": [
+      "raven"
+    ],
+    "keywords": [
+      "لاري",
+      "larry"
+    ]
+  },
+  {
+    "id": "zk_twins",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Dylan_and_Cole_Sprouse_with_Piper.jpg/330px-Dylan_and_Cole_Sprouse_with_Piper.jpg",
+    "caption": "زاك وكودي — Dylan & Cole Sprouse",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "ديلان وكول",
+      "زاك وكودي",
+      "التوأم",
+      "sprouse"
+    ]
+  },
+  {
+    "id": "zk_zack",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/NYU_Local_chats_with_Dylan_Sprouse_01_%28cropped%29.jpg/330px-NYU_Local_chats_with_Dylan_Sprouse_01_%28cropped%29.jpg",
+    "caption": "زاك مارتن — Dylan Sprouse",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "زاك مارتن",
+      "زاك",
+      "ديلان",
+      "zack"
+    ]
+  },
+  {
+    "id": "zk_cody",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Cole_Sprouse_Tribeca_2026_4.jpg/330px-Cole_Sprouse_Tribeca_2026_4.jpg",
+    "caption": "كودي مارتن — Cole Sprouse",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "كودي مارتن",
+      "كودي",
+      "كول سبراوس",
+      "cody"
+    ]
+  },
+  {
+    "id": "zk_maddie",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Ashley_Tisdale_6%2C_2012.jpg/330px-Ashley_Tisdale_6%2C_2012.jpg",
+    "caption": "مادي فيتزباتريك — Ashley Tisdale",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "مادي فيتزباتريك",
+      "مادي",
+      "آشلي تيسديل",
+      "maddie",
+      "ashley tisdale"
+    ]
+  },
+  {
+    "id": "zk_london",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Brenda_Song_in_2022.png/330px-Brenda_Song_in_2022.png",
+    "caption": "لندن تيبتون — Brenda Song",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "لندن تيبتون",
+      "لندن",
+      "بريندا سونغ",
+      "london tipton",
+      "brenda song",
+      "ياي مي"
+    ]
+  },
+  {
+    "id": "zk_moseby",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Phill_Lewis_2006.jpg/330px-Phill_Lewis_2006.jpg",
+    "caption": "السيد ماريون موسبي — Phill Lewis",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "موسبي",
+      "فيل لويس",
+      "moseby",
+      "phill lewis"
+    ]
+  },
+  {
+    "id": "zk_arwin",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Brian_Stepanek_in_Mr._Young.png/330px-Brian_Stepanek_in_Mr._Young.png",
+    "caption": "آروين — Brian Stepanek",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "آروين",
+      "براين ستيبانيك",
+      "arwin"
+    ]
+  },
+  {
+    "id": "zk_marcus",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Doc_Shaw_2010.jpg/330px-Doc_Shaw_2010.jpg",
+    "caption": "ماركوس ليتل — Doc Shaw",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "ماركوس ليتل",
+      "ماركوس",
+      "marcus little"
+    ]
+  },
+  {
+    "id": "zk_muriel",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Estelle_Harris_-_Ponyo_-_USA_premiere.jpg/330px-Estelle_Harris_-_Ponyo_-_USA_premiere.jpg",
+    "caption": "موريل — Estelle Harris",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "موريل",
+      "muriel"
+    ]
+  },
+  {
+    "id": "zk_max",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Alyson_Stoner_Photo_Op_GalaxyCon_Columbus_2025.jpg/330px-Alyson_Stoner_Photo_Op_GalaxyCon_Columbus_2025.jpg",
+    "caption": "ماكس — Alyson Stoner",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "ماكس",
+      "أليسون ستونر"
+    ]
+  },
+  {
+    "id": "zk_kurt",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Robert_Torti.jpg/330px-Robert_Torti.jpg",
+    "caption": "كيرت مارتن — Robert Torti",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "كيرت مارتن",
+      "كيرت"
+    ]
+  },
+  {
+    "id": "zk_ivana",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Pomeranian.JPG/330px-Pomeranian.JPG",
+    "caption": "إيفانا — بوميرانيان (Ivana)",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "إيفانا",
+      "بوميرانيان",
+      "pomeranian"
+    ]
+  },
+  {
+    "id": "zk_zac_efron",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Zac_Efron_at_the_Baywatch_Red_Carpet_Premiere_Sydney_Australia.jpg/330px-Zac_Efron_at_the_Baywatch_Red_Carpet_Premiere_Sydney_Australia.jpg",
+    "caption": "زاك إيفرون (Zac Efron)",
+    "tags": [
+      "zack"
+    ],
+    "keywords": [
+      "زاك إيفرون",
+      "zac efron"
+    ]
+  },
+  {
+    "id": "crt_scar",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4d/Scar_lion_king.png/330px-Scar_lion_king.png",
+    "caption": "سكار (Scar — The Lion King)",
+    "tags": [
+      "cartoon"
+    ],
+    "keywords": [
+      "سكار",
+      "scar"
+    ]
+  },
+  {
+    "id": "crt_mufasa",
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a0/Mufasa_promotional_image.webp",
+    "caption": "موفاسا (Mufasa — The Lion King)",
+    "tags": [
+      "cartoon"
+    ],
+    "keywords": [
+      "موفاسا",
+      "mufasa"
+    ]
+  },
+  {
+    "id": "crt_jasmine",
+    "url": "https://upload.wikimedia.org/wikipedia/en/0/00/Jasmine_%28Aladdin%29.png",
+    "caption": "الأميرة ياسمين (Aladdin)",
+    "tags": [
+      "cartoon"
+    ],
+    "keywords": [
+      "الأميرة ياسمين",
+      "ياسمين"
+    ]
+  },
+  {
+    "id": "crt_buzz",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Buzz_Lightyear_sculpture_of_Toy_Story_Hotel_Shanghai_%28cropped%29.jpg/330px-Buzz_Lightyear_sculpture_of_Toy_Story_Hotel_Shanghai_%28cropped%29.jpg",
+    "caption": "باز يطير (Buzz Lightyear)",
+    "tags": [
+      "cartoon",
+      "movie"
+    ],
+    "keywords": [
+      "باز يطير",
+      "buzz lightyear"
+    ]
+  },
+  {
+    "id": "crt_frozone",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/8/88/IncredibleFamily.jpg/330px-IncredibleFamily.jpg",
+    "caption": "فروزون (Frozone)",
+    "tags": [
+      "cartoon"
+    ],
+    "keywords": [
+      "فروزون",
+      "frozone"
+    ]
+  },
+  {
+    "id": "crt_edna",
+    "url": "https://upload.wikimedia.org/wikipedia/en/f/fc/Edna_Mode_promotional_image.png",
+    "caption": "إدنا مود (Edna Mode)",
+    "tags": [
+      "cartoon"
+    ],
+    "keywords": [
+      "إدنا مود",
+      "edna mode"
+    ]
+  },
+  {
+    "id": "crt_catnoir",
+    "url": "https://upload.wikimedia.org/wikipedia/en/7/76/Adrien_Agreste.png",
+    "caption": "القط الأسود (Cat Noir)",
+    "tags": [
+      "cartoon"
+    ],
+    "keywords": [
+      "القط الأسود",
+      "أدريان",
+      "cat noir"
+    ]
+  },
+  {
+    "id": "ani_kaito",
+    "url": "https://upload.wikimedia.org/wikipedia/en/d/df/Kaito_Kid_by_Gosho_Aoyama.jpg",
+    "caption": "كايتو كيد (اللص الطائر)",
+    "tags": [
+      "anime"
+    ],
+    "keywords": [
+      "كايتو كيد",
+      "اللص الطائر"
+    ]
+  },
+  {
+    "id": "ani_ran",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/1/10/Detective_Conan_characters_2020.jpg/330px-Detective_Conan_characters_2020.jpg",
+    "caption": "ران موري (المحقق كونان)",
+    "tags": [
+      "anime"
+    ],
+    "keywords": [
+      "ران موري"
+    ]
+  },
+  {
+    "id": "ani_haibara",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/1/10/Detective_Conan_characters_2020.jpg/330px-Detective_Conan_characters_2020.jpg",
+    "caption": "آي هيبارا (المحقق كونان)",
+    "tags": [
+      "anime"
+    ],
+    "keywords": [
+      "آي هيبارا",
+      "هيبارا"
+    ]
+  },
+  {
+    "id": "ani_minato",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/4/44/Major_Konoha.jpg/330px-Major_Konoha.jpg",
+    "caption": "ميناتو ناميكازي (الهوكاجي الرابع)",
+    "tags": [
+      "anime"
+    ],
+    "keywords": [
+      "ميناتو",
+      "الهوكاجي الرابع"
+    ]
+  },
+  {
+    "id": "ani_ryuk",
+    "url": "https://upload.wikimedia.org/wikipedia/en/6/6b/Death_Note_Ryuk.jpg",
+    "caption": "ريوك (Death Note)",
+    "tags": [
+      "anime"
+    ],
+    "keywords": [
+      "ريوك",
+      "ryuk"
     ]
   }
 ];

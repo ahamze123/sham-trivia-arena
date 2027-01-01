@@ -49,84 +49,109 @@ const VALID_CAT_KEYS = new Set([
 const NEW_FANDOM_LOCAL_FALLBACK: Record<string, string> = {
   harry_potter: 'real/alnwick.jpg',
   kpop_dh: 'fandoms/kpop_huntrx_stage.jpg',
-  ninjago: 'real/toy_bricks.jpg',
-  raven: 'real/golden_gate.jpg',
-  zack_cody: 'real/boston.jpg',
+  ninjago: 'fandoms/ninjago_monastery.jpg',
+  raven: 'fandoms/raven_fashion_studio.jpg',
+  zack_cody: 'fandoms/zack_tipton_lobby.jpg',
 };
 
 /**
- * Bespoke Local Realistic Scenes & Iconic Props (strictly matched by exact keywords — NEVER shown randomly!)
+ * Bespoke Local Realistic Scenes & Iconic Props (strictly 1-to-1 matched — NEVER grouped with unrelated objects/siblings!)
  */
 const BESPOKE_LOCAL_RULES: LocalPhotoRule[] = [
   // Iconic Landmarks & Local High-Res Clues
   { relPath: 'clues/eiffel_tower.jpg', caption: 'برج إيفل — باريس', tags: ['place'], keywords: ['برج إيفل', 'إيفل', 'eiffel', 'باريس', 'paris'] },
 
-  // Marvel specific locations & iconic props
+  // Marvel specific locations & iconic props (strict 1-to-1!)
   { relPath: 'fandoms/marvel_wakanda.jpg', caption: 'مملكة واكاندا (Wakanda)', tags: ['marvel'], keywords: ['واكاندا', 'wakanda', 'الفيبرانيوم', 'العشبة القلبية', 'vibranium'] },
-  { relPath: 'fandoms/marvel_asgard.jpg', caption: 'مملكة أسغارد وجسر البايفروست', tags: ['marvel'], keywords: ['أسغارد', 'asgard', 'البايفروست', 'bifrost', 'أودين', 'نيدافيلير', 'إيتري', 'الأورو'] },
+  { relPath: 'fandoms/marvel_asgard.jpg', caption: 'مملكة أسغارد وجسر البايفروست', tags: ['marvel'], keywords: ['أسغارد', 'asgard', 'البايفروست', 'bifrost', 'نيدافيلير', 'الأورو'] },
   { relPath: 'fandoms/marvel_infinity_stones.jpg', caption: 'الأحجار الأبدية (Infinity Stones)', tags: ['marvel'], keywords: ['الأحجار الأبدية', 'حجر الروح', 'حجر الزمن', 'حجر الواقع', 'حجر العقل', 'الأيثر', 'التيسراكت', 'فورمير', 'infinity stones', '6 أحجار'] },
-  { relPath: 'fandoms/marvel_sanctum.jpg', caption: 'المعبد السحري — كامار-تاج', tags: ['marvel'], keywords: ['كامار-تاج', 'أغاموتو', 'دورمامو', 'الداركهولد', 'kamar-taj', 'darkhold', 'أغاثا'] },
-  { relPath: 'fandoms/marvel_stark_tower.jpg', caption: 'برج ستارك — تكنولوجيا آيرون مان', tags: ['marvel'], keywords: ['برج ستارك', 'جارفيس', 'فرايدي', 'إيديث', 'فيرونيكا', 'هوارد ستارك', 'بيبر بوتس', 'أوباديا', 'ينسين', 'jarvis', 'friday', 'edith'] },
+  { relPath: 'fandoms/marvel_sanctum.jpg', caption: 'المعبد السحري — كامار-تاج', tags: ['marvel'], keywords: ['كامار-تاج', 'أغاموتو', 'دورمامو', 'الداركهولد', 'kamar-taj', 'darkhold'] },
+  { relPath: 'fandoms/marvel_stark_tower.jpg', caption: 'برج ستارك — تكنولوجيا آيرون مان', tags: ['marvel'], keywords: ['برج ستارك', 'جارفيس', 'فرايدي', 'إيديث', 'فيرونيكا', 'jarvis', 'friday', 'edith'] },
   { relPath: 'fandoms/marvel_quantum.jpg', caption: 'عالم الكم (Quantum Realm)', tags: ['marvel'], keywords: ['عالم الكم', 'جزيئات بيم', 'quantum realm', 'tva', 'هيئة تباين الزمن'] },
   { relPath: 'fandoms/marvel_shawarma.jpg', caption: 'الشاورما — المنتقمون (2012)', tags: ['marvel'], keywords: ['الشاورما', 'shawarma'] },
   { relPath: 'clues/captain_shield.jpg', caption: 'درع كابتن أمريكا', tags: ['marvel'], keywords: ['درع كابتن أمريكا', 'درعاً دائرياً'] },
   { relPath: 'clues/thor_hammer.jpg', caption: 'مطرقة ثور (ميولنير)', tags: ['marvel'], keywords: ['ميولنير', 'مطرقة ثور', 'ستورمبريكر', 'mjolnir', 'stormbreaker'] },
 
-  // Harry Potter specific locations & iconic objects
-  { relPath: 'real/platform934.jpg', caption: 'الرصيف 9¾ — محطة كينغز كروس', tags: ['hp'], keywords: ['الرصيف', '9¾', 'platform 9'] },
+  // Harry Potter — STRICT 1-TO-1 OBJECTS & LOCATIONS (Golden Snitch != Patronus, Potions != Wands!)
+  { relPath: 'fandoms/hp_golden_snitch.jpg', caption: 'السنيتش الذهبية (Golden Snitch)', tags: ['hp'], keywords: ['السنيتش الذهبية', 'السنيتش', 'golden snitch', 'snitch'] },
+  { relPath: 'fandoms/hp_quidditch.jpg', caption: 'لعبة الكويدتش السحرية (Quidditch)', tags: ['hp'], keywords: ['الكويدتش', 'quidditch', 'المكانس الطائرة'] },
+  { relPath: 'fandoms/hp_fawkes_phoenix.jpg', caption: 'فوكس — طائر العنقاء (Fawkes)', tags: ['hp'], keywords: ['فوكس', 'طائر العنقاء', 'fawkes', 'phoenix'] },
+  { relPath: 'fandoms/hp_patronus_stag.jpg', caption: 'تعويذة الباترونوس (Expecto Patronum)', tags: ['hp'], keywords: ['إكسبكتو باترونوم', 'باترونوم', 'باترونوس', 'patronus', 'أيل / غزال'] },
+  { relPath: 'fandoms/hp_sorting_hat.jpg', caption: 'قبعة التنسيق (Sorting Hat)', tags: ['hp'], keywords: ['قبعة التنسيق', 'sorting hat'] },
+  { relPath: 'fandoms/hp_sorting_houses.jpg', caption: 'منازل هوغوورتس الأربعة', tags: ['hp'], keywords: ['غريفندور', 'سليذرين', 'رافنكلو', 'هافلباف', 'المنازل الأربعة', 'gryffindor', 'slytherin', 'ravenclaw', 'hufflepuff'] },
+  { relPath: 'real/platform934.jpg', caption: 'الرصيف 9¾ — محطة كينغز كروس', tags: ['hp'], keywords: ['الرصيف 9', 'الرصيف', '9¾', 'platform 9'] },
   { relPath: 'real/kings_cross.jpg', caption: 'محطة كينغز كروس — لندن', tags: ['hp'], keywords: ['كينغز كروس', 'kings cross'] },
-  { relPath: 'fandoms/hp_hogwarts_express.jpg', caption: 'قطار هوغوورتس السريع', tags: ['hp'], keywords: ['قطار هوغوورتس', 'هوغسميد', 'بتربير', 'hogsmeade'] },
+  { relPath: 'fandoms/hp_hogwarts_express.jpg', caption: 'قطار هوغوورتس السريع', tags: ['hp'], keywords: ['قطار هوغوورتس', 'hogwarts express'] },
   { relPath: 'fandoms/hp_great_hall.jpg', caption: 'قلعة هوغوورتس والقاعة الكبرى', tags: ['hp'], keywords: ['هوغوورتس', 'hogwarts', 'غرفة المتطلبات', 'جيش دمبلدور'] },
-  { relPath: 'fandoms/hp_sorting_hat.jpg', caption: 'قبعة التنسيق ومنازل هوغوورتس', tags: ['hp'], keywords: ['قبعة التنسيق', 'غريفندور', 'سليذرين', 'رافنكلو', 'هافلباف', 'sorting hat', 'gryffindor', 'slytherin'] },
-  { relPath: 'fandoms/hp_diagon_alley.jpg', caption: 'حارة دياغون وبنك غرينغوتس', tags: ['hp'], keywords: ['حارة دياغون', 'غرينغوتس', 'diagon alley', 'gringotts', 'أزكابان', 'الدمنتورات', 'غريمولد'] },
-  { relPath: 'fandoms/hp_wands_shop.jpg', caption: 'عصي أوليفاندر والتعويذات', tags: ['hp'], keywords: ['أوليفاندر', 'عصا الإلدر', 'وينغارديوم', 'لوموس', 'إكسبليارموس', 'أفادا', 'كروشيو', 'إمبيريو', 'سيكتومسيمبرا', 'أوبليفييت', 'فيليكس', 'جرعة', 'ollivander'] },
-  { relPath: 'fandoms/hp_patronus_stag.jpg', caption: 'تعويذة الباترونوس (Expecto Patronum)', tags: ['hp'], keywords: ['باترونوم', 'باترونوس', 'patronus', 'خريطة النهّابين', 'محوّل الزمن', 'الكويدتش', 'السنيتش', 'quidditch', 'snitch', 'بكبيك', 'فوكس'] },
+  { relPath: 'fandoms/hp_diagon_alley.jpg', caption: 'حارة دياغون وبنك غرينغوتس', tags: ['hp'], keywords: ['حارة دياغون', 'غرينغوتس', 'diagon alley', 'gringotts'] },
+  { relPath: 'fandoms/hp_wands_shop.jpg', caption: 'العصي والتعويذات السحرية', tags: ['hp'], keywords: ['عصا الإلدر', 'عصا', 'وينغارديوم', 'لوموس', 'إكسبليارموس', 'أفادا', 'كروشيو', 'إمبيريو', 'سيكتومسيمبرا', 'أوبليفييت', 'elder wand'] },
+  { relPath: 'real/old_map.jpg', caption: 'خريطة النهّابين (Marauder\'s Map)', tags: ['hp'], keywords: ['خريطة النهّابين', 'النهّابين', 'المشاغبة', 'marauder'] },
+  { relPath: 'real/hourglass.jpg', caption: 'محوّل الزمن (Time-Turner)', tags: ['hp'], keywords: ['محوّل الزمن', 'time-turner', 'الأداة الزمنية'] },
+  { relPath: 'real/cauldron.jpg', caption: 'الجرعات والوصفات السحرية (Potions)', tags: ['hp'], keywords: ['فيليكس فيليسيس', 'فيليكس', 'جرعة التحوّل', 'جرعة', 'الوصفات السحرية', 'potions', 'polyjuice'] },
+  { relPath: 'real/mirror.jpg', caption: 'مرآة إيريسيد (Mirror of Erised)', tags: ['hp'], keywords: ['مرآة إيريسيد', 'mirror of erised'] },
+  { relPath: 'real/snowy_owl.jpg', caption: 'هيدويغ — البومة البيضاء (Hedwig)', tags: ['hp'], keywords: ['هيدويغ', 'hedwig', 'البومة البيضاء'] },
+  { relPath: 'real/tarantula.jpg', caption: 'أراغوغ — العنكبوت العملاق (Aragog)', tags: ['hp'], keywords: ['أراغوغ', 'aragog'] },
+  { relPath: 'real/mandrake.jpg', caption: 'نبتة الماندريك الصارخة (Mandrake)', tags: ['hp'], keywords: ['الماندريك', 'mandrake'] },
+  { relPath: 'clues/chess_puzzle.jpg', caption: 'الشطرنج السحري — هوغوورتس', tags: ['hp'], keywords: ['الشطرنج السحري', 'مباراة الشطرنج'] },
 
-  // Lord of the Rings specific locations & iconic objects
-  { relPath: 'fandoms/lotr_shire.jpg', caption: 'المقاطعة (The Shire — هوبتون)', tags: ['lotr'], keywords: ['المقاطعة', 'the shire', 'هوبتون', 'ميري وبيبين', 'هوبيت'] },
+  // Lord of the Rings — STRICT 1-TO-1 LOCATIONS & ITEMS
+  { relPath: 'fandoms/lotr_shire.jpg', caption: 'المقاطعة (The Shire — هوبتون)', tags: ['lotr'], keywords: ['المقاطعة', 'the shire', 'هوبتون'] },
   { relPath: 'fandoms/lotr_rivendell.jpg', caption: 'ريفنديل (Rivendell)', tags: ['lotr'], keywords: ['ريفنديل', 'rivendell', 'لوثلورين'] },
   { relPath: 'fandoms/lotr_moria.jpg', caption: 'مناجم موريا (Mines of Moria)', tags: ['lotr'], keywords: ['موريا', 'ميلون', 'moria', 'mellon', 'الميثريل'] },
-  { relPath: 'fandoms/lotr_helms_deep.jpg', caption: 'قلعة هلمز ديب (Helm\'s Deep)', tags: ['lotr'], keywords: ['هلمز ديب', 'helm\'s deep', 'روهان', 'إيدوراس', 'أوروك-هاي'] },
-  { relPath: 'fandoms/lotr_minas_tirith.jpg', caption: 'ميناس تيريث — المدينة البيضاء', tags: ['lotr'], keywords: ['ميناس تيريث', 'minas tirith', 'غوندور', 'منارات غوندور', 'بيلينور', 'أوسغيلياث'] },
+  { relPath: 'fandoms/lotr_helms_deep.jpg', caption: 'قلعة هلمز ديب (Helm\'s Deep)', tags: ['lotr'], keywords: ['هلمز ديب', 'helm\'s deep', 'إيدوراس', 'أوروك-هاي'] },
+  { relPath: 'fandoms/lotr_minas_tirith.jpg', caption: 'ميناس تيريث — المدينة البيضاء', tags: ['lotr'], keywords: ['ميناس تيريث', 'minas tirith', 'منارات غوندور', 'بيلينور', 'أوسغيلياث'] },
   { relPath: 'fandoms/lotr_mount_doom.jpg', caption: 'جبل الهلاك وموردور (Mount Doom)', tags: ['lotr'], keywords: ['موردور', 'جبل الهلاك', 'mount doom', 'mordor', 'ميناس مورغول'] },
-  { relPath: 'clues/the_one_ring.jpg', caption: 'الخاتم الأوحد (The One Ring)', tags: ['lotr'], keywords: ['الخاتم الأوحد', 'خاتم القوة', 'the one ring', 'نارسيل', 'ستينغ'] },
+  { relPath: 'clues/the_one_ring.jpg', caption: 'الخاتم الأوحد (The One Ring)', tags: ['lotr'], keywords: ['الخاتم الأوحد', 'خاتم القوة', 'the one ring'] },
+  { relPath: 'real/horses.jpg', caption: 'شادوفاكس — سيد الخيول (Shadowfax)', tags: ['lotr'], keywords: ['شادوفاكس', 'shadowfax'] },
+  { relPath: 'real/bread.jpg', caption: 'خبز الليمباس الإلفي (Lembas)', tags: ['lotr'], keywords: ['الليمباس', 'lembas'] },
+  { relPath: 'real/tarantula.jpg', caption: 'شيلوب — العنكبوت العملاقة (Shelob)', tags: ['lotr'], keywords: ['شيلوب', 'shelob'] },
 
-  // Ninjago specific scenes
-  { relPath: 'fandoms/ninjago_monastery.jpg', caption: 'دير السبينجيتسو — المعلم وو', tags: ['ninjago'], keywords: ['دير السبينجيتسو', 'المعلم وو', 'سبينجيتسو', 'إيرجيتسو', 'spinjitzu', 'master wu'] },
-  { relPath: 'fandoms/ninjago_bounty.jpg', caption: 'سفينة القدر (Destiny\'s Bounty)', tags: ['ninjago'], keywords: ['ديستنيز باونتي', 'سفينة القدر', 'ناداخان', 'skybound', 'seabound', 'وجيرا', 'كالمار'] },
-  { relPath: 'fandoms/ninjago_weapons.jpg', caption: 'الأسلحة الذهبية الأربعة', tags: ['ninjago'], keywords: ['الأسلحة الذهبية', 'سيف النار', 'نونشاكو', 'القمم الذهبية', 'شفرات الزمن', 'كروكس', 'أكرونيكس', 'تشين', 'سكايلور'] },
-  { relPath: 'fandoms/ninjago_dragon.jpg', caption: 'النينجا الأخضر والتنين الذهبي', tags: ['ninjago'], keywords: ['لويد', 'النينجا الأخضر', 'غارمادون', 'الأوفرلورد', 'مورو', 'الأوني', 'فيرستبورن', 'آرين', 'سورا', 'ريو', 'التنين الفائق', 'lloyd', 'garmadon'] },
-  { relPath: 'fandoms/ninjago_serpentine.jpg', caption: 'قبائل السيربنتين — نينجاغو', tags: ['ninjago'], keywords: ['السيربنتين', 'سيربنتين', 'بايثور', 'المفترس العظيم', 'أسفيرا', 'أناكوندراي', 'هارومي', 'ساموكاي', 'فانجيليس'] },
+  // Ninjago — 12 RICH DEDICATED CHARACTER, ELEMENT & LOCATION VISUALS! (Element as primary kw prevents spoiling element questions on Q!)
+  { relPath: 'fandoms/ninjago_kai_fire.jpg', caption: 'كاي — نينجا النار الأحمر (Kai)', tags: ['ninjago'], keywords: ['عنصر النار', 'كاي', 'سيف النار', 'kai', 'راي'] },
+  { relPath: 'fandoms/ninjago_jay_lightning.jpg', caption: 'جاي — نينجا البرق الأزرق (Jay)', tags: ['ninjago'], keywords: ['عنصر البرق', 'جاي', 'نونشاكو البرق', 'jay'] },
+  { relPath: 'fandoms/ninjago_cole_earth.jpg', caption: 'كول — نينجا الأرض الأسود (Cole)', tags: ['ninjago'], keywords: ['عنصر الأرض', 'كول', 'منجل الزلازل', 'cole', 'master of the mountain'] },
+  { relPath: 'fandoms/ninjago_zane_ice.jpg', caption: 'زين — نينجا الجليد والتيتانيوم (Zane)', tags: ['ninjago'], keywords: ['عنصر الجليد', 'زين', 'تيتانيوم', 'نيندرويد', 'روبوت آلي', 'إمبراطور الجليد', 'بيكسال', 'جوليان', 'zane'] },
+  { relPath: 'fandoms/ninjago_nya_water.jpg', caption: 'نيا — نينجا الماء وساموراي إكس (Nya)', tags: ['ninjago'], keywords: ['عنصر الماء', 'نيا', 'ساموراي إكس', 'seabound', 'وجيرا', 'nya'] },
+  { relPath: 'fandoms/ninjago_master_wu.jpg', caption: 'المعلم وو (Master Wu)', tags: ['ninjago'], keywords: ['المعلم وو', 'سيد السبينجيتسو الأول', 'master wu', 'sensei wu'] },
+  { relPath: 'fandoms/ninjago_garmadon.jpg', caption: 'اللورد غارمادون والأوني (Lord Garmadon)', tags: ['ninjago'], keywords: ['اللورد غارمادون', 'lord garmadon', 'الأوني', 'أقنعة الأوني', 'الأوميغا', 'الأوفرلورد', 'الملك الكريستالي', 'أبناء غارمادون', 'overlord'] },
+  { relPath: 'fandoms/ninjago_dragon.jpg', caption: 'لويد — النينجا الأخضر والتنين (Lloyd)', tags: ['ninjago'], keywords: ['لويد غارمادون', 'لويد', 'النينجا الأخضر', 'الطاقة', 'القوة الذهبية', 'فيرستبورن', 'التنين الفائق', 'آرين', 'سورا', 'ريو', 'ميساكو', 'lloyd'] },
+  { relPath: 'fandoms/ninjago_monastery.jpg', caption: 'دير السبينجيتسو (Monastery of Spinjitzu)', tags: ['ninjago'], keywords: ['دير السبينجيتسو', 'سبينجيتسو', 'إيرجيتسو', 'الإمكانات الكاملة', 'داريث', 'spinjitzu'] },
+  { relPath: 'fandoms/ninjago_bounty.jpg', caption: 'سفينة القدر (Destiny\'s Bounty)', tags: ['ninjago'], keywords: ['ديستنيز باونتي', 'سفينة القدر', 'ناداخان', 'skybound', 'كالمار'] },
+  { relPath: 'fandoms/ninjago_weapons.jpg', caption: 'الأسلحة الذهبية الأربعة وشفرات الزمن', tags: ['ninjago'], keywords: ['الأسلحة الذهبية', 'القمم الذهبية', 'شفرات الزمن', 'كروكس', 'أكرونيكس', 'تشين', 'سكايلور'] },
+  { relPath: 'fandoms/ninjago_serpentine.jpg', caption: 'قبائل السيربنتين — نينجاغو', tags: ['ninjago'], keywords: ['السيربنتين', 'سيربنتين', 'بايثور', 'المفترس العظيم', 'أسفيرا', 'أناكوندراي', 'هارومي', 'ساموكاي', 'فانجيليس', 'مورو'] },
 
   // K-Pop Demon Hunters specific scenes
   { relPath: 'fandoms/kpop_huntrx_stage.jpg', caption: 'فرقة HUNTR/X — KPop Demon Hunters', tags: ['kpop'], keywords: ['هانتريكس', 'huntr/x', 'رومي', 'ميرا', 'زوي', 'golden', 'takedown', 'what it sounds like', 'بوبي'] },
   { relPath: 'fandoms/kpop_honmoon.jpg', caption: 'حاجز الهونمون الذهبي (The Honmoon)', tags: ['kpop'], keywords: ['هونمون', 'honmoon', 'الحاجز السحري'] },
   { relPath: 'fandoms/kpop_saja_stage.jpg', caption: 'فرقة Saja Boys — KPop Demon Hunters', tags: ['kpop'], keywords: ['ساجا بويز', 'saja boys', 'جينو', 'آبي', 'رومانس', 'ميستري', 'بيبي', 'غوي-ما', 'your idol', 'soda pop'] },
   { relPath: 'fandoms/kpop_korean_tiger.jpg', caption: 'ديربي وسوسي — الفن الكوري الشعبي', tags: ['kpop'], keywords: ['ديربي', 'سوسي', 'derpy', 'sussie', 'سيلين'] },
-  { relPath: 'fandoms/kpop_energy_sword.jpg', caption: 'أسلحة صائدات الشياطين', tags: ['kpop'], keywords: ['نصف شيطانة', 'علامات شيطانية', 'سيف', 'رمح'] },
+  { relPath: 'fandoms/kpop_energy_sword.jpg', caption: 'أسلحة صائدات الشياطين', tags: ['kpop'], keywords: ['نصف شيطانة', 'علامات شيطانية', 'خناجر', 'سيف', 'رمح'] },
 
-  // That's So Raven specific scenes
-  { relPath: 'fandoms/raven_fashion_studio.jpg', caption: 'تصميم الأزياء — رايفن باكستر', tags: ['raven'], keywords: ['تصميم الأزياء', 'مصممة أزياء', 'دونا كابونا', 'أزياء'] },
-  { relPath: 'fandoms/raven_chill_grill.jpg', caption: 'مطعم The Chill Grill', tags: ['raven'], keywords: ['تشيل غريل', 'chill grill'] },
-  { relPath: 'fandoms/raven_vision_glow.jpg', caption: 'الرؤى المستقبلية — Oh Snap!', tags: ['raven'], keywords: ['رؤية لمحات', 'المستقبل', 'رؤى', 'oh snap', 'أوه سناب'] },
+  // That's So Raven specific scenes (ZERO bridge pictures!)
+  { relPath: 'fandoms/raven_bayside_high.jpg', caption: 'ثانوية بايسايد (Bayside High)', tags: ['raven'], keywords: ['بايسايد', 'ثانوية بايسايد', 'bayside'] },
+  { relPath: 'fandoms/raven_fashion_studio.jpg', caption: 'تصميم الأزياء — رايفن باكستر', tags: ['raven'], keywords: ['تصميم الأزياء', 'مصممة أزياء', 'أزياء'] },
+  { relPath: 'fandoms/raven_chill_grill.jpg', caption: 'مطعم The Chill Grill', tags: ['raven'], keywords: ['تشيل غريل', 'chill grill', 'طاهٍ محترف', 'صاحب مطعم'] },
+  { relPath: 'fandoms/raven_vision_glow.jpg', caption: 'الرؤى المستقبلية — Oh Snap!', tags: ['raven'], keywords: ['رؤية لمحات', 'المستقبل', 'رؤى', 'الرؤية', 'oh snap', 'أوه سناب'] },
 
-  // Zack & Cody specific scenes
-  { relPath: 'fandoms/zack_tipton_lobby.jpg', caption: 'ردهة فندق تيبتون (The Tipton Hotel)', tags: ['zack'], keywords: ['فندق تيبتون', 'تيبتون', 'ردهة', 'الجناح 2330', 'الجناح 613', 'إستيبان', 'آروين', 'موسبي', 'موريل'] },
-  { relPath: 'fandoms/zack_candy_counter.jpg', caption: 'كشك الحلوى — مادي ولندن', tags: ['zack'], keywords: ['كشك الحلوى', 'مادي فيتزباتريك', 'لندن تيبتون', 'ياي مي'] },
+  // Zack & Cody specific scenes (ZERO Boston/bridge fallback pictures — Boston ONLY if answer is Boston!)
+  { relPath: 'fandoms/zack_tipton_lobby.jpg', caption: 'ردهة فندق تيبتون (The Tipton Hotel)', tags: ['zack'], keywords: ['فندق تيبتون', 'فنادق تيبتون', 'ردهة', 'الجناح 2330', 'الجناح 613', 'suite 613'] },
+  { relPath: 'fandoms/zack_candy_counter.jpg', caption: 'كشك الحلوى — فندق تيبتون', tags: ['zack'], keywords: ['كشك الحلوى', 'candy counter'] },
+  { relPath: 'real/cruise_ship.jpg', caption: 'السفينة السياحية S.S. Tipton', tags: ['zack'], keywords: ['سفينة سياحية', 'السفينة', 's.s. tipton', 'مدير السفينة'] },
+  { relPath: 'real/boston.jpg', caption: 'مدينة بوسطن — ماساتشوستس', tags: ['zack'], keywords: ['بوسطن', 'boston'] },
 
-  // Classic Brands, Sports, Puzzles, Market & Food Clues
+  // Classic Brands, Sports, Puzzles, Market & Food Clues (no specific supermarket brands hijacked by grocery cart!)
   { relPath: 'clues/google_g.jpg', caption: 'جوجل (Google)', tags: ['brand'], keywords: ['جوجل', 'غوغل', 'أندرويد', 'كروم', 'google'] },
   { relPath: 'clues/youtube_logo.jpg', caption: 'يوتيوب (YouTube)', tags: ['brand'], keywords: ['يوتيوب', 'youtube'] },
   { relPath: 'clues/ikea_logo.jpg', caption: 'إيكيا (IKEA)', tags: ['brand'], keywords: ['إيكيا', 'ايكيا', 'ikea'] },
-  { relPath: 'clues/mastercard.jpg', caption: 'ماستركارد (Mastercard)', tags: ['brand'], keywords: ['ماستركارد', 'فيزا', 'mastercard'] },
+  { relPath: 'clues/mastercard.jpg', caption: 'ماستركارد (Mastercard)', tags: ['brand'], keywords: ['ماستركارد', 'mastercard'] },
   { relPath: 'clues/olympic_rings.jpg', caption: 'الألعاب الأولمبية', tags: ['sport'], keywords: ['أولمبي', 'أولمبياد', 'الأولمبية', 'olympic'] },
   { relPath: 'clues/rubiks_cube.jpg', caption: 'مكعب روبيك وألعاب الذكاء', tags: ['puzzle'], keywords: ['روبيك', 'مكعب', 'rubik'] },
   { relPath: 'clues/chess_puzzle.jpg', caption: 'الشطرنج والتفكير الاستراتيجي', tags: ['puzzle', 'sport'], keywords: ['شطرنج', 'الشطرنج', 'chess'] },
-  { relPath: 'clues/grocery_cart.jpg', caption: 'السوبر ماركت السعودي والشامي', tags: ['market'], keywords: ['سوبر ماركت', 'بنده', 'العثيم', 'الدانوب', 'التميمي', 'ديمة', 'قودي', 'حلواني', 'باجة', 'العلالي', 'كودرد', 'كينزا', 'فيمتو', 'غندور', 'سنيورة'] },
+  { relPath: 'clues/grocery_cart.jpg', caption: 'السوبر ماركت السعودي والشامي', tags: ['market'], keywords: ['سوبر ماركت', 'بقالة', 'عربة التسوق'] },
   { relPath: 'clues/fanous.jpg', caption: 'فانوس رمضان المضيء', tags: ['islamic'], keywords: ['فانوس', 'رمضانيات', 'رمضان'] },
   { relPath: 'clues/donut.jpg', caption: 'الدونات والحلويات', tags: ['food'], keywords: ['دونات', 'donut', '🍩'] },
   { relPath: 'clues/pineapple.jpg', caption: 'الأناناس', tags: ['nature', 'food'], keywords: ['أناناس', 'الأناناس', 'pineapple', '🍍'] },
-  { relPath: 'clues/basketball.jpg', caption: 'كرة السلة', tags: ['sport'], keywords: ['كرة السلة', 'السلة', 'سلام دانك', 'basketball', '🏀'] },
+  { relPath: 'clues/basketball.jpg', caption: 'كرة السلة', tags: ['sport'], keywords: ['كرة السلة', 'السلة', 'basketball', '🏀'] },
   { relPath: 'clues/soccer_ball.jpg', caption: 'كرة القدم', tags: ['sport', 'football'], keywords: ['كرة القدم', 'هاتريك', 'هدف', 'مرمى', 'football', 'soccer', '⚽'] },
   { relPath: 'clues/piano_keys.jpg', caption: 'البيانو والمفاتيح الموسيقية', tags: ['music'], keywords: ['بيانو', 'البيانو', 'piano'] },
   { relPath: 'clues/traffic_light.jpg', caption: 'إشارة المرور', tags: ['vehicle'], keywords: ['إشارة المرور', 'إشارات المرور', 'traffic light', '🚦'] },
@@ -235,7 +260,7 @@ const NEUTRAL_CATEGORY_POOLS: Record<string, Array<{ wikiId?: string; entId?: st
   ],
   ninjago: [
     { entId: 'ninjago_movie', caption: 'عالم LEGO Ninjago' },
-    { localRel: 'real/toy_bricks.jpg', caption: 'نينجاغو — LEGO' },
+    { localRel: 'fandoms/ninjago_monastery.jpg', caption: 'عالم نينجاغو — دير السبينجيتسو' },
   ],
   'kpop-demon-hunters': [
     { entId: 'kpop_poster', caption: 'فيلم KPop Demon Hunters' },
@@ -243,11 +268,11 @@ const NEUTRAL_CATEGORY_POOLS: Record<string, Array<{ wikiId?: string; entId?: st
   ],
   'thats-so-raven': [
     { entId: 'raven_logo', caption: "مسلسل That's So Raven" },
-    { localRel: 'real/golden_gate.jpg', caption: "سان فرانسيسكو — That's So Raven" },
+    { localRel: 'fandoms/raven_fashion_studio.jpg', caption: "عالم That's So Raven" },
   ],
   'zack-and-cody': [
     { entId: 'zack_show_alt', caption: 'The Suite Life of Zack & Cody' },
-    { localRel: 'real/boston.jpg', caption: 'بوسطن — Zack & Cody' },
+    { localRel: 'fandoms/zack_tipton_lobby.jpg', caption: 'عالم Zack & Cody — فندق تيبتون' },
   ],
   'sham-drama': [
     { localRel: 'hero-courtyard.jpg', caption: 'الدراما الشامية والعربية' },
@@ -543,6 +568,12 @@ function isCountryNameInText(flagEntry: { nameAr: string; keywords: string[] }, 
   return false;
 }
 
+/** Normalizes image identity so 500px-Foo.jpg and 330px-Foo.jpg are recognized as the same photo! */
+function canonicalImageKey(key?: string): string {
+  if (!key) return '';
+  return key.split('?')[0].replace(/\/\d+px-/, '/');
+}
+
 function matchEntryList(
   entries: Array<{ url?: string; relPath?: string; caption: string; tags: string[]; keywords: string[] }>,
   lower: string,
@@ -554,6 +585,7 @@ function matchEntryList(
   baseBoost: number,
   out: Candidate[]
 ) {
+  const canonExclude = canonicalImageKey(excludeKey);
   for (const entry of entries) {
     if (allowedTags && !entry.tags.some((t) => allowedTags.includes(t))) continue;
 
@@ -579,7 +611,7 @@ function matchEntryList(
     const spoiled = anyForbidMatch && !(matchedPrimary && !primaryInForbid);
     if (bestKwLen > 0 && !spoiled) {
       const idKey = entry.url || entry.relPath || '';
-      if (!idKey || idKey === excludeKey) continue;
+      if (!idKey || canonicalImageKey(idKey) === canonExclude) continue;
       let score = bestKwLen * 10 + baseBoost;
       if (matchedPrimary) score += 20;
       const cap = forbiddenText ? sanitizeQuestionCaption(entry.caption, forbiddenText) : entry.caption;
