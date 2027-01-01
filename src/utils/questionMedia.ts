@@ -393,9 +393,13 @@ const NEUTRAL_CATEGORY_POOLS: Record<string, Array<{ wikiId?: string; entId?: st
     { wikiId: 'map_obj', caption: 'خريطة العالم والجغرافيا' },
     { wikiId: 'compass_obj', caption: 'بوصلة الاستكشاف' },
   ],
-  'world-music': [
-    { localRel: 'cats/music.jpg', caption: 'عالم الأغاني والطرب' },
-    { localRel: 'real/concert.jpg', caption: 'أنغام وموسيقى' },
+  'logos-hidden': [
+    { localRel: 'cats/brands.jpg', caption: 'خمّن الشعار المخفي' },
+    { localRel: 'clues/grocery_cart.jpg', caption: 'شعارات عالمية' },
+  ],
+  'celebs-cartoon': [
+    { localRel: 'cats/sham_drama.jpg', caption: 'مشاهير بالكرتون' },
+    { localRel: 'clues/cinema.jpg', caption: 'نجوم الغناء والتمثيل' },
   ],
   'sports-misc': [
     { localRel: 'clues/olympic_rings.jpg', caption: 'الألعاب الأولمبية والرياضات' },
@@ -547,7 +551,6 @@ const STRICT_DOMAIN_TAGS: Record<string, string[]> = {
   'funny-traps': ['funny', 'animal', 'food', 'nature', 'place'],
   'kids-garden': ['nature', 'food', 'animal'],
   'kids-vehicles': ['vehicle', 'car'],
-  'world-music': ['music'],
   'sports-misc': ['sport'],
   quran: ['islamic', 'place', 'sham', 'nature', 'animal', 'food'],
   islamic: ['islamic', 'place', 'sham', 'nature', 'animal', 'food'],
@@ -562,7 +565,7 @@ const STRICT_DOMAIN_TAGS: Record<string, string[]> = {
 /** Categories that are allowed to match FlagCDN country flags in general text */
 const ALLOW_FLAGS_CATS = new Set([
   'geography', 'flags', 'kids-flags', 'bilad-al-sham', 'kids-sham', 'special-sham-nights',
-  'food-world', 'kids-food', 'cars', 'global-brands', 'sports-misc', 'world-music', 'supermarket',
+  'food-world', 'kids-food', 'cars', 'global-brands', 'sports-misc', 'supermarket',
   'kids-emoji', 'funny-facts', 'funny-traps',
 ]);
 
@@ -888,7 +891,7 @@ function isAbstractOrNumericAnswer(answer: string): boolean {
 /** Collects concrete real-world Answer matches across animal/nature/food/place/vehicle + safe concrete objects. */
 const NO_ANSWER_RESCUE_CATS = new Set([
   'sham-drama', 'special-bab-al-hara', 'supermarket', 'global-brands',
-  'cars', 'world-music', 'sports-misc', 'ramadan-2026',
+  'cars', 'sports-misc', 'ramadan-2026',
 ]);
 
 function collectAnswerRescueCandidates(

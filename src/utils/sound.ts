@@ -115,6 +115,12 @@ class SoundEngine {
     this.playTone(urgent ? 920 : 640, 0.05, 'square', urgent ? 0.08 : 0.04);
   }
 
+  playBuzz() {
+    this.playTone(784, 0.14, 'triangle', 0.18, 0);
+    this.playTone(1046.5, 0.18, 'triangle', 0.18, 0.07);
+    this.playTone(1318.5, 0.24, 'sine', 0.16, 0.14);
+  }
+
   playTimeUp() {
     this.playTone(330, 0.2, 'sawtooth', 0.13, 0);
     this.playTone(277, 0.2, 'sawtooth', 0.13, 0.2);

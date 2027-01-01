@@ -146,7 +146,6 @@ export function applyVarietyBoost(catId: string, questions: QuestionItem[]): Que
     case 'cars': extras = CARS_VARIETY; break;
     case 'global-brands': extras = BRANDS_VARIETY; break;
     case 'food-world': extras = FOOD_VARIETY; break;
-    case 'world-music': extras = MUSIC_VARIETY; break;
     default:
       extras = EXTRA_SPORTS_ARABIC_KIDS[catId] || [];
       break;

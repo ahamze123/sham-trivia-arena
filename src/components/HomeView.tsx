@@ -12,9 +12,10 @@ export const HomeView: React.FC<{
   onToggleDarkMode: () => void;
   onGo: (route: AppRoute) => void;
   onResume: (g: ActiveGameSession) => void;
+  onJoinOnline: () => void;
   canInstall: boolean;
   onInstall: () => void;
-}> = ({ lastGame, muted, darkMode, onToggleMute, onToggleDarkMode, onGo, onResume, canInstall, onInstall }) => {
+}> = ({ lastGame, muted, darkMode, onToggleMute, onToggleDarkMode, onGo, onResume, onJoinOnline, canInstall, onInstall }) => {
   const { tr, english } = useEnglish();
   const { tv, can: canTv } = useTv();
   return (
@@ -40,6 +41,9 @@ export const HomeView: React.FC<{
           <div className="grid w-full gap-4">
             <button type="button" className="key key-lamp key-big !min-h-[76px] !text-3xl" onClick={() => onGo('new')}>
               {tr('ابدأ اللعب')}
+            </button>
+            <button type="button" className="key key-t1" onClick={onJoinOnline}>
+              <Pic e="🌍" size={28} /> {tr('انضم لغرفة أونلاين')}
             </button>
             {lastGame && (
               <button type="button" className="key key-blue" onClick={() => onResume(lastGame)}>

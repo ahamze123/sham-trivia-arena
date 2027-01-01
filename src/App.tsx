@@ -47,6 +47,16 @@ import { ReadyGamesView } from './components/ReadyGamesView';
 import { TournamentView } from './components/TournamentView';
 import { GamePlayView } from './components/GamePlayView';
 import { CustomCreatorView, MyGamesView, ReportsView, RulesView } from './components/SecondaryPages';
+import { Pic, Sheet } from './components/ui';
+import { useEnglish } from './utils/english';
+import {
+  clearRoomCodeFromHash,
+  normalizeRoomCode,
+  onlineRoom,
+  readRoomCodeFromHash,
+  type LiveSyncState,
+  type OnlineRoomSnapshot,
+} from './utils/onlineRoom';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -65,6 +75,53 @@ export function App() {
 
   const [activeSession, setActiveSession] = useState<ActiveGameSession | null>(null);
   const [activeTournamentId, setActiveTournamentId] = useState<string | null>(null);
+
+  // Cross-network online multiplayer state
+  const { tr } = useEnglish();
+  const [onlineSnap, setOnlineSnap] = useState<OnlineRoomSnapshot>(() => onlineRoom.getSnapshot());
+  const [remoteLive, setRemoteLive] = useState<LiveSyncState | null>(null);
+  const [joinSheetOpen, setJoinSheetOpen] = useState(false);
+  const [joinCode, setJoinCode] = useState('');
+  const [joinName, setJoinName] = useState('');
+  const [joinTeam, setJoinTeam] = useState<0 | 1 | 'spectator'>(1);
+
+  useEffect(() => {
+    const unsubState = onlineRoom.subscribeState(setOnlineSnap);
+    const unsubSync = onlineRoom.subscribeSync((sess, live) => {
+      setActiveSession(sess);
+      setRemoteLive(live);
+      setJoinSheetOpen(false);
+      setRoute('play');
+    });
+    const checkHash = () => {
+      const code = readRoomCodeFromHash();
+      if (code) {
+        setJoinCode(code);
+        setJoinSheetOpen(true);
+      }
+    };
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+    return () => {
+      unsubState();
+      unsubSync();
+      window.removeEventListener('hashchange', checkHash);
+    };
+  }, []);
+
+  const handleJoinRoomSubmit = () => {
+    soundEngine.playClick();
+    const cleaned = normalizeRoomCode(joinCode);
+    setJoinCode(cleaned);
+    onlineRoom
+      .joinRoom(cleaned, joinName.trim() || 'ضيف', joinTeam)
+      .then(() => {
+        clearRoomCodeFromHash();
+      })
+      .catch(() => {
+        // Error message is surfaced via onlineSnap.error
+      });
+  };
 
   // User preferences
   const [darkMode, setDarkMode] = useState<boolean>(() => loadPrefs().darkMode);
@@ -124,6 +181,7 @@ export function App() {
   }, [allCategories]);
 
   const persistSession = (session: ActiveGameSession) => {
+    if (onlineRoom.getSnapshot().role === 'guest') return;
     setActiveSession(session);
     saveGameSession(session);
     setSavedGames(loadSavedGames());
@@ -266,7 +324,13 @@ export function App() {
     setRoute(r);
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
-  const home = () => go('home');
+  const home = () => {
+    if (onlineRoom.getSnapshot().role !== 'offline') {
+      onlineRoom.leave();
+      setRemoteLive(null);
+    }
+    go('home');
+  };
   useRemote(() => {
     if (route === 'home') return;
     setActiveSession(null);
@@ -279,6 +343,10 @@ export function App() {
     const onPop = () => {
       if (!pushed.current) return;
       pushed.current = false;
+      if (onlineRoom.getSnapshot().role !== 'offline') {
+        onlineRoom.leave();
+        setRemoteLive(null);
+      }
       setActiveSession(null);
       setRoute('home');
     };
@@ -308,11 +376,22 @@ export function App() {
         onToggleDarkMode={handleToggleDarkMode}
         onToggleMute={handleToggleMute}
         onUpdateSession={persistSession}
+        onlineSnap={onlineSnap}
+        remoteLive={remoteLive}
+        guestName={joinName.trim() || 'ضيف'}
         onExit={() => {
+          if (onlineRoom.getSnapshot().role !== 'offline') {
+            onlineRoom.leave();
+            setRemoteLive(null);
+          }
           setActiveSession(null);
           setRoute('home');
         }}
         onPlayAgain={() => {
+          if (onlineRoom.getSnapshot().role !== 'offline') {
+            onlineRoom.leave();
+            setRemoteLive(null);
+          }
           setActiveSession(null);
           setRoute(again[activeSession.modeSource] || 'new');
         }}
@@ -351,9 +430,87 @@ export function App() {
             setActiveSession(repairSavedSession(g));
             go('play');
           }}
+          onJoinOnline={() => {
+            soundEngine.playClick();
+            setJoinSheetOpen(true);
+          }}
           canInstall={Boolean(deferredPrompt)}
           onInstall={handleInstallPwa}
         />
+      )}
+      {joinSheetOpen && (
+        <Sheet
+          title={tr('انضم لغرفة أونلاين')}
+          onClose={() => {
+            if (onlineSnap.status === 'connecting') onlineRoom.leave();
+            setJoinSheetOpen(false);
+            clearRoomCodeFromHash();
+          }}
+        >
+          <div className="grid gap-4">
+            <label className="grid gap-1.5 text-start">
+              <span className="text-base font-bold text-[var(--soft)]">{tr('كود الغرفة أو رابط الدعوة')}</span>
+              <input
+                dir="ltr"
+                className="field text-center font-mono text-2xl font-extrabold uppercase tracking-[0.22em]"
+                value={joinCode}
+                onChange={(e) => setJoinCode(normalizeRoomCode(e.target.value))}
+                placeholder="ABC234"
+                autoComplete="off"
+              />
+            </label>
+            <label className="grid gap-1.5 text-start">
+              <span className="text-base font-bold text-[var(--soft)]">{tr('اسمك')}</span>
+              <input
+                className="field"
+                value={joinName}
+                onChange={(e) => setJoinName(e.target.value)}
+                placeholder={tr('مثال: أحمد')}
+                maxLength={24}
+              />
+            </label>
+            <div className="grid gap-1.5 text-start">
+              <span className="text-base font-bold text-[var(--soft)]">{tr('اختر فريقك')}</span>
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setJoinTeam(0)}
+                  className={`key !min-h-12 !px-2 text-base ${joinTeam === 0 ? 'key-t1' : ''}`}
+                >
+                  {tr('الفريق الأول')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setJoinTeam(1)}
+                  className={`key !min-h-12 !px-2 text-base ${joinTeam === 1 ? 'key-t2' : ''}`}
+                >
+                  {tr('الفريق الثاني')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setJoinTeam('spectator')}
+                  className={`key !min-h-12 !px-2 text-base ${joinTeam === 'spectator' ? 'key-blue' : ''}`}
+                >
+                  {tr('مشاهد')}
+                </button>
+              </div>
+            </div>
+            {onlineSnap.error && (
+              <p role="alert" className="rounded-2xl bg-[var(--t2-soft)] px-4 py-2.5 text-center text-base font-bold text-[var(--t2-text)]">
+                {tr(onlineSnap.error)}
+              </p>
+            )}
+            <button
+              type="button"
+              disabled={onlineSnap.status === 'connecting' || joinCode.length < 4}
+              onClick={handleJoinRoomSubmit}
+              className="key key-lamp key-big w-full"
+            >
+              <Pic e="🌍" size={28} />
+              {onlineSnap.status === 'connecting' ? tr('جاري الاتصال...') : tr('اتصل بالغرفة')}
+            </button>
+          </div>
+        </Sheet>
       )}
       {route === 'new' && newGame('classic')}
       {route === 'kids' && newGame('kids')}

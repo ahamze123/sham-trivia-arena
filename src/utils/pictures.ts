@@ -113,7 +113,9 @@ const CATEGORY_EMOJI: Record<string, string> = {
   'waddeh-shway': '👓', 'ibhas-shway': '🎯', 'jamad-hayawan': '✍️', 'arabic-lang': '📖',
   'english-lang': '🔤', 'kalimat-arabia': '✨', 'kalimat-english': '📝', 'nahou-irab': '✏️',
   lotr: '💍', marvel: '🦸', 'harry-potter': '🧙', 'kpop-demon-hunters': '🎤', ninjago: '🥷',
-  'thats-so-raven': '🔮', 'zack-and-cody': '🏨', 'foreign-movies': '🎬', 'world-music': '🎵',
+  // 'world-music' removed per user request
+  'thats-so-raven': '🔮', 'zack-and-cody': '🏨', 'foreign-movies': '🎬',
+  'logos-hidden': '💎', 'celebs-cartoon': '🌟',
   'brain-teasers-ar': '🧠', 'brain-teasers-en': '💡', 'food-world': '🍽️', cars: '🏎️',
   'global-brands': '🛍️', 'sports-misc': '🏅', anime: '⚔️', 'video-games': '🎮',
   quran: '📖', islamic: '🕌',
@@ -216,7 +218,10 @@ function realOrEmoji(emojis: string[], category?: CategoryDefinition | null): Pi
 }
 
 export function questionPicture(question: QuestionItem, category?: CategoryDefinition | null): Picture | null {
-  if (question.imageUrl) return { kind: 'photo', src: question.imageUrl, caption: '' };
+  if (question.imageUrl) {
+    const src = /^(https?:|data:|\/|\.)/.test(question.imageUrl) ? question.imageUrl : `${base()}${question.imageUrl}`;
+    return { kind: 'photo', src, caption: '' };
+  }
   if (question.soundKey || question.visualChallenge || question.visualGrid || question.words) return null;
 
   const badge = question.visualBadge?.trim();
@@ -227,9 +232,9 @@ export function questionPicture(question: QuestionItem, category?: CategoryDefin
     if (emojis.length) return { kind: 'emoji', emojis };
   }
 
-  // Keep Arabic letter clues & flag emojis intact
+  // Keep Arabic & English first-letter clues & flag emojis intact
   if (badge && badgeIsSafe(question, category?.id)) {
-    const letter = badge.match(/^\S+\s+([\u0621-\u064A]\u0640?)$/);
+    const letter = badge.match(/^\S+\s+((?:[\u0621-\u064A]\u0640?)|[A-Z])$/);
     if (letter) return { kind: 'letter', letter: letter[1] };
     if (isFlag(badge)) return { kind: 'flag', flag: badge };
   }
@@ -257,9 +262,15 @@ export function questionPicture(question: QuestionItem, category?: CategoryDefin
 }
 
 export function answerPicture(question: QuestionItem, category?: CategoryDefinition | null): Picture | null {
-  if (question.answerImageUrl) return { kind: 'photo', src: question.answerImageUrl, caption: '' };
+  if (question.answerImageUrl) {
+    const src = /^(https?:|data:|\/|\.)/.test(question.answerImageUrl) ? question.answerImageUrl : `${base()}${question.answerImageUrl}`;
+    return { kind: 'photo', src, caption: '' };
+  }
   if (question.visualChallenge || question.visualGrid || question.words) return null;
-  if (question.imageUrl) return { kind: 'photo', src: question.imageUrl, caption: '' };
+  if (question.imageUrl) {
+    const src = /^(https?:|data:|\/|\.)/.test(question.imageUrl) ? question.imageUrl : `${base()}${question.imageUrl}`;
+    return { kind: 'photo', src, caption: '' };
+  }
 
   const badge = question.visualBadge?.trim();
   const shown = questionPicture(question, category);

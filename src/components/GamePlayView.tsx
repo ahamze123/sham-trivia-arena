@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { Check, Menu, MoreHorizontal, Pause, Play, Share2, Square, Undo2 } from 'lucide-react';
+import { Check, Copy, Menu, MoreHorizontal, Pause, Play, Share2, Square, Undo2 } from 'lucide-react';
 import type { ActiveGameSession, BoardTile, LifelineId, TeamState } from '../types/game';
 import { VisualChallengeCard, VisualGridCard, WordBoxes } from './VisualClueRenderer';
 import { getLifelineDef } from '../data/lifelines';
@@ -13,6 +13,13 @@ import { LanguageSwitch, useEnglish } from '../utils/english';
 import { drawResult, shareResult, type ShareResult } from '../utils/share';
 import { useScreenOn } from '../utils/wakeLock';
 import { setTv, useTv } from '../utils/tv';
+import {
+  buildInviteUrl,
+  onlineRoom,
+  type LiveSyncState,
+  type OnlineRoomSnapshot,
+  type RemoteAction,
+} from '../utils/onlineRoom';
 
 interface GamePlayViewProps {
   session: ActiveGameSession;
@@ -26,6 +33,9 @@ interface GamePlayViewProps {
   /** Same teams and categories with new questions; missing for the ready games, whose questions are fixed */
   onRematch?: () => void;
   onTournamentComplete?: () => void;
+  onlineSnap?: OnlineRoomSnapshot;
+  remoteLive?: LiveSyncState | null;
+  guestName?: string;
 }
 
 const STEAL_SECONDS = 10;
@@ -58,7 +68,13 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   onPlayAgain,
   onRematch,
   onTournamentComplete,
+  onlineSnap,
+  remoteLive,
+  guestName = 'ضيف',
 }) => {
+  const isHost = onlineSnap?.role === 'host';
+  const isGuest = onlineSnap?.role === 'guest';
+  const allowGuestControl = onlineSnap?.allowGuestControl ?? true;
   useScreenOn();
   const { tv, can: canTv } = useTv();
   const seconds = session.seconds || 60;
@@ -71,15 +87,19 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   const [callState, setCallState] = useState<'idle' | 'ready' | 'running' | 'done'>('idle');
   const [callLeft, setCallLeft] = useState(60);
 
-  const [sheet, setSheet] = useState<null | 'menu' | 'help' | 'more' | 'end' | 'rest'>(null);
+  const [sheet, setSheet] = useState<null | 'menu' | 'help' | 'more' | 'end' | 'rest' | 'online'>(null);
   const [restTeam, setRestTeam] = useState<0 | 1>(0);
   const [restName, setRestName] = useState('');
 
   const [notice, setNotice] = useState<Notice>(null);
+  const [buzzBanner, setBuzzBanner] = useState<LiveSyncState['buzz']>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [soundPlaying, setSoundPlaying] = useState(false);
   const [blurStep, setBlurStep] = useState(0);
   const [reportedId, setReportedId] = useState<string | null>(null);
   const noticeTimer = useRef<number | null>(null);
+  const buzzTimer = useRef<number | null>(null);
+  const lastBuzzAt = useRef<number>(0);
   const confettiFired = useRef(false);
   // A blurred question that comes back after an undo keeps the steps it already used
   const blurAfterUndo = useRef(0);
@@ -135,8 +155,9 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   useEffect(() => {
     soundEngine.stopGuessSound();
     setSoundPlaying(false);
-    setSheet(null);
-    if (stage === 'question') {
+    setSheet((s) => (s === 'online' ? s : null));
+    setBuzzBanner(null);
+    if (stage === 'question' && !isGuest) {
       setElapsed(0);
       setPaused(false);
       setStealMode(false);
@@ -146,11 +167,116 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     setCallState('idle');
     setCallLeft(60);
     return () => soundEngine.stopGuessSound();
-  }, [session.activeTileId, question?.id, stage]);
+  }, [session.activeTileId, question?.id, stage, isGuest]);
+
+  /* ---------- cross-network online room sync ---------- */
+
+  const buildLiveState = (): LiveSyncState => ({
+    blurStep,
+    paused,
+    stealMode,
+    stealLeft,
+    elapsed,
+    notice,
+    buzz: buzzBanner,
+    allowGuestControl,
+  });
+
+  // Host broadcasts authoritative state to all remote players across the internet
+  useEffect(() => {
+    if (!isHost) return;
+    onlineRoom.broadcastState(session, {
+      blurStep,
+      paused,
+      stealMode,
+      stealLeft,
+      elapsed,
+      notice,
+      buzz: buzzBanner,
+      allowGuestControl,
+    });
+  }, [isHost, session, blurStep, paused, stealMode, stealLeft, elapsed, notice, buzzBanner, allowGuestControl]);
+
+  // Guest mirrors live timer, blur step, notice & buzz alerts from Host
+  useEffect(() => {
+    if (!isGuest || !remoteLive) return;
+    setBlurStep(remoteLive.blurStep);
+    setPaused(remoteLive.paused);
+    setStealMode(remoteLive.stealMode);
+    setStealLeft(remoteLive.stealLeft);
+    setElapsed(remoteLive.elapsed);
+    setNotice(remoteLive.notice);
+    setBuzzBanner(remoteLive.buzz);
+    if (remoteLive.buzz && remoteLive.buzz.at !== lastBuzzAt.current) {
+      lastBuzzAt.current = remoteLive.buzz.at;
+      soundEngine.playBuzz();
+    }
+  }, [isGuest, remoteLive]);
+
+  const remoteHandlerRef = useRef<(action: RemoteAction) => void>(() => {});
+  remoteHandlerRef.current = (action: RemoteAction) => {
+    if (!isHost) return;
+    if (action.type === 'buzz') {
+      const stamp = Date.now();
+      lastBuzzAt.current = stamp;
+      soundEngine.playBuzz();
+      setPaused(true);
+      setBuzzBanner({ team: action.team, by: action.by, at: stamp });
+      if (buzzTimer.current) window.clearTimeout(buzzTimer.current);
+      buzzTimer.current = window.setTimeout(() => setBuzzBanner(null), 5000);
+      return;
+    }
+    if (!allowGuestControl) return;
+    if (action.type === 'pick_tile' && session.stage === 'board') {
+      const found = session.tiles.find((t) => t.tileId === action.tileId && !t.played);
+      if (found) openTile(found);
+    } else if (action.type === 'blur_clear' && session.stage === 'question') {
+      soundEngine.playClick();
+      setBlurStep((b) => Math.min(2, b + 1));
+    } else if (action.type === 'reveal' && session.stage === 'question') {
+      soundEngine.playRevealAnswer();
+      onUpdateSession({ ...session, stage: 'answer' });
+    } else if (action.type === 'toggle_pause' && session.stage === 'question') {
+      setPaused((p) => !p);
+    }
+  };
+
+  useEffect(() => {
+    if (!isHost) return;
+    return onlineRoom.subscribeActions((action) => remoteHandlerRef.current(action));
+  }, [isHost]);
+
+  const startOnlineHost = () => {
+    soundEngine.playClick();
+    onlineRoom.hostRoom(session, buildLiveState()).catch(() => {});
+  };
+
+  const copyInviteLink = async () => {
+    if (!onlineSnap?.code) return;
+    soundEngine.playClick();
+    const url = buildInviteUrl(onlineSnap.code);
+    try {
+      await navigator.clipboard.writeText(url);
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 2400);
+    } catch {
+      window.prompt(tr('نسخ الرابط'), url);
+    }
+  };
+
+  const shareViaWhatsApp = () => {
+    if (!onlineSnap?.code) return;
+    soundEngine.playClick();
+    const url = buildInviteUrl(onlineSnap.code);
+    const msg = english
+      ? `Join my Layali Al-Sham trivia game live! Room code: ${onlineSnap.code}\n${url}`
+      : `انضم للعبة ليالي الشام أونلاين الآن! كود الغرفة: ${onlineSnap.code}\n${url}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  };
 
   /* ---------- clocks ---------- */
 
-  const clockStopped = paused || callState === 'ready' || callState === 'running' || sheet !== null;
+  const clockStopped = isGuest || paused || callState === 'ready' || callState === 'running' || (sheet !== null && sheet !== 'online');
   useEffect(() => {
     if (stage !== 'question' || clockStopped) return;
     const id = window.setInterval(() => {
@@ -451,7 +577,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
       {sheet === 'menu' && (
         <Sheet title={tr('الخيارات')} onClose={() => setSheet(null)}>
           <div className="menu-grid grid gap-3">
-            {([0, 1] as const).map((t) => (
+            {!isGuest && ([0, 1] as const).map((t) => (
               <div key={t} className="card flex items-center gap-2 p-3">
                 <span className="flex-1 min-w-0 truncate text-lg font-bold">{nm(t)}</span>
                 <button type="button" className={`key key-round ${TEAM_KEY[t]}`} onClick={() => adjustScore(t, -100)} aria-label={tr('نقّص 100 من {team}', { team: nm(t) })}>
@@ -463,8 +589,14 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                 </button>
               </div>
             ))}
-            <button type="button" className="wide key justify-start" onClick={toggleTurn}>
-              <Pic e="🔄" size={30} /> {tr('الدور على: {team}', { team: nm(session.currentTurn) })}
+            {!isGuest && (
+              <button type="button" className="wide key justify-start" onClick={toggleTurn}>
+                <Pic e="🔄" size={30} /> {tr('الدور على: {team}', { team: nm(session.currentTurn) })}
+              </button>
+            )}
+            <button type="button" className={`wide key justify-start ${isHost || isGuest ? 'key-t1' : ''}`} onClick={() => setSheet('online')}>
+              <Pic e="🌍" size={30} />{' '}
+              {isHost || isGuest ? `${tr('غرفة اللعب أونلاين')} (${onlineSnap?.code})` : tr('دعوة أونلاين')}
             </button>
             <div className={`wide grid gap-3 ${canTv ? 'grid-cols-4' : 'grid-cols-3'}`}>
               <button type="button" className="key flex-col !gap-1 !px-2 text-base" onClick={onToggleMute}>
@@ -483,11 +615,136 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               )}
             </div>
             <button type="button" className="key justify-start" onClick={() => { soundEngine.playClick(); onExit(); }}>
-              <Pic e="🚪" size={30} /> {tr('اطلع وكمّل بعدين')}
+              <Pic e="🚪" size={30} /> {isGuest ? tr('مغادرة الغرفة') : tr('اطلع وكمّل بعدين')}
             </button>
-            <button type="button" className="key key-t2 justify-start" onClick={() => setSheet('end')}>
-              <Pic e="🏁" size={30} /> {tr('أنهِ اللعبة')}
-            </button>
+            {!isGuest && (
+              <button type="button" className="key key-t2 justify-start" onClick={() => setSheet('end')}>
+                <Pic e="🏁" size={30} /> {tr('أنهِ اللعبة')}
+              </button>
+            )}
+          </div>
+        </Sheet>
+      )}
+      {sheet === 'online' && (
+        <Sheet title={tr('غرفة اللعب أونلاين')} onClose={() => setSheet(null)}>
+          <div className="grid gap-4">
+            {(!onlineSnap || onlineSnap.role === 'offline') && (
+              <>
+                <p className="text-base font-medium leading-relaxed text-[var(--soft)]">
+                  {tr('العب مع أصحابك أو أهلك من مكانين وشبكتين مختلفتين عبر الإنترنت! أنشئ غرفة وأرسل الرابط أو الكود لهم.')}
+                </p>
+                {onlineSnap?.error && (
+                  <p role="alert" className="rounded-2xl bg-[var(--t2-soft)] px-4 py-2.5 text-center text-base font-bold text-[var(--t2-text)]">
+                    {tr(onlineSnap.error)}
+                  </p>
+                )}
+                <button type="button" className="key key-lamp key-big w-full" onClick={startOnlineHost}>
+                  <Pic e="🌍" size={28} /> {tr('إنشاء غرفة أونلاين')}
+                </button>
+              </>
+            )}
+
+            {isHost && onlineSnap && (
+              <>
+                <div className="card p-4 text-center">
+                  <p className="text-sm font-bold text-[var(--soft)]">
+                    {onlineSnap.status === 'connected' ? `🟢 ${tr('الغرفة شغّالة')}` : `⏳ ${tr('جاري فتح الغرفة...')}`}
+                  </p>
+                  <p className="mt-1 text-xs font-bold text-[var(--soft)]">{tr('كود الغرفة')}</p>
+                  <p dir="ltr" className="mt-1 font-mono text-4xl font-black tracking-[0.22em] text-[var(--blue)] select-all">
+                    {onlineSnap.code}
+                  </p>
+                </div>
+
+                {onlineSnap.error && (
+                  <p role="alert" className="rounded-2xl bg-[var(--t2-soft)] px-4 py-2.5 text-center text-base font-bold text-[var(--t2-text)]">
+                    {tr(onlineSnap.error)}
+                  </p>
+                )}
+
+                <div className="grid grid-cols-2 gap-3">
+                  <button type="button" className="key key-blue !px-3" onClick={copyInviteLink}>
+                    <Copy className="h-5 w-5 shrink-0" />
+                    <span>{linkCopied ? tr('تم النسخ') : tr('نسخ الرابط')}</span>
+                  </button>
+                  <button type="button" className="key key-t1 !px-3" onClick={shareViaWhatsApp}>
+                    <Share2 className="h-5 w-5 shrink-0" />
+                    <span>{tr('شارك واتساب')}</span>
+                  </button>
+                </div>
+
+                <div className="card p-3 text-start">
+                  <p className="mb-2 text-base font-extrabold">
+                    {tr('اللاعبون المتصلون')} ({onlineSnap.peers.length})
+                  </p>
+                  {onlineSnap.peers.length === 0 ? (
+                    <p className="text-sm font-medium text-[var(--soft)]">{tr('بانتظار انضمام الضيوف بالرابط أو الكود...')}</p>
+                  ) : (
+                    <div className="flex flex-wrap gap-2">
+                      {onlineSnap.peers.map((p) => (
+                        <span
+                          key={p.id}
+                          className={`rounded-xl px-3 py-1 text-sm font-bold text-white ${
+                            p.team === 0 ? 'bg-[var(--t1)]' : p.team === 1 ? 'bg-[var(--t2)]' : 'bg-[var(--blue)]'
+                          }`}
+                        >
+                          {p.name} • {p.team === 'spectator' ? tr('مشاهد') : nm(p.team)}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    onlineRoom.setAllowGuestControl(!allowGuestControl);
+                  }}
+                  className={`key !justify-between !px-4 text-start text-base ${allowGuestControl ? 'key-blue' : ''}`}
+                >
+                  <span className="flex-1">{tr('السماح للضيوف بالتحكم (اختيار الأسئلة والتوضيح)')}</span>
+                  <span className="font-extrabold">{allowGuestControl ? '✓' : '✕'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="key key-t2 w-full"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    onlineRoom.leave();
+                    setSheet(null);
+                  }}
+                >
+                  {tr('إغلاق الغرفة')}
+                </button>
+              </>
+            )}
+
+            {isGuest && onlineSnap && (
+              <>
+                <div className="card p-4 text-center">
+                  <p className="text-base font-extrabold text-[var(--t1-text)]">
+                    {onlineSnap.status === 'connected' ? `🟢 ${tr('متصل بالغرفة')}` : `⚠️ ${tr(onlineSnap.error || 'انقطع الاتصال بغرفة المضيف.')}`}
+                  </p>
+                  <p dir="ltr" className="mt-1 font-mono text-3xl font-black tracking-[0.22em] text-[var(--blue)]">
+                    {onlineSnap.code}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="key key-t2 w-full"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    onlineRoom.leave();
+                    setSheet(null);
+                    onExit();
+                  }}
+                >
+                  {tr('مغادرة الغرفة')}
+                </button>
+              </>
+            )}
           </div>
         </Sheet>
       )}
@@ -624,7 +881,14 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             {!showAnswer && (
               <button
                 type="button"
-                onClick={() => { if (!timeUp) setPaused((p) => !p); }}
+                onClick={() => {
+                  if (timeUp) return;
+                  if (isGuest) {
+                    if (allowGuestControl) onlineRoom.sendAction({ type: 'toggle_pause' });
+                  } else {
+                    setPaused((p) => !p);
+                  }
+                }}
                 aria-label={paused ? tr('كمّل الوقت') : tr('وقّف الوقت')}
                 className="q-clock flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-white/20 px-3 text-2xl font-extrabold tabular-nums"
               >
@@ -647,6 +911,14 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         </header>
 
         <main className={`q-main ${sideBySide ? 'has-pic' : ''} mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-5 px-4 py-5 text-center`}>
+          {buzzBanner && (
+            <div
+              role="alert"
+              className={`pop w-full rounded-2xl px-4 py-3 text-center text-xl font-extrabold text-white shadow-lg ring-4 ring-[var(--lamp)] ${TEAM_BG[buzzBanner.team]}`}
+            >
+              <Pic e="🔔" size={28} className="inline-block align-middle" /> {buzzBanner.by} ({nm(buzzBanner.team)}) — {tr('ضغط الجرس!')}
+            </div>
+          )}
           {noticeBar && <div className="w-full">{noticeBar}</div>}
           {decider && !showAnswer && (
             <p className="rounded-2xl bg-[var(--card)] px-4 py-2 text-lg font-bold">{tr('أول فريق يجاوب صح بيفوز')}</p>
@@ -671,7 +943,18 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
 
           {/* picture */}
           {question.visualChallenge && (
-            <VisualChallengeCard spec={question.visualChallenge} revealed={showAnswer} blurStep={blurStep} onBlurStepChange={setBlurStep} />
+            <VisualChallengeCard
+              spec={question.visualChallenge}
+              revealed={showAnswer}
+              blurStep={blurStep}
+              onBlurStepChange={(next) => {
+                if (isGuest) {
+                  if (allowGuestControl) onlineRoom.sendAction({ type: 'blur_clear' });
+                } else {
+                  setBlurStep(next);
+                }
+              }}
+            />
           )}
           {question.visualGrid && <VisualGridCard spec={question.visualGrid} revealed={showAnswer} />}
           {question.words && (
@@ -761,7 +1044,31 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         {/* actions */}
         <footer className="q-foot sticky bottom-0 z-10 bg-[var(--bg)] px-4 pt-3 safe-bottom">
           <div className="mx-auto grid max-w-3xl gap-3">
-            {!showAnswer ? (
+            {isGuest ? (
+              !showAnswer ? (
+                onlineSnap?.guestTeam === 'spectator' ? (
+                  <p className="rounded-2xl bg-[var(--card)] px-4 py-3 text-center text-lg font-bold text-[var(--soft)]">
+                    👀 {tr('وضع المشاهدة المباشرة')}
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    className={`key key-lamp key-big w-full`}
+                    onClick={() => {
+                      soundEngine.playBuzz();
+                      const team = onlineSnap?.guestTeam === 0 ? 0 : 1;
+                      onlineRoom.sendAction({ type: 'buzz', team, by: guestName || nm(team) });
+                    }}
+                  >
+                    <Pic e="🔔" size={32} /> {tr('جرس الإجابة!')}
+                  </button>
+                )
+              ) : (
+                <p className="rounded-2xl bg-[var(--card)] px-4 py-3 text-center text-lg font-bold text-[var(--soft)]">
+                  ⏳ {tr('بانتظار المضيف لاحتساب النقاط...')}
+                </p>
+              )
+            ) : !showAnswer ? (
               <>
                 {timeUp && !stealMode && <p className="text-center text-xl font-extrabold">{tr('خلص الوقت!')}</p>}
                 {timeUp && stealMode && <p className="text-center text-xl font-extrabold">{tr('خلص وقت الفريق الثاني!')}</p>}
@@ -855,18 +1162,23 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         {sheet === 'more' && (
           <Sheet title={tr('خيارات السؤال')} onClose={() => setSheet(null)}>
             <div className="grid gap-3">
-              {showAnswer && (
+              {!isGuest && showAnswer && (
                 <button type="button" className="key !justify-start" onClick={() => onUpdateSession({ ...session, stage: 'question' })}>
                   <Pic e="❓" size={30} /> {tr('ارجع للسؤال')}
                 </button>
               )}
-              {!decider && (
+              {!isGuest && !decider && (
                 <button type="button" className="key !justify-start" onClick={() => { soundEngine.playClick(); onUpdateSession({ ...session, stage: 'board', activeTileId: null, activeQuestionLifeline: null }); }}>
                   <Pic e="↩️" size={30} /> {tr('اتركوه وارجعوا للّوحة')}
                 </button>
               )}
-              <button type="button" className="key !justify-start" onClick={cancelQuestion}>
-                <Pic e="🚫" size={30} /> {tr('ألغِ السؤال بدون نقاط')}
+              {!isGuest && (
+                <button type="button" className="key !justify-start" onClick={cancelQuestion}>
+                  <Pic e="🚫" size={30} /> {tr('ألغِ السؤال بدون نقاط')}
+                </button>
+              )}
+              <button type="button" className="key !justify-start" onClick={() => setSheet('online')}>
+                <Pic e="🌍" size={30} /> {tr('غرفة اللعب أونلاين')}
               </button>
               <button type="button" className="key !justify-start" onClick={() => setSheet('menu')}>
                 <Pic e="⚙️" size={30} /> {tr('خيارات اللعبة')}
@@ -905,7 +1217,17 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         key={t.tileId}
         type="button"
         data-tile={t.tileId}
-        onClick={() => openTile(t)}
+        disabled={isGuest && !allowGuestControl}
+        onClick={() => {
+          if (isGuest) {
+            if (allowGuestControl) {
+              soundEngine.playSelectTile();
+              onlineRoom.sendAction({ type: 'pick_tile', tileId: t.tileId });
+            }
+          } else {
+            openTile(t);
+          }
+        }}
         className={`key key-blue !rounded-xl !px-0 !py-1 text-lg tabular-nums board-tile ${tall && !tv ? '!text-xl' : ''}`}
       >
         {t.points}
@@ -925,6 +1247,19 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               <p key={teams[t].score} className="pop text-3xl font-extrabold leading-none tabular-nums" data-score={t}>{teams[t].score}</p>
             </div>
           ))}
+          <button
+            type="button"
+            onClick={() => setSheet('online')}
+            aria-label={tr('غرفة اللعب أونلاين')}
+            className={`key !min-h-0 !rounded-2xl !px-3 ${isHost || isGuest ? 'key-t1' : ''}`}
+          >
+            <Pic e="🌍" size={24} />
+            {(isHost || isGuest) && (
+              <span className="text-sm font-extrabold tabular-nums">
+                {isHost ? onlineSnap?.peers.length ?? 0 : '●'}
+              </span>
+            )}
+          </button>
           <button type="button" onClick={() => setSheet('menu')} aria-label={tr('الخيارات')} className="key !min-h-0 w-13 !rounded-2xl !px-3">
             <Menu className="h-6 w-6" />
           </button>
@@ -938,12 +1273,12 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               {tr('دور')} <span className={turn === 0 ? 'text-[var(--t1-text)]' : 'text-[var(--t2-text)]'}>{nm(turn)}</span>
             </p>
           )}
-          {hasPit && !noticeBar && (
+          {!isGuest && hasPit && !noticeBar && (
             <button type="button" onClick={togglePit} aria-pressed={pitOn} className={`key !min-h-11 !py-1 !px-3 text-base ${pitOn ? 'key-lamp' : ''}`}>
               <Pic e="🕳️" size={26} /> {pitOn ? tr('الحفرة شغّالة') : tr('الحفرة')}
             </button>
           )}
-          {session.undo && (
+          {!isGuest && session.undo && (
             <button type="button" onClick={undoLast} className="key !min-h-11 !py-1 !px-3 text-base">
               <Undo2 className="h-5 w-5" /> {tr('تراجع')}
             </button>

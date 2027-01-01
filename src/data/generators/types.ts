@@ -49,7 +49,7 @@ export function dedupeQuestions(items: QuestionItem[]): QuestionItem[] {
     const vgKey = item.visualGrid
       ? `${item.visualGrid.cols}:${item.visualGrid.highlightIndices.join(',')}:${item.visualGrid.cells.slice(0, 6).join('')}`
       : '';
-    const qKey = `${item.question.trim()}|${item.visualBadge || ''}|${item.quoteText || ''}|${item.soundKey || ''}|${vcKey}|${vgKey}`;
+    const qKey = `${item.question.trim()}|${item.visualBadge || ''}|${item.quoteText || ''}|${item.soundKey || ''}|${item.imageUrl || ''}|${vcKey}|${vgKey}`;
     if (seenIds.has(item.id) || seenQ.has(qKey)) continue;
     seenIds.add(item.id);
     seenQ.add(qKey);

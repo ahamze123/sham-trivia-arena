@@ -2,7 +2,7 @@ import type { CategoryDefinition } from '../types/game';
 
 /**
  * Part 2 of Classic Seen Jeem Categories (10 categories):
- * أفلام ومسلسلات وفن (5): Lord of the Rings (1, 2, 3), Marvel (فقط), أفلام ومسلسلات أجنبية، مسلسلات تركية، أغاني وطرب
+ * أفلام ومسلسلات وفن (8): Lord of the Rings (1, 2, 3), Marvel (فقط), Harry Potter, K-Pop Demon Hunters, Ninjago, That's So Raven, Zack & Cody, أفلام ومسلسلات أجنبية
  * ألغاز وتفكير (2 — منفصلة تماماً حسب اللغة): ألغاز وتفكير (عربي)، Brain Teasers (English)
  * منوعات وترفيه (3): أكلات الشام والعالم، سيارات، شركات وبراندات عالمية
  */
@@ -150,56 +150,26 @@ export const CATEGORIES_PART_2: CategoryDefinition[] = [
     ],
   },
   {
-    id: 'world-music',
-    name: 'أغاني وطرب',
-    group: 'أفلام ومسلسلات وفن',
-    description: 'فيروز، صباح فخري، أم كلثوم، كاظم الساهر، عمرو دياب، ونجوم الغناء العالمي',
-    country: 'ENTERTAINMENT',
-    artKey: 'music',
-    questions: [
-      { id: 'mus-200-1', points: 200, question: 'من هي المطربة اللبنانية الكبيرة الملقبة بـ "جارة القمر"؟', answer: 'فيروز' },
-      { id: 'mus-200-2', points: 200, question: 'من هي المطربة المصرية الملقبة بـ "كوكب الشرق"؟', answer: 'أم كلثوم' },
-      { id: 'mus-400-1', points: 400, question: 'من هو الفنان العراقي الملقب بـ "القيصر"؟', answer: 'كاظم الساهر' },
-      { id: 'mus-400-2', points: 400, question: 'من هو المغني الأمريكي الراحل الملقب بـ "ملك البوب" (King of Pop)؟', answer: 'مايكل جاكسون (Michael Jackson)' },
-      { id: 'mus-600-1', points: 600, question: 'من هو الفنان السوري الكبير الملقب بـ "ملك القدود الحلبية" وصاحب رائعة "فوق النخل"؟', answer: 'صباح فخري رحمه الله' },
-      { id: 'mus-600-2', points: 600, question: 'كم عدد المفاتيح القياسية في آلة البيانو الكاملة (الأبيض والأسود معاً)؟', answer: '88 مفتاحاً' },
-    ],
-  },
-  {
     id: 'brain-teasers-ar',
     name: 'ألغاز وتفكير (عربي)',
     group: 'ألغاز وتفكير',
-    description: 'ألغاز ذكية وحزازير عربية ١٠٠٪ (عربي صافي بدون خلط لغات) تشعل الحماس في السهرة!',
+    description: 'ألغاز ذكية للكبار، حل الجرائم وكشف القاتل، معادلات خادعة، وأوجد الاختلاف — بدون تكرار أنماط مملة!',
     country: 'BRAIN',
     flagEmoji: '🧠',
     artKey: 'riddles',
     badge: 'عربي ١٠٠٪',
-    questions: [
-      { id: 'rid-200-1', points: 200, question: 'ما هو الشيء الذي يمشي بلا أرجل ويبكي بلا عيون؟', answer: 'السحاب (الغيم)' },
-      { id: 'rid-200-2', points: 200, question: 'ما هو الشيء الذي كلما أخذتَ منه كَبُر؟', answer: 'الحفرة' },
-      { id: 'rid-400-1', points: 400, question: 'ما هو الشيء الذي له أسنان كثيرة لكنه لا يعض؟', answer: 'المشط (أو المنشار)' },
-      { id: 'rid-400-2', points: 400, question: 'أربعة إخوة لهم رأس واحد، من هم؟', answer: 'أرجل الطاولة' },
-      { id: 'rid-600-1', points: 600, question: 'ما هو الشيء الذي تشتريه وهو أسود، وعندما تستخدمه يصبح أحمر، وعندما تنتهي منه يصبح رمادياً؟', answer: 'الفحم' },
-      { id: 'rid-600-2', points: 600, question: 'إذا كانت ساعة الحائط تشير إلى ٣:١٥ تماماً، فكم الزاوية الصغرى بالدرجات بين عقرب الساعات وعقرب الدقائق؟', answer: '٧.٥ درجات' },
-    ],
+    questions: [],
   },
   {
     id: 'brain-teasers-en',
     name: 'Brain Teasers (English)',
     group: 'ألغاز وتفكير',
-    description: '100% pure English riddles, lateral thinking puzzles, and clever logic brain teasers — zero Arabic mixed in!',
+    description: '100% pure English clever adult riddles, detective crime mysteries, trick equations & spot-the-difference!',
     country: 'BRAIN',
     flagEmoji: '💡',
     artKey: 'brain_en',
     badge: 'English 100%',
-    questions: [
-      { id: 'bten-b-1', points: 200, isEnglish: true, question: 'What has keys that open no locks, space but no room, and lets you enter without going inside?', answer: 'A keyboard' },
-      { id: 'bten-b-2', points: 200, isEnglish: true, question: 'The more you take, the more you leave behind. What are they?', answer: 'Footsteps' },
-      { id: 'bten-b-3', points: 400, isEnglish: true, question: 'I speak without a mouth and hear without ears. I have nobody, but I come alive with wind. What am I?', answer: 'An echo' },
-      { id: 'bten-b-4', points: 400, isEnglish: true, question: 'You are in a race and you overtake the person in second place. What place are you in now?', answer: 'Second place' },
-      { id: 'bten-b-5', points: 600, isEnglish: true, question: 'A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?', answer: '5 cents ($0.05 — bat is $1.05)' },
-      { id: 'bten-b-6', points: 600, isEnglish: true, question: 'What English word is spelled incorrectly in every single dictionary?', answer: 'The word "incorrectly"' },
-    ],
+    questions: [],
   },
   {
     id: 'food-world',

@@ -49,8 +49,11 @@ import {
   generateZoomQuestions,
 } from './generators/visualAudioGamesEngine';
 import {
+  generateCartoonCelebsQuestions,
+  generateHiddenLogosQuestions,
+} from './generators/logosAndCelebsEngine';
+import {
   generateBrandsQuestions,
-  generateGlobalMusicQuestions,
   generateKidsEmojiQuestions,
   generateKidsGamingQuestions,
   generateKidsHeroesQuestions,
@@ -149,6 +152,8 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'lawen-sura': expanded = generateLawenSuraQuestions(q); break;
     case 'waddeh-shway': expanded = generateWaddehShwayQuestions(q); break;
     case 'ibhas-shway': expanded = generateIbhasShwayQuestions(q); break;
+    case 'logos-hidden': expanded = generateHiddenLogosQuestions(q); break;
+    case 'celebs-cartoon': expanded = generateCartoonCelebsQuestions(q); break;
     case 'jamad-hayawan': expanded = generateWordGameQuestions(); break;
 
     // أفلام ومسلسلات وفن (9)
@@ -160,7 +165,6 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'thats-so-raven': expanded = generateThatsSoRavenQuestions(q); break;
     case 'zack-and-cody': expanded = generateZackAndCodyQuestions(q); break;
     case 'foreign-movies': expanded = generateMoviesQuestions(q); break;
-    case 'world-music': expanded = generateGlobalMusicQuestions(q); break;
 
     // ألغاز وتفكير (2 — منفصلة لغة عربية / لغة إنجليزية)
     case 'brain-teasers-ar': expanded = expandClassicRiddlesQuestions(q); break;

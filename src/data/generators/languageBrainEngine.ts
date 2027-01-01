@@ -155,109 +155,212 @@ export function generateEnglishLanguageQuestions(base: QuestionItem[]): Question
 }
 
 /* ============================================================================
- * 3. كلمات عربية (Arabic Words: Meanings, Plurals, Opposites & Rare Words — 160+ Qs)
+ * 3. كلمات عربية (Arabic Word by Definition + First Letter — 84 Qs across ALL 28 Arabic letters!)
+ * Shows the starting letter + exact definition -> player guesses the Arabic word!
  * ========================================================================== */
-const AR_WORDS_MEANINGS: Array<[string, string, PointValue]> = [
-  ['الغيث', 'المطر النافع', 200], ['اللَّيث', 'الأسد', 200], ['الحُسام', 'السيف القاطع', 200],
-  ['السَّقم', 'المرض', 200], ['النَّدى', 'قطرات الماء الصباحية (وأيضاً الكرم)', 200], ['البَيداء', 'الصحراء الواسعة', 200],
-  ['الوَغى', 'الحرب أو شدة المعركة', 400], ['المُزن', 'السحاب الأبيض المثقل بالمطر', 400], ['الثُّريّا', 'مجموعة نجوم لامعة عالية في السماء', 400],
-  ['الغضنفر', 'الأسد', 400], ['الهِزَبْر', 'الأسد الضخم', 400], ['الشُّهب', 'النجوم أو الكتل المضيئة الساقطة في السماء', 200],
-  ['اليَمّ', 'البحر', 400], ['العَسجَد', 'الذهب', 600], ['اللُّجَين', 'الفضة', 600],
-  ['السَّحَر', 'الوقت الذي يسبق الفجر مباشرة', 400], ['الحَلك', 'شدة سواد الليل وظلامه', 600], ['الغَسَق', 'بداية ظلام الليل', 400],
-  ['الأُفُق', 'الخط الذي يلتقي عنده نظرنا بين السماء والأرض', 200], ['القَسْوَرَة', 'الأسد (أو الرامي الصياد)', 600],
-  ['الصَّمصام', 'السيف الصارم القاطع', 600], ['الوَبل', 'المطر الغزير الشديد', 600], ['الطَّلّ', 'المطر الخفيف الناعم', 600],
-  ['الرَّوض', 'البستان أو الأرض الخضراء المليئة بالماء والأزهار', 200], ['الجَوى', 'شدة الشوق أو الحزن الداخلي', 600],
-  ['الكَرى', 'النوم والنعاس', 600], ['الهَجير', 'شدة حرّ الظهيرة', 600], ['الصَّقيع', 'البرد الشديد المتجمد', 200],
-  ['الشَّذى', 'الرائحة العطرة الطيبة', 400], ['الأَريج', 'العطر الفواح الجميل', 400], ['العَبق', 'أثر الرائحة الطيبة الباقي في المكان', 400],
-  ['المُهَنَّد', 'السيف المصنوع من حديد الهند', 600], ['الأَثيل', 'الأصيل والعريق في المجد', 600], ['الباسِل', 'الشجاع الجريء', 200],
+// [points, firstLetter, definitionAr, answerWord, definitionEn, answerEn]
+export const AR_LETTER_DEF_QS: Array<[PointValue, string, string, string, string, string]> = [
+  // ---- EASY (200) — 28 crisp everyday Arabic words (A-Z / أ-ي) ----
+  [200, 'أ', 'فاكهة استوائية صفراء ذات قشرة شائكة وتاج أخضر من الأعلى.', 'أناناس', 'Starts with "أ": A tropical fruit with spiky yellow skin and a green leafy crown.', 'أناناس (Pineapple)'],
+  [200, 'ب', 'وسيلة نقل بحرية ضخمة تطفو وتبحر عبر المحيطات لنقل المسافرين والبضائع.', 'باخرة', 'Starts with "ب": A large ship that sails across seas and oceans.', 'باخرة (Ship)'],
+  [200, 'ت', 'ثمرة حلوة داكنة تنمو في عناقيد عالية على شجرة النخيل وتُؤكل في رمضان.', 'تمر', 'Starts with "ت": A sweet fruit that grows in clusters on palm trees.', 'تمر (Dates)'],
+  [200, 'ث', 'ماء متجمّد أبيض ناعم يتساقط من السماء في فصل الشتاء البارد.', 'ثلج', 'Starts with "ث": Soft white frozen ice crystals falling from winter clouds.', 'ثلج (Snow)'],
+  [200, 'ج', 'تضاريس أرضية شاهقة الارتفاع لها قمة عالية فوق سطح الأرض.', 'جبل', 'Starts with "ج": A very tall natural landform rising to a high peak.', 'جبل (Mountain)'],
+  [200, 'ح', 'أرض مزروعة بالأشجار والزهور والعشب الأخضر للتنزه والراحة.', 'حديقة', 'Starts with "ح": A piece of ground planted with flowers, grass, and trees.', 'حديقة (Garden)'],
+  [200, 'خ', 'رسم مصغّر يوضح شكل القارات والدول والبحار والطرق على ورقة.', 'خريطة', 'Starts with "خ": A drawing showing countries, seas, cities, and roads.', 'خريطة (Map)'],
+  [200, 'د', 'آلة نقل ذات عجلتين تُقاد بتحريك الدواسات بالقدمين بدون محرك.', 'دراجة', 'Starts with "د": A two-wheeled vehicle powered by pedaling with your feet.', 'دراجة (Bicycle)'],
+  [200, 'ذ', 'معدن أصفر لامع ثمين جداً تُصنع منه المجوهرات والخواتم.', 'ذهب', 'Starts with "ذ": A precious shiny yellow metal used for jewelry.', 'ذهب (Gold)'],
+  [200, 'ر', 'فصل السنة الذي تتفتح فيه الأزهار ويعتدل فيه الجو بعد الشتاء.', 'ربيع', 'Starts with "ر": The mild season after winter when flowers bloom.', 'ربيع (Spring)'],
+  [200, 'ز', 'أطول حيوان بري على وجه الأرض، يتميز برقبة طويلة جداً ويأكل أوراق الأشجار العالية.', 'زرافة', 'Starts with "ز": The tallest wild land animal with a very long neck.', 'زرافة (Giraffe)'],
+  [200, 'س', 'أداة نرتديها في المعصم أو نعلقها على الحائط لمعرفة الوقت.', 'ساعة', 'Starts with "س": A device worn on the wrist or hung on a wall to tell time.', 'ساعة (Clock / Watch)'],
+  [200, 'ش', 'النجم المضيء الساخن الذي يمنح الأرض الضوء والدفء في النهار.', 'شمس', 'Starts with "ش": The bright glowing star that lights up the daytime sky.', 'شمس (Sun)'],
+  [200, 'ص', 'أرض شاسعة مغطاة بالرمال قليلة المطر والنبات تعيش فيها الجمال.', 'صحراء', 'Starts with "ص": A vast dry sandy land with very little rain.', 'صحراء (Desert)'],
+  [200, 'ض', 'الظاهرة الجوية التي تظهر كسحابة بيضاء كثيفة قريبة من الأرض تقلل الرؤية صباحاً.', 'ضباب', 'Starts with "ض": A thick cloud of tiny water drops close to the ground that limits visibility.', 'ضباب (Fog)'],
+  [200, 'ط', 'الشخص المتخصص في فحص المرضى وعلاجهم ووصف الدواء المناسب لهم.', 'طبيب', 'Starts with "ط": A trained specialist who examines and treats sick people.', 'طبيب (Doctor)'],
+  [200, 'ظ', 'البقعة المظلمة التي تتكون على الأرض عندما يحجب جسم ما ضوء الشمس.', 'ظل', 'Starts with "ظ": The dark shape cast on the ground when an object blocks light.', 'ظل (Shadow)'],
+  [200, 'ع', 'مادة طبيعية حلوة وصحية جداً يصنعها النحل من رحيق الأزهار.', 'عسل', 'Starts with "ع": A thick sweet golden liquid produced by honeybees.', 'عسل (Honey)'],
+  [200, 'غ', 'أرض واسعة مليئة بالأشجار الكثيفة والحيوانات البرية.', 'غابة', 'Starts with "غ": A large area thickly covered with trees and wildlife.', 'غابة (Forest)'],
+  [200, 'ف', 'أضخم حيوان بري في العالم له خرطوم طويل وأذنان كبيرتان.', 'فيل', 'Starts with "ف": The largest land animal, with a long trunk and big ears.', 'فيل (Elephant)'],
+  [200, 'ق', 'جرم سماوي يضيء السماء ليلاً ويدور حول كوكب الأرض.', 'قمر', 'Starts with "ق": The bright natural satellite orbiting Earth at night.', 'قمر (Moon)'],
+  [200, 'ك', 'مجموعة أوراق مطبوعة ومجلدة نقرأ فيها القصص والمعلومات.', 'كتاب', 'Starts with "ك": Bound printed pages containing stories or information.', 'كتاب (Book)'],
+  [200, 'ل', 'ثمرة حمضية صفراء حامضة الطعم غنية بفيتامين سي.', 'ليمون', 'Starts with "ل": A sour yellow citrus fruit rich in vitamin C.', 'ليمون (Lemon)'],
+  [200, 'م', 'أداة نحملها فوق رؤوسنا لتحمينا من المطر أو أشعة الشمس.', 'مظلة', 'Starts with "م": A folding cover held overhead to protect from rain or sun.', 'مظلة (Umbrella)'],
+  [200, 'ن', 'مجرى مائي طبيعي عذب طويل يجري نحو البحر أو البحيرة.', 'نهر', 'Starts with "ن": A long natural stream of fresh water flowing to the sea.', 'نهر (River)'],
+  [200, 'ه', 'جهاز إلكتروني نستخدمه للاتصال بالآخرين وإرسال الرسائل.', 'هاتف', 'Starts with "ه": A device used to call and message people far away.', 'هاتف (Telephone)'],
+  [200, 'و', 'بقعة خضراء خصبة فيها ماء وأشجار نخيل وسط الصحراء القاحلة.', 'واحة', 'Starts with "و": A fertile green spot with water and palms in the middle of a desert.', 'واحة (Oasis)'],
+  [200, 'ي', 'زهرة بيضاء صغيرة ذات رائحة عطرية ساحرة تُعد رمز مدينة دمشق.', 'ياسمين', 'Starts with "ي": A fragrant small white flower iconic to Damascus.', 'ياسمين (Jasmine)'],
+
+  // ---- MEDIUM (400) — 28 richer Arabic vocabulary words ----
+  [400, 'أ', 'الخط الوهمي البعيد الذي يبدو فيه أن السماء تلتقي بالأرض أو البحر.', 'أُفُق', 'Starts with "أ": The distant line where the sky seems to meet the earth or sea.', 'أُفُق (Horizon)'],
+  [400, 'ب', 'جبل له فوهة في قمته تخرج منها الحمم المنصهرة والرماد الساخن.', 'بركان', 'Starts with "ب": A mountain with an opening that erupts hot lava and ash.', 'بركان (Volcano)'],
+  [400, 'ت', 'المقراب البصري الذي يستخدمه العلماء لرصد النجوم والكواكب البعيدة.', 'تلسكوب', 'Starts with "ت": An optical instrument used to observe distant stars and planets.', 'تلسكوب (Telescope)'],
+  [400, 'ث', 'ثروة أو مجموعة من النجوم اللامعة العالية في السماء تُضرب بها الأمثال في العلو.', 'ثُريّا', 'Starts with "ث": The bright Pleiades star cluster, famous as a symbol of loftiness.', 'ثُريّا (Pleiades)'],
+  [400, 'ج', 'أرض تحيط بها المياه من جميع الجهات الأربع.', 'جزيرة', 'Starts with "ج": A piece of land completely surrounded by water.', 'جزيرة (Island)'],
+  [400, 'ح', 'اسم فصيح مشهور يُطلق على السيف القاطع الحاد.', 'حُسام', 'Starts with "ح": A classic Arabic word meaning a sharp cutting sword.', 'حُسام (Sharp sword)'],
+  [400, 'خ', 'صوت جريان الماء العذب الصافي في الجداول والأنهار.', 'خرير', 'Starts with "خ": The gentle murmuring sound of flowing water.', 'خرير (Murmur of water)'],
+  [400, 'د', 'حيوان بحري ثديي شديد الذكاء واللطف يُعرف بصداقته للإنسان وقفزاته في البحر.', 'دولفين', 'Starts with "د": A highly intelligent playful marine mammal.', 'دولفين (Dolphin)'],
+  [400, 'ذ', 'القدرة العقلية على حفظ المعلومات وتذكّر الأحداث الماضية.', 'ذاكرة', 'Starts with "ذ": The mental ability to store and recall past information.', 'ذاكرة (Memory)'],
+  [400, 'ر', 'بستان أخضر جميل مليء بالماء والورود والأشجار.', 'رَوض', 'Starts with "ر": A lush green garden filled with water and blossoms.', 'رَوض (Lush meadow/garden)'],
+  [400, 'ز', 'اهتزاز مفاجئ وقوي في طبقات القشرة الأرضية.', 'زلزال', 'Starts with "ز": A sudden violent shaking of the Earth’s crust.', 'زلزال (Earthquake)'],
+  [400, 'س', 'الوقت الهادئ المبارك الذي يسبق طلوع الفجر مباشرة.', 'سَحَر', 'Starts with "س": The quiet predawn hour just before daybreak.', 'سَحَر (Predawn)'],
+  [400, 'ش', 'الرائحة العطرة الطيبة الزكية التي تفوح من الأزهار أو الطيب.', 'شَذى', 'Starts with "ش": A sweet, pleasant, lingering fragrance.', 'شَذى (Fragrance)'],
+  [400, 'ص', 'الصوت العالي الذي يصدره الحصان.', 'صهيل', 'Starts with "ص": The neighing sound made by a horse.', 'صهيل (Neighing)'],
+  [400, 'ض', 'شخص يحلّ عندك في البيت لتكرمه وتستقبله بالترحاب.', 'ضيف', 'Starts with "ض": A visitor welcomed and hosted in your home.', 'ضيف (Guest)'],
+  [400, 'ط', 'حالة الجو اليومية من حرارة ورياح وأمطار ورطوبة في مكان معيّن.', 'طقس', 'Starts with "ط": The daily atmospheric conditions of temperature, wind, and rain.', 'طقس (Weather)'],
+  [400, 'ظ', 'وعاء ورقي نضع بداخله الرسالة قبل إرسالها بالبريد.', 'ظرف', 'Starts with "ظ": A flat folded paper container used to mail a letter.', 'ظرف (Envelope)'],
+  [400, 'ع', 'صوت الذئب الطويل الحزين الذي يُسمع ليلاً.', 'عواء', 'Starts with "ع": The long howling sound made by a wolf.', 'عواء (Howl)'],
+  [400, 'غ', 'المطر النافع المبارك الذي ينزل بعد الجفاف فيروي الأرض.', 'غيث', 'Starts with "غ": Abundant life-giving rain after a dry spell.', 'غيث (Beneficial rain)'],
+  [400, 'ف', 'أول ظهور لنور الصباح في الأفق قبل شروق الشمس.', 'فجر', 'Starts with "ف": The first light of morning appearing before sunrise.', 'فجر (Dawn)'],
+  [400, 'ق', 'كتاب ضخم يضم معاني الكلمات وشرحها مرتبةً حسب الحروف.', 'قاموس', 'Starts with "ق": A reference book listing words and their meanings.', 'قاموس (Dictionary)'],
+  [400, 'ك', 'ظاهرة فلكية يحجب فيها القمر ضوء الشمس عن الأرض في النهار.', 'كسوف', 'Starts with "ك": An astronomical event when the Moon blocks the Sun.', 'كسوف (Solar eclipse)'],
+  [400, 'ل', 'اسم عربي فصيح شهير يُطلق على الأسد القوي الشجاع.', 'لَيث', 'Starts with "ل": A classic eloquent Arabic name for the lion.', 'لَيث (Lion)'],
+  [400, 'م', 'السحاب الأبيض الكثيف المثقَل بقطرات المطر.', 'مُزن', 'Starts with "م": White rain-bearing clouds heavy with water.', 'مُزن (Rain clouds)'],
+  [400, 'ن', 'قطرات الماء الصغيرة التي تتجمع على أوراق النباتات في الصباح الباكر.', 'نَدى', 'Starts with "ن": Tiny water droplets forming on leaves in the early morning.', 'نَدى (Dew)'],
+  [400, 'ه', 'الصوت الدافئ اللطيف الذي يصدره طائر الحمام.', 'هديل', 'Starts with "ه": The soft cooing sound made by doves and pigeons.', 'هديل (Cooing)'],
+  [400, 'و', 'كلمة فصيحة تعني الحرب أو شدة المعركة وجلبتها.', 'وَغى', 'Starts with "و": A classical Arabic word meaning battle or the clamor of war.', 'وَغى (Battle)'],
+  [400, 'ي', 'كلمة عربية فصيحة وردت في القرآن الكريم وتعني البحر.', 'يَمّ', 'Starts with "ي": A classical Arabic word mentioned in the Quran meaning the sea.', 'يَمّ (The sea)'],
+
+  // ---- HARD (600) — 28 eloquent & rare Arabic gems across all 28 letters ----
+  [600, 'أ', 'أداة فلكية تاريخية قديمة طوّرها المسلمون لقياس ارتفاع النجوم وتحديد المواقع.', 'إسطرلاب', 'Starts with "أ/إ": An ancient astronomical instrument perfected by Islamic scholars to measure star altitudes.', 'إسطرلاب (Astrolabe)'],
+  [600, 'ب', 'كلمة عربية فصيحة تُطلق على الصحراء الواسعة الفسيحة.', 'بَيداء', 'Starts with "ب": A classical Arabic word for a vast open desert.', 'بَيداء (Vast desert)'],
+  [600, 'ت', 'النظر العميق الهادئ في الكون أو الأفكار للتدبّر والفهم.', 'تأمّل', 'Starts with "ت": Deep peaceful reflection or contemplation.', 'تأمّل (Contemplation)'],
+  [600, 'ث', 'الجرأة في القلب والصمود وعدم التراجع عند الشدائد.', 'ثبات', 'Starts with "ث": Steadfastness and firm resilience in hard times.', 'ثبات (Steadfastness)'],
+  [600, 'ج', 'شدة الشوق والعاطفة أو الحزن العميق داخل القلب في الفصحى.', 'جَوى', 'Starts with "ج": Classical Arabic for intense longing or deep heartache.', 'جَوى (Deep longing)'],
+  [600, 'ح', 'شدة سواد الليل وظلامه الدامس.', 'حَلَك', 'Starts with "ح": Pitch-black darkness of the deepest night.', 'حَلَك (Pitch blackness)'],
+  [600, 'خ', 'صغير الغزال في اللغة العربية الفصحى.', 'خِشف', 'Starts with "خ": The classical Arabic word for a young gazelle (fawn).', 'خِشف (Young gazelle)'],
+  [600, 'د', 'الشخص شديد الذكاء والمهارة وواسع الحيلة والدهاء في المواقف الصعبة.', 'داهية', 'Starts with "د": A remarkably shrewd, clever, and resourceful person.', 'داهية (Shrewd genius)'],
+  [600, 'ذ', 'قمة الشيء وأعلى موضع فيه (مثل أعلى قمة الجبل أو المجد).', 'ذِروة', 'Starts with "ذ": The very summit, peak, or climax of something.', 'ذِروة (Peak / Zenith)'],
+  [600, 'ر', 'الشعر الحزين الذي يُقال في ذكر محاسن شخص راحل وتوديعه.', 'رِثاء', 'Starts with "ر": An elegy poem written in tribute to someone who passed away.', 'رِثاء (Elegy)'],
+  [600, 'ز', 'معدن أخضر نفيس من أثمن الأحجار الكريمة في العالم.', 'زُمُرّد', 'Starts with "ز": A precious deep-green gemstone.', 'زُمُرّد (Emerald)'],
+  [600, 'س', 'توافق أواخر الجمل النثرية في الحرف الأخير لإعطاء إيقاع موسيقي جميل.', 'سَجع', 'Starts with "س": Rhymed prose where clauses end with the same sound.', 'سَجع (Rhymed prose)'],
+  [600, 'ش', 'الصفة الكريمة أو الخُلُق الحسن النبيل (وجمعها شمائل).', 'شَميلة', 'Starts with "ش": A noble moral trait or good character (plural: shama’il).', 'شَميلة (Noble trait)'],
+  [600, 'ص', 'السيف الصارم القاطع الذي لا ينثني عند الضرب.', 'صَمصام', 'Starts with "ص": A sharp, unyielding sword in classical Arabic.', 'صَمصام (Unyielding sword)'],
+  [600, 'ض', 'اسم عربي فصيح يُطلق على الأسد القوي الشجاع.', 'ضِرغام', 'Starts with "ض": A classical Arabic name for a fierce, brave lion.', 'ضِرغام (Fierce lion)'],
+  [600, 'ط', 'المطر الخفيف الناعم جداً الذي لا يكاد يُسمع صوته.', 'طَلّ', 'Starts with "ط": Very light, gentle drizzle or fine mist.', 'طَلّ (Fine drizzle)'],
+  [600, 'ظ', 'الانتصار والفوز بالشيء المطلوب بعد سعي وجهد.', 'ظَفَر', 'Starts with "ظ": Victory or triumph achieved through effort.', 'ظَفَر (Triumph)'],
+  [600, 'ع', 'اسم عربي قديم وفصيح يُطلق على الذهب الخالص.', 'عَسجَد', 'Starts with "ع": An ancient classical Arabic word for pure gold.', 'عَسجَد (Gold)'],
+  [600, 'غ', 'أول ظلام الليل عند اختفاء الشفق الأحمر بعد الغروب.', 'غَسَق', 'Starts with "غ": The onset of nightfall / twilight darkness.', 'غَسَق (Dusk / Nightfall)'],
+  [600, 'ف', 'الفطنة والذكاء الحاد والقدرة على معرفة طبائع الناس من وجوههم.', 'فِراسة', 'Starts with "ف": Keen intuition and insight into character.', 'فِراسة (Insight / Intuition)'],
+  [600, 'ق', 'اسم فصيح للأسد ورد في القرآن الكريم في سورة المدثر.', 'قَسوَرة', 'Starts with "ق": A Quranic Arabic word meaning a mighty lion.', 'قَسوَرة (Mighty lion)'],
+  [600, 'ك', 'كلمة عربية فصيحة تعني النوم أو النعاس الشديد.', 'كَرى', 'Starts with "ك": Classical Arabic word meaning sleep or drowsiness.', 'كَرى (Slumber)'],
+  [600, 'ل', 'اسم عربي فصيح قديم يُطلق على معدن الفضة.', 'لُجَين', 'Starts with "ل": A classical Arabic word meaning silver.', 'لُجَين (Silver)'],
+  [600, 'م', 'السيف المصنوع من حديد الهند المشهور بصلابته وجودته.', 'مُهَنّد', 'Starts with "م": A finely forged sword made from Indian steel.', 'مُهَنّد (Indian-steel sword)'],
+  [600, 'ن', 'الأدب المكتوب بكلام مرسل بلا وزن شعري ولا قافية مقيدة.', 'نَثر', 'Starts with "ن": Literary writing in ordinary form without poetic meter.', 'نَثر (Prose)'],
+  [600, 'ه', 'شدة الحرّ في منتصف النهار وقت الظهيرة.', 'هَجير', 'Starts with "ه": Scorching midday heat in classical Arabic.', 'هَجير (Midday heat)'],
+  [600, 'و', 'المطر الغزير الشديد ذو القطرات الضخمة.', 'وَبل', 'Starts with "و": A heavy downpour of large raindrops.', 'وَبل (Heavy downpour)'],
+  [600, 'ي', 'العلم التام والثابت الذي لا يخالطه أي شك.', 'يَقين', 'Starts with "ي": Complete, unshakable certainty without doubt.', 'يَقين (Certainty)'],
 ];
 
-const AR_WORDS_PLURALS: Array<[string, string, PointValue]> = [
-  ['عندليب', 'عنادل', 200], ['عصفور', 'عصافير', 200], ['شاعر', 'شعراء', 200], ['دواء', 'أدوية', 200],
-  ['دليل', 'أدلة / دلائل', 200], ['صحيفة', 'صحف / صحائف', 200], ['جزيرة', 'جزر', 200], ['غزال', 'غزلان', 200],
-  ['إمبراطور', 'أباطرة', 400], ['أفعى', 'أفاعٍ (الأفاعي)', 400], ['أخطبوط', 'أخاطب', 400], ['كوكب', 'كواكب', 200],
-  ['دنيا', 'دُنى', 400], ['امرأة', 'نساء (جمع من غير لفظها)', 200], ['حليب', 'لا جمع لها (اسم جنس)', 600],
-  ['بؤبؤ', 'بيابئ', 600], ['ياقة', 'ياقات', 200], ['أخطاء', 'مفردها: خطأ', 200], ['أباطيل', 'مفردها: أبطولة أو باطل', 600],
-  ['عُقاب', 'عِقبان / أعقُب', 600], ['وحي', 'وُحيّ', 600], ['كفء', 'أكفاء', 400], ['كفيف', 'أكفّاء (أو مكفوفون)', 600],
-  ['غراب', 'غربان / أغربة', 200], ['بئر', 'آبار', 200], ['فم', 'أفواه', 200], ['شفة', 'شفاه', 200],
-  ['ذئب', 'ذئاب', 200], ['ثعلب', 'ثعالب', 200], ['خليفة', 'خلفاء / خلائف', 200], ['إناء', 'آنية / أوانٍ', 400],
-  ['دلو', 'دِلاء / أدْلٍ', 400], ['شاطئ', 'شواطئ', 200], ['مصباح', 'مصابيح', 200], ['مفتاح', 'مفاتيح', 200],
-  ['قنطرة', 'قناطر', 400], ['فصيح', 'فُصحاء', 400], ['أصم', 'صُمّ', 400], ['أبكم', 'بُكم', 400],
-  ['سماء', 'سماوات', 200], ['رغيف', 'أرغفة / رُغفان', 400], ['عمود', 'أعمدة / عُمُد', 200], ['سهم', 'سهام / أسهم', 200],
-];
-
-const AR_WORDS_OPPOSITES: Array<[string, string, PointValue]> = [
-  ['الكرم', 'البخل', 200], ['التواضع', 'التكبر / الغرور', 200], ['الشجاعة', 'الجُبن', 200],
-  ['الأمانة', 'الخيانة', 200], ['التفاؤل', 'التشاؤم', 200], ['الإسراف', 'التقتير / الاقتصاد', 400],
-  ['الجهل', 'العلم / المعرفة', 200], ['الظلم', 'العدل', 200], ['الرخاء', 'الشدة / الضيق', 400],
-  ['اليقين', 'الشك', 200], ['الإقدام', 'الإحجام', 600], ['البَون (البُعد)', 'القرب', 600],
-  ['الجِدّ', 'الهَزل', 400], ['السِّر', 'العلانية / الجهر', 200], ['النُّضج', 'الفجاجة', 600],
-  ['الخصب', 'الجدب / القحط', 400], ['الأُلفة', 'النفور / الوحشة', 400], ['السخاء', 'الشُّح', 400],
-  ['الوئام', 'الخصام / الشقاق', 400], ['الاندثار', 'الخلود / البقاء', 600], ['الإيجاز', 'الإطناب / الإطالة', 600],
-  ['النَّصاعة', 'الكُدرة', 600], ['الغموض', 'الوضوح / الجلاء', 200], ['الجمود', 'المرونة / الحركة', 400],
-];
-
-export function generateKalimatArabiaQuestions(base: QuestionItem[]): QuestionItem[] {
-  const out: QuestionItem[] = [...base];
-  AR_WORDS_MEANINGS.forEach(([word, meaning, pts], i) => {
-    out.push(makeQ(`kar-m-${i}`, pts, `ما معنى كلمة "${word}" في اللغة العربية؟`, meaning));
-  });
-  AR_WORDS_PLURALS.forEach(([word, pl, pts], i) => {
-    const q = pl.startsWith('مفردها')
-      ? `ما هو مفرد كلمة "${word}" في اللغة العربية؟`
-      : `ما هو جمع كلمة "${word}" في اللغة العربية؟`;
-    out.push(makeQ(`kar-p-${i}`, pts, q, pl.replace('مفردها: ', '')));
-  });
-  AR_WORDS_OPPOSITES.forEach(([word, opp, pts], i) => {
-    out.push(makeQ(`kar-o-${i}`, pts, `ما هو ضد (عكس) كلمة "${word}" في اللغة العربية؟`, opp));
-  });
-  return dedupeQuestions(out);
+export function generateKalimatArabiaQuestions(_base: QuestionItem[]): QuestionItem[] {
+  return dedupeQuestions(
+    AR_LETTER_DEF_QS.map(([pts, letter, defAr, ans], i) =>
+      makeQ(`kar-l-${i}`, pts, `كلمة تبدأ بحرف (${letter}): ${defAr}`, ans, {
+        visualBadge: `✨ ${letter}`,
+      })
+    )
+  );
 }
 
 /* ============================================================================
- * 4. كلمات إنجليزية (English Words: Vocabulary, Translations & Opposites — 160+ Qs)
+ * 4. كلمات إنجليزية (English Word by Definition + First Letter — 78 Qs across ALL 26 Letters A–Z!)
+ * Shows the starting letter (A..Z) + English definition -> player guesses the English word!
  * ========================================================================== */
-const EN_VOCAB: Array<[string, string, 1 | 2 | 3]> = [
-  // Easy (1)
-  ['Adventure', 'مغامرة', 1], ['Library', 'مكتبة', 1], ['Kitchen', 'مطبخ', 1], ['Bridge', 'جسر', 1],
-  ['Island', 'جزيرة', 1], ['Desert', 'صحراء', 1], ['Forest', 'غابة', 1], ['Mountain', 'جبل', 1],
-  ['Journey', 'رحلة', 1], ['Mirror', 'مرآة', 1], ['Shadow', 'ظل', 1], ['Umbrella', 'مظلة / شمسية', 1],
-  ['Pillow', 'وسادة / مخدة', 1], ['Blanket', 'بطانية / لحاف', 1], ['Curtain', 'ستارة', 1], ['Stairs', 'درج / سلالم', 1],
-  ['Envelope', 'ظرف رسائل', 1], ['Wallet', 'محفظة نقود', 1], ['Receipt', 'فاتورة / إيصال', 1], ['Luggage', 'أمتعة السفر', 1],
-  ['Neighbor', 'جار', 1], ['Cousin', 'ابن أو بنت العم/الخال', 1], ['Waiter', 'نادل / جرسون', 1], ['Bakery', 'مخبز', 1],
-  ['Pharmacy', 'صيدلية', 1], ['Traffic', 'حركة المرور / أزمة سير', 1], ['Schedule', 'جدول مواعيد', 1], ['Weather', 'الطقس', 1],
-  ['Thunder', 'رعد', 1], ['Lightning', 'برق', 1], ['Pomegranate', 'رمان', 1], ['Strawberry', 'فراولة', 1],
-  // Medium (2)
-  ['Curious', 'فضولي / محب للاستطلاع', 2], ['Generous', 'كريم / سخي', 2], ['Stubborn', 'عنيد', 2], ['Humble', 'متواضع', 2],
-  ['Grateful', 'ممتن / شاكر', 2], ['Anxious', 'قلق / متوتر', 2], ['Exhausted', 'مرهق جداً / منهك', 2], ['Relieved', 'مرتاح البال', 2],
-  ['Awkward', 'محرج / غير مريح', 2], ['Brilliant', 'ذكي جداً / بارع', 2], ['Fragile', 'هش / قابل للكسر', 2], ['Genuine', 'أصلي / حقيقي', 2],
-  ['Peculiar', 'غريب / غير مألوف', 2], ['Urgent', 'عاجل / طارئ', 2], ['Reliable', 'موثوق / يُعتمد عليه', 2], ['Flexible', 'مرن', 2],
-  ['Hesitate', 'يتردد', 2], ['Exaggerate', 'يبالغ', 2], ['Persuade', 'يقنع', 2], ['Negotiate', 'يتفاوض', 2],
-  ['Postpone', 'يؤجل', 2], ['Apologize', 'يعتذر', 2], ['Appreciate', 'يقدّر / يثمن', 2], ['Interrupt', 'يقاطع (الكلام)', 2],
-  ['Accomplish', 'ينجز / يحقق', 2], ['Coincidence', 'صدفة', 2], ['Atmosphere', 'أجواء / غلاف جوي', 2], ['Consequence', 'عاقبة / نتيجة', 2],
-  ['Dilemma', 'معضلة / مأزق', 2], ['Nostalgia', 'حنين إلى الماضي', 2], ['Sarcasm', 'سخرية لاذعة', 2], ['Perspective', 'وجهة نظر / منظور', 2],
-  // Hard (3)
-  ['Resilient', 'مرن وقادر على التعافي بسرعة', 3], ['Eloquent', 'فصيح / بليغ الكلام', 3], ['Meticulous', 'دقيق جداً ومهتم بأدق التفاصيل', 3],
-  ['Ambiguous', 'غامض / يحتمل أكثر من معنى', 3], ['Inevitable', 'حتمي / لا مفر منه', 3], ['Pragmatic', 'عملي / واقعي', 3],
-  ['Benevolent', 'خيّر / محسن / طيب القلب', 3], ['Cautious', 'حذر جداً', 3], ['Cynical', 'متشائم / ساخر من نوايا الناس', 3],
-  ['Diligent', 'مجتهد ومثابر', 3], ['Eccentric', 'غريب الأطوار', 3], ['Flamboyant', 'مبهرج / لافت للنظر', 3],
-  ['Gregarious', 'اجتماعي جداً ويحب صحبة الناس', 3], ['Hypocrite', 'منافق', 3], ['Impeccable', 'مثالي / خالٍ من أي عيب', 3],
-  ['Lethargic', 'خامل / كسول فاقد للنشاط', 3], ['Magnanimous', 'شهم / كريم النفس ومتسامح', 3], ['Nonchalant', 'لامبالٍ / هادئ بلا اكتراث', 3],
-  ['Obsolete', 'قديم وعفا عليه الزمن', 3], ['Perseverance', 'المثابرة والإصرار', 3], ['Quintessential', 'نموذجي / جوهر الشيء', 3],
-  ['Spontaneous', 'عفوي / تلقائي', 3], ['Tenacious', 'عنيد ومتمسك بهدفه بقوة', 3], ['Vulnerable', 'ضعيف / عُرضة للخطر أو الأذى', 3],
-  ['Whimsical', 'خيالي / غريب بطريقة لطيفة', 3], ['Zealous', 'متحمس جداً / شغوف', 3],
+// [points, letter, definitionEn, answerWord]
+export const EN_LETTER_DEF_QS: Array<[PointValue, string, string, string]> = [
+  // ---- EASY (200) — All 26 letters A–Z ----
+  [200, 'A', 'Starts with "A": An exciting, unusual, or daring journey or experience.', 'Adventure'],
+  [200, 'B', 'Starts with "B": A shop where fresh bread, cakes, and pastries are baked and sold.', 'Bakery'],
+  [200, 'C', 'Starts with "C": A magnetic instrument with a needle that always points north.', 'Compass'],
+  [200, 'D', 'Starts with "D": A vast dry area of land covered with sand and very little rainfall.', 'Desert'],
+  [200, 'E', 'Starts with "E": A folded paper cover used to hold and send a letter by mail.', 'Envelope'],
+  [200, 'F', 'Starts with "F": A large area of land densely covered with trees and wildlife.', 'Forest'],
+  [200, 'G', 'Starts with "G": The tallest wild land animal, famous for its long spotted neck.', 'Giraffe'],
+  [200, 'H', 'Starts with "H": A thick sweet golden food made by bees from flower nectar.', 'Honey'],
+  [200, 'I', 'Starts with "I": A piece of land completely surrounded on all sides by water.', 'Island'],
+  [200, 'J', 'Starts with "J": The act of traveling from one place to another, often over a long distance.', 'Journey'],
+  [200, 'K', 'Starts with "K": The room in a home where meals are cooked and prepared.', 'Kitchen'],
+  [200, 'L', 'Starts with "L": A quiet building filled with books that people can read or borrow.', 'Library'],
+  [200, 'M', 'Starts with "M": A smooth glass surface that reflects a clear image of whoever looks into it.', 'Mirror'],
+  [200, 'N', 'Starts with "N": A person who lives in the house or apartment right next to yours.', 'Neighbor'],
+  [200, 'O', 'Starts with "O": A massive body of salt water covering most of the Earth’s surface.', 'Ocean'],
+  [200, 'P', 'Starts with "P": A soft cushion you rest your head on while sleeping in bed.', 'Pillow'],
+  [200, 'Q', 'Starts with "Q": A female royal ruler of a kingdom, or the most powerful chess piece.', 'Queen'],
+  [200, 'R', 'Starts with "R": A colorful arc of seven colors that appears in the sky after rain.', 'Rainbow'],
+  [200, 'S', 'Starts with "S": The dark shape cast on the ground when an object blocks sunlight.', 'Shadow'],
+  [200, 'T', 'Starts with "T": The loud booming sound heard in the sky during a lightning storm.', 'Thunder'],
+  [200, 'U', 'Starts with "U": A folding circular canopy carried overhead to keep off rain or sun.', 'Umbrella'],
+  [200, 'V', 'Starts with "V": A mountain with a crater at the top that erupts hot lava and ash.', 'Volcano'],
+  [200, 'W', 'Starts with "W": A small pocket case used to carry cash, ID cards, and credit cards.', 'Wallet'],
+  [200, 'X', 'Starts with "X": A medical scan that uses radiation to see pictures of bones inside the body.', 'X-ray'],
+  [200, 'Y', 'Starts with "Y": The color of ripe bananas, lemons, and bright sunflowers.', 'Yellow'],
+  [200, 'Z', 'Starts with "Z": A wild African animal famous for its black-and-white striped coat.', 'Zebra'],
+
+  // ---- MEDIUM (400) — All 26 letters A–Z ----
+  [400, 'A', 'Starts with "A": Feeling worried, nervous, or uneasy about something uncertain.', 'Anxious'],
+  [400, 'B', 'Starts with "B": Exceptionally clever, bright, or shining very vividly.', 'Brilliant'],
+  [400, 'C', 'Starts with "C": When two remarkable events happen at the same time purely by chance.', 'Coincidence'],
+  [400, 'D', 'Starts with "D": A difficult situation where you must choose between two tough options.', 'Dilemma'],
+  [400, 'E', 'Starts with "E": To make something sound much bigger, better, or worse than it really is.', 'Exaggerate'],
+  [400, 'F', 'Starts with "F": Easily broken, cracked, or damaged if dropped or handled roughly.', 'Fragile'],
+  [400, 'G', 'Starts with "G": Willing to give freely and share kindness or money with others.', 'Generous'],
+  [400, 'H', 'Starts with "H": To pause in uncertainty before saying something or taking action.', 'Hesitate'],
+  [400, 'I', 'Starts with "I": To stop someone in the middle of speaking or doing an activity.', 'Interrupt'],
+  [400, 'J', 'Starts with "J": Feeling envious or resentful of someone else’s success or possessions.', 'Jealous'],
+  [400, 'K', 'Starts with "K": Information, understanding, and skills gained through learning or experience.', 'Knowledge'],
+  [400, 'L', 'Starts with "L": Bags, suitcases, and belongings packed for a trip.', 'Luggage'],
+  [400, 'M', 'Starts with "M": A puzzling event or secret that is difficult to explain or solve.', 'Mystery'],
+  [400, 'N', 'Starts with "N": A warm, bittersweet longing for happy memories from the past.', 'Nostalgia'],
+  [400, 'O', 'Starts with "O": A person who always expects good outcomes and looks on the bright side.', 'Optimist'],
+  [400, 'P', 'Starts with "P": To convince someone to agree or do something through reasoning.', 'Persuade'],
+  [400, 'Q', 'Starts with "Q": A state of isolation to stop the spread of an infectious disease.', 'Quarantine'],
+  [400, 'R', 'Starts with "R": Dependable and trustworthy — someone you can always count on.', 'Reliable'],
+  [400, 'S', 'Starts with "S": Refusing to change your mind or attitude even when others try to convince you.', 'Stubborn'],
+  [400, 'T', 'Starts with "T": Clear enough to see straight through, like clean glass or pure water.', 'Transparent'],
+  [400, 'U', 'Starts with "U": Requiring immediate attention or action right away.', 'Urgent'],
+  [400, 'V', 'Starts with "V": A person who freely offers to help or work without being paid.', 'Volunteer'],
+  [400, 'W', 'Starts with "W": Someone who saw an event or crime happen with their own eyes.', 'Witness'],
+  [400, 'X', 'Starts with "X": A musical percussion instrument made of graduated wooden bars struck with mallets.', 'Xylophone'],
+  [400, 'Y', 'Starts with "Y": To open your mouth wide and inhale deeply when tired or bored.', 'Yawn'],
+  [400, 'Z', 'Starts with "Z": A pattern or path that turns sharply back and forth in alternating angles.', 'Zigzag'],
+
+  // ---- HARD (600) — All 26 letters A–Z ----
+  [600, 'A', 'Starts with "A": Unclear or open to more than one possible interpretation.', 'Ambiguous'],
+  [600, 'B', 'Starts with "B": Kind-hearted, charitable, and wishing to do good for others.', 'Benevolent'],
+  [600, 'C', 'Starts with "C": Distrustful of human sincerity, assuming people act only out of self-interest.', 'Cynical'],
+  [600, 'D', 'Starts with "D": Showing steady, careful, and hard-working effort in every task.', 'Diligent'],
+  [600, 'E', 'Starts with "E": Lasting for only a very brief, fleeting period of time.', 'Ephemeral'],
+  [600, 'F', 'Starts with "F": Flashy, colorful, and designed to attract dramatic attention.', 'Flamboyant'],
+  [600, 'G', 'Starts with "G": Very outgoing and fond of the company of other people.', 'Gregarious'],
+  [600, 'H', 'Starts with "H": Someone who pretends to hold high morals while acting the exact opposite.', 'Hypocrite'],
+  [600, 'I', 'Starts with "I": Completely certain to happen and impossible to avoid.', 'Inevitable'],
+  [600, 'J', 'Starts with "J": Placing two contrasting things side by side to highlight their differences.', 'Juxtapose'],
+  [600, 'K', 'Starts with "K": A tube with mirrors and colored glass that shows shifting symmetrical patterns.', 'Kaleidoscope'],
+  [600, 'L', 'Starts with "L": Sluggish, drowsy, and lacking energy or enthusiasm.', 'Lethargic'],
+  [600, 'M', 'Starts with "M": Showing extreme care and precision about every single tiny detail.', 'Meticulous'],
+  [600, 'N', 'Starts with "N": Appearing casually calm, unconcerned, and relaxed in any situation.', 'Nonchalant'],
+  [600, 'O', 'Starts with "O": Out of date and no longer used because something newer replaced it.', 'Obsolete'],
+  [600, 'P', 'Starts with "P": Dealing with problems sensibly and realistically rather than theoretically.', 'Pragmatic'],
+  [600, 'Q', 'Starts with "Q": Representing the most perfect or typical example of a quality or class.', 'Quintessential'],
+  [600, 'R', 'Starts with "R": Able to bounce back and recover quickly from hardship or setbacks.', 'Resilient'],
+  [600, 'S', 'Starts with "S": The happy accident of finding something wonderful when you weren’t looking for it.', 'Serendipity'],
+  [600, 'T', 'Starts with "T": Holding firmly to a goal and refusing to give up easily.', 'Tenacious'],
+  [600, 'U', 'Starts with "U": Present, appearing, or found everywhere at the same time.', 'Ubiquitous'],
+  [600, 'V', 'Starts with "V": Open or exposed to possible physical or emotional harm.', 'Vulnerable'],
+  [600, 'W', 'Starts with "W": Playfully quaint, fanciful, or delightfully unpredictable.', 'Whimsical'],
+  [600, 'X', 'Starts with "X": An intense dislike or fear of people from other countries or cultures.', 'Xenophobia'],
+  [600, 'Y', 'Starts with "Y": A deep, intense feeling of longing or desire for something.', 'Yearning'],
+  [600, 'Z', 'Starts with "Z": Showing great energy, passion, and enthusiastic devotion to a cause.', 'Zealous'],
 ];
 
-export function generateKalimatEnglishQuestions(base: QuestionItem[]): QuestionItem[] {
-  const out: QuestionItem[] = [...base];
-  EN_VOCAB.forEach(([en, ar, tier], i) => {
-    const pts: PointValue = tier === 1 ? 200 : tier === 2 ? 400 : 600;
-    out.push(makeQ(`kenw-ea-${i}`, pts, `ما معنى الكلمة الإنجليزية "${en}" بالعربية؟`, ar));
-    if (tier <= 2) {
-      out.push(makeQ(`kenw-ae-${i}`, tier === 1 ? 400 : 600, `كيف نقول "${ar}" باللغة الإنجليزية؟`, en));
-    }
-  });
-  return dedupeQuestions(out);
+export function generateKalimatEnglishQuestions(_base: QuestionItem[]): QuestionItem[] {
+  return dedupeQuestions(
+    EN_LETTER_DEF_QS.map(([pts, letter, defEn, ans], i) =>
+      makeQ(`kenw-l-${i}`, pts, defEn, ans, {
+        isEnglish: true,
+        visualBadge: `🔤 ${letter}`,
+      })
+    )
+  );
 }
 
 /* ============================================================================
@@ -337,89 +440,90 @@ export function generateNahouIrabQuestions(base: QuestionItem[]): QuestionItem[]
 }
 
 /* ============================================================================
- * 6. BRAIN TEASERS (ENGLISH ONLY — 100% Pure English, ZERO Arabic!)
+ * 6. BRAIN TEASERS (ENGLISH ONLY — ADULT "Extra Medium Games" STYLE!)
+ * Crime Mysteries (Find the Killer), Clever Trick Equations, Sharp Lateral Riddles & Spot-the-Difference!
  * ========================================================================== */
 const ENGLISH_BRAIN_TEASERS: Array<[PointValue, string, string]> = [
-  // Easy 200
-  [200, 'What has keys that can\'t open any lock?', 'A piano (or a keyboard)'],
-  [200, 'What gets wetter the more it dries?', 'A towel'],
-  [200, 'What has hands and a face, but can\'t hold anything or smile?', 'A clock'],
-  [200, 'What has to be broken before you can use it?', 'An egg'],
-  [200, 'I\'m tall when I\'m young, and I\'m short when I\'m old. What am I?', 'A candle'],
-  [200, 'What month of the year has 28 days?', 'All 12 of them!'],
-  [200, 'What is full of holes but still holds water?', 'A sponge'],
-  [200, 'What question can you never answer "yes" to honestly?', '"Are you asleep yet?"'],
-  [200, 'What is always in front of you but can\'t be seen?', 'The future'],
-  [200, 'What goes up but never comes down?', 'Your age'],
-  [200, 'What has one eye, but cannot see?', 'A needle'],
-  [200, 'What has many teeth, but cannot bite?', 'A comb'],
-  [200, 'What belongs to you, but other people use it way more than you do?', 'Your name'],
-  [200, 'What has a neck without a head?', 'A bottle'],
-  [200, 'What can you catch, but never throw?', 'A cold'],
-  [200, 'What has legs, but doesn\'t walk?', 'A table (or a chair)'],
-  [200, 'What has words, but never speaks?', 'A book'],
-  [200, 'What runs all around a backyard, yet never moves?', 'A fence'],
-  [200, 'What can fill a room, but takes up zero space?', 'Light'],
-  [200, 'What has a thumb and four fingers, yet is not alive?', 'A glove'],
-  [200, 'What begins with the letter T, is full of T, and ends in T?', 'A teapot'],
-  [200, 'Which word is spelled incorrectly in every single dictionary?', 'The word "incorrectly"!'],
-  [200, 'If you overtake the person in 2nd place in a race, what place are you in?', '2nd place!'],
-  [200, 'What goes through cities and fields, but never moves?', 'A road'],
-  // Medium 400
-  [400, 'The more of this there is, the less you see. What is it?', 'Darkness'],
-  [400, 'David\'s parents have three sons: Snap, Crackle, and what\'s the name of the third son?', 'David!'],
-  [400, 'What has cities, but no houses; mountains, but no trees; and water, but no fish?', 'A map'],
-  [400, 'I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?', 'An echo'],
-  [400, 'You see a boat filled with people, yet there isn\'t a single person on board. How is that possible?', 'All the people on the boat are married!'],
-  [400, 'What disappears as soon as you say its name?', 'Silence'],
-  [400, 'What can travel all around the world while staying in the exact same corner?', 'A postage stamp'],
-  [400, 'What has 13 hearts, but no other organs?', 'A deck of playing cards'],
-  [400, 'I have branches, but no fruit, trunk, or leaves. What am I?', 'A bank'],
-  [400, 'If two\'s company, and three\'s a crowd, what are four and five?', 'Nine!'],
-  [400, 'Where does today come before yesterday?', 'In a dictionary'],
-  [400, 'A man pushes his car to a hotel and tells the owner he\'s bankrupt. Why?', 'He\'s playing Monopoly!'],
-  [400, 'What comes once in a minute, twice in a moment, but never in a thousand years?', 'The letter M'],
-  [400, 'A rooster lays an egg right on top of a pointed roof. Which way does the egg roll?', 'Roosters don\'t lay eggs!'],
-  [400, 'If you have me, you want to share me. If you share me, you no longer have me. What am I?', 'A secret'],
-  [400, 'You walk into a dark room with one match. Inside are an oil lamp, a candle, and a fireplace. What do you light first?', 'The match!'],
-  [400, 'What is lighter than a feather, yet even the strongest person in the world can\'t hold it for five minutes?', 'Their breath'],
-  [400, 'What can you hold in your left hand, but never in your right hand?', 'Your right elbow (or your right hand)'],
-  [400, 'Before Mount Everest was discovered, what was the highest mountain in the world?', 'Mount Everest (it was still the highest, just undiscovered!)'],
-  [400, 'What five-letter word becomes shorter when you add two letters to it?', 'Short ("shorter")'],
-  [400, 'How many times can you subtract 10 from 100?', 'Only once — after that, you\'re subtracting from 90!'],
-  [400, 'What building has the most stories?', 'A library'],
-  [400, 'What has four wheels and flies?', 'A garbage truck'],
-  [400, 'Feed me and I live, yet give me a drink and I die. What am I?', 'Fire'],
-  // Hard 600
-  [600, 'The person who makes it sells it. The person who buys it never uses it. The person who uses it never sees it. What is it?', 'A coffin'],
-  [600, 'A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How much does the ball cost?', '5 cents ($0.05) — bat is $1.05'],
-  [600, 'In a lake, a patch of lily pads doubles in size every day. If it takes 48 days to cover the entire lake, how many days to cover half?', '47 days!'],
-  [600, 'If 5 machines take 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets?', '5 minutes!'],
-  [600, 'I am an odd number. Take away a letter and I become even. What number am I?', 'Seven (remove S -> even)'],
-  [600, 'A woman shoots her husband, holds him underwater for 5 minutes, and hangs him. Ten minutes later they go out for dinner together. How?', 'She is a photographer developing his photo!'],
-  [600, 'A man is looking at a photograph and says: "Brothers and sisters I have none, but that man\'s father is my father\'s son." Who is in the photo?', 'His son'],
-  [600, 'Three doctors said Robert is their brother. Robert says he has no brothers. Who is lying?', 'Nobody — the three doctors are his sisters!'],
-  [600, 'What is seen in the middle of March and April that can\'t be seen at the beginning or end of either month?', 'The letter R'],
-  [600, 'Forward I am heavy, but backward I am not. What am I?', 'The word "TON" (backward: "NOT")'],
-  [600, 'What English word is spelled the exact same way when you read it upside down?', 'SWIMS (or NOON)'],
-  [600, 'A girl has as many brothers as sisters, but each brother has only half as many brothers as sisters. How many brothers and sisters are there?', '4 sisters and 3 brothers'],
-  [600, 'You have a 5-liter jug and a 3-liter jug with unlimited water. How do you measure exactly 4 liters?', 'Fill 5L -> pour into 3L (2L left). Empty 3L -> pour 2L in. Fill 5L -> top off 3L (1L) -> 4L remains in 5L jug!'],
-  [600, 'Turn me on my side and I am everything. Cut me in half and I am nothing. What number am I?', 'The number 8 (sideways = ∞, halved = 0)'],
-  [600, 'Two fathers and two sons go fishing and catch 3 fish total. Each person gets one whole fish. How?', 'There are only 3 people: a grandfather, his father (son), and grandson!'],
-  [600, 'What occurs twice in a week, once in a year, but never in a day?', 'The letter E'],
-  [600, 'Which 3 positive numbers give the exact same result when multiplied together and when added together?', '1, 2, and 3 (1+2+3 = 6 and 1×2×3 = 6)'],
-  [600, 'I have lakes with no water, mountains with no stone, and cities with no buildings. What am I?', 'A map'],
-  [600, 'A clock shows 3:15. What is the exact angle between the hour hand and the minute hand?', '7.5 degrees (the hour hand moved a quarter of the way to 4!)'],
-  [600, 'You live in a one-story pink house. Everything inside is pink: walls, doors, sofa, floor. What color are the stairs?', 'There are no stairs — it\'s a one-story house!'],
-  [600, 'How can you drop a raw egg 4 feet onto a concrete floor without cracking it?', 'Drop it from 5 feet — the first 4 feet it won\'t crack (or: concrete floors are very hard to crack!)'],
-  [600, 'What word starts with E, ends with E, and usually contains only one letter?', 'An envelope!'],
-  [600, 'A snail climbs up a 10-foot wall: 3 feet up every day, slips 2 feet down every night. On which day does it reach the top?', 'Day 8 (on day 8 it starts at 7 ft and climbs 3 ft to hit 10 ft!)'],
-  [600, 'What 8-letter word can have a letter taken away and still be a word, over and over until only one letter remains?', 'STARTING (starting -> staring -> string -> sting -> sing -> sin -> in -> I)'],
+  // ---- CRIME MYSTERIES — FIND THE KILLER / LIAR! (18 Cases) ----
+  [200, 'Crime Mystery: A millionaire was murdered on a Sunday morning. The maid said she was fetching the mail, the chef was making breakfast, and the butler was polishing silver. Who is lying?', 'The maid — there is no mail delivery on Sunday!'],
+  [200, 'Crime Mystery: Two friends ordered identical iced teas. One drank quickly and survived; the other sipped slowly and died of poison. How?', 'The poison was frozen inside the ice cubes — they melted in the second glass!'],
+  [200, 'Crime Mystery: A man was found dead inside a locked room with nothing except a puddle of water beneath him and a rope hanging from the ceiling. How did it happen?', 'He stood on a large block of ice until it melted!'],
+  [200, 'Crime Mystery: A museum guard claimed he saw the thief sprint east in pitch darkness wearing a blue coat with green eyes. Why did the detective arrest the guard?', 'You cannot see exact coat or eye colors in pitch darkness — he was lying!'],
+  [200, 'Crime Mystery: A store owner was murdered during a freezing snowstorm. A suspect claimed: "I wiped the frost off the outside of my window from inside my warm bedroom." Why is he lying?', 'Frost forms on the outside — you can’t wipe the outside of a closed window from inside!'],
+  [400, 'Crime Mystery: A professor was killed on the very first day of the semester. Suspect A was cleaning halls, Suspect B was grading final exams, Suspect C was buying textbooks. Who lied?', 'Suspect B — there are no final exams to grade on the first day of class!'],
+  [400, 'Crime Mystery: A diamond vanished aboard a cruise ship. The captain claimed he stepped out to fix an upside-down flag — the flag of Japan! Why is he the thief?', 'Japan’s flag is a centered red circle on white — it can never be upside down!'],
+  [400, 'Crime Mystery: A dead author was found beside a tape recorder. The detective hit Play and heard "I can’t go on" followed by a gunshot, yet knew instantly it was murder. How?', 'The tape had been rewound back to the start — a dead man cannot rewind a tape!'],
+  [400, 'Crime Mystery: A victim was shot inside a locked car with all windows rolled up, no gun inside, and zero bullet holes in the glass or doors. How was he shot?', 'It was a convertible with the roof down!'],
+  [400, 'Crime Mystery: A robbery happened at midnight. Suspect 1 was watching a solar eclipse, Suspect 2 was walking his dog, Suspect 3 was asleep. Who is clearly lying?', 'Suspect 1 — solar eclipses never happen at midnight!'],
+  [400, 'Crime Mystery: A victim wrote "7 - 8 - 9 - 10 - 11" in blood on a calendar before dying. The suspects are Jason, Mark, Eric, and Paul. Who is the killer?', 'JASON! First letters of months 7–11: July, August, September, October, November!'],
+  [400, 'Crime Mystery: A stranger knocked on a hotel room door, saw the guest, yelled "Oops, thought it was my room!" and ran off. Why did the detective arrest him?', 'Nobody knocks on their own hotel room door!'],
+  [600, 'Crime Mystery: A chemist left a dying note listing elements: Nickel, Carbon, Oxygen, Lanthanum, Sulfur (Ni-C-O-La-S). Who murdered him?', 'NICOLAS (from the periodic table symbols Ni + C + O + La + S)!'],
+  [600, 'Crime Mystery: A suspect claimed he hid a stolen micro-chip between pages 45 and 46 of a hardcover book. Why did the detective immediately know he was lying?', 'Pages 45 and 46 are front and back of the exact same sheet of paper!'],
+  [600, 'Crime Mystery: A kidnapper gave a hostage two identical pills (one allegedly poisoned) and a glass of water. No matter which pill the hostage picked, the hostage died while the kidnapper survived. How?', 'Both pills were harmless — the poison was in the hostage’s glass of water!'],
+  [600, 'Crime Mystery: A man was found dead in the middle of an open desert wearing a closed backpack with zero footprints anywhere near him. How did he die?', 'His parachute failed to open after jumping from a plane!'],
+  [600, 'Crime Mystery: A detective phoned a husband: "Your wife has been murdered — come to the crime scene immediately." He arrived in 10 minutes and was arrested on the spot. Why?', 'The detective never told him where the crime scene was!'],
+  [600, 'Crime Mystery: A woman shoots her husband, holds him underwater for 5 minutes, and hangs him — yet 10 minutes later they have dinner together happily. How?', 'She is a photographer developing his photograph in a darkroom!'],
+
+  // ---- CLEVER TRICK EQUATIONS & BRAIN-BURNERS (18 Puzzles) ----
+  [200, 'Solve the viral order-of-operations trap:  8 ÷ 2 × (2 + 2) = ?', '16 (Parentheses first = 4, then left-to-right: 8 ÷ 2 = 4, then 4 × 4 = 16)'],
+  [200, 'Solve carefully (PEMDAS trap):  3 + 3 × 3 − 3 ÷ 3 = ?', '11 (3×3 = 9, 3÷3 = 1 -> 3 + 9 − 1 = 11)'],
+  [200, 'Equation Puzzle: 🍎+🍎+🍎 = 30, 🍎+🍌+🍌 = 18, 🍌−🥥 = 2. What is 🥥 + 🍎 × 🍌 = ?', '42 (Apple=10, Banana=4, Coconut=2 -> multiply first: 10×4 = 40, + 2 = 42!)'],
+  [200, 'A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How much does the ball cost?', '5 cents ($0.05 — the bat costs $1.05, difference is $1.00)'],
+  [200, 'Divide 50 by half and add 20. What exact number do you get?', '120 (50 ÷ 0.5 = 100, then + 20 = 120!)'],
+  [200, 'A doctor gives you 3 pills and says take one every 30 minutes. How long until all 3 pills are gone?', '60 minutes (1 hour: 0 min, 30 min, 60 min)'],
+  [400, 'A clock shows 3:15. What is the exact angle in degrees between the hour hand and the minute hand?', '7.5 degrees (the hour hand moved a quarter of the 30° gap toward 4!)'],
+  [400, 'If (A + B = 17) and (A − B = 5), what is the exact value of (A × B)?', '66 (A = 11, B = 6 -> 11 × 6 = 66)'],
+  [400, 'A merchant buys a watch for $70, sells it for $80, buys it back for $90, and sells it for $100. Total profit?', '$20 ($10 profit on the first trade + $10 on the second)'],
+  [400, 'If 5 machines take 5 minutes to make 5 widgets, how long do 100 machines take to make 100 widgets?', '5 minutes!'],
+  [400, 'A stock rises 50% one day and drops 50% the next day. Are you back to 100%, higher, or lower — and at what percentage?', 'Lower — 75% of the original value (e.g., $100 -> $150 -> $75)!'],
+  [400, 'How many times does the digit "9" appear when writing every integer from 1 to 100?', '20 times (don’t forget 90–99, and 99 has two 9s!)'],
+  [600, 'A patch of lily pads doubles in size every day. If it covers the entire lake on Day 48, on which day did it cover ONE QUARTER of the lake?', 'Day 46 (Day 47 = half, Day 46 = quarter!)'],
+  [600, 'You drive to a city at 60 km/h and drive the exact same route back at 120 km/h. What is your average speed for the whole round trip?', '80 km/h (NOT 90! Harmonic mean: 2×60×120 ÷ 180 = 80 km/h)'],
+  [600, 'At a party with 10 people, everyone shakes hands with everyone else exactly once. How many handshakes happen in total?', '45 handshakes (10 × 9 ÷ 2 = 45)'],
+  [600, 'What is the smallest positive integer that leaves a remainder of 1 when divided by 2, 3, 4, 5, and 6?', '61 (LCM of 2,3,4,5,6 is 60 -> 60 + 1 = 61)'],
+  [600, 'How many total squares of ALL sizes (1×1, 2×2, 3×3, 4×4) exist inside a 4×4 grid?', '30 squares (16 + 9 + 4 + 1 = 30)'],
+  [600, 'You have 9 identical coins, one is slightly lighter, and a balance scale. What is the minimum number of weighings guaranteed to find it?', '2 weighings (weigh 3 vs 3 to find the light group, then 1 vs 1!)'],
+
+  // ---- ADULT LATERAL THINKING & LOGIC DEDUCTION (16 Puzzles) ----
+  [200, 'You enter a dark room with one match, a candle, an oil lamp, and a fireplace. What do you light first?', 'The match!'],
+  [200, 'A man looks at a portrait and says: "Brothers and sisters I have none, but that man’s father is my father’s son." Who is in the portrait?', 'His son!'],
+  [200, 'You overtake the runner in 2nd place during a marathon. What place are you in right now?', '2nd place!'],
+  [200, 'A woman has 6 daughters, and each daughter has 1 brother. How many children does she have in total?', '7 children (6 daughters + 1 shared brother)'],
+  [400, 'Three switches outside a closed room control one bulb inside. You may enter the room ONCE. How do you know 100% which switch works?', 'Flip Switch 1 on for 5 min then off, flip Switch 2 on, and enter: Lit = #2, Off & warm = #1, Off & cold = #3!'],
+  [400, 'Three boxes are labeled Apples, Oranges, and Mixed — ALL labels are 100% wrong. How many fruits must you pull to label all 3 correctly?', 'Just ONE fruit from the "Mixed" box! Since it’s mislabeled it holds only one kind, revealing all three immediately!'],
+  [400, 'Two guards stand by two doors (Life & Death). One always lies, one always tells the truth. What single question guarantees escape?', 'Ask either guard: "Which door would the OTHER guard say leads to life?" — then take the opposite door!'],
+  [400, 'Two uneven ropes each burn in exactly 60 minutes, but at inconsistent speeds. How do you measure exactly 45 minutes?', 'Light Rope 1 at both ends (30 min) and Rope 2 at one end; when Rope 1 finishes, light Rope 2’s other end (15 min -> 45 min total)!'],
+  [400, 'You have a 5L jug and a 3L jug with unlimited water. How do you measure exactly 4 liters?', 'Fill 5L -> pour into 3L (2L left). Empty 3L -> pour 2L in. Fill 5L -> top off 3L (1L) -> 4L left in 5L jug!'],
+  [400, 'A snail climbs a 10-foot wall: +3 ft every day, slips −2 ft every night. On which day does it reach the top?', 'Day 8 (starts Day 8 at 7 ft and climbs 3 ft to hit 10 ft!)'],
+  [400, 'If the day after tomorrow is Thursday, what day was the day before yesterday?', 'Sunday! (Today is Tuesday -> two days ago was Sunday)'],
+  [600, 'Four people cross a dark bridge with one flashlight (max 2 at a time), taking 1, 2, 5, and 10 min. How do all cross in 17 minutes?', '1&2 cross (2m) -> 1 returns (1m) -> 5&10 cross together (10m) -> 2 returns (2m) -> 1&2 cross (2m) = 17 min!'],
+  [600, 'You have 1,000 bottles of juice, 1 is poisoned (fatal in 24h). What is the minimum number of test rats needed to find it in 24h?', '10 rats using binary encoding (2¹⁰ = 1024 — each rat drinks from bottles with a "1" in its bit position)!'],
+  [600, 'Monty Hall Paradox: 3 doors (1 car, 2 goats). You pick #1; the host opens #3 showing a goat. Should you switch to #2, and what is your win chance?', 'Always switch — switching doubles your win probability to 2/3 (66.7%)!'],
+  [600, 'A woman lives on the 20th floor. She rides the elevator down every morning, but coming up stops at Floor 10 and walks — EXCEPT on rainy days when she rides straight to 20. Why?', 'She is too short to reach button 20 — on rainy days she uses her umbrella to press it!'],
+  [600, 'Two twins were born on the exact same day, month, and year to the same parents, yet they are NOT twins. How?', 'They are two of a set of triplets (or quadruplets)!'],
 ];
 
-export function generateEnglishBrainTeasersQuestions(base: QuestionItem[]): QuestionItem[] {
+const ENGLISH_DIFF_PUZZLES: Array<[PointValue, string, string, string, Array<{ x: number; y: number; r?: number }>]> = [
+  [200, 'diff_lab', 'Spot the 1 difference between Picture 1 and Picture 2 in the Science Lab!', 'The apple on the main lab table changed color (Red in 1 -> Green in 2)', [{ x: 68.4, y: 67, r: 8 }]],
+  [200, 'diff_cafe', 'Spot the 1 difference between Picture 1 and Picture 2 in the Café!', 'The coffee cup on the front table changed color (Blue in 1 -> Red in 2)', [{ x: 78.6, y: 77.5, r: 8 }]],
+  [400, 'diff_kitchen', 'Spot the 2 differences between Picture 1 and Picture 2 in the Kitchen!', '1) Bottom-right scissors (Red -> Green)  •  2) Ceramic frog on middle shelf (Green -> Blue)', [{ x: 91.8, y: 91, r: 8 }, { x: 73.5, y: 27, r: 7.5 }]],
+  [400, 'diff_bedroom', 'Spot the 2 differences between Picture 1 and Picture 2 in the Bedroom!', '1) Bottom sneaker (Red -> Blue)  •  2) Frog on the rug (Green -> Purple)', [{ x: 88.1, y: 90.5, r: 8.5 }, { x: 82, y: 80.5, r: 8 }]],
+  [400, 'diff_hospital', 'Spot the 2 differences between Picture 1 and Picture 2 in the Hospital Room!', '1) Toy car on the floor (Yellow -> Red)  •  2) Water bottle beside bed (Blue -> Red)', [{ x: 92.4, y: 89.5, r: 8.5 }, { x: 69.7, y: 89.5, r: 8 }]],
+  [400, 'diff_classroom', 'Spot the 2 differences between Picture 1 and Picture 2 in the Classroom!', '1) Apple on student desk (Red -> Green)  •  2) Back beanbag chair (Orange -> Blue)', [{ x: 69.5, y: 66.5, r: 7.5 }, { x: 84.6, y: 53, r: 8.5 }]],
+  [600, 'diff_park', 'Eagle-Eye Challenge! Spot the 2 differences in the Park!', '1) Kite in the upper-left tree (Red -> Blue)  •  2) Umbrella on bottom-right grass (Blue -> Red)', [{ x: 57.4, y: 16, r: 8.5 }, { x: 93.5, y: 91, r: 8.5 }]],
+  [600, 'diff_beach', 'Eagle-Eye Challenge! Spot the 2 differences on the Beach!', '1) Crab on the sand (Red -> Blue)  •  2) Frisbee near the towel (Blue -> Red)', [{ x: 54.8, y: 66, r: 8.5 }, { x: 86.2, y: 89, r: 8.5 }]],
+  [600, 'diff_camping', 'Eagle-Eye Challenge! Spot the 2 differences at the Campsite!', '1) Flashlight on the log (Yellow -> Blue)  •  2) Camping mug on the picnic table (Red -> Green)', [{ x: 67.2, y: 86.5, r: 8 }, { x: 86, y: 68.5, r: 7.5 }]],
+  [600, 'diff_garden', 'Eagle-Eye Challenge! Spot the 2 differences in the Backyard Garden!', '1) Wheelbarrow (Red -> Blue)  •  2) Rain boots by the tree stump (Yellow -> Red)', [{ x: 62.7, y: 60, r: 9.5 }, { x: 67.3, y: 83.5, r: 8.5 }]],
+];
+
+export function generateEnglishBrainTeasersQuestions(_base: QuestionItem[]): QuestionItem[] {
   return dedupeQuestions([
-    ...base,
     ...ENGLISH_BRAIN_TEASERS.map(([pts, q, a], i) => makeQ(`bten-${i}`, pts, q, a, { isEnglish: true })),
+    ...ENGLISH_DIFF_PUZZLES.map(([pts, slug, q, a, targets], i) =>
+      makeQ(`bten-diff-${i}`, pts, q, a, {
+        isEnglish: true,
+        visualChallenge: { mode: 'diff', artId: `diff/${slug}`, targets },
+      })
+    ),
   ]);
 }

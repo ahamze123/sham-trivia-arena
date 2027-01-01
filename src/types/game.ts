@@ -39,14 +39,25 @@ export type AppRoute =
   | 'rules';
 
 export interface VisualChallengeSpec {
-  mode: 'zoom' | 'colorize' | 'blur';
+  mode: 'zoom' | 'colorize' | 'blur' | 'find' | 'diff' | 'hide-logo';
   artId: string;
+  /** Optional direct external image URL (for verified brand logos, products, cartoon characters) */
+  imageUrl?: string;
   /** Zoom magnification factor (default 3.6) */
   zoomScale?: number;
   /** CSS transform-origin e.g. '65% 35%' */
   zoomOrigin?: string;
-  /** Blur radius in px for 'blur' mode (default 10) */
+  /** Blur radius in px for 'blur' mode (default 28) */
   blurPx?: number;
+  /** Hidden-object spotlight target coordinates (0..100%) for 'find' mode */
+  targetX?: number;
+  targetY?: number;
+  /** Spotlight radius in % of image height (default 10) */
+  targetRadius?: number;
+  /** Multiple spotlight targets (0..100%) for 'diff' (Spot the Difference) mode */
+  targets?: Array<{ x: number; y: number; r?: number }>;
+  /** Opaque mask boxes (0..100% of natural image size) hiding the brand logo in 'hide-logo' mode */
+  logoMasks?: Array<{ x: number; y: number; w: number; h: number }>;
 }
 
 export interface VisualGridSpec {

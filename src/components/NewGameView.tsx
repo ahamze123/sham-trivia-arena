@@ -39,7 +39,7 @@ const FILTERS: Array<{ id: Filter; label: string }> = [
   { id: 'ALL', label: 'الكل' },
   { id: 'SHAM', label: 'بلاد الشام' },
   { id: 'CHALLENGE', label: 'صور وأصوات' },
-  { id: 'ENTERTAINMENT', label: 'أفلام وأغاني' },
+  { id: 'ENTERTAINMENT', label: 'أفلام ومسلسلات' },
   { id: 'KIDS', label: 'للصغار' },
   { id: 'BRAIN', label: 'ألغاز' },
   { id: 'LANG', label: 'لغات' },
