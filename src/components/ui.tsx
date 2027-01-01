@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { categoryEmoji, emojiFile, type Picture } from '../utils/pictures';
 import { categoryThumb } from '../data/realPhotos';
+import { extractIsoFromFlagEmoji, flagUrlForIso } from '../data/countryFlags';
 import { useEnglish } from '../utils/english';
 
 const isFlag = (s: string) => /^\p{RI}{2}$/u.test(s) || s.startsWith('🏴');
@@ -58,21 +59,71 @@ export const CategoryPic: React.FC<{ category: { id: string; flagEmoji?: string 
   );
 };
 
+/** Real photograph with automatic 500px -> 330px -> 250px -> local offline fallback & portrait face-framing. */
+const PhotoImg: React.FC<{ src: string; fallbackSrc?: string; caption: string }> = ({ src, fallbackSrc, caption }) => {
+  const [imgSrc, setImgSrc] = useState(src);
+  const [isPortrait, setIsPortrait] = useState(false);
+
+  useEffect(() => {
+    setImgSrc(src);
+    setIsPortrait(false);
+  }, [src]);
+
+  return (
+    <img
+      src={imgSrc}
+      alt={caption}
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onLoad={(e) => {
+        const img = e.currentTarget;
+        setIsPortrait(img.naturalHeight > img.naturalWidth * 1.05);
+      }}
+      onError={() => {
+        if (imgSrc.includes('/500px-')) {
+          setImgSrc(imgSrc.replace('/500px-', '/330px-'));
+        } else if (imgSrc.includes('/330px-')) {
+          setImgSrc(imgSrc.replace('/330px-', '/250px-'));
+        } else if (fallbackSrc && imgSrc !== fallbackSrc) {
+          setImgSrc(fallbackSrc);
+        }
+      }}
+      className={`q-photo-img mx-auto max-w-full rounded-3xl object-cover ${isPortrait ? 'object-[50%_18%]' : 'object-center'}`}
+      // Keeps its shape and gets smaller on short screens, so the buttons stay in view
+      style={{ aspectRatio: '16 / 10', height: 'min(27dvh, 45dvh - 145px, (100vw - 2rem) / 1.6, 15rem)' }}
+    />
+  );
+};
+
+/** Crisp real country flag via FlagCDN (fixes Windows & old TV browsers that show "JP"/"SY" letters), with emoji fallback offline. */
+const FlagView: React.FC<{ flag: string }> = ({ flag }) => {
+  const iso = extractIsoFromFlagEmoji(flag);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [flag]);
+
+  if (!iso || failed) {
+    return <div className="q-flag text-center leading-none" style={{ fontSize: 'min(150px, 38vw, 19dvh)' }}>{flag}</div>;
+  }
+  return (
+    <img
+      src={flagUrlForIso(iso)}
+      alt={flag}
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className="q-photo-img mx-auto max-w-full rounded-3xl object-cover shadow-md"
+      style={{ aspectRatio: '16 / 10', height: 'min(27dvh, 45dvh - 145px, (100vw - 2rem) / 1.6, 15rem)' }}
+    />
+  );
+};
+
 /** The picture area of a question or an answer. */
 export const PictureView: React.FC<{ picture: Picture; big?: boolean }> = ({ picture, big }) => {
   if (picture.kind === 'photo') {
-    return (
-      <img
-        src={picture.src}
-        alt={picture.caption}
-        className="q-photo-img mx-auto max-w-full rounded-3xl object-cover"
-        // Keeps its shape and gets smaller on short screens, so the buttons stay in view
-        style={{ aspectRatio: '16 / 10', height: 'min(27dvh, 45dvh - 145px, (100vw - 2rem) / 1.6, 15rem)' }}
-      />
-    );
+    return <PhotoImg src={picture.src} fallbackSrc={picture.fallbackSrc} caption={picture.caption} />;
   }
   if (picture.kind === 'flag') {
-    return <div className="q-flag text-center leading-none" style={{ fontSize: 'min(150px, 38vw, 19dvh)' }}>{picture.flag}</div>;
+    return <FlagView flag={picture.flag} />;
   }
   if (picture.kind === 'letter') {
     return (

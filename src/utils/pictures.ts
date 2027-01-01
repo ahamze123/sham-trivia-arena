@@ -1,12 +1,13 @@
 import type { CategoryDefinition, QuestionItem } from '../types/game';
 import { PAIR_PICTURES, baseForms, normalizeArabic, pictureOfToken } from '../data/emojiWords';
-import { resolveAnswerPhoto, resolveQuestionPhoto } from './questionMedia';
+import { resolveAnswerPhoto, resolveQuestionPhoto, type ResolvedMedia } from './questionMedia';
 import { photoOfEmoji, realAnswerPhoto, realCategoryPhoto, realQuestionPhoto, showsRealPhotos } from '../data/realPhotos';
-import { COUNTRY_FLAGS } from '../data/generators/worldGeoEngine';
+import { COUNTRY_FLAGS as GEO_COUNTRY_FLAGS } from '../data/generators/worldGeoEngine';
+import { extractIsoFromFlagEmoji, flagUrlForIso } from '../data/countryFlags';
 
 /** The one picture shown with a question or an answer. */
 export type Picture =
-  | { kind: 'photo'; src: string; caption: string }
+  | { kind: 'photo'; src: string; fallbackSrc?: string; caption: string }
   | { kind: 'emoji'; emojis: string[] }
   | { kind: 'flag'; flag: string }
   | { kind: 'letter'; letter: string };
@@ -43,15 +44,9 @@ const ISLAMIC_OK = new Set([
 ]);
 const ISLAMIC = new Set(['quran', 'islamic', 'kids-islamic', 'special-quran-1']);
 
-/** Riddles and word games: a picture of a word in the question would mislead or give a hint. */
-const NO_QUESTION_WORDS = new Set([
-  'brain-teasers-ar', 'brain-teasers-en', 'kids-riddles', 'kids-reverse', 'kids-colors', 'arabic-lang', 'english-lang',
-  'kalimat-arabia', 'kalimat-english', 'nahou-irab', 'sham-slang', 'jamad-hayawan',
-]);
-
 /** The 3D picture (or flag) of a single word, if we have one. */
 export function wordPicture(word: string): string | undefined {
-  return COUNTRY_FLAGS.get(word) || wordPictures(word)[0];
+  return GEO_COUNTRY_FLAGS.get(word) || wordPictures(word)[0];
 }
 
 const isFlag = (s?: string) => Boolean(s && /^\p{RI}{2}$/u.test(s.trim()));
@@ -95,7 +90,35 @@ function badgeIsSafe(question: QuestionItem, categoryId?: string): boolean {
 }
 
 const base = () => import.meta.env.BASE_URL || './';
-const photoAt = (relPath: string, caption = ''): Picture => ({ kind: 'photo', src: `${base()}images/${relPath}`, caption });
+const photoAt = (relPath: string, caption = ''): Picture => ({
+  kind: 'photo',
+  src: `${base()}images/${relPath}`,
+  fallbackSrc: `${base()}images/${relPath}`,
+  caption,
+});
+
+function mediaToPicture(m: ResolvedMedia): Picture {
+  const local = `${base()}images/${m.relPath}`;
+  return {
+    kind: 'photo',
+    src: m.url || local,
+    fallbackSrc: local,
+    caption: m.caption,
+  };
+}
+
+function pictureKey(pic: Picture | null): string | undefined {
+  if (!pic) return undefined;
+  if (pic.kind === 'photo') {
+    const b = `${base()}images/`;
+    return pic.src.startsWith(b) ? pic.src.slice(b.length) : pic.src;
+  }
+  if (pic.kind === 'flag') {
+    const iso = extractIsoFromFlagEmoji(pic.flag);
+    return iso ? flagUrlForIso(iso) : undefined;
+  }
+  return undefined;
+}
 
 /** A single 3D picture is swapped for a real photo when there is one. */
 function realOrEmoji(emojis: string[], category?: CategoryDefinition | null): Picture {
@@ -108,29 +131,49 @@ export function questionPicture(question: QuestionItem, category?: CategoryDefin
   if (question.soundKey || question.visualChallenge || question.visualGrid || question.words) return null;
 
   const badge = question.visualBadge?.trim();
+
+  // Keep Guess-the-Emoji visual riddle intact on the Question screen!
+  if (category?.id === 'kids-emoji' && badge) {
+    const emojis = splitEmojis(badge);
+    if (emojis.length) return { kind: 'emoji', emojis };
+  }
+
+  // Keep Arabic letter box clues intact when present
+  if (badge && badgeIsSafe(question, category?.id)) {
+    const letter = badge.match(/^\S+\s+([\u0621-\u064A]\u0640?)$/);
+    if (letter) return { kind: 'letter', letter: letter[1] };
+    if (isFlag(badge)) return { kind: 'flag', flag: badge };
+  }
+
+  // Flag categories: always display crisp FlagCDN flag on the Question screen
+  if (category?.id === 'flags' || category?.id === 'kids-flags') {
+    const flagMedia = resolveQuestionPhoto(question, category);
+    if (flagMedia.isSpecific) return mediaToPicture(flagMedia);
+  }
+
+  const plain = { ...question, visualBadge: undefined };
+
+  // Film, cartoon, anime & game categories: prefer curated local real/*.jpg, then 4-tier bespoke/Wikimedia engine
   if (category && showsRealPhotos(category.id)) {
     const named = realQuestionPhoto(category.id, question.question, question.answer);
     if (named) return photoAt(named);
-    const older = resolveQuestionPhoto({ ...question, visualBadge: undefined }, category);
-    if (older.isSpecific) return photoAt(older.relPath, older.caption);
+    const resolved = resolveQuestionPhoto(plain, category);
+    if (resolved.isSpecific) return mediaToPicture(resolved);
     return photoAt(realCategoryPhoto(category.id, question.id, question.answer));
   }
+
+  // All other categories: 4-tier real photo engine (483 Wikimedia 500px + 195 FlagCDN + bespoke + multi-scene pools)
+  // Automatically respects ISLAMIC (no people) and NO_QUESTION_WORDS (non-spoiling pools for riddles/word games)
+  if (category) {
+    const resolved = resolveQuestionPhoto(plain, category);
+    if (resolved.isSpecific) return mediaToPicture(resolved);
+  }
+
   if (badge && badgeIsSafe(question, category?.id)) {
-    if (isFlag(badge)) return { kind: 'flag', flag: badge };
-    const letter = badge.match(/^\S+\s+([\u0621-\u064A]\u0640?)$/);
-    if (letter) return { kind: 'letter', letter: letter[1] };
     const emojis = splitEmojis(badge);
     if (emojis.length) return realOrEmoji(emojis, category);
   }
 
-  const plain = { ...question, visualBadge: undefined };
-  if (category && !NO_QUESTION_WORDS.has(category.id)) {
-    const photo = resolveQuestionPhoto(plain, category);
-    if (photo.isSpecific) return photoAt(photo.relPath, photo.caption);
-    const spoilers = new Set([...wordPictures(question.answer), ...(badge ? splitEmojis(badge) : [])]);
-    const hit = wordPictures(question.question, category.id).find((e) => !spoilers.has(e));
-    if (hit) return realOrEmoji([hit], category);
-  }
   return { kind: 'emoji', emojis: [categoryEmoji(category)] };
 }
 
@@ -141,32 +184,52 @@ export function answerPicture(question: QuestionItem, category?: CategoryDefinit
 
   const badge = question.visualBadge?.trim();
   const shown = questionPicture(question, category);
-  if (shown?.kind === 'flag' || shown?.kind === 'letter') return shown;
+  if (shown?.kind === 'letter') return shown;
+
+  const qExclude = pictureKey(shown);
+  const qFallbackRel = shown?.kind === 'photo' && shown.fallbackSrc?.startsWith(`${base()}images/`)
+    ? shown.fallbackSrc.slice(`${base()}images/`.length)
+    : undefined;
+  const qMediaHint = qExclude
+    ? { url: qExclude.startsWith('http') ? qExclude : undefined, relPath: qFallbackRel || qExclude, caption: '', isSpecific: true }
+    : undefined;
+
+  // Audio guessing game: keep multi-sound 2-3 emoji badges for mix_* questions, show exact real photo for single sounds!
+  if (question.soundKey) {
+    if (question.soundKey.startsWith('mix_') && badge) {
+      return { kind: 'emoji', emojis: splitEmojis(badge) };
+    }
+    const soundMedia = resolveAnswerPhoto(question, category, undefined);
+    if (soundMedia.isSpecific) return mediaToPicture(soundMedia);
+    if (badge && !isFlag(badge)) return realOrEmoji(splitEmojis(badge), category);
+    return shown;
+  }
+
+  // Film, cartoon, anime & game categories: prefer curated local real/*.jpg answer (if != Q), else 4-tier engine!
   if (category && showsRealPhotos(category.id)) {
     const own = realAnswerPhoto(category.id, question.answer);
-    if (own) return photoAt(own);
-    const older = resolveAnswerPhoto(question, category, undefined);
-    if (older.isSpecific) return photoAt(older.relPath, older.caption);
-    const flag = COUNTRY_FLAGS.get(question.answer.replace(/\s*\(.*\)\s*/g, ' ').trim());
-    return flag ? { kind: 'flag', flag } : shown;
+    if (own && own !== qExclude) return photoAt(own);
+    const resolved = resolveAnswerPhoto(question, category, qMediaHint);
+    if (resolved.isSpecific) return mediaToPicture(resolved);
+    return shown;
   }
+
+  // All other categories (including Flags -> country landmark reveal!, Kids-Emoji -> real object reveal!,
+  // Geography, Bilad al-Sham, Cars, Brands, Food, Music, Sports, Islamic, Animals, Riddles, Languages):
   if (category?.id !== 'jamad-hayawan') {
-    if (!question.soundKey) {
-      const photo = resolveAnswerPhoto(question, category, undefined);
-      if (photo.isSpecific) return photoAt(photo.relPath, photo.caption);
-      const flag = COUNTRY_FLAGS.get(question.answer.replace(/\s*\(.*\)\s*/g, ' ').trim());
-      if (flag) return { kind: 'flag', flag };
-    }
+    const resolved = resolveAnswerPhoto(question, category, qMediaHint);
+    if (resolved.isSpecific) return mediaToPicture(resolved);
+    const flag = GEO_COUNTRY_FLAGS.get(question.answer.replace(/\s*\(.*\)\s*/g, ' ').trim());
+    if (flag) return { kind: 'flag', flag };
     if (badge && !badgeIsSafe(question, category?.id) && !isFlag(badge)) {
       return realOrEmoji(splitEmojis(badge), category);
     }
-    if (badge && category?.id === 'kids-emoji') return { kind: 'emoji', emojis: splitEmojis(badge) };
-    // Only the main part of the answer: what is in brackets is often an aside
     const hit =
       wordPictures(question.answer.replace(/\(.*?\)/g, ' '), category?.id)[0] ||
       wordPictures(question.answer, category?.id)[0];
     if (hit) return realOrEmoji([hit], category);
   }
+
   return shown;
 }
 
