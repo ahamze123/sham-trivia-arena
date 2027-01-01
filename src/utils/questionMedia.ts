@@ -64,13 +64,13 @@ const BESPOKE_LOCAL_RULES: LocalPhotoRule[] = [
   // Marvel specific locations & iconic props (strict 1-to-1!)
   { relPath: 'fandoms/marvel_wakanda.jpg', caption: 'مملكة واكاندا (Wakanda)', tags: ['marvel'], keywords: ['واكاندا', 'wakanda', 'الفيبرانيوم', 'العشبة القلبية', 'vibranium'] },
   { relPath: 'fandoms/marvel_asgard.jpg', caption: 'مملكة أسغارد وجسر البايفروست', tags: ['marvel'], keywords: ['أسغارد', 'asgard', 'البايفروست', 'bifrost', 'نيدافيلير', 'الأورو'] },
-  { relPath: 'fandoms/marvel_infinity_stones.jpg', caption: 'الأحجار الأبدية (Infinity Stones)', tags: ['marvel'], keywords: ['الأحجار الأبدية', 'حجر الروح', 'حجر الزمن', 'حجر الواقع', 'حجر العقل', 'الأيثر', 'التيسراكت', 'فورمير', 'infinity stones', '6 أحجار'] },
+  { relPath: 'fandoms/marvel_infinity_stones.jpg', caption: 'الأحجار الأبدية (Infinity Stones)', tags: ['marvel'], keywords: ['الأحجار الأبدية', 'الفضاء (أزرق)', 'حجر الروح', 'حجر الزمن', 'حجر الواقع', 'حجر العقل', 'الأيثر', 'التيسراكت', 'فورمير', 'infinity stones', '6 أحجار'] },
   { relPath: 'fandoms/marvel_sanctum.jpg', caption: 'المعبد السحري — كامار-تاج', tags: ['marvel'], keywords: ['كامار-تاج', 'أغاموتو', 'دورمامو', 'الداركهولد', 'kamar-taj', 'darkhold'] },
   { relPath: 'fandoms/marvel_stark_tower.jpg', caption: 'برج ستارك — تكنولوجيا آيرون مان', tags: ['marvel'], keywords: ['برج ستارك', 'جارفيس', 'فرايدي', 'إيديث', 'فيرونيكا', 'jarvis', 'friday', 'edith'] },
   { relPath: 'fandoms/marvel_quantum.jpg', caption: 'عالم الكم (Quantum Realm)', tags: ['marvel'], keywords: ['عالم الكم', 'جزيئات بيم', 'quantum realm', 'tva', 'هيئة تباين الزمن'] },
   { relPath: 'fandoms/marvel_shawarma.jpg', caption: 'الشاورما — المنتقمون (2012)', tags: ['marvel'], keywords: ['الشاورما', 'shawarma'] },
   { relPath: 'clues/captain_shield.jpg', caption: 'درع كابتن أمريكا', tags: ['marvel'], keywords: ['درع كابتن أمريكا', 'درعاً دائرياً'] },
-  { relPath: 'clues/thor_hammer.jpg', caption: 'مطرقة ثور (ميولنير)', tags: ['marvel'], keywords: ['ميولنير', 'مطرقة ثور', 'ستورمبريكر', 'mjolnir', 'stormbreaker'] },
+  { relPath: 'clues/thor_hammer.jpg', caption: 'مطرقة ثور (ميولنير)', tags: ['marvel'], keywords: ['ميولنير', 'مطرقة ثور', 'mjolnir'] },
 
   // Harry Potter — STRICT 1-TO-1 OBJECTS & LOCATIONS (Golden Snitch != Patronus, Potions != Wands!)
   { relPath: 'fandoms/hp_golden_snitch.jpg', caption: 'السنيتش الذهبية (Golden Snitch)', tags: ['hp'], keywords: ['السنيتش الذهبية', 'السنيتش', 'golden snitch', 'snitch'] },
@@ -106,26 +106,26 @@ const BESPOKE_LOCAL_RULES: LocalPhotoRule[] = [
   { relPath: 'real/bread.jpg', caption: 'خبز الليمباس الإلفي (Lembas)', tags: ['lotr'], keywords: ['الليمباس', 'lembas'] },
   { relPath: 'real/tarantula.jpg', caption: 'شيلوب — العنكبوت العملاقة (Shelob)', tags: ['lotr'], keywords: ['شيلوب', 'shelob'] },
 
-  // Ninjago — 12 RICH DEDICATED CHARACTER, ELEMENT & LOCATION VISUALS! (Element as primary kw prevents spoiling element questions on Q!)
-  { relPath: 'fandoms/ninjago_kai_fire.jpg', caption: 'كاي — نينجا النار الأحمر (Kai)', tags: ['ninjago'], keywords: ['عنصر النار', 'كاي', 'سيف النار', 'kai', 'راي'] },
+  // Ninjago — 12 RICH DEDICATED CHARACTER, ELEMENT & LOCATION VISUALS! (Strictly 1-to-1 — zero unrelated villains/parents bundled!)
+  { relPath: 'fandoms/ninjago_kai_fire.jpg', caption: 'كاي — نينجا النار الأحمر (Kai)', tags: ['ninjago'], keywords: ['عنصر النار', 'كاي', 'سيف النار', 'kai'] },
   { relPath: 'fandoms/ninjago_jay_lightning.jpg', caption: 'جاي — نينجا البرق الأزرق (Jay)', tags: ['ninjago'], keywords: ['عنصر البرق', 'جاي', 'نونشاكو البرق', 'jay'] },
   { relPath: 'fandoms/ninjago_cole_earth.jpg', caption: 'كول — نينجا الأرض الأسود (Cole)', tags: ['ninjago'], keywords: ['عنصر الأرض', 'كول', 'منجل الزلازل', 'cole', 'master of the mountain'] },
-  { relPath: 'fandoms/ninjago_zane_ice.jpg', caption: 'زين — نينجا الجليد والتيتانيوم (Zane)', tags: ['ninjago'], keywords: ['عنصر الجليد', 'زين', 'تيتانيوم', 'نيندرويد', 'روبوت آلي', 'إمبراطور الجليد', 'بيكسال', 'جوليان', 'zane'] },
-  { relPath: 'fandoms/ninjago_nya_water.jpg', caption: 'نيا — نينجا الماء وساموراي إكس (Nya)', tags: ['ninjago'], keywords: ['عنصر الماء', 'نيا', 'ساموراي إكس', 'seabound', 'وجيرا', 'nya'] },
+  { relPath: 'fandoms/ninjago_zane_ice.jpg', caption: 'زين — نينجا الجليد والتيتانيوم (Zane)', tags: ['ninjago'], keywords: ['عنصر الجليد', 'زين', 'تيتانيوم', 'نيندرويد', 'روبوت آلي', 'إمبراطور الجليد', 'zane'] },
+  { relPath: 'fandoms/ninjago_nya_water.jpg', caption: 'نيا — نينجا الماء وساموراي إكس (Nya)', tags: ['ninjago'], keywords: ['عنصر الماء', 'نيا', 'ساموراي إكس', 'seabound', 'nya'] },
   { relPath: 'fandoms/ninjago_master_wu.jpg', caption: 'المعلم وو (Master Wu)', tags: ['ninjago'], keywords: ['المعلم وو', 'سيد السبينجيتسو الأول', 'master wu', 'sensei wu'] },
-  { relPath: 'fandoms/ninjago_garmadon.jpg', caption: 'اللورد غارمادون والأوني (Lord Garmadon)', tags: ['ninjago'], keywords: ['اللورد غارمادون', 'lord garmadon', 'الأوني', 'أقنعة الأوني', 'الأوميغا', 'الأوفرلورد', 'الملك الكريستالي', 'أبناء غارمادون', 'overlord'] },
-  { relPath: 'fandoms/ninjago_dragon.jpg', caption: 'لويد — النينجا الأخضر والتنين (Lloyd)', tags: ['ninjago'], keywords: ['لويد غارمادون', 'لويد', 'النينجا الأخضر', 'الطاقة', 'القوة الذهبية', 'فيرستبورن', 'التنين الفائق', 'آرين', 'سورا', 'ريو', 'ميساكو', 'lloyd'] },
-  { relPath: 'fandoms/ninjago_monastery.jpg', caption: 'دير السبينجيتسو (Monastery of Spinjitzu)', tags: ['ninjago'], keywords: ['دير السبينجيتسو', 'سبينجيتسو', 'إيرجيتسو', 'الإمكانات الكاملة', 'داريث', 'spinjitzu'] },
-  { relPath: 'fandoms/ninjago_bounty.jpg', caption: 'سفينة القدر (Destiny\'s Bounty)', tags: ['ninjago'], keywords: ['ديستنيز باونتي', 'سفينة القدر', 'ناداخان', 'skybound', 'كالمار'] },
-  { relPath: 'fandoms/ninjago_weapons.jpg', caption: 'الأسلحة الذهبية الأربعة وشفرات الزمن', tags: ['ninjago'], keywords: ['الأسلحة الذهبية', 'القمم الذهبية', 'شفرات الزمن', 'كروكس', 'أكرونيكس', 'تشين', 'سكايلور'] },
-  { relPath: 'fandoms/ninjago_serpentine.jpg', caption: 'قبائل السيربنتين — نينجاغو', tags: ['ninjago'], keywords: ['السيربنتين', 'سيربنتين', 'بايثور', 'المفترس العظيم', 'أسفيرا', 'أناكوندراي', 'هارومي', 'ساموكاي', 'فانجيليس', 'مورو'] },
+  { relPath: 'fandoms/ninjago_garmadon.jpg', caption: 'اللورد غارمادون (Lord Garmadon)', tags: ['ninjago'], keywords: ['اللورد غارمادون', 'lord garmadon', 'أقنعة الأوني', 'أبناء غارمادون'] },
+  { relPath: 'fandoms/ninjago_dragon.jpg', caption: 'لويد — النينجا الأخضر والتنين (Lloyd)', tags: ['ninjago'], keywords: ['لويد غارمادون', 'لويد', 'النينجا الأخضر', 'الطاقة', 'القوة الذهبية', 'التنين الفائق', 'lloyd'] },
+  { relPath: 'fandoms/ninjago_monastery.jpg', caption: 'دير السبينجيتسو (Monastery of Spinjitzu)', tags: ['ninjago'], keywords: ['دير السبينجيتسو', 'سبينجيتسو', 'إيرجيتسو', 'الإمكانات الكاملة', 'spinjitzu'] },
+  { relPath: 'fandoms/ninjago_bounty.jpg', caption: 'سفينة القدر (Destiny\'s Bounty)', tags: ['ninjago'], keywords: ['ديستنيز باونتي', 'سفينة القدر', 'skybound'] },
+  { relPath: 'fandoms/ninjago_weapons.jpg', caption: 'الأسلحة الذهبية الأربعة وشفرات الزمن', tags: ['ninjago'], keywords: ['الأسلحة الذهبية', 'القمم الذهبية', 'شفرات الزمن', 'كروكس', 'أكرونيكس'] },
+  { relPath: 'fandoms/ninjago_serpentine.jpg', caption: 'قبائل السيربنتين — نينجاغو', tags: ['ninjago'], keywords: ['السيربنتين', 'سيربنتين', 'بايثور', 'المفترس العظيم', 'أسفيرا', 'أناكوندراي'] },
 
-  // K-Pop Demon Hunters specific scenes
-  { relPath: 'fandoms/kpop_huntrx_stage.jpg', caption: 'فرقة HUNTR/X — KPop Demon Hunters', tags: ['kpop'], keywords: ['هانتريكس', 'huntr/x', 'رومي', 'ميرا', 'زوي', 'golden', 'takedown', 'what it sounds like', 'بوبي'] },
+  // K-Pop Demon Hunters specific scenes (strictly 1-to-1!)
+  { relPath: 'fandoms/kpop_huntrx_stage.jpg', caption: 'فرقة HUNTR/X — KPop Demon Hunters', tags: ['kpop'], keywords: ['هانتريكس', 'huntr/x', 'رومي', 'ميرا', 'زوي', 'golden', 'takedown', 'what it sounds like'] },
   { relPath: 'fandoms/kpop_honmoon.jpg', caption: 'حاجز الهونمون الذهبي (The Honmoon)', tags: ['kpop'], keywords: ['هونمون', 'honmoon', 'الحاجز السحري'] },
-  { relPath: 'fandoms/kpop_saja_stage.jpg', caption: 'فرقة Saja Boys — KPop Demon Hunters', tags: ['kpop'], keywords: ['ساجا بويز', 'saja boys', 'جينو', 'آبي', 'رومانس', 'ميستري', 'بيبي', 'غوي-ما', 'your idol', 'soda pop'] },
-  { relPath: 'fandoms/kpop_korean_tiger.jpg', caption: 'ديربي وسوسي — الفن الكوري الشعبي', tags: ['kpop'], keywords: ['ديربي', 'سوسي', 'derpy', 'sussie', 'سيلين'] },
-  { relPath: 'fandoms/kpop_energy_sword.jpg', caption: 'أسلحة صائدات الشياطين', tags: ['kpop'], keywords: ['نصف شيطانة', 'علامات شيطانية', 'خناجر', 'سيف', 'رمح'] },
+  { relPath: 'fandoms/kpop_saja_stage.jpg', caption: 'فرقة Saja Boys — KPop Demon Hunters', tags: ['kpop'], keywords: ['ساجا بويز', 'saja boys', 'جينو', 'آبي', 'رومانس', 'ميستري', 'بيبي', 'your idol', 'soda pop'] },
+  { relPath: 'fandoms/kpop_korean_tiger.jpg', caption: 'ديربي وسوسي — الفن الكوري الشعبي', tags: ['kpop'], keywords: ['ديربي', 'سوسي', 'derpy', 'sussie'] },
+  { relPath: 'fandoms/kpop_energy_sword.jpg', caption: 'أسلحة صائدات الشياطين', tags: ['kpop'], keywords: ['نصف شيطانة', 'علامات شيطانية', 'خناجر', 'سيف كوري', 'رمح كوري'] },
 
   // That's So Raven specific scenes (ZERO bridge pictures!)
   { relPath: 'fandoms/raven_bayside_high.jpg', caption: 'ثانوية بايسايد (Bayside High)', tags: ['raven'], keywords: ['بايسايد', 'ثانوية بايسايد', 'bayside'] },
@@ -155,7 +155,8 @@ const BESPOKE_LOCAL_RULES: LocalPhotoRule[] = [
   { relPath: 'clues/soccer_ball.jpg', caption: 'كرة القدم', tags: ['sport', 'football'], keywords: ['كرة القدم', 'هاتريك', 'هدف', 'مرمى', 'football', 'soccer', '⚽'] },
   { relPath: 'clues/piano_keys.jpg', caption: 'البيانو والمفاتيح الموسيقية', tags: ['music'], keywords: ['بيانو', 'البيانو', 'piano'] },
   { relPath: 'clues/traffic_light.jpg', caption: 'إشارة المرور', tags: ['vehicle'], keywords: ['إشارة المرور', 'إشارات المرور', 'traffic light', '🚦'] },
-  { relPath: 'clues/creeper.jpg', caption: 'ماينكرافت — الكريبر', tags: ['gaming'], keywords: ['ماينكرافت', 'minecraft', 'كريبر', 'إندرمان', 'نيذرايت', 'ستيف وأليكس'] },
+  { relPath: 'clues/creeper.jpg', caption: 'ماينكرافت — الكريبر (Creeper)', tags: ['gaming'], keywords: ['كريبر', 'الكريبر', 'creeper'] },
+  { relPath: 'real/chicken.jpg', caption: 'الدجاجة (Chicken)', tags: ['animal', 'zack'], keywords: ['الدجاجة', 'دجاجة', 'دادلي', 'dudley', 'chicken'] },
 ];
 
 /** Exact SoundKey -> Verified Real Wikimedia/Local Photo for "خمّن الصوت" Answers! */
@@ -426,21 +427,21 @@ const NEUTRAL_CATEGORY_POOLS: Record<string, Array<{ wikiId?: string; entId?: st
     { localRel: 'cats/sham_slang.jpg', caption: 'لهجات وأمثال بلاد الشام' },
   ],
   'kids-riddles': [
-    { wikiId: 'brain_puzzle', caption: 'فوازير وألغاز للصغار' },
-    { localRel: 'clues/rubiks_cube.jpg', caption: 'تحدي الحزازير' },
+    { localRel: 'clues/rubiks_cube.jpg', caption: 'تحدي الحزازير والألغاز' },
+    { localRel: 'clues/chess_puzzle.jpg', caption: 'فوازير وذكاء للصغار' },
     { wikiId: 'hourglass', caption: 'فكّر بسرعة!' },
   ],
   'kids-reverse': [
     { localRel: 'clues/rubiks_cube.jpg', caption: 'اقلب الحروف!' },
-    { wikiId: 'pencil_notebook', caption: 'لعبة الكلمات المعكوسة' },
+    { wikiId: 'pencil_notebook', caption: 'تحدي الكلمات المقلوبة' },
   ],
   'kids-emoji': [
-    { wikiId: 'brain_puzzle', caption: 'خمّن الإيموجي!' },
+    { localRel: 'clues/rubiks_cube.jpg', caption: 'خمّن الإيموجي!' },
     { wikiId: 'rainbow', caption: 'تحدي الرموز التعبيرية' },
   ],
   'ibhas-shway': [
-    { wikiId: 'brain_puzzle', caption: 'ابحث بدقة وتركيز!' },
     { localRel: 'clues/rubiks_cube.jpg', caption: 'قوة الملاحظة السريعة' },
+    { localRel: 'clues/chess_puzzle.jpg', caption: 'ابحث بدقة وتركيز!' },
   ],
   'jamad-hayawan': [
     { wikiId: 'pencil_notebook', caption: 'إنسان حيوان جماد نبات' },
@@ -488,7 +489,7 @@ const STRICT_DOMAIN_TAGS: Record<string, string[]> = {
   'food-world': ['food', 'nature'],
   'kids-food': ['food', 'nature'],
   'kids-animals': ['animal'],
-  'kids-garden': ['nature'],
+  'kids-garden': ['nature', 'food', 'animal'],
   'kids-vehicles': ['vehicle', 'car'],
   'world-music': ['music'],
   'sports-misc': ['sport'],
@@ -506,7 +507,43 @@ const STRICT_DOMAIN_TAGS: Record<string, string[]> = {
 const ALLOW_FLAGS_CATS = new Set([
   'geography', 'flags', 'kids-flags', 'bilad-al-sham', 'kids-sham', 'special-sham-nights',
   'food-world', 'kids-food', 'cars', 'global-brands', 'sports-misc', 'world-music', 'supermarket',
+  'kids-emoji',
 ]);
+
+/** Concrete real-world tags safe for Answer-only cross-domain rescue (e.g. a real animal/food/place Answer inside a movie/gaming category). */
+const ANSWER_RESCUE_TAGS = ['animal', 'nature', 'food', 'place', 'sham', 'vehicle'];
+const ANSWER_RESCUE_OBJ_IDS = new Set([
+  'diamond', 'rainbow', 'sword_obj', 'obj_crystal_ball', 'obj_spinning_top',
+  'obj_snowman', 'obj_backpack', 'snd_toothbrush', 'nat_thermometer', 'nat_pumice',
+  'nat_mercury', 'nat_mars', 'nat_jupiter', 'saturn', 'sun_real', 'lightning_bolt',
+]);
+
+/** True when a Question asks "Who is the actor / author / director / composer who..." so Q should NOT consume the actor portrait before Answer! */
+function isPersonRoleQuestion(q: string): boolean {
+  return /(?:من هو|من هي|من هما|من|ما اسم)\s+(?:الممثل|الممثلة|الممثلتان|المخرج|المخرجة|مؤلف|المؤلف|الفنان|الفنانة|المغني|المغنية|الشاعر|الكاتب|صاحب هذه الأعمال)/.test(q);
+}
+
+/** True when a Question describes ingredients/clues to guess a dish/brand/fruit/animal (avoid showing a competing dish/ingredient on Q!). */
+function isDescriptionGuessQuestion(q: string, catId?: string): boolean {
+  if (!catId) return false;
+  if (['food-world', 'kids-food', 'bilad-al-sham', 'kids-sham', 'ramadan-2026'].includes(catId)) {
+    if (/^(?:ما اسم (?:هذه الأكلة|الأكلة|طبق|الشراب|الكعكة|الجبن|الجبنة|الخبز|الحلوى|المقبلات|المدرج الروماني)|ما هو الفرق بين الزبدة)/.test(q)) {
+      return true;
+    }
+  }
+  if (['supermarket', 'global-brands'].includes(catId)) {
+    if (/ما اسم (?:المنتج|جبنة|أشهر ماركة)|ما هي (?:العلامة التجارية|الماركة)/.test(q)) {
+      return true;
+    }
+  }
+  if (catId === 'kids-garden' && /^(?:احزر (?:الفاكهة|الخضار)|أي جزء من أجزاء النبات|ما الجزء)/.test(q)) {
+    return true;
+  }
+  if (catId === 'kids-animals' && /^احزر الحيوان/.test(q)) {
+    return true;
+  }
+  return false;
+}
 
 /** Riddles & language games: never match entity words inside the Question (prevents hints/distractions) */
 const NO_QUESTION_WORD_MATCH_CATS = new Set([
@@ -741,9 +778,13 @@ export function resolveQuestionPhoto(
     }
   }
 
-  // Riddles & language games: never match entity words inside the Question (prevents hints/distractions);
-  // display a clean neutral thematic photo!
-  if (catId && NO_QUESTION_WORD_MATCH_CATS.has(catId)) {
+  // Riddles, language games, actor/creator lookup questions, and description-guess questions:
+  // display a clean neutral thematic photo on Q so the exact Answer reveals cleanly with ZERO competing clues!
+  if (
+    (catId && NO_QUESTION_WORD_MATCH_CATS.has(catId)) ||
+    isPersonRoleQuestion(question.question) ||
+    isDescriptionGuessQuestion(question.question, catId)
+  ) {
     const poolPick = pickFromNeutralPool(catId, `${question.id}:q`, fallbackRel);
     if (poolPick) return poolPick;
   }
@@ -774,12 +815,41 @@ export function resolveQuestionPhoto(
   };
 }
 
-/** True when the Answer is a pure number, year, count, or short quote (so showing the Question's named subject on A makes sense). */
+/** True when the Answer is a pure number, year, count, short quote, or explanatory phrase (NOT a named character/place/object). */
 function isAbstractOrNumericAnswer(answer: string): boolean {
   const clean = answer.trim();
   if (/^\d/.test(clean) || /^["«“]/.test(clean)) return true;
-  if (/^(نعم|لا|عام \d|رقم \d|الرقم \d|كل \d|سنة \d|الموسم)/.test(clean)) return true;
+  if (/^(نعم|لا|عام \d|رقم \d|الرقم \d|كل \d|سنة \d|الموسم|حوالي \d|رأى \d|لأن|لتسافر|منفصلان|أشقر|بيعت|لقطة|تتجمد|تحوّل|ضحّى|تمنى|حبسه|من مشاعر|أنه |أنها )/.test(clean)) {
+    return true;
+  }
   return false;
+}
+
+/** Collects concrete real-world Answer matches across animal/nature/food/place/vehicle + safe concrete objects. */
+const NO_ANSWER_RESCUE_CATS = new Set([
+  'sham-drama', 'special-bab-al-hara', 'supermarket', 'global-brands',
+  'cars', 'world-music', 'sports-misc', 'ramadan-2026',
+]);
+
+function collectAnswerRescueCandidates(
+  answerText: string,
+  catId: string | undefined,
+  questionText: string,
+  fallbackRel: string,
+  excludeKey?: string
+): Candidate[] {
+  if (catId && NO_ANSWER_RESCUE_CATS.has(catId)) return [];
+  if (catId === 'video-games' && /الشركة أو الاستوديو/.test(questionText)) return [];
+  const tags = catId === 'anime' ? ['food'] : ANSWER_RESCUE_TAGS;
+  const lower = answerText.toLowerCase();
+  const out: Candidate[] = [];
+  matchEntryList(BESPOKE_LOCAL_RULES, lower, null, null, tags, fallbackRel, excludeKey, 30, out);
+  const safeWiki = WIKI_ENTITY_PHOTOS.filter(
+    (e) => e.tags.some((t) => tags.includes(t)) || (catId !== 'anime' && ANSWER_RESCUE_OBJ_IDS.has(e.id))
+  );
+  matchEntryList(safeWiki, lower, null, null, undefined, fallbackRel, excludeKey, 15, out);
+  out.sort((a, b) => b.score - a.score);
+  return out;
 }
 
 /**
@@ -835,9 +905,9 @@ export function resolveAnswerPhoto(
     }
   }
 
-  // 3. HIGHEST PRIORITY: exact character/poster/entity match on the ANSWER itself!
+  // 3. HIGHEST PRIORITY: exact character/poster/entity match on the ANSWER itself (never explanation text, which can mention other entities!)
   const answerCandidates = collectCandidates(
-    `${question.answer} ${question.explanation || ''}`,
+    question.answer,
     null,
     catId,
     fallbackRel,
@@ -853,24 +923,37 @@ export function resolveAnswerPhoto(
     };
   }
 
-  // 4. For Geography / World categories where answer is a country, reveal flag or landmark
-  if (!catId || ALLOW_FLAGS_CATS.has(catId)) {
-    const ansFlag = findCountryFlagInText(question.answer);
-    if (ansFlag) {
-      const flagUrl = flagUrlForIso(ansFlag.iso);
-      if (flagUrl !== excludeKey) {
-        return { url: flagUrl, relPath: fallbackRel, caption: `علم ${ansFlag.nameAr}`, isSpecific: true };
-      }
-      const lmk = COUNTRY_LANDMARK_BY_ISO.get(ansFlag.iso);
-      if (lmk && lmk.url !== excludeKey) {
-        return { url: lmk.url, relPath: fallbackRel, caption: lmk.caption, isSpecific: true };
-      }
+  // 4. Answer-only Country Flag / Landmark check (works even if a movie/fandom/kids Answer IS a real country like Germany, England, Australia, Lebanon!)
+  const ansFlag = findCountryFlagInText(question.answer);
+  if (ansFlag) {
+    const flagUrl = flagUrlForIso(ansFlag.iso);
+    if (canonicalImageKey(flagUrl) !== canonicalImageKey(excludeKey)) {
+      return { url: flagUrl, relPath: fallbackRel, caption: `علم ${ansFlag.nameAr}`, isSpecific: true };
+    }
+    const lmk = COUNTRY_LANDMARK_BY_ISO.get(ansFlag.iso);
+    if (lmk && canonicalImageKey(lmk.url) !== canonicalImageKey(excludeKey)) {
+      return { url: lmk.url, relPath: fallbackRel, caption: lmk.caption, isSpecific: true };
     }
   }
 
-  // 5. If Answer is numeric/year/quote/count (or if Question explicitly names the franchise/show like "في مسلسل X"),
-  // match the Question's own exact subject ONLY when different from Q (e.g. Q showed cinema, A shows Breaking Bad / actor)!
-  if (isAbstractOrNumericAnswer(question.answer) || (catId && ['foreign-movies', 'marvel', 'harry-potter', 'lotr', 'ninjago', 'kpop-demon-hunters', 'thats-so-raven', 'zack-and-cody', 'sham-drama', 'anime', 'kids-cartoons', 'kids-heroes', 'kids-spacetoon', 'video-games', 'kids-gaming'].includes(catId))) {
+  // 4b. Answer-only concrete real-world rescue (e.g. "القطة" in Minecraft, "التفاح الأحمر" in Death Note, "الرامن" in Naruto,
+  // "فأر"/"سيارة"/"شيكاغو" in That's So Raven, "دادلي (الدجاجة)"/"سياتل" in Zack & Cody, "الصحراء"/"الكهوف" in Kids Animals!)
+  if (!catId || !NO_QUESTION_WORD_MATCH_CATS.has(catId)) {
+    const rescueCandidates = collectAnswerRescueCandidates(question.answer, catId, question.question, fallbackRel, excludeKey);
+    if (rescueCandidates.length > 0) {
+      const best = rescueCandidates[0];
+      return {
+        url: best.url,
+        relPath: best.relPath,
+        caption: best.caption,
+        isSpecific: true,
+      };
+    }
+  }
+
+  // 5. ONLY when the Answer is numeric/year/quote/count/abstract phrase (NEVER a named character/place/object!):
+  // show the Question's exact subject if different from Q!
+  if (isAbstractOrNumericAnswer(question.answer)) {
     const qSubjectCandidates = collectCandidates(
       `${question.question} ${question.answer}`,
       null,

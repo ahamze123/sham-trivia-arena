@@ -124,6 +124,82 @@ const FlagView: React.FC<{ flag: string }> = ({ flag }) => {
   );
 };
 
+function regularPolygonPoints(sides: number, cx = 100, cy = 62, r = 44): string {
+  const pts: string[] = [];
+  for (let i = 0; i < sides; i++) {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / sides;
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+
+function star5Points(cx = 100, cy = 64, outer = 46, inner = 19): string {
+  const pts: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? outer : inner;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+
+const ShapeCard: React.FC<{ picture: Extract<Picture, { kind: 'shape' }> }> = ({ picture }) => {
+  const stroke = '#38bdf8';
+  const fill = 'rgba(56, 189, 248, 0.24)';
+  return (
+    <div
+      className="q-photo-img mx-auto max-w-full rounded-3xl bg-slate-900/95 shadow-lg flex flex-col items-center justify-center p-2 border border-white/10"
+      style={{ aspectRatio: '16 / 10', height: 'min(27dvh, 45dvh - 145px, (100vw - 2rem) / 1.6, 15rem)' }}
+      aria-label={picture.label}
+    >
+      <svg viewBox="0 0 200 125" className="w-full h-full max-h-[82%]">
+        {picture.shape === 'square' && <rect x="56" y="18" width="88" height="88" rx="4" fill={fill} stroke={stroke} strokeWidth="5" />}
+        {picture.shape === 'rectangle' && <rect x="34" y="26" width="132" height="72" rx="4" fill={fill} stroke={stroke} strokeWidth="5" />}
+        {picture.shape === 'circle' && <circle cx="100" cy="62" r="45" fill={fill} stroke={stroke} strokeWidth="5" />}
+        {picture.shape === 'triangle' && <polygon points="100,16 150,104 50,104" fill={fill} stroke={stroke} strokeWidth="5" strokeLinejoin="round" />}
+        {picture.shape === 'star5' && <polygon points={star5Points()} fill="rgba(250, 204, 21, 0.35)" stroke="#facc15" strokeWidth="4.5" strokeLinejoin="round" />}
+        {picture.shape === 'pentagon' && <polygon points={regularPolygonPoints(5)} fill={fill} stroke={stroke} strokeWidth="5" strokeLinejoin="round" />}
+        {picture.shape === 'hexagon' && <polygon points={regularPolygonPoints(6)} fill={fill} stroke={stroke} strokeWidth="5" strokeLinejoin="round" />}
+        {picture.shape === 'heptagon' && <polygon points={regularPolygonPoints(7)} fill={fill} stroke={stroke} strokeWidth="5" strokeLinejoin="round" />}
+        {picture.shape === 'octagon' && <polygon points={regularPolygonPoints(8)} fill="rgba(239, 68, 68, 0.28)" stroke="#ef4444" strokeWidth="5" strokeLinejoin="round" />}
+        {picture.shape === 'decagon' && <polygon points={regularPolygonPoints(10)} fill={fill} stroke={stroke} strokeWidth="4.5" strokeLinejoin="round" />}
+        {picture.shape === 'parallelogram' && <polygon points="62,24 162,24 138,100 38,100" fill={fill} stroke={stroke} strokeWidth="5" strokeLinejoin="round" />}
+        {picture.shape === 'cube' && (
+          <g stroke={stroke} strokeWidth="4" strokeLinejoin="round">
+            <polygon points="100,14 146,38 100,62 54,38" fill="rgba(56,189,248,0.42)" />
+            <polygon points="54,38 100,62 100,110 54,86" fill="rgba(56,189,248,0.22)" />
+            <polygon points="146,38 100,62 100,110 146,86" fill="rgba(56,189,248,0.12)" />
+          </g>
+        )}
+        {picture.shape === 'sphere' && (
+          <g>
+            <defs>
+              <radialGradient id="sphereGrad" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stopColor="#e0f2fe" />
+                <stop offset="45%" stopColor="#38bdf8" />
+                <stop offset="100%" stopColor="#0c4a6e" />
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="62" r="46" fill="url(#sphereGrad)" />
+          </g>
+        )}
+        {picture.shape === 'cone' && (
+          <g stroke={stroke} strokeWidth="4" strokeLinejoin="round">
+            <polygon points="100,14 144,94 56,94" fill={fill} />
+            <ellipse cx="100" cy="94" rx="44" ry="13" fill="rgba(56,189,248,0.4)" />
+          </g>
+        )}
+        {picture.shape === 'pyramid' && (
+          <g stroke="#f59e0b" strokeWidth="4" strokeLinejoin="round">
+            <polygon points="100,16 46,96 106,108" fill="rgba(245,158,11,0.38)" />
+            <polygon points="100,16 106,108 154,90" fill="rgba(245,158,11,0.18)" />
+          </g>
+        )}
+      </svg>
+    </div>
+  );
+};
+
 /** The picture area of a question or an answer. */
 export const PictureView: React.FC<{ picture: Picture; big?: boolean }> = ({ picture, big }) => {
   if (picture.kind === 'photo') {
@@ -131,6 +207,29 @@ export const PictureView: React.FC<{ picture: Picture; big?: boolean }> = ({ pic
   }
   if (picture.kind === 'flag') {
     return <FlagView flag={picture.flag} />;
+  }
+  if (picture.kind === 'color') {
+    return (
+      <div
+        className="q-photo-img mx-auto max-w-full rounded-3xl shadow-lg overflow-hidden flex border border-black/15"
+        style={{ aspectRatio: '16 / 10', height: 'min(27dvh, 45dvh - 145px, (100vw - 2rem) / 1.6, 15rem)' }}
+        aria-label={picture.label}
+      >
+        {picture.swatches.map((s, i) => (
+          <div
+            key={i}
+            className="flex-1 h-full relative"
+            style={{
+              background: `radial-gradient(circle at 30% 25%, rgba(255,255,255,0.28), transparent 55%), ${s.hex}`,
+              boxShadow: s.border ? 'inset 0 0 0 3px rgba(148,163,184,0.35)' : undefined,
+            }}
+          />
+        ))}
+      </div>
+    );
+  }
+  if (picture.kind === 'shape') {
+    return <ShapeCard picture={picture} />;
   }
   if (picture.kind === 'letter') {
     return (

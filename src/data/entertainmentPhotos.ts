@@ -156,7 +156,8 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "titanic",
-      "تيتانيك"
+      "تيتانيك",
+      "تايتانيك"
     ]
   },
   {
@@ -344,6 +345,8 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "pirates of the caribbean",
+      "قراصنة الكاريبي",
+      "جاك سبارو",
       "اللؤلؤة السوداء"
     ]
   },
@@ -412,7 +415,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
   {
     "id": "mrv_ironman_film",
     "url": "https://upload.wikimedia.org/wikipedia/en/0/02/Iron_Man_%282008_film%29_poster.jpg",
-    "caption": "فيلم Iron Man (2008)",
+    "caption": "آيرون مان — توني ستارك (Iron Man)",
     "tags": [
       "marvel"
     ],
@@ -473,6 +476,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "الأرملة السوداء",
       "بلاك ويدو",
       "ناتاشا رومانوف",
+      "ناتالي راشمان",
       "black widow"
     ]
   },
@@ -550,8 +554,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "وولفرين",
       "wolverine",
-      "لوغان",
-      "الأدامانتيوم"
+      "لوغان"
     ]
   },
   {
@@ -616,8 +619,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "آنت-مان",
       "سكوت لانغ",
-      "ant-man",
-      "هانك بيم"
+      "ant-man"
     ]
   },
   {
@@ -690,9 +692,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "نيك فيوري",
-      "nick fury",
-      "شيلد",
-      "s.h.i.e.l.d"
+      "nick fury"
     ]
   },
   {
@@ -1158,7 +1158,8 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "رفقة الخاتم",
       "fellowship of the ring",
-      "سلسلة lord of the rings"
+      "سيد الخواتم",
+      "lord of the rings"
     ]
   },
   {
@@ -1209,8 +1210,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "أراغورن",
       "aragorn",
-      "سترايدر",
-      "أندوريل"
+      "سترايدر"
     ]
   },
   {
@@ -1223,8 +1223,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "غولوم",
       "سميغول",
-      "gollum",
-      "ديغول"
+      "gollum"
     ]
   },
   {
@@ -1248,22 +1247,19 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "ساورون",
-      "sauron",
-      "باراد-دور"
+      "sauron"
     ]
   },
   {
     "id": "lotr_saruman",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Escudo_Isengard.svg/330px-Escudo_Isengard.svg.png",
-    "caption": "سارومان (Saruman)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Christopher_Lee_2009.jpg/330px-Christopher_Lee_2009.jpg",
+    "caption": "سارومان — Christopher Lee (Saruman)",
     "tags": [
       "lotr"
     ],
     "keywords": [
       "سارومان",
-      "saruman",
-      "أيزنغارد",
-      "أورثانك"
+      "saruman"
     ]
   },
   {
@@ -1392,8 +1388,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "raven"
     ],
     "keywords": [
-      "raven's home",
-      "بوكر ونيا"
+      "raven's home"
     ]
   },
   {
@@ -1715,8 +1710,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "حاتم علي",
-      "التغريبة الفلسطينية",
-      "الفصول الأربعة"
+      "التغريبة الفلسطينية"
     ]
   },
   {
@@ -1788,8 +1782,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "لوفي",
       "مونكي دي لوفي",
-      "luffy",
-      "قبعة القش"
+      "luffy"
     ]
   },
   {
@@ -1802,8 +1795,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "زورو",
       "رورونوا زورو",
-      "zoro",
-      "وادو إيتشيمونجي"
+      "zoro"
     ]
   },
   {
@@ -1826,12 +1818,10 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "anime"
     ],
     "keywords": [
+      "أنمي ناروتو",
       "ناروتو",
       "naruto",
-      "كونوها",
-      "الشارينغان",
-      "الأكاتسوكي",
-      "كوراما"
+      "كونوها"
     ]
   },
   {
@@ -1856,10 +1846,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "هجوم العمالقة",
-      "attack on titan",
-      "ماريا، روز",
-      "العملاق المدرع",
-      "العملاق القرد"
+      "attack on titan"
     ]
   },
   {
@@ -1896,8 +1883,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "غوكو",
       "سون غوكو",
-      "goku",
-      "الغريزة الفائقة"
+      "goku"
     ]
   },
   {
@@ -2795,6 +2781,9 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "cartoon"
     ],
     "keywords": [
+      "فيلم فوق",
+      "(up)",
+      "فيلم up",
       "كارل فريدريكسن"
     ]
   },
@@ -2849,8 +2838,8 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "crt_tweety",
-    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/0/02/Tweety.svg/330px-Tweety.svg.png",
-    "caption": "تويتي (Tweety)",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/02/Tweety.svg/330px-Tweety.svg.png",
+    "caption": "العصفور تويتي (Tweety)",
     "tags": [
       "cartoon"
     ],
@@ -3657,10 +3646,8 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "hp"
     ],
     "keywords": [
-      "دوبي",
-      "dobby",
       "حجرة الأسرار",
-      "الباسيليسك"
+      "chamber of secrets"
     ]
   },
   {
@@ -3835,10 +3822,8 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
       "cartoon"
     ],
     "keywords": [
-      "باغز باني",
-      "bugs bunny",
-      "بيب بيب",
-      "تويتي"
+      "لوني تونز",
+      "looney tunes"
     ]
   },
   {
@@ -3875,12 +3860,8 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "ميراكولوس",
-      "الدعسوقة",
-      "القط الأسود",
-      "مارينيت",
-      "تيكي",
-      "بلاغ",
-      "هوك موث"
+      "الدعسوقة والقط الأسود",
+      "مارينيت"
     ]
   },
   {
@@ -3908,12 +3889,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "بن تن",
-      "ben 10",
-      "أومنيتريكس",
-      "غوين",
-      "هيت بلاست",
-      "فور آرمز",
-      "xlr8"
+      "ben 10"
     ]
   },
   {
@@ -3991,10 +3967,7 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "موجانغ",
-      "mojang",
-      "ماينكرافت",
-      "minecraft",
-      "ستيف"
+      "mojang"
     ]
   },
   {
@@ -5375,6 +5348,247 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "ريوك",
       "ryuk"
+    ]
+  },
+  {
+    "id": "crt_nala",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/b6/Nala_from_The_Lion_King.png/330px-Nala_from_The_Lion_King.png",
+    "caption": "اللبؤة نالا (Nala — The Lion King)",
+    "tags": [
+      "cartoon"
+    ],
+    "keywords": [
+      "نالا",
+      "nala"
+    ]
+  },
+  {
+    "id": "crt_wreck_ralph",
+    "url": "https://upload.wikimedia.org/wikipedia/en/1/15/Wreckitralphposter.jpeg",
+    "caption": "رالف المدمر (Wreck-It Ralph)",
+    "tags": [
+      "cartoon",
+      "movie"
+    ],
+    "keywords": [
+      "رالف المدمر",
+      "wreck-it ralph"
+    ]
+  },
+  {
+    "id": "crt_bugs_life",
+    "url": "https://upload.wikimedia.org/wikipedia/en/c/cc/A_Bug%27s_Life.jpg",
+    "caption": "فيلم حياة حشرة (A Bug's Life)",
+    "tags": [
+      "cartoon",
+      "movie"
+    ],
+    "keywords": [
+      "حياة حشرة",
+      "a bug's life"
+    ]
+  },
+  {
+    "id": "crt_alice",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Alice_in_Wonderland_Poster.png/330px-Alice_in_Wonderland_Poster.png",
+    "caption": "أليس في بلاد العجائب",
+    "tags": [
+      "cartoon",
+      "movie"
+    ],
+    "keywords": [
+      "أليس في بلاد العجائب",
+      "alice in wonderland"
+    ]
+  },
+  {
+    "id": "crt_road_runner",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/88/Tobeepornottobeep.jpg/330px-Tobeepornottobeep.jpg",
+    "caption": "بيب بيب (Road Runner)",
+    "tags": [
+      "cartoon"
+    ],
+    "keywords": [
+      "بيب بيب",
+      "road runner"
+    ]
+  },
+  {
+    "id": "gm_yoshi",
+    "url": "https://upload.wikimedia.org/wikipedia/en/d/db/Yoshi_%28Nintendo_character%29.png",
+    "caption": "يوشي (Yoshi — Super Mario)",
+    "tags": [
+      "gaming"
+    ],
+    "keywords": [
+      "يوشي",
+      "yoshi"
+    ]
+  },
+  {
+    "id": "gm_peach",
+    "url": "https://upload.wikimedia.org/wikipedia/en/1/16/Princess_Peach_Stock_Art.png",
+    "caption": "الأميرة بيتش (Princess Peach)",
+    "tags": [
+      "gaming"
+    ],
+    "keywords": [
+      "الأميرة بيتش",
+      "بيتش",
+      "princess peach",
+      "peach"
+    ]
+  },
+  {
+    "id": "gm_kirby",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4e/Kirby_Nintendo.png/330px-Kirby_Nintendo.png",
+    "caption": "كيربي (Kirby — Nintendo)",
+    "tags": [
+      "gaming"
+    ],
+    "keywords": [
+      "كيربي",
+      "kirby"
+    ]
+  },
+  {
+    "id": "gm_donkey_kong",
+    "url": "https://upload.wikimedia.org/wikipedia/en/d/d4/Donkey_Kong_character.png",
+    "caption": "دونكي كونغ (Donkey Kong)",
+    "tags": [
+      "gaming"
+    ],
+    "keywords": [
+      "دونكي كونغ",
+      "donkey kong"
+    ]
+  },
+  {
+    "id": "gm_steve_mc",
+    "url": "https://upload.wikimedia.org/wikipedia/en/e/e7/Steve_%28Minecraft%29.png",
+    "caption": "ستيف (Steve — Minecraft)",
+    "tags": [
+      "gaming"
+    ],
+    "keywords": [
+      "ستيف",
+      "steve"
+    ]
+  },
+  {
+    "id": "rav_tkeyah",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/T%27Keyah_Crystal_Keym%C3%A1h_by_Glenn_Francis.jpg/330px-T%27Keyah_Crystal_Keym%C3%A1h_by_Glenn_Francis.jpg",
+    "caption": "تيكيا كريستال كيما (تانيا باكستر)",
+    "tags": [
+      "raven",
+      "actor"
+    ],
+    "keywords": [
+      "تيكيا كريستال كيما",
+      "تانيا",
+      "keymáh",
+      "keymah"
+    ]
+  },
+  {
+    "id": "rav_lizzie",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Lizzie_McGuire_logo.svg/330px-Lizzie_McGuire_logo.svg.png",
+    "caption": "مسلسل Lizzie McGuire",
+    "tags": [
+      "raven",
+      "movie"
+    ],
+    "keywords": [
+      "ليزي ماغواير",
+      "lizzie mcguire"
+    ]
+  },
+  {
+    "id": "dram_sabah_jazairi",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Sabah_Al_Jazairi.jpg/330px-Sabah_Al_Jazairi.jpg",
+    "caption": "صباح الجزائري (سعاد / أم عصام)",
+    "tags": [
+      "sham_drama"
+    ],
+    "keywords": [
+      "صباح الجزائري",
+      "سعاد",
+      "أم عصام"
+    ]
+  },
+  {
+    "id": "ani_ghibli",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/ca/Studio_Ghibli_logo.svg/330px-Studio_Ghibli_logo.svg.png",
+    "caption": "استوديو غيبلي الياباني (Studio Ghibli)",
+    "tags": [
+      "anime"
+    ],
+    "keywords": [
+      "استوديو غيبلي",
+      "غيبلي",
+      "studio ghibli"
+    ]
+  },
+  {
+    "id": "ani_aoyama",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Gosho_Aoyama.jpg/330px-Gosho_Aoyama.jpg",
+    "caption": "غوشو أوياما (مؤلف المحقق كونان)",
+    "tags": [
+      "anime"
+    ],
+    "keywords": [
+      "غوشو أوياما",
+      "aoyama"
+    ]
+  },
+  {
+    "id": "kpop_may_hong",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/May_Hong_at_Los_Angeles_Comic_Con_2026-3.jpg/330px-May_Hong_at_Los_Angeles_Comic_Con_2026-3.jpg",
+    "caption": "ماي هونغ (صوت ميرا — HUNTR/X)",
+    "tags": [
+      "kpop",
+      "actor"
+    ],
+    "keywords": [
+      "ماي هونغ",
+      "may hong"
+    ]
+  },
+  {
+    "id": "kpop_ji_young_yoo",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Ji-young_Yoo_at_LAKFF_2026-1_color-adjust.jpg/330px-Ji-young_Yoo_at_LAKFF_2026-1_color-adjust.jpg",
+    "caption": "جي يونغ يو (صوت زوي — HUNTR/X)",
+    "tags": [
+      "kpop",
+      "actor"
+    ],
+    "keywords": [
+      "جي يونغ يو",
+      "ji-young yoo"
+    ]
+  },
+  {
+    "id": "crt_anna",
+    "url": "https://upload.wikimedia.org/wikipedia/en/8/8a/Anna_Frozen.png",
+    "caption": "الأميرة آنا (Anna — Frozen)",
+    "tags": [
+      "cartoon"
+    ],
+    "keywords": [
+      "آنا",
+      "anna"
+    ]
+  },
+  {
+    "id": "gm_luigi",
+    "url": "https://upload.wikimedia.org/wikipedia/en/b/be/Luigi_by_Shigehisa_Nakaue.png",
+    "caption": "لويجي (Luigi — Super Mario)",
+    "tags": [
+      "gaming"
+    ],
+    "keywords": [
+      "لويجي",
+      "luigi"
     ]
   }
 ];

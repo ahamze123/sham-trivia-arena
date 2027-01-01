@@ -10,7 +10,99 @@ export type Picture =
   | { kind: 'photo'; src: string; fallbackSrc?: string; caption: string }
   | { kind: 'emoji'; emojis: string[] }
   | { kind: 'flag'; flag: string }
-  | { kind: 'letter'; letter: string };
+  | { kind: 'letter'; letter: string }
+  | { kind: 'color'; label: string; swatches: Array<{ hex: string; border?: boolean }> }
+  | {
+      kind: 'shape';
+      label: string;
+      shape:
+        | 'square'
+        | 'circle'
+        | 'triangle'
+        | 'star5'
+        | 'pentagon'
+        | 'hexagon'
+        | 'heptagon'
+        | 'octagon'
+        | 'rectangle'
+        | 'parallelogram'
+        | 'decagon'
+        | 'cube'
+        | 'sphere'
+        | 'cone'
+        | 'pyramid';
+    };
+
+function resolveColorOrShapePicture(answer: string, categoryId?: string): Picture | null {
+  const clean = answer.trim();
+  // Exact single-color or secondary-colors visual swatch for kids-colors (and exact pure color answers like "أزرق" / "ذهبي")
+  const allowShape = categoryId === 'kids-colors';
+  const allowColor = categoryId === 'kids-colors' || /^(?:أزرق|أحمر|أخضر|أصفر|أسود|أبيض|برتقالي|بنفسجي|وردي|بني|رمادي|ذهبي|فضي)$/.test(clean);
+
+  if (allowColor) {
+    if (/البرتقالي.*الأخضر.*البنفسجي/.test(clean)) {
+      return {
+        kind: 'color',
+        label: 'الألوان الثانوية الثلاثة',
+        swatches: [{ hex: '#f97316' }, { hex: '#16a34a' }, { hex: '#9333ea' }],
+      };
+    }
+    if (/الأحمر.*الأزرق.*الأصفر|الألوان الأساسية/.test(clean)) {
+      return {
+        kind: 'color',
+        label: 'الألوان الأساسية الثلاثة',
+        swatches: [{ hex: '#dc2626' }, { hex: '#2563eb' }, { hex: '#eab308' }],
+      };
+    }
+    const COLOR_MAP: Array<[RegExp, string, string, boolean?]> = [
+      [/^الأحمر|^أحمر/, 'الأحمر', '#dc2626'],
+      [/^الأزرق|^أزرق/, 'الأزرق', '#2563eb'],
+      [/^السماوي/, 'السماوي (الأزرق الفاتح)', '#38bdf8'],
+      [/^الفيروزي|التركواز/, 'الفيروزي (التركواز)', '#14b8a6'],
+      [/^الأخضر|^أخضر/, 'الأخضر', '#16a34a'],
+      [/^الأصفر|^أصفر/, 'الأصفر', '#facc15'],
+      [/^البرتقالي|^برتقالي/, 'البرتقالي', '#f97316'],
+      [/^البنفسجي|^بنفسجي/, 'البنفسجي', '#9333ea'],
+      [/^الوردي|^وردي/, 'الوردي', '#f472b6'],
+      [/^البني|^بني/, 'البني', '#8b5a2b'],
+      [/^الأسود|^أسود/, 'الأسود', '#111827', true],
+      [/^الأبيض|^أبيض/, 'الأبيض', '#f8fafc', true],
+      [/^الرمادي|^رمادي/, 'الرمادي', '#6b7280'],
+      [/^الذهبي|^ذهبي/, 'الذهبي', '#d4af37'],
+    ];
+    for (const [rx, label, hex, border] of COLOR_MAP) {
+      if (rx.test(clean)) {
+        return { kind: 'color', label, swatches: [{ hex, border }] };
+      }
+    }
+  }
+
+  if (allowShape) {
+    const SHAPE_MAP: Array<[RegExp, string, Extract<Picture, { kind: 'shape' }>['shape']]> = [
+      [/النجمة/, 'النجمة الخماسية', 'star5'],
+      [/عُشاري|عشاري|المعشّر/, 'عُشاري الأضلاع (10 أضلاع)', 'decagon'],
+      [/متوازي الأضلاع/, 'متوازي الأضلاع', 'parallelogram'],
+      [/المربع/, 'المربع', 'square'],
+      [/المستطيل/, 'المستطيل', 'rectangle'],
+      [/الدائرة/, 'الدائرة', 'circle'],
+      [/المثلث/, 'المثلث', 'triangle'],
+      [/الخماسي/, 'الشكل الخماسي (5 أضلاع)', 'pentagon'],
+      [/السداسي/, 'الشكل السداسي (6 أضلاع)', 'hexagon'],
+      [/السباعي/, 'الشكل السباعي (7 أضلاع)', 'heptagon'],
+      [/الثماني/, 'الشكل الثماني (8 أضلاع)', 'octagon'],
+      [/المكعب|مجسم ثلاثي الأبعاد/, 'المكعب ثلاثي الأبعاد', 'cube'],
+      [/الكرة/, 'الكرة ثلاثية الأبعاد', 'sphere'],
+      [/المخروط/, 'المخروط ثلاثي الأبعاد', 'cone'],
+      [/الهرم/, 'الهرم ثلاثي الأبعاد', 'pyramid'],
+    ];
+    for (const [rx, label, shape] of SHAPE_MAP) {
+      if (rx.test(clean)) {
+        return { kind: 'shape', label, shape };
+      }
+    }
+  }
+  return null;
+}
 
 const CATEGORY_EMOJI: Record<string, string> = {
   'bilad-al-sham': '🌿', 'sham-drama': '🎭', 'sham-slang': '💬', supermarket: '🛒',
@@ -188,6 +280,8 @@ export function answerPicture(question: QuestionItem, category?: CategoryDefinit
   }
 
   if (category?.id !== 'jamad-hayawan') {
+    const colorOrShape = resolveColorOrShapePicture(question.answer, category?.id);
+    if (colorOrShape) return colorOrShape;
     const resolved = resolveAnswerPhoto(question, category, qMediaHint);
     if (resolved.isSpecific) return mediaToPicture(resolved);
     const flag = GEO_COUNTRY_FLAGS.get(question.answer.replace(/\s*\(.*\)\s*/g, ' ').trim());

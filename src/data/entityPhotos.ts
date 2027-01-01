@@ -64,7 +64,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "قلعة الحصن",
-      "حمص",
+      "krak des chevaliers",
       "krak"
     ]
   },
@@ -107,8 +107,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "اللاذقية",
-      "طرطوس",
-      "أوغاريت",
       "latakia"
     ]
   },
@@ -182,8 +180,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "أرز الرب",
       "شجرة الأرز",
-      "بشري",
-      "جبل لبنان"
+      "cedars of god"
     ]
   },
   {
@@ -211,7 +208,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "صيدا",
-      "صور",
+      "قلعة صيدا",
       "sidon"
     ]
   },
@@ -242,12 +239,9 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "place"
     ],
     "keywords": [
+      "قلعة عجلون",
       "عجلون",
-      "الكرك",
-      "عمّان",
-      "عمان",
-      "ajloun",
-      "amman"
+      "ajloun"
     ]
   },
   {
@@ -279,13 +273,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "يافا",
       "برتقال يافا",
-      "حيفا",
-      "عكا",
-      "نابلس",
-      "غزة",
-      "jaffa",
-      "haifa",
-      "acre"
+      "jaffa"
     ]
   },
   {
@@ -298,11 +286,10 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "أهرامات",
-      "الأهرام",
+      "الأهرامات",
       "الهرم",
       "الجيزة",
       "أبو الهول",
-      "القاهرة",
       "pyramid",
       "giza"
     ]
@@ -1859,8 +1846,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "النسر",
       "نسر",
-      "الصقر",
-      "صقر",
       "eagle",
       "🦅"
     ]
@@ -1918,14 +1903,11 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/SnowyOwlAmericanBlackDuck.jpg/500px-SnowyOwlAmericanBlackDuck.jpg",
     "caption": "البومة البيضاء",
     "tags": [
-      "animal",
-      "hp"
+      "animal"
     ],
     "keywords": [
       "البومة",
       "بومة",
-      "هيدويغ",
-      "hedwig",
       "owl",
       "🦉"
     ]
@@ -1996,9 +1978,10 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "القطة",
       "قطة",
-      "قط",
-      "توم",
+      "القط",
       "مواء",
+      "غوس",
+      "goose",
       "cat",
       "🐱"
     ]
@@ -2014,8 +1997,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "الكلب",
       "كلب",
       "نباح",
-      "فلافي",
-      "تشيس",
       "dog",
       "🐶"
     ]
@@ -2089,7 +2070,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "العنكبوت",
       "عنكبوت",
-      "أراغوغ",
       "spider",
       "🕷️"
     ]
@@ -2143,9 +2123,10 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "animal"
     ],
     "keywords": [
+      "الغوريلا",
       "غوريلا",
       "قرد",
-      "موجو جوجو",
+      "القرد",
       "gorilla",
       "monkey",
       "🐵"
@@ -2232,7 +2213,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "القنفذ",
       "قنفذ",
-      "سونيك",
       "hedgehog"
     ]
   },
@@ -2343,13 +2323,12 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Lebanese_style_hummus.jpg/500px-Lebanese_style_hummus.jpg",
     "caption": "الحمص بالطحينة",
     "tags": [
-      "food",
-      "sham"
+      "food"
     ],
     "keywords": [
-      "حمص",
       "الحمص",
-      "متبل",
+      "حمص بالطحينة",
+      "فتة الحمص",
       "hummus"
     ]
   },
@@ -2379,7 +2358,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "قطايف",
       "القطايف",
-      "معمول",
       "qatayef"
     ]
   },
@@ -2394,7 +2372,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "مقلوبة",
       "المقلوبة",
-      "مسخن",
       "maqluba"
     ]
   },
@@ -2537,7 +2514,9 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "برياني",
-      "أرز",
+      "البرياني",
+      "كبسة",
+      "الكبسة",
       "أبو كاس",
       "الشعلان",
       "biryani"
@@ -2622,10 +2601,10 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "turkish"
     ],
     "keywords": [
-      "شاي",
       "الشاي",
-      "ربيع",
-      "ليبتون",
+      "شاي",
+      "شاي ربيع",
+      "شاي الغزالين",
       "tea",
       "🍵"
     ]
@@ -2697,9 +2676,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "جبن",
       "جبنة",
-      "حليب",
-      "لبن",
-      "لونا",
+      "الجبن",
+      "الجبنة",
       "cheese",
       "🧀"
     ]
@@ -2797,8 +2775,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "shinkansen",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Shinkansen_map_202405_en.png/500px-Shinkansen_map_202405_en.png",
-    "caption": "قطار شينكانسن السريع",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Series-N700A-F20.jpg/330px-Series-N700A-F20.jpg",
+    "caption": "قطار شينكانسن الياباني السريع",
     "tags": [
       "vehicle"
     ],
@@ -2835,7 +2813,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "سيارة الإطفاء",
       "إطفاء",
-      "مارشال",
       "fire truck",
       "🚒"
     ]
@@ -2865,7 +2842,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "الصاروخ",
       "صاروخ",
       "ناسا",
-      "الفضاء",
       "rocket",
       "🚀"
     ]
@@ -2900,7 +2876,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "apple_store",
-    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/7/71/Apple_Park_logo.svg/500px-Apple_Park_logo.svg.png",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/330px-Apple_logo_black.svg.png",
     "caption": "شركة آبل (Apple)",
     "tags": [
       "brand"
@@ -3072,11 +3048,10 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "رمضان",
       "الهلال",
       "هلال",
-      "الصيام",
-      "الإفطار",
       "السحور",
       "مسحراتي",
-      "عيد",
+      "عيد الفطر",
+      "عيد الأضحى",
       "🌙"
     ]
   },
@@ -3085,6 +3060,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/GoldenMedows.jpg/500px-GoldenMedows.jpg",
     "caption": "السحاب والغيم",
     "tags": [
+      "nature",
       "object"
     ],
     "keywords": [
@@ -3092,8 +3068,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "الغيم",
       "مطر",
       "المطر",
-      "رعد",
-      "الرعد",
       "cloud",
       "rain",
       "☁️"
@@ -3197,15 +3171,15 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "nokia_phone",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Nokia_3310_logo.svg/500px-Nokia_3310_logo.svg.png",
-    "caption": "هاتف نوكيا الأسطوري",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Nokia_3310_Blue_R7309170_%28retouch%29.png/500px-Nokia_3310_Blue_R7309170_%28retouch%29.png",
+    "caption": "هاتف نوكيا 3310 الأسطوري",
     "tags": [
       "object"
     ],
     "keywords": [
       "نوكيا",
       "nokia",
-      "هاتف",
+      "نوكيا 3310",
       "رنين الهاتف"
     ]
   },
@@ -3253,16 +3227,13 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png/500px-Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png",
     "caption": "كوكب زحل والفضاء",
     "tags": [
+      "nature",
       "object"
     ],
     "keywords": [
       "زحل",
-      "المريخ",
-      "المشتري",
-      "كوكب",
-      "الكواكب",
+      "كوكب زحل",
       "saturn",
-      "planet",
       "🪐"
     ]
   },
@@ -3271,6 +3242,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/The_Sun_in_white_light.jpg/500px-The_Sun_in_white_light.jpg",
     "caption": "الشمس",
     "tags": [
+      "nature",
       "object"
     ],
     "keywords": [
@@ -3285,7 +3257,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Sahara_real_color.jpg/500px-Sahara_real_color.jpg",
     "caption": "الصحراء الذهبية",
     "tags": [
-      "object"
+      "nature",
+      "place"
     ],
     "keywords": [
       "الصحراء",
@@ -3329,8 +3302,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "وادي رم",
-      "القمر",
-      "العقبة",
       "wadi rum"
     ]
   },
@@ -3386,9 +3357,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "بيت لحم",
-      "الخليل",
-      "رام الله",
-      "أريحا",
+      "كنيسة المهد",
       "bethlehem"
     ]
   },
@@ -3554,8 +3523,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "بغداد",
-      "دجلة",
-      "الفرات",
       "العراق",
       "baghdad"
     ]
@@ -3846,7 +3813,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "الأسد",
       "أسد",
       "زئير",
-      "سيمبا",
       "lion",
       "🦁"
     ]
@@ -3861,8 +3827,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "النمر",
       "نمر",
-      "ديربي",
-      "تاي لونغ",
       "tiger",
       "🐯"
     ]
@@ -3947,7 +3911,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "الباندا",
       "باندا",
-      "كونغ فو باندا",
       "panda",
       "🐼"
     ]
@@ -3977,7 +3940,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "الثعلب",
       "ثعلب",
-      "تيلز",
       "fox",
       "🦊"
     ]
@@ -3992,8 +3954,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "السلحفاة",
       "سلحفاة",
-      "سلاحف النينجا",
-      "أوغواي",
       "turtle",
       "🐢"
     ]
@@ -4008,7 +3968,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "الديك",
       "ديك",
-      "دجاجة",
       "صياح",
       "rooster",
       "🐓"
@@ -4019,13 +3978,13 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg/500px-Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg",
     "caption": "الفراشة",
     "tags": [
-      "animal"
+      "animal",
+      "nature"
     ],
     "keywords": [
       "الفراشة",
       "فراشة",
       "يرقة",
-      "أكوما",
       "butterfly",
       "🦋"
     ]
@@ -4109,7 +4068,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Pink_lady_and_cross_section.jpg/500px-Pink_lady_and_cross_section.jpg",
     "caption": "التفاح",
     "tags": [
-      "nature"
+      "nature",
+      "food"
     ],
     "keywords": [
       "التفاح",
@@ -4187,10 +4147,10 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "nature"
     ],
     "keywords": [
+      "الوردة الدمشقية",
+      "الوردة",
       "وردة",
       "الورد",
-      "زهرة",
-      "ياسمين",
       "rose",
       "🌹"
     ]
@@ -4247,7 +4207,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "الليمون",
       "ليمون",
-      "برتقال",
       "lemon",
       "🍋"
     ]
@@ -4408,11 +4367,9 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "gaming"
     ],
     "keywords": [
+      "نينتندو سويتش",
       "نينتندو",
-      "ماريو",
-      "لويجي",
-      "nintendo",
-      "mario"
+      "nintendo"
     ]
   },
   {
@@ -4572,11 +4529,9 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "تلسكوب",
-      "نجوم",
-      "النجمة",
+      "التلسكوب",
       "المجرة",
-      "telescope",
-      "⭐"
+      "telescope"
     ]
   },
   {
@@ -4618,7 +4573,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "التاج",
       "تاج",
-      "قبعة",
       "crown",
       "👑"
     ]
@@ -4644,8 +4598,9 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "القمر",
-      "قمر",
-      "moon"
+      "البدر",
+      "moon",
+      "🌕"
     ]
   },
   {
@@ -4653,6 +4608,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Pacific_Ocean_as_viewed_from_GOES-18_on_September_23%2C_2023.jpg/500px-Pacific_Ocean_as_viewed_from_GOES-18_on_September_23%2C_2023.jpg",
     "caption": "المحيط والبحر",
     "tags": [
+      "nature",
+      "place",
       "object"
     ],
     "keywords": [
@@ -5556,8 +5513,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "قنديل البحر",
-      "نجم البحر",
-      "سرطان البحر",
       "jellyfish"
     ]
   },
@@ -5605,6 +5560,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg/500px-Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
     "caption": "البرق والصاعقة",
     "tags": [
+      "nature",
       "object"
     ],
     "keywords": [
@@ -5621,6 +5577,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Sakura_and_Moss_Pink_-_%E6%A1%9C%28%E3%81%95%E3%81%8F%E3%82%89%29%E3%81%A8%E8%8A%9D%E6%A1%9C%28%E3%81%97%E3%81%B0%E3%81%96%E3%81%8F%E3%82%89%29.jpg/500px-Sakura_and_Moss_Pink_-_%E6%A1%9C%28%E3%81%95%E3%81%8F%E3%82%89%29%E3%81%A8%E8%8A%9D%E6%A1%9C%28%E3%81%97%E3%81%B0%E3%81%96%E3%81%8F%E3%82%89%29.jpg",
     "caption": "فصل الربيع والأزهار",
     "tags": [
+      "nature",
       "object"
     ],
     "keywords": [
@@ -5636,6 +5593,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/D%C3%BClmen%2C_Wildpark_--_2014_--_3808_color_balanced.jpg/500px-D%C3%BClmen%2C_Wildpark_--_2014_--_3808_color_balanced.jpg",
     "caption": "فصل الخريف",
     "tags": [
+      "nature",
       "object"
     ],
     "keywords": [
@@ -5725,11 +5683,9 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "object"
     ],
     "keywords": [
-      "جبل",
-      "الجبل",
-      "جبال",
-      "الألب",
-      "mountain"
+      "قمة جبل",
+      "جبال الألب",
+      "mountain peak"
     ]
   },
   {
@@ -5737,6 +5693,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Windy_Bay_forest.jpg/500px-Windy_Bay_forest.jpg",
     "caption": "الغابة الخضراء",
     "tags": [
+      "nature",
+      "place",
       "object"
     ],
     "keywords": [
@@ -5748,7 +5706,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "sailboat",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Sloop_Example.svg/500px-Sloop_Example.svg.png",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/2013_Ahmanson_Cup_Regatta_yacht_Zapata_II_b_photo_Don_Ramey_Logan.jpg/330px-2013_Ahmanson_Cup_Regatta_yacht_Zapata_II_b_photo_Don_Ramey_Logan.jpg",
     "caption": "القارب الشراعي",
     "tags": [
       "vehicle"
@@ -5855,13 +5813,9 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "object"
     ],
     "keywords": [
-      "السيف",
-      "سيف",
-      "أندوريل",
-      "غريفندور",
-      "حسام",
-      "مهند",
-      "sword"
+      "سيف الساموراي",
+      "كاتانا",
+      "katana"
     ]
   },
   {
@@ -6004,13 +5958,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "object"
     ],
     "keywords": [
-      "نهر",
       "النهر",
-      "دجلة",
-      "الفرات",
-      "النيل",
-      "العاصي",
-      "الليطاني",
+      "نهر",
       "river"
     ]
   },
@@ -6025,7 +5974,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "سمك",
       "سمكة",
       "السمك",
-      "نيمو",
       "fish",
       "🐟"
     ]
@@ -6040,7 +5988,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "ديناصور",
       "الديناصور",
-      "يوشي",
       "dinosaur",
       "🦖"
     ]
@@ -6056,8 +6003,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "الحذاء",
       "حذاء",
       "أحذية",
-      "كونفيرس",
-      "فانز",
       "shoe"
     ]
   },
@@ -6207,8 +6152,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "ecg_heart",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Patient_lying_in_hospital_bed_in_intensive_care_unit_in_Germany_in_2015.jpg/500px-Patient_lying_in_hospital_bed_in_intensive_care_unit_in_Germany_in_2015.jpg",
-    "caption": "نبضات القلب",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Stethoscope-2.png/330px-Stethoscope-2.png",
+    "caption": "نبضات القلب والسماعة الطبية",
     "tags": [
       "object"
     ],
@@ -6288,8 +6233,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "wedding_arch",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Hindu_wedding_rituals_b_%28cropped%29.jpg/500px-Hindu_wedding_rituals_b_%28cropped%29.jpg",
-    "caption": "زفة العرس والزفاف",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Traditional_Wedding_Ring.jpg/330px-Traditional_Wedding_Ring.jpg",
+    "caption": "خاتم وموسيقى الزفاف",
     "tags": [
       "object"
     ],
@@ -6331,7 +6276,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Madame_Jeanette_and_other_chillies.jpg/500px-Madame_Jeanette_and_other_chillies.jpg",
     "caption": "الفلفل الحار",
     "tags": [
-      "food"
+      "food",
+      "nature"
     ],
     "keywords": [
       "الفلفل الحار",
@@ -6355,18 +6301,18 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "sunset_horizon",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Horizons.svg/500px-Horizons.svg.png",
-    "caption": "الأفق وغروب الشمس",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Full_cycle_of_a_Sunset_on_the_high_plains_of_the_Mojave_Desert.jpg/330px-Full_cycle_of_a_Sunset_on_the_high_plains_of_the_Mojave_Desert.jpg",
+    "caption": "غروب الشمس والأفق",
     "tags": [
-      "object"
+      "object",
+      "nature"
     ],
     "keywords": [
       "الأفق",
       "الفجر",
       "الغروب",
       "الشفق",
-      "سماء",
-      "السماء",
+      "sunset",
       "horizon"
     ]
   },
@@ -6380,8 +6326,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "البستان",
       "حديقة",
-      "شجر",
-      "أرض",
       "garden"
     ]
   },
@@ -6566,10 +6510,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "كارتييه",
-      "تيفاني",
-      "أوميغا",
-      "باتيك فيليب",
-      "سواتش",
       "cartier"
     ]
   },
@@ -6649,19 +6589,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "القطب الجنوبي",
       "القطب الشمالي",
       "antarctica"
-    ]
-  },
-  {
-    "id": "brain_puzzle",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Chimp_Brain_in_a_jar.jpg/500px-Chimp_Brain_in_a_jar.jpg",
-    "caption": "العقل والذكاء",
-    "tags": [
-      "object"
-    ],
-    "keywords": [
-      "العقل",
-      "ذكاء",
-      "brain"
     ]
   },
   {
@@ -7680,7 +7607,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "sham_nablus",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Nablus_2013.jpg/330px-Nablus_2013.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Nablus_2013.jpg/330px-Nablus_2013.jpg",
     "caption": "مدينة نابلس — فلسطين",
     "tags": [
       "sham",
@@ -7693,7 +7620,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "sham_hebron",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/BTS_Hebron_Tour_280215_24.jpg/330px-BTS_Hebron_Tour_280215_24.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/BTS_Hebron_Tour_280215_24.jpg/330px-BTS_Hebron_Tour_280215_24.jpg",
     "caption": "مدينة الخليل — فلسطين",
     "tags": [
       "sham",
@@ -7701,7 +7628,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "الخليل",
-      "الحرم الإبراهيمي"
+      "hebron"
     ]
   },
   {
@@ -7718,15 +7645,15 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   },
   {
     "id": "sham_tyre",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/SubmergedEgyptianHarbour_TyreSour_Lebanon_RomanDeckert04112019.jpg/330px-SubmergedEgyptianHarbour_TyreSour_Lebanon_RomanDeckert04112019.jpg",
-    "caption": "مدينة صور — لبنان",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/SubmergedEgyptianHarbour_TyreSour_Lebanon_RomanDeckert04112019.jpg/330px-SubmergedEgyptianHarbour_TyreSour_Lebanon_RomanDeckert04112019.jpg",
+    "caption": "مدينة صور العريقة — لبنان",
     "tags": [
       "sham",
       "place"
     ],
     "keywords": [
-      "مدينة صور",
-      "صور"
+      "صور",
+      "tyre"
     ]
   },
   {
@@ -8614,6 +8541,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "فرشاة الأسنان",
+      "تنظيف الأسنان",
       "ينظف أسنانه"
     ]
   },
@@ -8738,6 +8666,1362 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "ترومبون",
       "trombone"
+    ]
+  },
+  {
+    "id": "sham_aqaba",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/AQABA_2.png/330px-AQABA_2.png",
+    "caption": "مدينة العقبة — الأردن",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "العقبة",
+      "aqaba"
+    ]
+  },
+  {
+    "id": "sham_amman",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/View_of_the_New_Abdali_from_the_northeast%2C_Amman%2C_2024.jpg/330px-View_of_the_New_Abdali_from_the_northeast%2C_Amman%2C_2024.jpg",
+    "caption": "عمّان — عاصمة الأردن",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "عمّان",
+      "عمان",
+      "فيلادلفيا",
+      "amman"
+    ]
+  },
+  {
+    "id": "sham_amman_theater",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Roman_theater_of_Amman_01.jpg/330px-Roman_theater_of_Amman_01.jpg",
+    "caption": "المدرج الروماني — عمّان",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "المدرج الروماني في عمّان",
+      "المدرج الروماني"
+    ]
+  },
+  {
+    "id": "sham_karak",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Kerak_BW_1.JPG/330px-Kerak_BW_1.JPG",
+    "caption": "قلعة الكرك — الأردن",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "الكرك",
+      "قلعة الكرك",
+      "karak"
+    ]
+  },
+  {
+    "id": "sham_jericho",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Tell_es-sultan.jpg/330px-Tell_es-sultan.jpg",
+    "caption": "مدينة أريحا — فلسطين",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "أريحا",
+      "jericho"
+    ]
+  },
+  {
+    "id": "sham_ramallah",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%D8%AF%D9%88%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%D8%A9_%D8%B1%D8%A7%D9%85_%D8%A7%D9%84%D9%84%D9%87.jpg/330px-%D8%AF%D9%88%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B1%D8%A9_%D8%B1%D8%A7%D9%85_%D8%A7%D9%84%D9%84%D9%87.jpg",
+    "caption": "دوار المنارة — رام الله، فلسطين",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "رام الله",
+      "ramallah"
+    ]
+  },
+  {
+    "id": "sham_acre",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Acre_-_Akko_6_-_the_fishing_port_%286658890981%29.jpg/330px-Acre_-_Akko_6_-_the_fishing_port_%286658890981%29.jpg",
+    "caption": "مدينة عكا التاريخية — فلسطين",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "عكا",
+      "أحمد باشا الجزار",
+      "acre"
+    ]
+  },
+  {
+    "id": "sham_haifa",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/The_Hanging_Gardens_of_Haifa%2C_Israel_%2850099173503%29_%28cropped%29.jpg/330px-The_Hanging_Gardens_of_Haifa%2C_Israel_%2850099173503%29_%28cropped%29.jpg",
+    "caption": "مدينة حيفا — فلسطين",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "حيفا",
+      "haifa"
+    ]
+  },
+  {
+    "id": "sham_homs",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Homs_Khalid_Ibn_al-Walid_Mosque_3056.jpg/330px-Homs_Khalid_Ibn_al-Walid_Mosque_3056.jpg",
+    "caption": "مدينة حمص — سوريا",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "مدينة حمص",
+      "حمص",
+      "homs"
+    ]
+  },
+  {
+    "id": "sham_tartus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Boats_on_Tartus_boat_harbor.jpg/330px-Boats_on_Tartus_boat_harbor.jpg",
+    "caption": "مدينة طرطوس — سوريا",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "طرطوس",
+      "tartus"
+    ]
+  },
+  {
+    "id": "sham_deir_ez_zor",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Deir-ez-zor335.jpg/330px-Deir-ez-zor335.jpg",
+    "caption": "دير الزور والجسر المعلق — سوريا",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "دير الزور",
+      "deir ez-zor"
+    ]
+  },
+  {
+    "id": "sham_deir_el_qamar",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Deir_El-Qamar_Minist%C3%A8re_du_tourisme.jpg/330px-Deir_El-Qamar_Minist%C3%A8re_du_tourisme.jpg",
+    "caption": "دير القمر — جبل لبنان",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "دير القمر",
+      "deir el qamar"
+    ]
+  },
+  {
+    "id": "sham_bsharri",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Bsharri_%28Becharre%2C_Bsharre%29_village%2C_Kadisha_Valley%2C_Lebanon.jpg/330px-Bsharri_%28Becharre%2C_Bsharre%29_village%2C_Kadisha_Valley%2C_Lebanon.jpg",
+    "caption": "قرية بشري — شمال لبنان",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "بشري",
+      "bsharri"
+    ]
+  },
+  {
+    "id": "sham_faraya",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Montagnes_Faraya.jpg/330px-Montagnes_Faraya.jpg",
+    "caption": "فاريا (مزار كفردبيان) — لبنان",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "فاريا",
+      "كفردبيان",
+      "faraya"
+    ]
+  },
+  {
+    "id": "sham_keffiyeh",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kuffieyeh_%28cropped%29.PNG/330px-Kuffieyeh_%28cropped%29.PNG",
+    "caption": "الكوفية الفلسطينية التراثية",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "الكوفية الفلسطينية",
+      "الكوفية",
+      "الحطة",
+      "keffiyeh"
+    ]
+  },
+  {
+    "id": "sham_black_iris",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Iris_nigricans_104379460.jpg/330px-Iris_nigricans_104379460.jpg",
+    "caption": "السوسنة السوداء — الزهرة الوطنية للأردن",
+    "tags": [
+      "sham",
+      "nature"
+    ],
+    "keywords": [
+      "السوسنة السوداء",
+      "black iris"
+    ]
+  },
+  {
+    "id": "sham_jasmine",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Arabian_jasmin%2C_Tunisia_2010.jpg/330px-Arabian_jasmin%2C_Tunisia_2010.jpg",
+    "caption": "الياسمين الدمشقي الأبيض",
+    "tags": [
+      "sham",
+      "nature"
+    ],
+    "keywords": [
+      "الياسمين",
+      "ياسمين",
+      "jasmine"
+    ]
+  },
+  {
+    "id": "fd_musakhan",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Mushakhan_Dish.jpg/330px-Mushakhan_Dish.jpg",
+    "caption": "المسخن الفلسطيني بالسمّاق",
+    "tags": [
+      "food",
+      "sham"
+    ],
+    "keywords": [
+      "المسخن",
+      "مسخن",
+      "musakhan"
+    ]
+  },
+  {
+    "id": "fd_baba_ghanoush",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Baba_Ganoush_05of05_%288735238183%29.jpg/330px-Baba_Ganoush_05of05_%288735238183%29.jpg",
+    "caption": "المتبل (بابا غنوج)",
+    "tags": [
+      "food",
+      "sham"
+    ],
+    "keywords": [
+      "المتبل",
+      "متبل",
+      "بابا غنوج",
+      "baba ghanoush"
+    ]
+  },
+  {
+    "id": "fd_maamoul",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Mamoul_biscotti_libanesi.jpg/330px-Mamoul_biscotti_libanesi.jpg",
+    "caption": "المعمول الشامي",
+    "tags": [
+      "food",
+      "sham"
+    ],
+    "keywords": [
+      "المعمول",
+      "معمول",
+      "maamoul"
+    ]
+  },
+  {
+    "id": "fd_naan",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Annapurna_Naan.jpg/330px-Annapurna_Naan.jpg",
+    "caption": "خبز النان الهندي (Naan)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "خبز النان",
+      "النان",
+      "naan"
+    ]
+  },
+  {
+    "id": "fd_cheesecake",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Baked_cheesecake_with_raspberries_and_blueberries.jpg/330px-Baked_cheesecake_with_raspberries_and_blueberries.jpg",
+    "caption": "تشيز كيك (Cheesecake)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "تشيز كيك",
+      "cheesecake"
+    ]
+  },
+  {
+    "id": "fd_cupcake",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Cupcakes%2C_chocolate_and_strawberry_flavour.jpg/330px-Cupcakes%2C_chocolate_and_strawberry_flavour.jpg",
+    "caption": "الكب كيك (Cupcake)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الكب كيك",
+      "كب كيك",
+      "cupcake"
+    ]
+  },
+  {
+    "id": "fd_parmesan",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Parmigiano_Reggiano%2C_Italien%2C_Europ%C3%A4ische_Union.jpg/330px-Parmigiano_Reggiano%2C_Italien%2C_Europ%C3%A4ische_Union.jpg",
+    "caption": "جبنة البارميجانو ريجيانو",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "البارميجانو",
+      "بارميزان",
+      "parmesan"
+    ]
+  },
+  {
+    "id": "fd_roquefort",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Wikicheese_-_Roquefort_-_20150417_-_003.jpg/330px-Wikicheese_-_Roquefort_-_20150417_-_003.jpg",
+    "caption": "جبنة الروكفور الفرنسية",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الروكفور",
+      "روكفور",
+      "roquefort"
+    ]
+  },
+  {
+    "id": "fd_mozzarella",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Mozzarella_di_bufala3.jpg/330px-Mozzarella_di_bufala3.jpg",
+    "caption": "جبنة الموزاريلا الإيطالية",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الموزاريلا",
+      "موزاريلا",
+      "mozzarella"
+    ]
+  },
+  {
+    "id": "fd_cheddar",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Somerset-Cheddar.jpg/330px-Somerset-Cheddar.jpg",
+    "caption": "جبن الشيدر (Cheddar)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الشيدر",
+      "شيدر",
+      "cheddar"
+    ]
+  },
+  {
+    "id": "fd_qamar_din",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/QAMAR_AD-DIN.jpg/330px-QAMAR_AD-DIN.jpg",
+    "caption": "شراب قمر الدين الرمضاني",
+    "tags": [
+      "food",
+      "sham",
+      "islamic"
+    ],
+    "keywords": [
+      "قمر الدين",
+      "qamar al-din"
+    ]
+  },
+  {
+    "id": "fd_saffron",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Saffron_-_premium_spice.jpg/330px-Saffron_-_premium_spice.jpg",
+    "caption": "الزعفران (Saffron)",
+    "tags": [
+      "food",
+      "nature"
+    ],
+    "keywords": [
+      "الزعفران",
+      "زعفران",
+      "saffron"
+    ]
+  },
+  {
+    "id": "fd_balila",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chickpea_BNC.jpg/330px-Chickpea_BNC.jpg",
+    "caption": "البليلة (حمص الشام)",
+    "tags": [
+      "food",
+      "sham"
+    ],
+    "keywords": [
+      "البليلة",
+      "حمص الشام",
+      "balila"
+    ]
+  },
+  {
+    "id": "fd_orange_juice",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Orangejuice.jpg/330px-Orangejuice.jpg",
+    "caption": "عصير الفواكه الطازج",
+    "tags": [
+      "food",
+      "market"
+    ],
+    "keywords": [
+      "عصير الربيع",
+      "عصير",
+      "al rabie"
+    ]
+  },
+  {
+    "id": "ramadan_cannon",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/41/Sheikh_Zayed_Grand_Mosque_Iftar_Cannon_2024.jpg/330px-Sheikh_Zayed_Grand_Mosque_Iftar_Cannon_2024.jpg",
+    "caption": "مدفع الإفطار الرمضاني",
+    "tags": [
+      "islamic",
+      "sham"
+    ],
+    "keywords": [
+      "مدفع الإفطار",
+      "مدفع رمضان"
+    ]
+  },
+  {
+    "id": "br_tiffany",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Tiffany_%26_Co._flagship_store_%2853872772975%29.jpg/330px-Tiffany_%26_Co._flagship_store_%2853872772975%29.jpg",
+    "caption": "تيفاني آند كو (Tiffany & Co.)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "تيفاني",
+      "tiffany"
+    ]
+  },
+  {
+    "id": "br_swatch",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Swatch-Bienne-4.jpg/330px-Swatch-Bienne-4.jpg",
+    "caption": "ساعات سواتش السويسرية (Swatch)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "سواتش",
+      "swatch"
+    ]
+  },
+  {
+    "id": "nat_cherry",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Cherry_season_%2848216568227%29.jpg/330px-Cherry_season_%2848216568227%29.jpg",
+    "caption": "فاكهة الكرز الأحمر",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "الكرز",
+      "كرز",
+      "cherry",
+      "🍒"
+    ]
+  },
+  {
+    "id": "nat_kiwi",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Actinidia_fruits.jpg/330px-Actinidia_fruits.jpg",
+    "caption": "فاكهة الكيوي",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "الكيوي",
+      "كيوي",
+      "kiwi",
+      "🥝"
+    ]
+  },
+  {
+    "id": "nat_corn",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/VegCorn.jpg/330px-VegCorn.jpg",
+    "caption": "الذرة الصفراء",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "الذرة",
+      "ذرة",
+      "corn",
+      "🌽"
+    ]
+  },
+  {
+    "id": "nat_pumpkin",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/FrenchMarketPumpkinsB.jpg/330px-FrenchMarketPumpkinsB.jpg",
+    "caption": "القرع (اليقطين)",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "القرع",
+      "اليقطين",
+      "يقطين",
+      "pumpkin",
+      "🎃"
+    ]
+  },
+  {
+    "id": "nat_spinach",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Spinacia_oleracea_Spinazie_bloeiend.jpg/330px-Spinacia_oleracea_Spinazie_bloeiend.jpg",
+    "caption": "أوراق السبانخ الخضراء",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "السبانخ",
+      "سبانخ",
+      "spinach"
+    ]
+  },
+  {
+    "id": "nat_ladybug",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Coccinella-septempunctata-15-fws.jpg/330px-Coccinella-septempunctata-15-fws.jpg",
+    "caption": "حشرة الدعسوقة (أم علي)",
+    "tags": [
+      "nature",
+      "animal"
+    ],
+    "keywords": [
+      "أم علي",
+      "حشرة الدعسوقة",
+      "ladybug",
+      "🐞"
+    ]
+  },
+  {
+    "id": "nat_hummingbird",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Trinidad_and_Tobago_hummingbirds_composite.jpg/330px-Trinidad_and_Tobago_hummingbirds_composite.jpg",
+    "caption": "الطائر الطنّان",
+    "tags": [
+      "nature",
+      "animal"
+    ],
+    "keywords": [
+      "الطائر الطنّان",
+      "الطنان",
+      "hummingbird"
+    ]
+  },
+  {
+    "id": "nat_venus_flytrap",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Venus_Flytrap_showing_trigger_hairs.jpg/330px-Venus_Flytrap_showing_trigger_hairs.jpg",
+    "caption": "نبتة خناق الذباب (فينوس)",
+    "tags": [
+      "nature"
+    ],
+    "keywords": [
+      "خناق الذباب",
+      "فينوس",
+      "venus flytrap"
+    ]
+  },
+  {
+    "id": "nat_rafflesia",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Rafflesia_arnoldii%2C_Sumatra.jpg/330px-Rafflesia_arnoldii%2C_Sumatra.jpg",
+    "caption": "زهرة رافليسيا العملاقة",
+    "tags": [
+      "nature"
+    ],
+    "keywords": [
+      "رافليسيا",
+      "rafflesia"
+    ]
+  },
+  {
+    "id": "nat_orchid",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Plant_Orchid_Cymbidium_aloifolium_P1110661_05_-_cropped.jpg/330px-Plant_Orchid_Cymbidium_aloifolium_P1110661_05_-_cropped.jpg",
+    "caption": "زهرة الأوركيد (الفانيليا)",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "الأوركيد",
+      "أوركيد",
+      "orchid"
+    ]
+  },
+  {
+    "id": "nat_earthworm",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Eisenia_foetida_R.H._%288%29.JPG/330px-Eisenia_foetida_R.H._%288%29.JPG",
+    "caption": "دودة الأرض",
+    "tags": [
+      "nature",
+      "animal"
+    ],
+    "keywords": [
+      "دودة الأرض",
+      "earthworm"
+    ]
+  },
+  {
+    "id": "nat_cinnamon",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Cinnamomum_verum_spices.jpg/330px-Cinnamomum_verum_spices.jpg",
+    "caption": "لحاء شجرة القرفة",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "القرفة",
+      "قرفة",
+      "cinnamon"
+    ]
+  },
+  {
+    "id": "nat_oasis",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/ISS-64_Jubba_with_Nefud_Desert%2C_Saudi_Arabia.jpg/330px-ISS-64_Jubba_with_Nefud_Desert%2C_Saudi_Arabia.jpg",
+    "caption": "الواحة الخضراء في الصحراء",
+    "tags": [
+      "nature",
+      "place"
+    ],
+    "keywords": [
+      "الواحة",
+      "واحة",
+      "oasis"
+    ]
+  },
+  {
+    "id": "nat_winter",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Sculptural_group_in_the_snow%2C_Belvedere%2C_Vienna.jpg/330px-Sculptural_group_in_the_snow%2C_Belvedere%2C_Vienna.jpg",
+    "caption": "فصل الشتاء والثلوج",
+    "tags": [
+      "nature"
+    ],
+    "keywords": [
+      "فصل الشتاء",
+      "الشتاء",
+      "winter"
+    ]
+  },
+  {
+    "id": "nat_summer",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Field_Hamois_Belgium_Luc_Viatour.jpg/330px-Field_Hamois_Belgium_Luc_Viatour.jpg",
+    "caption": "فصل الصيف والشاطئ",
+    "tags": [
+      "nature"
+    ],
+    "keywords": [
+      "فصل الصيف",
+      "الصيف",
+      "العطلة الصيفية",
+      "summer"
+    ]
+  },
+  {
+    "id": "nat_hail",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Granizo.jpg/330px-Granizo.jpg",
+    "caption": "حبات البَرَد الجليدية",
+    "tags": [
+      "nature"
+    ],
+    "keywords": [
+      "البَرَد",
+      "البرد",
+      "hail"
+    ]
+  },
+  {
+    "id": "nat_thermometer",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Mercury_Thermometer.jpg/330px-Mercury_Thermometer.jpg",
+    "caption": "ميزان الحرارة (الثرمومتر)",
+    "tags": [
+      "nature",
+      "object"
+    ],
+    "keywords": [
+      "ميزان الحرارة",
+      "الثرمومتر",
+      "thermometer"
+    ]
+  },
+  {
+    "id": "nat_pumice",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Teidepumice.jpg",
+    "caption": "الحجر الخفّاف البركاني",
+    "tags": [
+      "nature",
+      "object"
+    ],
+    "keywords": [
+      "الحجر الخفّاف",
+      "الخفاف",
+      "pumice"
+    ]
+  },
+  {
+    "id": "nat_mercury",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Mercury_in_true_color.jpg/330px-Mercury_in_true_color.jpg",
+    "caption": "كوكب عطارد (Mercury)",
+    "tags": [
+      "nature",
+      "object"
+    ],
+    "keywords": [
+      "عطارد",
+      "mercury"
+    ]
+  },
+  {
+    "id": "nat_mars",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png/330px-Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png",
+    "caption": "كوكب المريخ الأحمر (Mars)",
+    "tags": [
+      "nature",
+      "object"
+    ],
+    "keywords": [
+      "المريخ",
+      "mars"
+    ]
+  },
+  {
+    "id": "nat_jupiter",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Jupiter_OPAL_2024.png/330px-Jupiter_OPAL_2024.png",
+    "caption": "كوكب المشتري (Jupiter)",
+    "tags": [
+      "nature",
+      "object"
+    ],
+    "keywords": [
+      "المشتري",
+      "jupiter"
+    ]
+  },
+  {
+    "id": "ani_falcon",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg/330px-Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg",
+    "caption": "الصقر الشاهين (Falcon)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الصقر",
+      "صقر",
+      "الشاهين",
+      "شاهين",
+      "falcon"
+    ]
+  },
+  {
+    "id": "ani_rat",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Brown_Rat_%28Rattus_norvegicus%29.jpg/330px-Brown_Rat_%28Rattus_norvegicus%29.jpg",
+    "caption": "الفأر (Rat)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "فأر",
+      "الفأر",
+      "ليونيل",
+      "rat"
+    ]
+  },
+  {
+    "id": "ani_starfish",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Starfish_montage.png/330px-Starfish_montage.png",
+    "caption": "نجم البحر",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "نجم البحر",
+      "starfish"
+    ]
+  },
+  {
+    "id": "ani_crab",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Cancer_pagurus.jpg/330px-Cancer_pagurus.jpg",
+    "caption": "سرطان البحر",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "سرطان البحر",
+      "السلطعون",
+      "crab"
+    ]
+  },
+  {
+    "id": "ani_cave",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Lechuguilla_Cave_Pearlsian_Gulf.jpg/330px-Lechuguilla_Cave_Pearlsian_Gulf.jpg",
+    "caption": "الكهوف والمغارات",
+    "tags": [
+      "nature",
+      "place"
+    ],
+    "keywords": [
+      "الكهوف",
+      "كهف",
+      "cave"
+    ]
+  },
+  {
+    "id": "obj_snowman",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Snowman_in_Indiana_2014.jpg/330px-Snowman_in_Indiana_2014.jpg",
+    "caption": "رجل الثلج في الشتاء",
+    "tags": [
+      "object",
+      "nature"
+    ],
+    "keywords": [
+      "رجل الثلج",
+      "snowman"
+    ]
+  },
+  {
+    "id": "obj_backpack",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Rucksack1.jpg/330px-Rucksack1.jpg",
+    "caption": "الحقيبة المدرسية",
+    "tags": [
+      "object"
+    ],
+    "keywords": [
+      "الحقيبة المدرسية",
+      "المدرسة / الحقيبة",
+      "backpack"
+    ]
+  },
+  {
+    "id": "obj_crystal_ball",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/A_crystal_ball_at_work.jpg/330px-A_crystal_ball_at_work.jpg",
+    "caption": "الكرة البلورية (Palantír)",
+    "tags": [
+      "object",
+      "lotr"
+    ],
+    "keywords": [
+      "البَلانتير",
+      "بلانتير",
+      "palantír",
+      "palantir"
+    ]
+  },
+  {
+    "id": "place_chicago",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Chicago_River_ferry_b.jpg/330px-Chicago_River_ferry_b.jpg",
+    "caption": "مدينة شيكاغو — الولايات المتحدة",
+    "tags": [
+      "place",
+      "raven"
+    ],
+    "keywords": [
+      "شيكاغو",
+      "chicago"
+    ]
+  },
+  {
+    "id": "place_seattle",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Space_Needle_2011-07-04.jpg/330px-Space_Needle_2011-07-04.jpg",
+    "caption": "مدينة سياتل — Space Needle",
+    "tags": [
+      "place",
+      "zack"
+    ],
+    "keywords": [
+      "سياتل",
+      "seattle"
+    ]
+  },
+  {
+    "id": "lmk_ca",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/3Falls_Niagara.jpg/330px-3Falls_Niagara.jpg",
+    "caption": "شلالات نياغارا — كندا",
+    "tags": [
+      "place",
+      "country_ca"
+    ],
+    "keywords": [
+      "نياغارا",
+      "تورونتو",
+      "niagara"
+    ]
+  },
+  {
+    "id": "lmk_mx",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/330px-Chichen_Itza_3.jpg",
+    "caption": "تشيتشن إيتزا — المكسيك",
+    "tags": [
+      "place",
+      "country_mx"
+    ],
+    "keywords": [
+      "تشيتشن إيتزا",
+      "chichen itza"
+    ]
+  },
+  {
+    "id": "lmk_ar",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Panorama_Obelisco_de_Buenos_Aires_2019.jpg/330px-Panorama_Obelisco_de_Buenos_Aires_2019.jpg",
+    "caption": "بوينس آيرس — الأرجنتين",
+    "tags": [
+      "place",
+      "country_ar"
+    ],
+    "keywords": [
+      "بوينس آيرس",
+      "buenos aires"
+    ]
+  },
+  {
+    "id": "lmk_nl",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/KinderdijkMolens02.jpg/330px-KinderdijkMolens02.jpg",
+    "caption": "طواحين الهواء — هولندا",
+    "tags": [
+      "place",
+      "country_nl"
+    ],
+    "keywords": [
+      "طواحين الهواء",
+      "أمستردام",
+      "amsterdam"
+    ]
+  },
+  {
+    "id": "lmk_be",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/The_Atomium_during_civil_twilight_%28DSCF1135%29.jpg/330px-The_Atomium_during_civil_twilight_%28DSCF1135%29.jpg",
+    "caption": "أتوميوم — بروكسل، بلجيكا",
+    "tags": [
+      "place",
+      "country_be"
+    ],
+    "keywords": [
+      "بروكسل",
+      "أتوميوم",
+      "brussels"
+    ]
+  },
+  {
+    "id": "lmk_pt",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Torre_Bel%C3%A9m_April_2009-4a.jpg/330px-Torre_Bel%C3%A9m_April_2009-4a.jpg",
+    "caption": "برج بيليم — لشبونة، البرتغال",
+    "tags": [
+      "place",
+      "country_pt"
+    ],
+    "keywords": [
+      "لشبونة",
+      "برج بيليم",
+      "lisbon"
+    ]
+  },
+  {
+    "id": "lmk_se",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Gamla_stan_September_2014_01.jpg/330px-Gamla_stan_September_2014_01.jpg",
+    "caption": "ستوكهولم — السويد",
+    "tags": [
+      "place",
+      "country_se"
+    ],
+    "keywords": [
+      "ستوكهولم",
+      "stockholm"
+    ]
+  },
+  {
+    "id": "lmk_no",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Geirangerfjord_.jpg/330px-Geirangerfjord_.jpg",
+    "caption": "المضايق النرويجية — النرويج",
+    "tags": [
+      "place",
+      "country_no"
+    ],
+    "keywords": [
+      "أوسلو",
+      "المضايق",
+      "oslo"
+    ]
+  },
+  {
+    "id": "lmk_dk",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/The_Nyhavn_Canal_3.jpg/330px-The_Nyhavn_Canal_3.jpg",
+    "caption": "كوبنهاغن — الدنمارك",
+    "tags": [
+      "place",
+      "country_dk"
+    ],
+    "keywords": [
+      "كوبنهاغن",
+      "copenhagen"
+    ]
+  },
+  {
+    "id": "lmk_at",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Wien_-_Schloss_Sch%C3%B6nbrunn.JPG/330px-Wien_-_Schloss_Sch%C3%B6nbrunn.JPG",
+    "caption": "قصر شونبرون — فيينا، النمسا",
+    "tags": [
+      "place",
+      "country_at"
+    ],
+    "keywords": [
+      "فيينا",
+      "vienna"
+    ]
+  },
+  {
+    "id": "lmk_pl",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Warsaw_Old_Town_Market_Square_10.JPG/330px-Warsaw_Old_Town_Market_Square_10.JPG",
+    "caption": "وارسو — بولندا",
+    "tags": [
+      "place",
+      "country_pl"
+    ],
+    "keywords": [
+      "وارسو",
+      "warsaw"
+    ]
+  },
+  {
+    "id": "lmk_nz",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Milford_Sound_%28New_Zealand%29.JPG/330px-Milford_Sound_%28New_Zealand%29.JPG",
+    "caption": "ميلفورد ساوند — نيوزيلندا",
+    "tags": [
+      "place",
+      "country_nz"
+    ],
+    "keywords": [
+      "نيوزيلندا",
+      "أوكلاند",
+      "new zealand"
+    ]
+  },
+  {
+    "id": "lmk_za",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Table_Mountain_DanieVDM.jpg/330px-Table_Mountain_DanieVDM.jpg",
+    "caption": "جبل الطاولة — كيب تاون، جنوب أفريقيا",
+    "tags": [
+      "place",
+      "country_za"
+    ],
+    "keywords": [
+      "كيب تاون",
+      "cape town"
+    ]
+  },
+  {
+    "id": "lmk_sg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Marina_Bay_Sands_%28I%29.jpg/330px-Marina_Bay_Sands_%28I%29.jpg",
+    "caption": "مارينا باي ساندز — سنغافورة",
+    "tags": [
+      "place",
+      "country_sg"
+    ],
+    "keywords": [
+      "سنغافورة",
+      "singapore"
+    ]
+  },
+  {
+    "id": "lmk_my",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Bukit_Bintang_Junction_in_2023.jpg/330px-Bukit_Bintang_Junction_in_2023.jpg",
+    "caption": "كوالالمبور وبرجا بتروناس — ماليزيا",
+    "tags": [
+      "place",
+      "country_my"
+    ],
+    "keywords": [
+      "برجا بتروناس",
+      "كوالالمبور",
+      "petronas"
+    ]
+  },
+  {
+    "id": "lmk_th",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg/330px-%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg",
+    "caption": "بانكوك — تايلاند",
+    "tags": [
+      "place",
+      "country_th"
+    ],
+    "keywords": [
+      "بانكوك",
+      "bangkok"
+    ]
+  },
+  {
+    "id": "lmk_id",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pradaksina.jpg/330px-Pradaksina.jpg",
+    "caption": "معبد بوروبودور — إندونيسيا",
+    "tags": [
+      "place",
+      "country_id"
+    ],
+    "keywords": [
+      "جاكرتا",
+      "بالي",
+      "borobudur"
+    ]
+  },
+  {
+    "id": "lmk_vn",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ha_Long_Bay_in_2019.jpg/330px-Ha_Long_Bay_in_2019.jpg",
+    "caption": "خليج ها لونغ — فيتنام",
+    "tags": [
+      "place",
+      "country_vn"
+    ],
+    "keywords": [
+      "هانوي",
+      "ها لونغ",
+      "ha long"
+    ]
+  },
+  {
+    "id": "lmk_pk",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Ali_Mujtaba_WLM2017_FAISAL_MOSQUE_019.jpg/330px-Ali_Mujtaba_WLM2017_FAISAL_MOSQUE_019.jpg",
+    "caption": "مسجد الملك فيصل — إسلام آباد، باكستان",
+    "tags": [
+      "place",
+      "country_pk"
+    ],
+    "keywords": [
+      "إسلام آباد",
+      "باكستان",
+      "faisal mosque"
+    ]
+  },
+  {
+    "id": "lmk_tn",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Sidi_Chebaan.jpg/330px-Sidi_Chebaan.jpg",
+    "caption": "سيدي بوسعيد — تونس",
+    "tags": [
+      "place",
+      "country_tn"
+    ],
+    "keywords": [
+      "سيدي بوسعيد",
+      "قرطاج",
+      "تونس"
+    ]
+  },
+  {
+    "id": "lmk_dz",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Alger_Memorial-du-Martyr_IMG_1160.JPG/330px-Alger_Memorial-du-Martyr_IMG_1160.JPG",
+    "caption": "مقام الشهيد — الجزائر",
+    "tags": [
+      "place",
+      "country_dz"
+    ],
+    "keywords": [
+      "مقام الشهيد",
+      "الجزائر"
+    ]
+  },
+  {
+    "id": "lmk_om",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/5b/Sultan_Qaboos_Grand_Mosque_RB.jpg/330px-Sultan_Qaboos_Grand_Mosque_RB.jpg",
+    "caption": "مسجد السلطان قابوس — مسقط، عُمان",
+    "tags": [
+      "place",
+      "country_om"
+    ],
+    "keywords": [
+      "مسقط",
+      "سلطنة عمان",
+      "muscat"
+    ]
+  },
+  {
+    "id": "lmk_kw",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8c/Kuwait_Towers_RB.jpg/330px-Kuwait_Towers_RB.jpg",
+    "caption": "أبراج الكويت — الكويت",
+    "tags": [
+      "place",
+      "country_kw"
+    ],
+    "keywords": [
+      "أبراج الكويت",
+      "kuwait towers"
+    ]
+  },
+  {
+    "id": "lmk_qa",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c7/Museum_of_Islamic_Art_in_Doha%2C_Qatar_%2832673171432%29.jpg/330px-Museum_of_Islamic_Art_in_Doha%2C_Qatar_%2832673171432%29.jpg",
+    "caption": "متحف الفن الإسلامي — الدوحة، قطر",
+    "tags": [
+      "place",
+      "country_qa"
+    ],
+    "keywords": [
+      "الدوحة",
+      "doha"
+    ]
+  },
+  {
+    "id": "lmk_bh",
+    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f1/Bahrain_WTC.JPG/330px-Bahrain_WTC.JPG",
+    "caption": "المنامة — البحرين",
+    "tags": [
+      "place",
+      "country_bh"
+    ],
+    "keywords": [
+      "المنامة",
+      "manama"
+    ]
+  },
+  {
+    "id": "lmk_ae",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/330px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg",
+    "caption": "برج خليفة — دبي، الإمارات",
+    "tags": [
+      "place",
+      "country_ae"
+    ],
+    "keywords": [
+      "برج خليفة",
+      "دبي",
+      "أبوظبي",
+      "burj khalifa"
+    ]
+  },
+  {
+    "id": "lmk_ie",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Cliffs-Of-Moher-OBriens-From-South.JPG/330px-Cliffs-Of-Moher-OBriens-From-South.JPG",
+    "caption": "منحدرات موهر — أيرلندا",
+    "tags": [
+      "place",
+      "country_ie"
+    ],
+    "keywords": [
+      "دبلن",
+      "أيرلندا",
+      "dublin"
+    ]
+  },
+  {
+    "id": "lmk_fi",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Kirkko3.png/330px-Kirkko3.png",
+    "caption": "هلسنكي — فنلندا",
+    "tags": [
+      "place",
+      "country_fi"
+    ],
+    "keywords": [
+      "هلسنكي",
+      "فنلندا",
+      "helsinki"
+    ]
+  },
+  {
+    "id": "lmk_ua",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/80-391-0151_Kyiv_St.Sophia%27s_Cathedral_RB_18_2_%28cropped%29.jpg/330px-80-391-0151_Kyiv_St.Sophia%27s_Cathedral_RB_18_2_%28cropped%29.jpg",
+    "caption": "كييف — أوكرانيا",
+    "tags": [
+      "place",
+      "country_ua"
+    ],
+    "keywords": [
+      "كييف",
+      "أوكرانيا",
+      "kyiv"
+    ]
+  },
+  {
+    "id": "lmk_ke",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Sunset_and_clouds_over_Maasai_Mara_savanna_landscape%2C_Kenya.jpg/330px-Sunset_and_clouds_over_Maasai_Mara_savanna_landscape%2C_Kenya.jpg",
+    "caption": "ماساي مارا — كينيا",
+    "tags": [
+      "place",
+      "country_ke"
+    ],
+    "keywords": [
+      "نيروبي",
+      "كينيا",
+      "maasai mara"
+    ]
+  },
+  {
+    "id": "lmk_ye",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/San%27a03_flickr.jpg/330px-San%27a03_flickr.jpg",
+    "caption": "صنعاء القديمة — اليمن",
+    "tags": [
+      "place",
+      "country_ye"
+    ],
+    "keywords": [
+      "صنعاء",
+      "سقطرى",
+      "sanaa"
+    ]
+  },
+  {
+    "id": "sham_gaza",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/GazaPort.JPG/330px-GazaPort.JPG",
+    "caption": "ميناء وشاطئ غزة — فلسطين",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "غزة",
+      "gaza"
+    ]
+  },
+  {
+    "id": "sham_ugarit",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/22_alphabet.jpg/330px-22_alphabet.jpg",
+    "caption": "أبجدية أوغاريت — سوريا",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "أوغاريت",
+      "ugarit"
+    ]
+  },
+  {
+    "id": "obj_spinning_top",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/A_tough_gang_of_Spinning_Tops_%28cropped%29.jpg/330px-A_tough_gang_of_Spinning_Tops_%28cropped%29.jpg",
+    "caption": "البلبل الدوار (Spinning Top)",
+    "tags": [
+      "object",
+      "movie"
+    ],
+    "keywords": [
+      "البلبل المعدني",
+      "spinning top"
+    ]
+  },
+  {
+    "id": "place_kansas",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Kansas_State_Capitol_in_summer_2024.jpg/330px-Kansas_State_Capitol_in_summer_2024.jpg",
+    "caption": "ولاية كانساس الأمريكية",
+    "tags": [
+      "place",
+      "zack"
+    ],
+    "keywords": [
+      "كانساس",
+      "kansas"
     ]
   }
 ];
