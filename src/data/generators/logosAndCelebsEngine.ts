@@ -87,7 +87,7 @@ export const HIDDEN_LOGOS: HiddenLogoEntry[] = [
 export function generateHiddenLogosQuestions(_base: QuestionItem[]): QuestionItem[] {
   return dedupeQuestions(
     HIDDEN_LOGOS.map((item, i) =>
-      makeQ(`hlogo-${i}`, item.points, `أخفينا جزءاً من الشعار! ما اسم هذه العلامة التجارية (${item.domainAr})؟`, item.answerAr, {
+      makeQ(`hlogo-${i}`, item.points, 'ما اسم هذا الشعار؟', item.answerAr, {
         visualChallenge: {
           mode: 'hide-logo',
           artId: item.artId,

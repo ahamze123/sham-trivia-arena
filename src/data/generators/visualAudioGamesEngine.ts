@@ -273,89 +273,78 @@ export function generateWaddehShwayQuestions(_base: QuestionItem[]): QuestionIte
 export const IBHAS_HIDDEN_ITEMS: Array<
   [PointValue, string, string, string, string, string, string, string, number, number, number]
 > = [
-  // ---- 1. المطبخ (Kitchen) — 5 items ----
-  [200, 'ibhas_kitchen', 'المطبخ', 'the kitchen', 'البطة المطاطية الصفراء', 'the yellow rubber duck', 'أعلى الرف الخشبي في الزاوية اليسرى العلوية', 'Top wooden shelf in the upper-left corner', 13.5, 12.5, 6.5],
-  [200, 'ibhas_kitchen', 'المطبخ', 'the kitchen', 'المقص الأحمر', 'the red scissors', 'على الطاولة الخشبية في الزاوية اليمنى السفلية بجانب صحن الخضار', 'On the bottom-right wooden counter next to the veggie bowl', 84.5, 90.5, 8.5],
-  [400, 'ibhas_kitchen', 'المطبخ', 'the kitchen', 'الضفدع الأخضر الصغير', 'the small green ceramic frog', 'على الرف الأوسط في الزاوية فوق الحوض بجانب الأكواب', 'Middle corner shelf above the sink beside the teacups', 54.5, 27, 7],
-  [600, 'ibhas_kitchen', 'المطبخ', 'the kitchen', 'الساعة الرملية', 'the hourglass', 'على الرف السفلي الأوسط بين المرطبانات فوق الموقد', 'Lower-middle shelf between the spice jars above the stove', 43.8, 37, 6.5],
-  [600, 'ibhas_kitchen', 'المطبخ', 'the kitchen', 'المفتاح الذهبي المعلّق', 'the hanging golden vintage key', 'معلّق على مقبض الخزانة الزجاجية في أقصى اليمين', 'Hanging on the glass cabinet handle on the far right', 89.2, 26, 6.5],
-
-  // ---- 2. غرفة النوم (Bedroom) — 5 items ----
-  [200, 'ibhas_bedroom', 'غرفة النوم', 'the bedroom', 'مكعب روبيك', 'the Rubik’s Cube', 'على السجادة في الزاوية اليسرى السفلية', 'On the rug in the bottom-left corner', 18, 90, 7.5],
-  [200, 'ibhas_bedroom', 'غرفة النوم', 'the bedroom', 'العدسة المكبّرة', 'the magnifying glass', 'على السجادة أسفل السرير بجانب صندوق الألعاب', 'On the rug next to the toy chest at bottom center', 42.5, 90.5, 9],
-  [400, 'ibhas_bedroom', 'غرفة النوم', 'the bedroom', 'الديناصور الأخضر الصغير', 'the small green toy dinosaur', 'على الرف العلوي من خزانة الكتب اليمنى', 'Top shelf of the tall right bookcase', 74, 18.5, 7.5],
-  [400, 'ibhas_bedroom', 'غرفة النوم', 'the bedroom', 'النظارة الطبية الدائرية', 'the round eyeglasses', 'على المكتب في أقصى اليمين أسفل الكرة الأرضية', 'On the right desk right beneath the globe', 95.5, 59, 7],
-  [600, 'ibhas_bedroom', 'غرفة النوم', 'the bedroom', 'حجر النرد الأبيض', 'the white dice', 'على الرف الأوسط من خزانة الكتب اليمنى أسفل المركب الشراعي', 'Middle shelf of the right bookcase right below the sailboat', 73.2, 42, 6],
-
-  // ---- 3. مختبر العلوم (Science Lab) — 5 items ----
-  [200, 'ibhas_lab', 'مختبر العلوم', 'the science lab', 'التفاحة الحمراء', 'the red apple', 'على طاولة المختبر الرئيسية في المنتصف بجانب النظارة الواقية', 'On the main center lab table next to the safety goggles', 40, 67.5, 7],
-  [200, 'ibhas_lab', 'مختبر العلوم', 'the science lab', 'البوصلة الذهبية', 'the golden compass', 'على الطاولة الأمامية في الأسفل بجانب أنابيب الاختبار', 'On the foreground table at the bottom beside the test tubes', 59, 92, 7.5],
-  [400, 'ibhas_lab', 'مختبر العلوم', 'the science lab', 'الروبوت الصغير', 'the small toy robot', 'على الرف العلوي من خزانة الكتب في الزاوية اليمنى العلوية', 'Top shelf of the tall right bookcase', 92, 18, 7],
-  [600, 'ibhas_lab', 'مختبر العلوم', 'the science lab', 'الفراشة داخل المرطبان الزجاجي', 'the butterfly inside a glass jar', 'داخل مرطبان زجاجي على الرف الأوسط يسار السبورة الخضراء', 'Inside a jar on the middle bookshelf to the left of the chalkboard', 53.2, 32.5, 6.5],
-  [600, 'ibhas_lab', 'مختبر العلوم', 'the science lab', 'القفل الذهبي المعلّق', 'the brass padlock', 'على باب الخزانة الخشبية المعلقة في أقصى اليسار العلوي', 'On the wall cabinet door in the far upper-left corner', 6.6, 26, 6.5],
-
-  // ---- 4. غرفة المستشفى (Hospital Room) — 5 items ----
-  [200, 'ibhas_hospital', 'غرفة المستشفى', 'the hospital room', 'البطة المطاطية الصفراء', 'the yellow rubber duck', 'على حافة النافذة اليمنى بجانب أصيص النبات', 'On the right windowsill beside the potted plant', 78.8, 46, 6.5],
-  [200, 'ibhas_hospital', 'غرفة المستشفى', 'the hospital room', 'السيارة الصفراء اللعبة', 'the yellow toy car', 'على الأرض في الزاوية اليمنى السفلية', 'On the floor in the bottom-right corner', 87.5, 90, 8.5],
-  [400, 'ibhas_hospital', 'غرفة المستشفى', 'the hospital room', 'الديناصور الأخضر الصغير', 'the small green toy dinosaur', 'فوق الخزانة الجدارية الملونة في الجهة اليمنى العلوية', 'On top of the colorful wall cabinet in the upper right', 68.2, 14.5, 7.5],
-  [400, 'ibhas_hospital', 'غرفة المستشفى', 'the hospital room', 'النظارة الطبية', 'the eyeglasses', 'على المكتب الأيمن أمام علبة المناديل وبجانب اللوحة', 'On the right desk next to the tissue box and clipboard', 80.5, 59, 7],
-  [600, 'ibhas_hospital', 'غرفة المستشفى', 'the hospital room', 'المعداد الخشبي الصغير', 'the small wooden abacus', 'فوق الخزانة الصغيرة أسفل الدواليب في الوسط الأيمن', 'On the counter beneath the wall cabinet at center-right', 61.5, 46, 7.5],
-
-  // ---- 5. غرفة الصف (Classroom) — 5 items ----
-  [200, 'ibhas_classroom', 'غرفة الصف', 'the classroom', 'كرة القدم', 'the soccer ball', 'على الأرض أسفل المقعد الأمامي في منتصف الغرفة', 'On the floor under a front-center student desk', 43.5, 91, 8],
-  [200, 'ibhas_classroom', 'غرفة الصف', 'the classroom', 'التفاحة الحمراء', 'the red apple', 'فوق طاولة الطالب في منتصف الصف', 'Sitting on top of the center student desk', 47.8, 66.5, 6.5],
-  [400, 'ibhas_classroom', 'غرفة الصف', 'the classroom', 'القارب الورقي الأبيض', 'the white paper boat', 'على الرف أسفل النافذة اليسرى بجانب الكرة الأرضية', 'On the low shelf under the left window beside the globe', 20.5, 44.5, 7.5],
-  [400, 'ibhas_classroom', 'غرفة الصف', 'the classroom', 'الباص المدرسي الأصفر الصغير', 'the small yellow toy school bus', 'على الرف الأوسط من خزانة الأدوات الفنية في الجهة اليمنى', 'Middle shelf of the right-hand craft bookcase', 84, 68.5, 8.5],
-  [600, 'ibhas_classroom', 'غرفة الصف', 'the classroom', 'الجرس النحاسي', 'the brass handbell', 'فوق أعلى خزانة الكتب في الزاوية اليسرى العلوية', 'Sitting on top of the far-left bookshelf near the ceiling', 8.2, 10.5, 7],
-
-  // ---- 6. المقهى (Cozy Café) — 5 items ----
-  [200, 'ibhas_cafe', 'المقهى', 'the café', 'القطة البرتقالية النائمة', 'the sleeping orange tabby cat', 'نائمة على الأرضية الخشبية في الزاوية اليمنى السفلية', 'Curled up sleeping on the bottom-right wooden floor', 84, 91.5, 9],
-  [400, 'ibhas_cafe', 'المقهى', 'the café', 'النظارة الطبية', 'the eyeglasses', 'على الطاولة الوسطى الأمامية بجانب الوردة الحمراء وفنجان القهوة', 'On the front-center table next to the red rose', 55.5, 77, 7.5],
-  [400, 'ibhas_cafe', 'المقهى', 'the café', 'الكاميرا القديمة', 'the vintage camera', 'على الرف العلوي من مكتبة الكتب في الزاوية اليمنى العلوية', 'Upper shelf of the tall bookcase in the top-right corner', 91.5, 22.5, 7.5],
-  [600, 'ibhas_cafe', 'المقهى', 'the café', 'مجموعة المفاتيح الساقطة', 'the dropped bunch of keys', 'ساقطة على الأرض الخشبية في الأسفل بين الطاولات', 'Lying on the wooden floor near the bottom center', 43, 94.5, 7],
-  [600, 'ibhas_cafe', 'المقهى', 'the café', 'قطعة الشطرنج (الحصان)', 'the wooden chess knight', 'على الطاولة الخشبية في الزاوية اليسرى السفلية بجانب فنجان القهوة', 'On the bottom-left table right beside the coffee cup', 16.2, 86, 6.5],
-
-  // ---- 7. الحديقة العامة (Public Park) — 5 items ----
-  [200, 'ibhas_park', 'الحديقة العامة', 'the public park', 'الطائرة الورقية الحمراء', 'the red kite', 'عالقة بأغصان الشجرة في الزاوية اليسرى العلوية', 'Tangled in the upper-left tree branches', 23, 12, 8.5],
-  [200, 'ibhas_park', 'الحديقة العامة', 'the public park', 'السنجاب البني', 'the brown squirrel', 'جالس على غصن الشجرة في الزاوية اليمنى العلوية', 'Sitting on the tree branch in the upper-right corner', 88, 17.5, 7.5],
-  [400, 'ibhas_park', 'الحديقة العامة', 'the public park', 'العدسة المكبّرة', 'the magnifying glass', 'على مفرش النزهة المربع بالأحمر والأبيض أسفل السلة', 'Lying on the red-and-white checkered picnic blanket', 48.5, 76.5, 6.5],
-  [600, 'ibhas_park', 'الحديقة العامة', 'the public park', 'ساعة الجيب الذهبية', 'the golden pocket watch', 'فوق الصخرة بجانب البحيرة ومقعد الحديقة في الجهة اليسرى', 'Resting on the grey rock beside the pond and park bench', 27.3, 63.5, 6],
-  [600, 'ibhas_park', 'الحديقة العامة', 'the public park', 'كرة التنس الصفراء', 'the yellow tennis ball', 'مخبّأة في تفرّع أغصان الشجرة اليسرى تحت العصفور الأزرق', 'Tucked in the left tree branch fork just below the bluebird', 11.4, 25, 5.5],
-
-  // ---- 8. الشاطئ (Sunny Beach) — 5 items ----
-  [200, 'ibhas_beach', 'الشاطئ', 'the beach', 'نجم البحر البرتقالي', 'the orange starfish', 'على الرمل في الزاوية اليسرى السفلية', 'On the wet sand in the bottom-left corner', 13.8, 90.5, 8.5],
-  [200, 'ibhas_beach', 'الشاطئ', 'the beach', 'الرسالة داخل الزجاجة الخضراء', 'the message in a green bottle', 'على منشفة الشاطئ الملونة في الزاوية اليمنى السفلية', 'Lying on the striped beach towel at bottom right', 80.5, 91.5, 8.5],
-  [400, 'ibhas_beach', 'الشاطئ', 'the beach', 'قارب اللعب الشراعي الأصفر', 'the small yellow toy sailboat', 'على الرمل في الجهة اليسرى السفلية بجانب الدلو الملون', 'On the lower-left sand near the striped bucket', 28, 76.5, 7.5],
-  [400, 'ibhas_beach', 'الشاطئ', 'the beach', 'الآيس كريم الساقط على الرمل', 'the dropped ice cream cone', 'ساقط على الرمل في الجهة اليمنى بجانب سلة النزهة', 'Dropped in the sand on the right beside the picnic basket', 79.3, 68.5, 6.5],
-  [600, 'ibhas_beach', 'الشاطئ', 'the beach', 'البطة الصفراء الصغيرة في الماء', 'the tiny yellow rubber duck in the waves', 'تطفو في أمواج البحر عند أقصى الحافة اليسرى', 'Floating in the breaking waves at the far left edge', 4.5, 37.5, 5.5],
-
-  // ---- 9. المخيّم في الغابة (Forest Campsite) — 5 items ----
-  [200, 'ibhas_camping', 'المخيّم', 'the campsite', 'البومة البنية', 'the brown owl', 'واقفة على غصن شجرة الصنوبر في الزاوية اليمنى العلوية', 'Perched on the upper-right pine tree branch', 86, 13, 8.5],
-  [400, 'ibhas_camping', 'المخيّم', 'the campsite', 'المصباح اليدوي الأصفر', 'the yellow flashlight', 'فوق جذع الشجرة الساقط في أسفل المنتصف بجانب البوصلة', 'Resting on the mossy foreground log beside the compass', 44, 86.5, 8],
-  [400, 'ibhas_camping', 'المخيّم', 'the campsite', 'الضفدع الأخضر الصغير', 'the small green frog', 'في بركة الماء الصغيرة أسفل نار المخيم', 'Sitting in the small puddle below the campfire', 62.5, 83.5, 6.5],
-  [600, 'ibhas_camping', 'المخيّم', 'the campsite', 'طائر نقّار الخشب', 'the woodpecker', 'على جذع الشجرة في أقصى اليسار العلوي تحت بيت العصافير', 'Clinging to the far-left tree trunk under the birdhouse', 5.1, 32, 6],
-  [600, 'ibhas_camping', 'المخيّم', 'the campsite', 'السكين السويسري الأحمر الصغير', 'the tiny red Swiss pocket knife', 'فوق الصخرة في أقصى اليسار بجانب صنارة الصيد', 'Lying on the grey rock at far left next to the fishing rod', 5.8, 53, 6],
-
-  // ---- 10. السوق الشعبي (Old Souq Market) — 5 items ----
-  [200, 'ibhas_market', 'السوق الشعبي', 'the market', 'حبة الأناناس', 'the pineapple', 'داخل صندوق الفواكه الخشبي في أسفل المنتصف الأيمن', 'Inside the wooden fruit crate at bottom center-right', 55.2, 83.5, 8],
-  [200, 'ibhas_market', 'السوق الشعبي', 'the market', 'القطة البرتقالية النائمة', 'the sleeping orange cat', 'نائمة فوق صندوق خشبي في الجهة اليسرى بجانب أكياس التوابل', 'Sleeping on a wooden crate on the left beside the spice sacks', 27.5, 69, 7.5],
-  [400, 'ibhas_market', 'السوق الشعبي', 'the market', 'الميزان النحاسي القديم', 'the antique brass balance scale', 'فوق طاولة التوابل في الزاوية اليسرى السفلية', 'On the spice counter in the bottom-left corner', 11.8, 78.5, 9.5],
-  [400, 'ibhas_market', 'السوق الشعبي', 'the market', 'مجموعة المفاتيح الذهبية', 'the bunch of antique keys', 'على المفرش المطرّز في الزاوية اليمنى السفلية بجانب الإبريق الأزرق', 'On the woven cloth at bottom right beside the blue pitcher', 87, 90.5, 7.5],
-  [600, 'ibhas_market', 'السوق الشعبي', 'the market', 'القبعة القشية', 'the woven straw sun hat', 'على الرف الخشبي المرتفع في الزاوية اليمنى العلوية', 'High up on the wooden shelf in the top-right corner', 85, 12.5, 8],
-
-  // ---- 11. حديقة البيت (Backyard Garden) — 5 items ----
-  [200, 'ibhas_garden', 'حديقة البيت', 'the backyard garden', 'السلحفاة', 'the tortoise', 'تمشي على الممر الحجري في أسفل المنتصف', 'Walking across the stone path near bottom center', 58.2, 90, 8],
-  [400, 'ibhas_garden', 'حديقة البيت', 'the backyard garden', 'القزم ذو القبعة الحمراء', 'the garden gnome with a red hat', 'بين أزهار الأقحوان في الزاوية اليسرى السفلية', 'Standing among the white daisies in the bottom-left corner', 9, 82.5, 8],
-  [400, 'ibhas_garden', 'حديقة البيت', 'the backyard garden', 'القطة النائمة', 'the sleeping calico cat', 'نائمة على الكرسي الخشبي أسفل طاولة الزراعة في الجهة اليمنى السفلية', 'Curled up on the stool under the potting bench at bottom right', 78.2, 88.5, 8],
-  [600, 'ibhas_garden', 'حديقة البيت', 'the backyard garden', 'الأرنب الأبيض الصغير', 'the tiny white bunny', 'مختبئ بجانب أصيص الورد أمام باب البيت الزجاجي في منتصف الصورة', 'Peeking beside the flower pot in front of the greenhouse door', 50.2, 59, 5.5],
-  [600, 'ibhas_garden', 'حديقة البيت', 'the backyard garden', 'الدعسوقة الحمراء الصغيرة', 'the tiny red ladybug', 'على العشب عند أسفل الحافة اليسرى بجانب كيس البذور والحذاء الأصفر', 'In the grass at the bottom left beside the seed packet', 27.3, 96.5, 5.5],
-
-  // ---- 12. ملعب الأطفال (Kids Playground) — 5 items ----
-  [200, 'ibhas_playground', 'ملعب الأطفال', 'the playground', 'علبة الفشار المخططة', 'the striped popcorn bucket', 'فوق طاولة النزهة الخشبية في الجهة اليمنى السفلية', 'Sitting on the wooden picnic table at lower right', 80.5, 67.5, 7],
-  [200, 'ibhas_playground', 'ملعب الأطفال', 'the playground', 'الدبدوب الوردي', 'the pink teddy bear', 'جالس على المقعد الخشبي في الزاوية اليسرى السفلية', 'Sitting on the wooden park bench in the lower left', 22.5, 74.5, 7.5],
-  [400, 'ibhas_playground', 'ملعب الأطفال', 'the playground', 'المنظار', 'the binoculars', 'على المقعد الخشبي في الزاوية اليسرى السفلية بجانب القبعة الحمراء', 'Lying on the lower-left wooden bench beside the red cap', 18.2, 80.5, 6.5],
-  [400, 'ibhas_playground', 'ملعب الأطفال', 'the playground', 'العدسة المكبّرة', 'the magnifying glass', 'فوق جذع الشجرة المقطوع بجانب صندوق الرمل في الجهة اليسرى', 'Sitting on the tree stump next to the sandbox on the left', 34.2, 71.5, 6],
-  [600, 'ibhas_playground', 'ملعب الأطفال', 'the playground', 'النظارة الشمسية الساقطة', 'the dropped sunglasses', 'ساقطة على العشب بجانب المقعد الخشبي وجذع الشجرة في الجهة اليسرى', 'Lying in the grass between the left bench and tree stump', 30.8, 81.5, 6],
+  // ---- المطبخ المزدحم (Cluttered Kitchen) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_kitchen', 'المطبخ المزدحم', 'Cluttered Kitchen', 'آلة الكمان الخشبية', 'Wooden violin', 'الجهة اليسرى الوسطى من الصورة', 'middle-left area of the photo', 23.2, 38.3, 7],
+  [200, 'ibhas_kitchen', 'المطبخ المزدحم', 'Cluttered Kitchen', 'النظارة الشمسية', 'Sunglasses', 'الجهة اليسرى الوسطى من الصورة', 'middle-left area of the photo', 29.1, 52.1, 7],
+  [400, 'ibhas_kitchen', 'المطبخ المزدحم', 'Cluttered Kitchen', 'البوصلة النحاسية', 'Brass compass', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 50.1, 38.3, 6],
+  [400, 'ibhas_kitchen', 'المطبخ المزدحم', 'Cluttered Kitchen', 'مرطبان نسكافيه', 'Nescafe jar', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 62, 46, 6],
+  [600, 'ibhas_kitchen', 'المطبخ المزدحم', 'Cluttered Kitchen', 'الكاميرا القديمة', 'Vintage camera', 'الجهة اليمنى العلوية من الصورة', 'upper-right area of the photo', 79, 23.1, 5.5],
+  // ---- طاولة المكتب المزدحمة (Cluttered Study Desk) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_bedroom', 'طاولة المكتب المزدحمة', 'Cluttered Study Desk', 'الفليفلة الحمراء الحارة', 'Red chili pepper', 'المنتصف السفلية من الصورة', 'lower-center area of the photo', 44, 69.3, 7],
+  [200, 'ibhas_bedroom', 'طاولة المكتب المزدحمة', 'Cluttered Study Desk', 'حبة الأناناس', 'Pineapple', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 62, 49.4, 7],
+  [400, 'ibhas_bedroom', 'طاولة المكتب المزدحمة', 'Cluttered Study Desk', 'الموزة الصفراء', 'Yellow banana', 'الجهة اليمنى الوسطى من الصورة', 'middle-right area of the photo', 81, 63.2, 6],
+  [400, 'ibhas_bedroom', 'طاولة المكتب المزدحمة', 'Cluttered Study Desk', 'حبة الفراولة الحمراء', 'Red strawberry', 'الجهة اليسرى الوسطى من الصورة', 'middle-left area of the photo', 21.2, 46.4, 6],
+  [600, 'ibhas_bedroom', 'طاولة المكتب المزدحمة', 'Cluttered Study Desk', 'كيس إندومي', 'Indomie noodles pack', 'الجهة اليسرى السفلية من الصورة', 'lower-left area of the photo', 31.1, 69.3, 5.5],
+  // ---- المخبز والمقهى (Busy Bakery Café) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_cafe', 'المخبز والمقهى', 'Busy Bakery Café', 'المقص المعدني', 'Metal scissors', 'الجهة اليمنى العلوية من الصورة', 'upper-right area of the photo', 79, 32.2, 7],
+  [200, 'ibhas_cafe', 'المخبز والمقهى', 'Busy Bakery Café', 'مرطبان نسكافيه', 'Nescafe jar', 'الجهة اليسرى الوسطى من الصورة', 'middle-left area of the photo', 21.2, 43.9, 7],
+  [400, 'ibhas_cafe', 'المخبز والمقهى', 'Busy Bakery Café', 'البوصلة النحاسية', 'Brass compass', 'المنتصف العلوية من الصورة', 'upper-center area of the photo', 35.2, 32.2, 6],
+  [400, 'ibhas_cafe', 'المخبز والمقهى', 'Busy Bakery Café', 'آلة الكمان الخشبية', 'Wooden violin', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 54.1, 62.2, 6],
+  [600, 'ibhas_cafe', 'المخبز والمقهى', 'Busy Bakery Café', 'النظارة الشمسية', 'Sunglasses', 'المنتصف العلوية من الصورة', 'upper-center area of the photo', 62, 29.2, 5.5],
+  // ---- متجر الكتب المزدحم (Crowded Bookstore) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_classroom', 'متجر الكتب المزدحم', 'Crowded Bookstore', 'الفليفلة الحمراء الحارة', 'Red chili pepper', 'الجهة اليسرى الوسطى من الصورة', 'middle-left area of the photo', 25, 60.3, 7],
+  [200, 'ibhas_classroom', 'متجر الكتب المزدحم', 'Crowded Bookstore', 'الموزة الصفراء', 'Yellow banana', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 60.2, 48.6, 7],
+  [400, 'ibhas_classroom', 'متجر الكتب المزدحم', 'Crowded Bookstore', 'علبة البيبسي', 'Pepsi can', 'الجهة اليمنى السفلية من الصورة', 'lower-right area of the photo', 72.1, 78.6, 6],
+  [400, 'ibhas_classroom', 'متجر الكتب المزدحم', 'Crowded Bookstore', 'الكأس الذهبي', 'Golden trophy', 'الجهة اليمنى العلوية من الصورة', 'upper-right area of the photo', 81, 15, 6],
+  [600, 'ibhas_classroom', 'متجر الكتب المزدحم', 'Crowded Bookstore', 'حبة الأناناس', 'Pineapple', 'الجهة اليسرى السفلية من الصورة', 'lower-left area of the photo', 15.1, 72.5, 5.5],
+  // ---- الحديقة الزجاجية (Greenhouse Garden) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_garden', 'الحديقة الزجاجية', 'Greenhouse Garden', 'الكاميرا القديمة', 'Vintage camera', 'الجهة اليمنى العلوية من الصورة', 'upper-right area of the photo', 74.1, 34.3, 7],
+  [200, 'ibhas_garden', 'الحديقة الزجاجية', 'Greenhouse Garden', 'علبة الكوكاكولا', 'Coca-Cola can', 'الجهة اليمنى الوسطى من الصورة', 'middle-right area of the photo', 81, 47.9, 7],
+  [400, 'ibhas_garden', 'الحديقة الزجاجية', 'Greenhouse Garden', 'آلة الكمان الخشبية', 'Wooden violin', 'الجهة اليسرى العلوية من الصورة', 'upper-left area of the photo', 17.1, 31.2, 6],
+  [400, 'ibhas_garden', 'الحديقة الزجاجية', 'Greenhouse Garden', 'علبة بسكويت أوريو', 'Oreo pack', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 39.2, 47.9, 6],
+  [600, 'ibhas_garden', 'الحديقة الزجاجية', 'Greenhouse Garden', 'المقص المعدني', 'Metal scissors', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 58.2, 43.5, 5.5],
+  // ---- الشاطئ المزدحم (Crowded Beach) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_beach', 'الشاطئ المزدحم', 'Crowded Beach', 'آلة الكمان الخشبية', 'Wooden violin', 'الجهة اليسرى الوسطى من الصورة', 'middle-left area of the photo', 21.2, 58.9, 7],
+  [200, 'ibhas_beach', 'الشاطئ المزدحم', 'Crowded Beach', 'مرطبان النوتيلا', 'Nutella jar', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 33.1, 53.2, 7],
+  [400, 'ibhas_beach', 'الشاطئ المزدحم', 'Crowded Beach', 'المقص المعدني', 'Metal scissors', 'المنتصف السفلية من الصورة', 'lower-center area of the photo', 48, 80.3, 6],
+  [400, 'ibhas_beach', 'الشاطئ المزدحم', 'Crowded Beach', 'الكاميرا القديمة', 'Vintage camera', 'الجهة اليمنى الوسطى من الصورة', 'middle-right area of the photo', 76.2, 44, 6],
+  [600, 'ibhas_beach', 'الشاطئ المزدحم', 'Crowded Beach', 'مرطبان نسكافيه', 'Nescafe jar', 'الجهة اليمنى الوسطى من الصورة', 'middle-right area of the photo', 91.2, 61.9, 5.5],
+  // ---- مخيّم الغابة (Forest Campsite) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_camping', 'مخيّم الغابة', 'Forest Campsite', 'الكأس الذهبي', 'Golden trophy', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 58.2, 51.9, 7],
+  [200, 'ibhas_camping', 'مخيّم الغابة', 'Forest Campsite', 'التفاحة الحمراء', 'Red apple', 'المنتصف السفلية من الصورة', 'lower-center area of the photo', 62, 79.2, 7],
+  [400, 'ibhas_camping', 'مخيّم الغابة', 'Forest Campsite', 'شوكولاتة سنيكرز', 'Snickers bar', 'الجهة اليمنى السفلية من الصورة', 'lower-right area of the photo', 89.1, 76.4, 6],
+  [400, 'ibhas_camping', 'مخيّم الغابة', 'Forest Campsite', 'آلة الكمان الخشبية', 'Wooden violin', 'الجهة اليسرى السفلية من الصورة', 'lower-left area of the photo', 7, 82.2, 6],
+  [600, 'ibhas_camping', 'مخيّم الغابة', 'Forest Campsite', 'حبة الفراولة الحمراء', 'Red strawberry', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 39.2, 51.9, 5.5],
+  // ---- سوق التوابل المزدحم (Crowded Spice Bazaar) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_market', 'سوق التوابل المزدحم', 'Crowded Spice Bazaar', 'النظارة الشمسية', 'Sunglasses', 'الجهة اليمنى السفلية من الصورة', 'lower-right area of the photo', 79, 80.7, 7],
+  [200, 'ibhas_market', 'سوق التوابل المزدحم', 'Crowded Spice Bazaar', 'الكاميرا القديمة', 'Vintage camera', 'الجهة اليسرى الوسطى من الصورة', 'middle-left area of the photo', 17.1, 61.1, 7],
+  [400, 'ibhas_market', 'سوق التوابل المزدحم', 'Crowded Spice Bazaar', 'علبة ريد بُل', 'Red Bull can', 'المنتصف السفلية من الصورة', 'lower-center area of the photo', 37.2, 77.6, 6],
+  [400, 'ibhas_market', 'سوق التوابل المزدحم', 'Crowded Spice Bazaar', 'المقص المعدني', 'Metal scissors', 'المنتصف السفلية من الصورة', 'lower-center area of the photo', 60.2, 79.4, 6],
+  [600, 'ibhas_market', 'سوق التوابل المزدحم', 'Crowded Spice Bazaar', 'مرطبان نسكافيه', 'Nescafe jar', 'الجهة اليمنى السفلية من الصورة', 'lower-right area of the photo', 70.1, 86.8, 5.5],
+  // ---- نزهة الحديقة المزدحمة (Crowded Park Picnic) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_park', 'نزهة الحديقة المزدحمة', 'Crowded Park Picnic', 'البوصلة النحاسية', 'Brass compass', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 41.2, 43.1, 7],
+  [200, 'ibhas_park', 'نزهة الحديقة المزدحمة', 'Crowded Park Picnic', 'المقص المعدني', 'Metal scissors', 'المنتصف السفلية من الصورة', 'lower-center area of the photo', 52.1, 88.5, 7],
+  [400, 'ibhas_park', 'نزهة الحديقة المزدحمة', 'Crowded Park Picnic', 'الكأس الذهبي', 'Golden trophy', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 66, 58.3, 6],
+  [400, 'ibhas_park', 'نزهة الحديقة المزدحمة', 'Crowded Park Picnic', 'آلة الكمان الخشبية', 'Wooden violin', 'الجهة اليمنى السفلية من الصورة', 'lower-right area of the photo', 87.1, 82.4, 6],
+  [600, 'ibhas_park', 'نزهة الحديقة المزدحمة', 'Crowded Park Picnic', 'زجاجة فيمتو', 'Vimto bottle', 'الجهة اليسرى الوسطى من الصورة', 'middle-left area of the photo', 11, 61.4, 5.5],
+  // ---- ورشة النجارة المزدحمة (Cluttered Tool Workshop) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_playground', 'ورشة النجارة المزدحمة', 'Cluttered Tool Workshop', 'حبة الفراولة الحمراء', 'Red strawberry', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 62, 64.3, 7],
+  [200, 'ibhas_playground', 'ورشة النجارة المزدحمة', 'Cluttered Tool Workshop', 'الموزة الصفراء', 'Yellow banana', 'الجهة اليمنى الوسطى من الصورة', 'middle-right area of the photo', 91.2, 53.6, 7],
+  [400, 'ibhas_playground', 'ورشة النجارة المزدحمة', 'Cluttered Tool Workshop', 'حبة الأناناس', 'Pineapple', 'الجهة اليسرى الوسطى من الصورة', 'middle-left area of the photo', 15.1, 46, 6],
+  [400, 'ibhas_playground', 'ورشة النجارة المزدحمة', 'Cluttered Tool Workshop', 'شوكولاتة كيت كات', 'KitKat bar', 'المنتصف العلوية من الصورة', 'upper-center area of the photo', 37.2, 23.1, 6],
+  [600, 'ibhas_playground', 'ورشة النجارة المزدحمة', 'Cluttered Tool Workshop', 'كيس شيبس ليز', 'Lays chips bag', 'المنتصف السفلية من الصورة', 'lower-center area of the photo', 50.1, 79.6, 5.5],
+  // ---- طاولة العدد المعدنية (Metalwork Workbench) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_hospital', 'طاولة العدد المعدنية', 'Metalwork Workbench', 'التفاحة الحمراء', 'Red apple', 'الجهة اليسرى الوسطى من الصورة', 'middle-left area of the photo', 23.2, 51.5, 7],
+  [200, 'ibhas_hospital', 'طاولة العدد المعدنية', 'Metalwork Workbench', 'الفليفلة الحمراء الحارة', 'Red chili pepper', 'الجهة اليسرى السفلية من الصورة', 'lower-left area of the photo', 29.1, 78.5, 7],
+  [400, 'ibhas_hospital', 'طاولة العدد المعدنية', 'Metalwork Workbench', 'علبة عصير سن توب', 'Sun Top juice box', 'المنتصف العلوية من الصورة', 'upper-center area of the photo', 54.1, 33.2, 6],
+  [400, 'ibhas_hospital', 'طاولة العدد المعدنية', 'Metalwork Workbench', 'علبة جبنة كيري', 'Kiri cheese box', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 62, 66.2, 6],
+  [600, 'ibhas_hospital', 'طاولة العدد المعدنية', 'Metalwork Workbench', 'الكأس الذهبي', 'Golden trophy', 'الجهة اليمنى العلوية من الصورة', 'upper-right area of the photo', 79, 30.1, 5.5],
+  // ---- المطبخ التراثي القديم (Historic Stone Kitchen) — 5 tiny out-of-place hidden items ----
+  [200, 'ibhas_lab', 'المطبخ التراثي القديم', 'Historic Stone Kitchen', 'النظارة الشمسية', 'Sunglasses', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 60.2, 63.2, 7],
+  [200, 'ibhas_lab', 'المطبخ التراثي القديم', 'Historic Stone Kitchen', 'الكاميرا القديمة', 'Vintage camera', 'المنتصف الوسطى من الصورة', 'middle-center area of the photo', 66, 48.5, 7],
+  [400, 'ibhas_lab', 'المطبخ التراثي القديم', 'Historic Stone Kitchen', 'البوصلة النحاسية', 'Brass compass', 'الجهة اليمنى الوسطى من الصورة', 'middle-right area of the photo', 79, 66.2, 6],
+  [400, 'ibhas_lab', 'المطبخ التراثي القديم', 'Historic Stone Kitchen', 'آلة الكمان الخشبية', 'Wooden violin', 'الجهة اليسرى العلوية من الصورة', 'upper-left area of the photo', 19.1, 27.1, 6],
+  [600, 'ibhas_lab', 'المطبخ التراثي القديم', 'Historic Stone Kitchen', 'شوكولاتة سنيكرز', 'Snickers bar', 'المنتصف السفلية من الصورة', 'lower-center area of the photo', 41.2, 81.5, 5.5],
 ];
 
 export function generateIbhasShwayQuestions(_base: QuestionItem[]): QuestionItem[] {

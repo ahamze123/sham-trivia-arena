@@ -78,11 +78,6 @@ export const VisualChallengeCard: React.FC<{
             ))}
           </div>
         </div>
-        {!revealed && (
-          <span className="text-xs font-bold text-[var(--soft)]">
-            🏷️ {tr('الشعار مخفي — خمّن المنتج من شكل ولون العبوة!')}
-          </span>
-        )}
       </div>
     );
   }
