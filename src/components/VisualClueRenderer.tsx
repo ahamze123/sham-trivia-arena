@@ -26,7 +26,7 @@ export const VisualChallengeCard: React.FC<{
   const step = blurStep ?? ownStep;
   const clearer = () => (onBlurStepChange ? onBlurStepChange(Math.min(2, step + 1)) : setOwnStep(Math.min(2, step + 1)));
 
-  const scale = spec.mode === 'zoom' && !revealed ? spec.zoomScale || 3.8 : 1;
+  const scale = spec.mode === 'zoom' && !revealed ? spec.zoomScale || 8.0 : 1;
   // Stronger blur progression so Medium (step 1 = 400 pts) stays genuinely challenging!
   const blur = spec.mode === 'blur' && !revealed ? [spec.blurPx || 28, 17, 7][step] : 0;
   const grey = spec.mode === 'colorize' && !revealed;
