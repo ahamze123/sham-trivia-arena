@@ -52,6 +52,14 @@ const NEW_FANDOM_LOCAL_FALLBACK: Record<string, string> = {
   ninjago: 'fandoms/ninjago_monastery.jpg',
   raven: 'fandoms/raven_fashion_studio.jpg',
   zack_cody: 'fandoms/zack_tipton_lobby.jpg',
+  kids_superkitties: 'fandoms/superkitties_team.jpg',
+  kids_dinosaurs: 'cats/kids_animals.jpg',
+  kids_space: 'clues/planets.jpg',
+  kids_weird_animals: 'cats/kids_animals.jpg',
+  kids_funny_riddles: 'clues/rubiks_cube.jpg',
+  funny_facts: 'clues/rubiks_cube.jpg',
+  funny_situations: 'hero-courtyard.jpg',
+  funny_traps: 'clues/chess_puzzle.jpg',
 };
 
 /**
@@ -138,6 +146,14 @@ const BESPOKE_LOCAL_RULES: LocalPhotoRule[] = [
   { relPath: 'fandoms/zack_candy_counter.jpg', caption: 'كشك الحلوى — فندق تيبتون', tags: ['zack'], keywords: ['كشك الحلوى', 'candy counter'] },
   { relPath: 'real/cruise_ship.jpg', caption: 'السفينة السياحية S.S. Tipton', tags: ['zack'], keywords: ['سفينة سياحية', 'السفينة', 's.s. tipton', 'مدير السفينة'] },
   { relPath: 'real/boston.jpg', caption: 'مدينة بوسطن — ماساتشوستس', tags: ['zack'], keywords: ['بوسطن', 'boston'] },
+
+  // SuperKitties (القطط الخارقة) — 6 bespoke 1-to-1 character & HQ illustrations!
+  { relPath: 'fandoms/superkitties_ginny.jpg', caption: 'جيني — قائدة القطط الخارقة (Ginny)', tags: ['superkitties'], keywords: ['جيني', 'ginny', 'المخالب الخارقة', 'power claws'] },
+  { relPath: 'fandoms/superkitties_sparks.jpg', caption: 'سباركس — القط المخترع (Sparks)', tags: ['superkitties'], keywords: ['سباركس', 'sparks', 'سوبر كيتي كيت', 'superkitty kit'] },
+  { relPath: 'fandoms/superkitties_buddy.jpg', caption: 'بادي — القط القوي (Buddy)', tags: ['superkitties'], keywords: ['بادي', 'buddy', 'كرة الفرو', 'furball blitz'] },
+  { relPath: 'fandoms/superkitties_bitsy.jpg', caption: 'بيتسي — القطة السريعة (Bitsy)', tags: ['superkitties'], keywords: ['بيتسي', 'bitsy', 'أحذية بيتسي', 'bitsy boots'] },
+  { relPath: 'fandoms/superkitties_cavern.jpg', caption: 'كهف القطط الخارقة (SuperKitty Cavern)', tags: ['superkitties'], keywords: ['كهف القطط الخارقة', 'superkitty cavern', "purr'n'play", 'بير آند بلاي'] },
+  { relPath: 'fandoms/superkitties_team.jpg', caption: 'فريق القطط الخارقة (SuperKitties)', tags: ['superkitties'], keywords: ['سوبر كيتيز، مياو', '4 قطط', 'سو-بير تشارجد', 'su-purr charged'] },
 
   // Classic Brands, Sports, Puzzles, Market & Food Clues (no specific supermarket brands hijacked by grocery cart!)
   { relPath: 'clues/google_g.jpg', caption: 'جوجل (Google)', tags: ['brand'], keywords: ['جوجل', 'غوغل', 'أندرويد', 'كروم', 'google'] },
@@ -306,6 +322,39 @@ const NEUTRAL_CATEGORY_POOLS: Record<string, Array<{ wikiId?: string; entId?: st
   'kids-gaming': [
     { localRel: 'cats/kids_gaming.jpg', caption: 'ألعاب الفيديو للأطفال' },
     { localRel: 'clues/controller.jpg', caption: 'عالم الألعاب' },
+  ],
+  'kids-superkitties': [
+    { localRel: 'fandoms/superkitties_team.jpg', caption: 'فريق الأبطال الصغار' },
+    { entId: 'sk_show_logo', caption: 'مغامرات الأبطال — ديزني جونيور' },
+    { localRel: 'fandoms/superkitties_cavern.jpg', caption: 'المقر السري للأبطال' },
+  ],
+  'kids-dinosaurs': [
+    { localRel: 'cats/kids_animals.jpg', caption: 'عالم الديناصورات والأحافير' },
+    { wikiId: 'dino_fossil', caption: 'رحلة في عصر الديناصورات' },
+  ],
+  'kids-space': [
+    { localRel: 'clues/planets.jpg', caption: 'عالم الفضاء والكواكب' },
+    { wikiId: 'spc_milkyway', caption: 'مجرة درب التبانة والنجوم' },
+  ],
+  'kids-weird-animals': [
+    { localRel: 'cats/kids_animals.jpg', caption: 'غرائب الحيوانات المضحكة' },
+    { wikiId: 'forest_green', caption: 'مواقف طريفة من عالم الحيوان' },
+  ],
+  'kids-funny-riddles': [
+    { localRel: 'clues/rubiks_cube.jpg', caption: 'نكت وحزازير مضحكة للصغار' },
+    { localRel: 'celebration-bg.jpg', caption: 'ضحك ومرح العائلة' },
+  ],
+  'funny-facts': [
+    { localRel: 'clues/rubiks_cube.jpg', caption: 'معلومات غريبة ومضحكة!' },
+    { localRel: 'celebration-bg.jpg', caption: 'هل تصدق هذه الحقيقة؟' },
+  ],
+  'funny-situations': [
+    { localRel: 'hero-courtyard.jpg', caption: 'مواقف شامية وعائلية مضحكة' },
+    { localRel: 'cats/sham_slang.jpg', caption: 'ضحك وأجواء البيت الشامي' },
+  ],
+  'funny-traps': [
+    { localRel: 'clues/chess_puzzle.jpg', caption: 'فخ ذكي — ركّز قبل الجواب!' },
+    { localRel: 'clues/rubiks_cube.jpg', caption: 'انتبه من الفخ!' },
   ],
   // Non-entertainment categories — STRICTLY neutral (0 competing cars, brands, dishes, countries, animals, instruments!)
   cars: [
@@ -489,6 +538,13 @@ const STRICT_DOMAIN_TAGS: Record<string, string[]> = {
   'food-world': ['food', 'nature'],
   'kids-food': ['food', 'nature'],
   'kids-animals': ['animal'],
+  'kids-superkitties': ['superkitties'],
+  'kids-dinosaurs': ['dino'],
+  'kids-space': ['space'],
+  'kids-weird-animals': ['animal'],
+  'funny-facts': ['funny', 'animal', 'food', 'nature', 'place'],
+  'funny-situations': ['funny', 'sham_drama'],
+  'funny-traps': ['funny', 'animal', 'food', 'nature', 'place'],
   'kids-garden': ['nature', 'food', 'animal'],
   'kids-vehicles': ['vehicle', 'car'],
   'world-music': ['music'],
@@ -507,7 +563,7 @@ const STRICT_DOMAIN_TAGS: Record<string, string[]> = {
 const ALLOW_FLAGS_CATS = new Set([
   'geography', 'flags', 'kids-flags', 'bilad-al-sham', 'kids-sham', 'special-sham-nights',
   'food-world', 'kids-food', 'cars', 'global-brands', 'sports-misc', 'world-music', 'supermarket',
-  'kids-emoji',
+  'kids-emoji', 'funny-facts', 'funny-traps',
 ]);
 
 /** Concrete real-world tags safe for Answer-only cross-domain rescue (e.g. a real animal/food/place Answer inside a movie/gaming category). */
@@ -542,12 +598,16 @@ function isDescriptionGuessQuestion(q: string, catId?: string): boolean {
   if (catId === 'kids-animals' && /^احزر الحيوان/.test(q)) {
     return true;
   }
+  if (catId === 'kids-superkitties' && /^ما اسم (?:الأخطبوط|الجرو|القطة البرية|الطائر)/.test(q)) {
+    return true;
+  }
   return false;
 }
 
 /** Riddles & language games: never match entity words inside the Question (prevents hints/distractions) */
 const NO_QUESTION_WORD_MATCH_CATS = new Set([
   'brain-teasers-ar', 'brain-teasers-en', 'kids-riddles', 'kids-reverse', 'kids-colors',
+  'kids-funny-riddles', 'funny-facts', 'funny-situations', 'funny-traps',
   'arabic-lang', 'english-lang', 'kalimat-arabia', 'kalimat-english', 'nahou-irab', 'sham-slang',
 ]);
 
@@ -938,7 +998,7 @@ export function resolveAnswerPhoto(
 
   // 4b. Answer-only concrete real-world rescue (e.g. "القطة" in Minecraft, "التفاح الأحمر" in Death Note, "الرامن" in Naruto,
   // "فأر"/"سيارة"/"شيكاغو" in That's So Raven, "دادلي (الدجاجة)"/"سياتل" in Zack & Cody, "الصحراء"/"الكهوف" in Kids Animals!)
-  if (!catId || !NO_QUESTION_WORD_MATCH_CATS.has(catId)) {
+  if (!catId || !NO_QUESTION_WORD_MATCH_CATS.has(catId) || catId === 'funny-facts' || catId === 'funny-traps') {
     const rescueCandidates = collectAnswerRescueCandidates(question.answer, catId, question.question, fallbackRel, excludeKey);
     if (rescueCandidates.length > 0) {
       const best = rescueCandidates[0];

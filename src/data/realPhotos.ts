@@ -511,6 +511,7 @@ export const REAL_SETS: Record<string, RealSet> = {
     thumb: 'kids-spacetoon',
   },
   'kids-gaming': { rules: parse(GAMES, KIDS, ANIMALS), pool: pool('cats/kids_gaming clues/controller real/retro_pad'), thumb: 'kids-gaming' },
+  'kids-superkitties': { rules: [], pool: ['fandoms/superkitties_team.jpg', 'fandoms/superkitties_cavern.jpg'], thumb: 'kids-superkitties' },
 };
 
 /** Categories where a single 3D animal is swapped for a real photo of it. */

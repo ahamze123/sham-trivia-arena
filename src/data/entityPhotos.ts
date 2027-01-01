@@ -282,7 +282,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "caption": "أهرامات الجيزة — مصر",
     "tags": [
       "place",
-      "country_eg"
+      "country_eg",
+      "funny"
     ],
     "keywords": [
       "أهرامات",
@@ -634,7 +635,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Venezia_aerial_view.jpg/500px-Venezia_aerial_view.jpg",
     "caption": "مدينة البندقية — إيطاليا",
     "tags": [
-      "place"
+      "place",
+      "funny"
     ],
     "keywords": [
       "البندقية",
@@ -873,7 +875,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "caption": "جبل إيفرست — نيبال",
     "tags": [
       "place",
-      "country_np"
+      "country_np",
+      "funny"
     ],
     "keywords": [
       "إيفرست",
@@ -1855,7 +1858,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/White_shark.jpg/500px-White_shark.jpg",
     "caption": "سمكة القرش",
     "tags": [
-      "animal"
+      "animal",
+      "funny"
     ],
     "keywords": [
       "القرش",
@@ -2583,7 +2587,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/500px-Runny_hunny.jpg",
     "caption": "العسل الطبيعي",
     "tags": [
-      "food"
+      "food",
+      "funny"
     ],
     "keywords": [
       "العسل",
@@ -2614,7 +2619,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/500px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg",
     "caption": "الفراولة",
     "tags": [
-      "nature"
+      "nature",
+      "funny"
     ],
     "keywords": [
       "الفراولة",
@@ -2836,7 +2842,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Apollo_11_Launch_-_GPN-2000-000630.jpg/500px-Apollo_11_Launch_-_GPN-2000-000630.jpg",
     "caption": "الصاروخ الفضائي",
     "tags": [
-      "vehicle"
+      "vehicle",
+      "space"
     ],
     "keywords": [
       "الصاروخ",
@@ -3228,7 +3235,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "caption": "كوكب زحل والفضاء",
     "tags": [
       "nature",
-      "object"
+      "object",
+      "space"
     ],
     "keywords": [
       "زحل",
@@ -3243,7 +3251,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "caption": "الشمس",
     "tags": [
       "nature",
-      "object"
+      "object",
+      "space"
     ],
     "keywords": [
       "الشمس",
@@ -3325,7 +3334,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "caption": "البحر الميت — الأردن وفلسطين",
     "tags": [
       "sham",
-      "place"
+      "place",
+      "funny"
     ],
     "keywords": [
       "البحر الميت",
@@ -3398,6 +3408,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "البوابة الذهبية",
       "سان فرانسيسكو",
+      "أحمر برتقالي",
       "golden gate",
       "san francisco"
     ]
@@ -3892,13 +3903,16 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Octopus2.jpg/500px-Octopus2.jpg",
     "caption": "الأخطبوط",
     "tags": [
-      "animal"
+      "animal",
+      "superkitties"
     ],
     "keywords": [
       "الأخطبوط",
       "أخطبوط",
       "octopus",
-      "🐙"
+      "🐙",
+      "أوتو",
+      "otto"
     ]
   },
   {
@@ -4084,7 +4098,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Bananavarieties.jpg/500px-Bananavarieties.jpg",
     "caption": "الموز",
     "tags": [
-      "nature"
+      "nature",
+      "funny"
     ],
     "keywords": [
       "الموز",
@@ -4174,7 +4189,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/500px-Vegetable-Carrot-Bundle-wStalks.jpg",
     "caption": "الجزر",
     "tags": [
-      "nature"
+      "nature",
+      "funny"
     ],
     "keywords": [
       "الجزر",
@@ -4188,7 +4204,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/500px-Mixed_onions.jpg",
     "caption": "البصل",
     "tags": [
-      "nature"
+      "nature",
+      "funny"
     ],
     "keywords": [
       "البصل",
@@ -4525,7 +4542,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/100inchHooker.jpg/500px-100inchHooker.jpg",
     "caption": "التلسكوب والنجوم",
     "tags": [
-      "object"
+      "object",
+      "space"
     ],
     "keywords": [
       "تلسكوب",
@@ -4594,7 +4612,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Moon_merged_small.jpg/500px-Moon_merged_small.jpg",
     "caption": "القمر",
     "tags": [
-      "object"
+      "object",
+      "space"
     ],
     "keywords": [
       "القمر",
@@ -5180,7 +5199,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "caption": "رقائق برينغلز والشيبس",
     "tags": [
       "brand",
-      "food"
+      "food",
+      "funny"
     ],
     "keywords": [
       "برينغلز",
@@ -5981,14 +6001,16 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
   {
     "id": "dinosaur",
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Tyrannosaurus_Rex_Holotype.jpg/500px-Tyrannosaurus_Rex_Holotype.jpg",
-    "caption": "الديناصور",
+    "caption": "تي-ريكس (تيرانوصور — T-Rex)",
     "tags": [
-      "animal"
+      "animal",
+      "dino"
     ],
     "keywords": [
-      "ديناصور",
-      "الديناصور",
-      "dinosaur",
+      "تي-ريكس",
+      "تيرانوصور",
+      "t-rex",
+      "تي ريكس",
       "🦖"
     ]
   },
@@ -8513,7 +8535,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Corvus_corone_-near_Canford_Cliffs%2C_Poole%2C_England-8.jpg/330px-Corvus_corone_-near_Canford_Cliffs%2C_Poole%2C_England-8.jpg",
     "caption": "الغراب (Crow)",
     "tags": [
-      "animal"
+      "animal",
+      "funny"
     ],
     "keywords": [
       "غراب",
@@ -9344,7 +9367,7 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ],
     "keywords": [
       "البَرَد",
-      "البرد",
+      "حبات البرد",
       "hail"
     ]
   },
@@ -9382,7 +9405,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "caption": "كوكب عطارد (Mercury)",
     "tags": [
       "nature",
-      "object"
+      "object",
+      "space"
     ],
     "keywords": [
       "عطارد",
@@ -9395,7 +9419,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "caption": "كوكب المريخ الأحمر (Mars)",
     "tags": [
       "nature",
-      "object"
+      "object",
+      "space"
     ],
     "keywords": [
       "المريخ",
@@ -9408,7 +9433,8 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "caption": "كوكب المشتري (Jupiter)",
     "tags": [
       "nature",
-      "object"
+      "object",
+      "space"
     ],
     "keywords": [
       "المشتري",
@@ -9435,13 +9461,16 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Brown_Rat_%28Rattus_norvegicus%29.jpg/330px-Brown_Rat_%28Rattus_norvegicus%29.jpg",
     "caption": "الفأر (Rat)",
     "tags": [
-      "animal"
+      "animal",
+      "superkitties"
     ],
     "keywords": [
       "فأر",
       "الفأر",
       "ليونيل",
-      "rat"
+      "rat",
+      "لاب رات",
+      "lab rat"
     ]
   },
   {
@@ -10022,6 +10051,822 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "كانساس",
       "kansas"
+    ]
+  },
+  {
+    "id": "sk_cockatoo",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Cacatua_galerita_Tas_2.jpg/330px-Cacatua_galerita_Tas_2.jpg",
+    "caption": "طائر الكوكاتو (زازا — Zsa-Zsa)",
+    "tags": [
+      "animal",
+      "superkitties"
+    ],
+    "keywords": [
+      "كوكاتو",
+      "زازا",
+      "zsa-zsa",
+      "cockatoo"
+    ]
+  },
+  {
+    "id": "sk_pug",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Mops-duke-mopszucht-vom-maegdebrunnen.jpg/330px-Mops-duke-mopszucht-vom-maegdebrunnen.jpg",
+    "caption": "جرو الباغ (السيد بابي بوز)",
+    "tags": [
+      "animal",
+      "superkitties"
+    ],
+    "keywords": [
+      "بابي بوز",
+      "puppypaws",
+      "كلب باغ",
+      "pug"
+    ]
+  },
+  {
+    "id": "sk_wildcat",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/European_Wildcat_Nationalpark_Bayerischer_Wald_03.jpg/330px-European_Wildcat_Nationalpark_Bayerischer_Wald_03.jpg",
+    "caption": "القط البري (ويلا — Willa)",
+    "tags": [
+      "animal",
+      "superkitties"
+    ],
+    "keywords": [
+      "ويلا",
+      "القط البري",
+      "willa",
+      "wildcat"
+    ]
+  },
+  {
+    "id": "dino_triceratops",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Triceratops_herd_AM.jpg/330px-Triceratops_herd_AM.jpg",
+    "caption": "ديناصور الترايسيراتوبس (ذو القرون الثلاثة)",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "ترايسيراتوبس",
+      "الترايسيراتوبس",
+      "triceratops"
+    ]
+  },
+  {
+    "id": "dino_stegosaurus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Journal.pone.0138352.g001A.jpg/330px-Journal.pone.0138352.g001A.jpg",
+    "caption": "ديناصور الستيغوصور (Stegosaurus)",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "ستيغوصور",
+      "الستيغوصور",
+      "stegosaurus"
+    ]
+  },
+  {
+    "id": "dino_brachiosaurus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Brachiosaurus_mount.jpg/330px-Brachiosaurus_mount.jpg",
+    "caption": "ديناصور البراكيوصور (طويل الرقبة)",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "براكيوصور",
+      "البراكيوصور",
+      "brachiosaurus"
+    ]
+  },
+  {
+    "id": "dino_velociraptor",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Velociraptor_skeleton_white_background.jpg/330px-Velociraptor_skeleton_white_background.jpg",
+    "caption": "ديناصور الفيلوسيرابتور (Velociraptor)",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "فيلوسيرابتور",
+      "الفيلوسيرابتور",
+      "رابتور",
+      "velociraptor"
+    ]
+  },
+  {
+    "id": "dino_spinosaurus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/FSAC-KK-11888.jpg/330px-FSAC-KK-11888.jpg",
+    "caption": "ديناصور السبينوصور (Spinosaurus)",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "سبينوصور",
+      "السبينوصور",
+      "spinosaurus"
+    ]
+  },
+  {
+    "id": "dino_ankylosaurus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Ankylosaur_head_-_cast_-_Custer_County_Montana_-_Museum_of_the_Rockies_-_2013-07-08.jpg/330px-Ankylosaur_head_-_cast_-_Custer_County_Montana_-_Museum_of_the_Rockies_-_2013-07-08.jpg",
+    "caption": "ديناصور الأنكيلوصور المدرّع",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "أنكيلوصور",
+      "الأنكيلوصور",
+      "ankylosaurus"
+    ]
+  },
+  {
+    "id": "dino_pteranodon",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Pteranodon_amnh_martyniuk.jpg/330px-Pteranodon_amnh_martyniuk.jpg",
+    "caption": "البتيرانودون / التيروداكتيل الطائر",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "تيروداكتيل",
+      "بتيرانودون",
+      "التيروداكتيل",
+      "pteranodon",
+      "pterodactyl"
+    ]
+  },
+  {
+    "id": "dino_mosasaurus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Mosasaurus_hoffmannii_-_skeleton.jpg/330px-Mosasaurus_hoffmannii_-_skeleton.jpg",
+    "caption": "الموزاصور البحري العملاق",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "موزاصور",
+      "الموزاصور",
+      "mosasaurus"
+    ]
+  },
+  {
+    "id": "dino_diplodocus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/CM_Diplodocus.jpg/330px-CM_Diplodocus.jpg",
+    "caption": "ديناصور الديبلودوكس (Diplodocus)",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "ديبلودوكس",
+      "الديبلودوكس",
+      "diplodocus"
+    ]
+  },
+  {
+    "id": "dino_parasaurolophus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/FMNH_Parasaurolophus_fossil.jpg/330px-FMNH_Parasaurolophus_fossil.jpg",
+    "caption": "ديناصور الباراصورولوفس",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "باراصورولوفس",
+      "parasaurolophus"
+    ]
+  },
+  {
+    "id": "dino_fossil",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Fossil_Diversity.png/330px-Fossil_Diversity.png",
+    "caption": "الأحافير والحفريات القديمة",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "أحفورة",
+      "الأحافير",
+      "حفريات",
+      "الحفريات",
+      "fossil"
+    ]
+  },
+  {
+    "id": "dino_amber",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Amber2.jpg/330px-Amber2.jpg",
+    "caption": "الكهرمان المتحجّر (Amber)",
+    "tags": [
+      "dino"
+    ],
+    "keywords": [
+      "كهرمان",
+      "الكهرمان",
+      "amber"
+    ]
+  },
+  {
+    "id": "dino_meteor",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Namibie_Hoba_Meteorite_05.JPG/330px-Namibie_Hoba_Meteorite_05.JPG",
+    "caption": "النيزك والكويكب الفضائي",
+    "tags": [
+      "dino",
+      "space"
+    ],
+    "keywords": [
+      "نيزك",
+      "النيزك",
+      "كويكب",
+      "الكويكب",
+      "meteorite",
+      "asteroid"
+    ]
+  },
+  {
+    "id": "dino_volcano",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Augustine_volcano_Jan_24_2006_-_Cyrus_Read.jpg/330px-Augustine_volcano_Jan_24_2006_-_Cyrus_Read.jpg",
+    "caption": "البركان الثائر",
+    "tags": [
+      "dino",
+      "nature"
+    ],
+    "keywords": [
+      "بركان",
+      "البركان",
+      "براكين",
+      "volcano"
+    ]
+  },
+  {
+    "id": "spc_venus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Venus_Mariner_10_true_color.png/330px-Venus_Mariner_10_true_color.png",
+    "caption": "كوكب الزهرة (Venus)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "الزهرة",
+      "كوكب الزهرة",
+      "venus"
+    ]
+  },
+  {
+    "id": "spc_earth",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Meteosat-12-fci-march-equinox-2025-noon.jpg/330px-Meteosat-12-fci-march-equinox-2025-noon.jpg",
+    "caption": "كوكب الأرض الأزرق (Earth)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "كوكب الأرض",
+      "الأرض",
+      "earth"
+    ]
+  },
+  {
+    "id": "spc_uranus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Uranus_Voyager2_color_calibrated.png/330px-Uranus_Voyager2_color_calibrated.png",
+    "caption": "كوكب أورانوس (Uranus)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "أورانوس",
+      "uranus"
+    ]
+  },
+  {
+    "id": "spc_neptune",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Neptune_Voyager2_color_calibrated.png/330px-Neptune_Voyager2_color_calibrated.png",
+    "caption": "كوكب نبتون الأزرق (Neptune)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "نبتون",
+      "neptune"
+    ]
+  },
+  {
+    "id": "spc_pluto",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Pluto_in_True_Color_-_High-Res.png/330px-Pluto_in_True_Color_-_High-Res.png",
+    "caption": "الكوكب القزم بلوتو (Pluto)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "بلوتو",
+      "كوكب قزم",
+      "pluto"
+    ]
+  },
+  {
+    "id": "spc_milkyway",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ESO-VLT-Laser-phot-33a-07.jpg/330px-ESO-VLT-Laser-phot-33a-07.jpg",
+    "caption": "مجرة درب التبانة (Milky Way)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "درب التبانة",
+      "مجرة",
+      "المجرة",
+      "milky way"
+    ]
+  },
+  {
+    "id": "spc_astronaut",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Volkov_during_Russian_EVA28.jpg/330px-Volkov_during_Russian_EVA28.jpg",
+    "caption": "رائد الفضاء في الفضاء الخارجي",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "رائد الفضاء",
+      "رواد الفضاء",
+      "بدلة الفضاء",
+      "astronaut"
+    ]
+  },
+  {
+    "id": "spc_iss",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg/330px-The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+    "caption": "محطة الفضاء الدولية (ISS)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "محطة الفضاء",
+      "iss"
+    ]
+  },
+  {
+    "id": "spc_rover",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Perseverance-Selfie-at-Rochette-Horizontal-V2.gif/330px-Perseverance-Selfie-at-Rochette-Horizontal-V2.gif",
+    "caption": "عربة استكشاف المريخ (Rover)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "روفر",
+      "عربة المريخ",
+      "كيريوسيتي",
+      "بيرسيفيرانس",
+      "rover"
+    ]
+  },
+  {
+    "id": "spc_blackhole",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg/330px-Black_hole_-_Messier_87_crop_max_res.jpg",
+    "caption": "الثقب الأسود (Black Hole)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "الثقب الأسود",
+      "ثقب أسود",
+      "black hole"
+    ]
+  },
+  {
+    "id": "spc_comet",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Comet_Hale-Bopp_1995O1.jpg/330px-Comet_Hale-Bopp_1995O1.jpg",
+    "caption": "المذنّب الفضائي (Comet)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "مذنب",
+      "المذنب",
+      "المذنّب",
+      "هالي",
+      "comet"
+    ]
+  },
+  {
+    "id": "spc_eclipse",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Solar_eclipse_1999_4.jpg/330px-Solar_eclipse_1999_4.jpg",
+    "caption": "كسوف الشمس (Solar Eclipse)",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "كسوف",
+      "الكسوف",
+      "خسوف",
+      "الخسوف",
+      "eclipse"
+    ]
+  },
+  {
+    "id": "spc_armstrong",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Neil_Armstrong_pose.jpg/330px-Neil_Armstrong_pose.jpg",
+    "caption": "نيل أرمسترونغ — أول إنسان على القمر",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "نيل أرمسترونغ",
+      "أرمسترونغ",
+      "أبولو 11",
+      "armstrong"
+    ]
+  },
+  {
+    "id": "spc_hubble",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hubble_2009_close-up_2.jpg/330px-Hubble_2009_close-up_2.jpg",
+    "caption": "تلسكوب الفضاء هابل وجيمس ويب",
+    "tags": [
+      "space"
+    ],
+    "keywords": [
+      "هابل",
+      "جيمس ويب",
+      "تلسكوب فضائي",
+      "hubble"
+    ]
+  },
+  {
+    "id": "spc_aurora",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Aurora_borealis_over_Eielson_Air_Force_Base%2C_Alaska.jpg/330px-Aurora_borealis_over_Eielson_Air_Force_Base%2C_Alaska.jpg",
+    "caption": "الشفق القطبي المضيء (Aurora)",
+    "tags": [
+      "space",
+      "nature"
+    ],
+    "keywords": [
+      "الشفق القطبي",
+      "أورورا",
+      "aurora"
+    ]
+  },
+  {
+    "id": "wa_wombat",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Vombatus_ursinus_-Maria_Island_National_Park.jpg/330px-Vombatus_ursinus_-Maria_Island_National_Park.jpg",
+    "caption": "حيوان الومبت الأسترالي (Wombat)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الومبت",
+      "ومبت",
+      "wombat"
+    ]
+  },
+  {
+    "id": "wa_flamingo",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Flamingos_Laguna_Colorada.jpg/330px-Flamingos_Laguna_Colorada.jpg",
+    "caption": "طائر الفلامنغو الوردي",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الفلامنغو",
+      "فلامنغو",
+      "النحام",
+      "flamingo"
+    ]
+  },
+  {
+    "id": "wa_sloth",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Bicho-pregui%C3%A7a_3.jpg/330px-Bicho-pregui%C3%A7a_3.jpg",
+    "caption": "حيوان الكسلان (Sloth)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الكسلان",
+      "كسلان",
+      "sloth"
+    ]
+  },
+  {
+    "id": "wa_otter",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Sea_Otter_%28Enhydra_lutris%29_%2825169790524%29_crop.jpg/330px-Sea_Otter_%28Enhydra_lutris%29_%2825169790524%29_crop.jpg",
+    "caption": "ثعلب البحر اللطيف (Sea Otter)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "ثعلب البحر",
+      "قضاعة البحر",
+      "otter"
+    ]
+  },
+  {
+    "id": "wa_axolotl",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Axolotl_ganz.jpg/330px-Axolotl_ganz.jpg",
+    "caption": "الأكسولوتل المبتسم (Axolotl)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الأكسولوتل",
+      "أكسولوتل",
+      "axolotl"
+    ]
+  },
+  {
+    "id": "wa_quokka",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Setonix_brachyurus_on_Rottnest_Island_1.jpg/330px-Setonix_brachyurus_on_Rottnest_Island_1.jpg",
+    "caption": "الكوكا المبتسم — أسعد حيوان في العالم",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الكوكا",
+      "كوكا",
+      "quokka"
+    ]
+  },
+  {
+    "id": "wa_hippo",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Portrait_Hippopotamus_in_the_water.jpg/330px-Portrait_Hippopotamus_in_the_water.jpg",
+    "caption": "فرس النهر (Hippo)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "فرس النهر",
+      "سيد قشطة",
+      "hippo"
+    ]
+  },
+  {
+    "id": "wa_capybara",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Capybaracropped.jpg/330px-Capybaracropped.jpg",
+    "caption": "الكابيبارا الودود (Capybara)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الكابيبارا",
+      "كابيبارا",
+      "capybara"
+    ]
+  },
+  {
+    "id": "wa_platypus",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg/330px-Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg",
+    "caption": "خلد الماء (منقار البط — Platypus)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "خلد الماء",
+      "منقار البط",
+      "platypus"
+    ]
+  },
+  {
+    "id": "wa_meerkat",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Meerkat_%28Suricata_suricatta%29_Tswalu.jpg/330px-Meerkat_%28Suricata_suricatta%29_Tswalu.jpg",
+    "caption": "الميركات (السرقاط — Meerkat)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الميركات",
+      "ميركات",
+      "السرقاط",
+      "meerkat"
+    ]
+  },
+  {
+    "id": "wa_narwhal",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/%D0%9D%D0%B0%D1%80%D0%B2%D0%B0%D0%BB_%D0%B2_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%90%D1%80%D0%BA%D1%82%D0%B8%D0%BA%D0%B5.jpg/330px-%D0%9D%D0%B0%D1%80%D0%B2%D0%B0%D0%BB_%D0%B2_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%90%D1%80%D0%BA%D1%82%D0%B8%D0%BA%D0%B5.jpg",
+    "caption": "حوت النروال (وحيد قرن البحر)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "النروال",
+      "نروال",
+      "narwhal"
+    ]
+  },
+  {
+    "id": "wa_ostrich",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Struthio_camelus_-_Etosha_2014_%283%29.jpg/330px-Struthio_camelus_-_Etosha_2014_%283%29.jpg",
+    "caption": "طائر النعامة السريع",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "النعامة",
+      "نعامة",
+      "ostrich"
+    ]
+  },
+  {
+    "id": "wa_llama",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Llamas%2C_Vernagt-Stausee%2C_Italy.jpg/330px-Llamas%2C_Vernagt-Stausee%2C_Italy.jpg",
+    "caption": "حيوان اللاما (Llama)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "اللاما",
+      "لاما",
+      "llama"
+    ]
+  },
+  {
+    "id": "wa_goat",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Hausziege_04.jpg/330px-Hausziege_04.jpg",
+    "caption": "الماعز المتسلّق للأشجار",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الماعز",
+      "ماعز",
+      "goat"
+    ]
+  },
+  {
+    "id": "wa_cheetah",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Male_cheetah_facing_left_in_South_Africa.jpg/330px-Male_cheetah_facing_left_in_South_Africa.jpg",
+    "caption": "الفهد الصياد (أسرع حيوان بري)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الفهد",
+      "فهد",
+      "cheetah"
+    ]
+  },
+  {
+    "id": "wa_bat",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Big-eared-townsend-fledermaus.jpg/330px-Big-eared-townsend-fledermaus.jpg",
+    "caption": "الخفاش (الوطواط)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الخفاش",
+      "خفاش",
+      "الوطواط",
+      "bat"
+    ]
+  },
+  {
+    "id": "wa_seahorse",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Hippocampus_hippocampus_%28on_Ascophyllum_nodosum%29.jpg/330px-Hippocampus_hippocampus_%28on_Ascophyllum_nodosum%29.jpg",
+    "caption": "حصان البحر (Seahorse)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "حصان البحر",
+      "فرس البحر",
+      "seahorse"
+    ]
+  },
+  {
+    "id": "wa_snail",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Snail.jpg/330px-Snail.jpg",
+    "caption": "الحلزون (Snail)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "الحلزون",
+      "حلزون",
+      "snail"
+    ]
+  },
+  {
+    "id": "wa_emu",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Emu_1_-_Tidbinbilla.jpg/330px-Emu_1_-_Tidbinbilla.jpg",
+    "caption": "طائر الإيمو الأسترالي (Emu)",
+    "tags": [
+      "animal",
+      "funny"
+    ],
+    "keywords": [
+      "الإيمو",
+      "إيمو",
+      "emu"
+    ]
+  },
+  {
+    "id": "wa_mantis_shrimp",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/OdontodactylusScyllarus2.jpg/330px-OdontodactylusScyllarus2.jpg",
+    "caption": "جمبري السرعوف الملوّن",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "جمبري السرعوف",
+      "mantis shrimp"
+    ]
+  },
+  {
+    "id": "fun_blackbox",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Fdr_sidefront.jpg/330px-Fdr_sidefront.jpg",
+    "caption": "الصندوق الأسود للطائرة (لونه برتقالي!)",
+    "tags": [
+      "funny",
+      "object"
+    ],
+    "keywords": [
+      "الصندوق الأسود",
+      "البرتقالي الفاقع",
+      "flight recorder"
+    ]
+  },
+  {
+    "id": "fun_panama_hat",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Panama_hat.jpg/330px-Panama_hat.jpg",
+    "caption": "قبعة بنما (أصلها من الإكوادور!)",
+    "tags": [
+      "funny",
+      "object"
+    ],
+    "keywords": [
+      "قبعة بنما",
+      "الإكوادور",
+      "panama hat"
+    ]
+  },
+  {
+    "id": "fun_ketchup",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Ketchup_20160918_181342_%28cropped%29.jpg/330px-Ketchup_20160918_181342_%28cropped%29.jpg",
+    "caption": "الكاتشب (كان يُباع كدواء قديماً!)",
+    "tags": [
+      "funny",
+      "food"
+    ],
+    "keywords": [
+      "الكاتشب",
+      "كاتشب",
+      "ketchup"
+    ]
+  },
+  {
+    "id": "fun_bubblewrap",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Bubble_Wrap.jpg/330px-Bubble_Wrap.jpg",
+    "caption": "غلاف الفقاعات (Bubble Wrap)",
+    "tags": [
+      "funny",
+      "object"
+    ],
+    "keywords": [
+      "الفقاعات",
+      "غلاف الفقاعات",
+      "ورق جدران",
+      "bubble wrap"
+    ]
+  },
+  {
+    "id": "fun_fries",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/French_Fries.JPG/330px-French_Fries.JPG",
+    "caption": "البطاطا المقلية (أصلها بلجيكا!)",
+    "tags": [
+      "funny",
+      "food"
+    ],
+    "keywords": [
+      "البطاطا المقلية",
+      "بطاطا مقلية",
+      "french fries"
+    ]
+  },
+  {
+    "id": "fun_unicorn",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Oftheunicorn.jpg/330px-Oftheunicorn.jpg",
+    "caption": "وحيد القرن الأسطوري — شعار اسكتلندا!",
+    "tags": [
+      "funny"
+    ],
+    "keywords": [
+      "وحيد القرن الأسطوري",
+      "اليونيكورن",
+      "unicorn"
+    ]
+  },
+  {
+    "id": "fun_cotton",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/CottonPlant.JPG/330px-CottonPlant.JPG",
+    "caption": "القطن والحديد — نفس الوزن!",
+    "tags": [
+      "funny",
+      "object"
+    ],
+    "keywords": [
+      "القطن",
+      "قطن",
+      "متساويان",
+      "cotton"
+    ]
+  },
+  {
+    "id": "fun_playing_cards",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Hanafuda_Koi-Koi_Setup_1.jpg/330px-Hanafuda_Koi-Koi_Setup_1.jpg",
+    "caption": "أوراق لعب هانافودا (بداية نينتندو 1889!)",
+    "tags": [
+      "funny",
+      "gaming"
+    ],
+    "keywords": [
+      "أوراق لعب",
+      "هانافودا",
+      "hanafuda"
     ]
   }
 ];

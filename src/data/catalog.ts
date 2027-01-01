@@ -23,6 +23,16 @@ import {
   generateThatsSoRavenQuestions,
   generateZackAndCodyQuestions,
 } from './generators/newFandomsEngine';
+import {
+  generateFunnyFactsQuestions,
+  generateFunnySituationsQuestions,
+  generateFunnyTrapsQuestions,
+  generateKidsDinosaursQuestions,
+  generateKidsFunnyRiddlesQuestions,
+  generateKidsSpaceQuestions,
+  generateKidsWeirdAnimalsQuestions,
+  generateSuperKittiesQuestions,
+} from './generators/kidsAndFunnyEngine';
 import { applyVarietyBoost } from './generators/varietyBoosterEngine';
 import {
   generateArabicLanguageQuestions,
@@ -172,6 +182,9 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'food-world': expanded = boostFoodEasy(expandFoodClassicQuestions(q)); break;
     case 'cars': expanded = generateCarsQuestions(q); break;
     case 'global-brands': expanded = generateBrandsQuestions(q); break;
+    case 'funny-facts': expanded = generateFunnyFactsQuestions(q); break;
+    case 'funny-situations': expanded = generateFunnySituationsQuestions(q); break;
+    case 'funny-traps': expanded = generateFunnyTrapsQuestions(q); break;
 
     // سفر، عالم وإسلامي (4)
     case 'flags': expanded = generateFlagsQuestions(q); break;
@@ -179,7 +192,12 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'quran': expanded = generateClassicQuranQuestions(q); break;
     case 'islamic': expanded = generateClassicIslamicQuestions(q); break;
 
-    /* ==================== KIDS (16 Pure-Fun Categories) ==================== */
+    /* ==================== KIDS (20 Pure-Fun Categories) ==================== */
+    case 'kids-superkitties': expanded = generateSuperKittiesQuestions(q); break;
+    case 'kids-dinosaurs': expanded = generateKidsDinosaursQuestions(q); break;
+    case 'kids-space': expanded = generateKidsSpaceQuestions(q); break;
+    case 'kids-weird-animals': expanded = generateKidsWeirdAnimalsQuestions(q); break;
+    case 'kids-funny-riddles': expanded = generateKidsFunnyRiddlesQuestions(q); break;
     case 'kids-animals': expanded = generateKidsAnimalQuestions(q); break;
     case 'kids-cartoons': expanded = boostKidsCartoons(generateKidsCartoonsQuestions(q)); break;
     case 'kids-colors': expanded = generateKidsColorsShapesQuestions(q); break;

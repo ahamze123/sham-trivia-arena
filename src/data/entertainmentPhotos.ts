@@ -1560,12 +1560,16 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/ar/thumb/1/1b/%D9%86%D9%87%D8%A7%D8%AF_%D9%82%D9%84%D8%B9%D9%8A_%D9%88%D8%AF%D8%B1%D9%8A%D8%AF_%D9%84%D8%AD%D8%A7%D9%85_%D8%A7%D9%84%D8%AB%D9%86%D8%A7%D8%A6%D9%8A.jpg/330px-%D9%86%D9%87%D8%A7%D8%AF_%D9%82%D9%84%D8%B9%D9%8A_%D9%88%D8%AF%D8%B1%D9%8A%D8%AF_%D9%84%D8%AD%D8%A7%D9%85_%D8%A7%D9%84%D8%AB%D9%86%D8%A7%D8%A6%D9%8A.jpg",
     "caption": "دريد لحام",
     "tags": [
-      "sham_drama"
+      "sham_drama",
+      "funny"
     ],
     "keywords": [
       "دريد لحام",
       "غوار",
-      "الحدود"
+      "الحدود",
+      "حسني البورظان",
+      "صح النوم",
+      "كاسك يا وطن"
     ]
   },
   {
@@ -1598,11 +1602,14 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/AymanZeidanIn2018.jpg/330px-AymanZeidanIn2018.jpg",
     "caption": "أيمن زيدان",
     "tags": [
-      "sham_drama"
+      "sham_drama",
+      "funny"
     ],
     "keywords": [
       "أيمن زيدان",
-      "يوميات مدير عام"
+      "يوميات مدير عام",
+      "جميل وهناء",
+      "أبو الهنا"
     ]
   },
   {
@@ -1730,7 +1737,8 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "url": "https://upload.wikimedia.org/wikipedia/ar/d/dd/%D9%85%D8%AF%D8%A7%D9%85%D8%A9_%D8%AF%D8%A8%D9%84%D9%8A%D9%88.jpg",
     "caption": "سامية الجزائري",
     "tags": [
-      "sham_drama"
+      "sham_drama",
+      "funny"
     ],
     "keywords": [
       "سامية الجزائري",
@@ -5589,6 +5597,49 @@ export const ENTERTAINMENT_PHOTOS: EntityPhotoEntry[] = [
     "keywords": [
       "لويجي",
       "luigi"
+    ]
+  },
+  {
+    "id": "sk_show_logo",
+    "url": "https://upload.wikimedia.org/wikipedia/en/4/4c/Superkitties_Posters.jpg",
+    "caption": "كرتون SuperKitties (القطط الخارقة)",
+    "tags": [
+      "superkitties",
+      "cartoon"
+    ],
+    "keywords": [
+      "superkitties",
+      "القطط الخارقة",
+      "سوبر كيتيز",
+      "كيتيديل"
+    ]
+  },
+  {
+    "id": "fun_adel_imam",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Adel_Imam_2009.jpg/330px-Adel_Imam_2009.jpg",
+    "caption": "الزعيم عادل إمام",
+    "tags": [
+      "funny",
+      "sham_drama"
+    ],
+    "keywords": [
+      "عادل إمام",
+      "الزعيم",
+      "شاهد ماشفش حاجة",
+      "مدرسة المشاغبين"
+    ]
+  },
+  {
+    "id": "fun_yasser_azma",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Yasser_al-Azma.JPG/330px-Yasser_al-Azma.JPG",
+    "caption": "ياسر العظمة (مسلسل مرايا)",
+    "tags": [
+      "funny",
+      "sham_drama"
+    ],
+    "keywords": [
+      "ياسر العظمة",
+      "مرايا"
     ]
   }
 ];

@@ -10,6 +10,30 @@ import type { CategoryDefinition } from '../types/game';
 export const KIDS_CATEGORIES: CategoryDefinition[] = [
   /* ==================== 6 - 8 سنوات ==================== */
   {
+    id: 'kids-superkitties',
+    name: 'SuperKitties (القطط الخارقة)',
+    group: 'ركن الصغار',
+    description: 'كرتون القطط الخارقة المحبوب: جيني، سباركس، بادي، بيتسي، ويلا، وأشرار كيتيديل!',
+    artKey: 'kids_superkitties',
+    accentColor: 'gold',
+    isKids: true,
+    kidsAgeGroup: '6 - 8 سنوات',
+    badge: 'جديد 🐱',
+    questions: [],
+  },
+  {
+    id: 'kids-dinosaurs',
+    name: 'عالم الديناصورات',
+    group: 'ركن الصغار',
+    description: 'مغامرة ممتعة في عالم تي-ريكس، ترايسيراتوبس، براكيوصور، الأحافير، وعجائب الديناصورات!',
+    artKey: 'kids_dinosaurs',
+    accentColor: 'gold',
+    isKids: true,
+    kidsAgeGroup: '6 - 8 سنوات',
+    badge: 'جديد 🦖',
+    questions: [],
+  },
+  {
     id: 'kids-animals',
     name: 'عالم الحيوان',
     group: 'ركن الصغار',
@@ -102,6 +126,18 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
 
   /* ==================== 9 - 10 سنوات ==================== */
   {
+    id: 'kids-space',
+    name: 'الفضاء والكواكب للصغار',
+    group: 'ركن الصغار',
+    description: 'رحلة فضائية ممتعة عبر الكواكب، القمر، رواد الفضاء، الصواريخ، ومجرة درب التبانة!',
+    artKey: 'kids_space',
+    accentColor: 'gold',
+    isKids: true,
+    kidsAgeGroup: '9 - 10 سنوات',
+    badge: 'جديد 🚀',
+    questions: [],
+  },
+  {
     id: 'kids-gaming',
     name: 'ألعاب الفيديو للأطفال',
     group: 'ركن الصغار',
@@ -178,6 +214,30 @@ export const KIDS_CATEGORIES: CategoryDefinition[] = [
   },
 
   /* ==================== 6 - 10 سنوات ==================== */
+  {
+    id: 'kids-weird-animals',
+    name: 'غرائب الحيوانات المضحكة',
+    group: 'ركن الصغار',
+    description: 'حقائق حيوانات حقيقية ومضحكة جداً: الكوكا المبتسم، الومبت، الكابيبارا، والفلامنغو!',
+    artKey: 'kids_weird_animals',
+    accentColor: 'gold',
+    isKids: true,
+    kidsAgeGroup: '6 - 10 سنوات',
+    badge: 'مضحك 🤪',
+    questions: [],
+  },
+  {
+    id: 'kids-funny-riddles',
+    name: 'نكت وحزازير مضحكة',
+    group: 'ركن الصغار',
+    description: 'نكت بريئة وحزازير خفيفة الظل تملأ البيت ضحكاً وفرحاً للصغار والكبار!',
+    artKey: 'kids_funny_riddles',
+    accentColor: 'gold',
+    isKids: true,
+    kidsAgeGroup: '6 - 10 سنوات',
+    badge: 'ضحك 😂',
+    questions: [],
+  },
   {
     id: 'kids-sham',
     name: 'بلاد الشام للأطفال',

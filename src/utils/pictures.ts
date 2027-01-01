@@ -37,7 +37,10 @@ function resolveColorOrShapePicture(answer: string, categoryId?: string): Pictur
   const clean = answer.trim();
   // Exact single-color or secondary-colors visual swatch for kids-colors (and exact pure color answers like "أزرق" / "ذهبي")
   const allowShape = categoryId === 'kids-colors';
-  const allowColor = categoryId === 'kids-colors' || /^(?:أزرق|أحمر|أخضر|أصفر|أسود|أبيض|برتقالي|بنفسجي|وردي|بني|رمادي|ذهبي|فضي)$/.test(clean);
+  const allowColor =
+    categoryId === 'kids-colors' ||
+    (categoryId === 'kids-superkitties' && /^(?:الوردي|البنفسجي|البرتقالي|أبيض بالكامل|الفيروزي|الأزرق)/.test(clean)) ||
+    /^(?:أزرق|أحمر|أخضر|أصفر|أسود|أبيض|برتقالي|بنفسجي|وردي|بني|رمادي|ذهبي|فضي)$/.test(clean);
 
   if (allowColor) {
     if (/البرتقالي.*الأخضر.*البنفسجي/.test(clean)) {
@@ -118,6 +121,9 @@ const CATEGORY_EMOJI: Record<string, string> = {
   'kids-garden': '🌻', 'kids-gaming': '🕹️', 'kids-heroes': '🦸‍♂️', 'kids-spacetoon': '🚀',
   'kids-flags': '🏁', 'kids-sham': '🌿', 'kids-emoji': '😍', 'kids-riddles': '🤔',
   'kids-reverse': '🔄', 'kids-food': '🍕', 'kids-islamic': '🌙',
+  'kids-superkitties': '🐱', 'kids-dinosaurs': '🦖', 'kids-space': '🪐',
+  'kids-weird-animals': '🤪', 'kids-funny-riddles': '😂',
+  'funny-facts': '🤯', 'funny-situations': '🤣', 'funny-traps': '😜',
   'special-sham-nights': '🌿', 'special-bab-al-hara': '🎭', 'special-quran-1': '📖', 'ramadan-2026': '🏮',
 };
 
