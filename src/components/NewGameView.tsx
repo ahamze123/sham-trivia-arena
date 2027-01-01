@@ -208,7 +208,7 @@ export const NewGameView: React.FC<{
   const [short, setShort] = useState(() => initialSelectedIds.length === 0 && loadShortGame());
   const size = short ? 3 : PER_TEAM * 2;
   const [picked, setPicked] = useState<[string[], string[]]>([initialSelectedIds.slice(0, 3), initialSelectedIds.slice(3, 6)]);
-  const { nameOf, tr, teamOf } = useEnglish();
+  const { nameOf, tr, teamOf, english } = useEnglish();
   const [filter, setFilter] = useState<Filter>('ALL');
   const [age, setAge] = useState<string>('ALL');
   const [search, setSearch] = useState<string | null>(null);
@@ -259,7 +259,9 @@ export const NewGameView: React.FC<{
   const surprise = () => {
     soundEngine.playAwardPoints();
     const taken = new Set([...picked[0], ...picked[1]]);
-    const free = (list: CategoryDefinition[]) => list.filter((c) => !taken.has(c.id));
+    const enOnly = new Set(['english-lang', 'kalimat-english', 'brain-teasers-en']);
+    const free = (list: CategoryDefinition[]) =>
+      list.filter((c) => !taken.has(c.id) && (english || !enOnly.has(c.id)));
     const pool = free(shown).length >= size - count ? free(shown) : free(categories);
     const extra = shuffle(pool).map((c) => c.id);
     const first = [...picked[0]];
