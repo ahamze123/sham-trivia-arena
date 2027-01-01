@@ -59,14 +59,14 @@ export const CategoryPic: React.FC<{ category: { id: string; flagEmoji?: string 
   );
 };
 
-/** Real photograph with automatic 500px -> 330px -> 250px -> local offline fallback & portrait face-framing. */
+/** Real photograph / movie poster / character visual with automatic fallback & zero-crop framing for posters/portraits. */
 const PhotoImg: React.FC<{ src: string; fallbackSrc?: string; caption: string }> = ({ src, fallbackSrc, caption }) => {
   const [imgSrc, setImgSrc] = useState(src);
-  const [isPortrait, setIsPortrait] = useState(false);
+  const [useContain, setUseContain] = useState(() => /\.png($|\?)/i.test(src));
 
   useEffect(() => {
     setImgSrc(src);
-    setIsPortrait(false);
+    setUseContain(/\.png($|\?)/i.test(src));
   }, [src]);
 
   return (
@@ -77,7 +77,12 @@ const PhotoImg: React.FC<{ src: string; fallbackSrc?: string; caption: string }>
       referrerPolicy="no-referrer"
       onLoad={(e) => {
         const img = e.currentTarget;
-        setIsPortrait(img.naturalHeight > img.naturalWidth * 1.05);
+        // Portrait posters, actor headshots & transparent character PNGs use object-contain so titles/faces are never cropped!
+        if (img.naturalHeight > img.naturalWidth * 1.02 || /\.png($|\?)/i.test(imgSrc)) {
+          setUseContain(true);
+        } else {
+          setUseContain(false);
+        }
       }}
       onError={() => {
         if (imgSrc.includes('/500px-')) {
@@ -88,7 +93,9 @@ const PhotoImg: React.FC<{ src: string; fallbackSrc?: string; caption: string }>
           setImgSrc(fallbackSrc);
         }
       }}
-      className={`q-photo-img mx-auto max-w-full rounded-3xl object-cover ${isPortrait ? 'object-[50%_18%]' : 'object-center'}`}
+      className={`q-photo-img mx-auto max-w-full rounded-3xl ${
+        useContain ? 'object-contain bg-slate-900/90 p-1.5 shadow-lg' : 'object-cover object-center'
+      }`}
       // Keeps its shape and gets smaller on short screens, so the buttons stay in view
       style={{ aspectRatio: '16 / 10', height: 'min(27dvh, 45dvh - 145px, (100vw - 2rem) / 1.6, 15rem)' }}
     />

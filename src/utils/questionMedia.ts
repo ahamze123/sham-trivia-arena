@@ -5,16 +5,17 @@ import {
   flagUrlForIso,
   matchKeywordSafe,
 } from '../data/countryFlags';
-import { WIKI_ENTITY_PHOTOS } from '../data/entityPhotos';
+import { WIKI_ENTITY_PHOTOS, type EntityPhotoEntry } from '../data/entityPhotos';
+import { ENTERTAINMENT_PHOTOS } from '../data/entertainmentPhotos';
 
 export interface ResolvedMedia {
-  /** Direct external URL (Wikimedia Commons / FlagCDN) when matched */
+  /** Direct external URL (Wikimedia / FlagCDN) when matched */
   url?: string;
   /** Local image path under public/images/ (primary when url is absent, or automatic offline fallback!) */
   relPath: string;
   /** Human-readable Arabic caption */
   caption: string;
-  /** True when matched to a specific entity/scene/flag rather than generic category fallback */
+  /** True when matched to a specific entity/character/poster/flag rather than neutral category backdrop */
   isSpecific: boolean;
 }
 
@@ -46,603 +47,386 @@ const VALID_CAT_KEYS = new Set([
 ]);
 
 const NEW_FANDOM_LOCAL_FALLBACK: Record<string, string> = {
-  harry_potter: 'fandoms/hp_great_hall.jpg',
+  harry_potter: 'real/alnwick.jpg',
   kpop_dh: 'fandoms/kpop_huntrx_stage.jpg',
-  ninjago: 'fandoms/ninjago_monastery.jpg',
-  raven: 'fandoms/raven_fashion_studio.jpg',
-  zack_cody: 'fandoms/zack_tipton_lobby.jpg',
+  ninjago: 'real/toy_bricks.jpg',
+  raven: 'real/golden_gate.jpg',
+  zack_cody: 'real/boston.jpg',
 };
 
 /**
- * 35 Bespoke Local Realistic Fandom Photos + Key Local Clues
- * Gives Marvel, Harry Potter, LOTR, Ninjago, K-Pop Demon Hunters, That's So Raven & Zack & Cody
- * rich scene-by-scene & artifact-by-artifact realistic visuals!
+ * Bespoke Local Realistic Scenes & Iconic Props (strictly matched by exact keywords — NEVER shown randomly!)
  */
 const BESPOKE_LOCAL_RULES: LocalPhotoRule[] = [
-  // ---- MARVEL (12 bespoke scenes + clues!) ----
-  { relPath: 'fandoms/marvel_stark_tower.jpg', caption: 'برج ستارك — عالم مارفل', tags: ['marvel'], keywords: ['توني ستارك', 'ستارك', 'جارفيس', 'فرايدي', 'إيديث', 'ألترون', 'فيرونيكا', 'أوباديا', 'هوارد ستارك', 'بيبر بوتس', 'نيويورك', 'شيلد', 'نيك فيوري', 'mark 85', 'stark', 'ultron', 'jarvis', 'friday', 'shield', 'iron man'] },
-  { relPath: 'fandoms/marvel_wakanda.jpg', caption: 'مملكة واكاندا المتطورة', tags: ['marvel'], keywords: ['واكاندا', 'بلاك بانثر', 'تي تشالا', 'شوري', 'كيلمونغر', 'الفيبرانيوم', 'العشبة القلبية', 'wakanda', 'black panther', 'vibranium', 'killmonger'] },
-  { relPath: 'fandoms/marvel_asgard.jpg', caption: 'مملكة أسغارد وجسر البايفروست', tags: ['marvel'], keywords: ['أسغارد', 'ثور', 'لوكي', 'أودين', 'هيلا', 'البايفروست', 'هايمدال', 'نيدافيلير', 'إيتري', 'الأورو', 'ساكار', 'غور', 'ستورمبريكر', 'asgard', 'ragnarok', 'bifrost', 'hela', 'loki'] },
-  { relPath: 'fandoms/marvel_infinity_stones.jpg', caption: 'الأحجار الأبدية وقفاز ثانوس', tags: ['marvel'], keywords: ['ثانوس', 'الأحجار الأبدية', 'حجر', 'فورمير', 'تيتان', 'إيبوني ماو', 'الأيثر', 'التيسراكت', 'endgame', 'infinity', 'thanos', '14,000,605', '3000'] },
-  { relPath: 'fandoms/marvel_sanctum.jpg', caption: 'المعبد السحري — دكتور سترينج', tags: ['marvel'], keywords: ['دكتور سترينج', 'ستيفن سترينج', 'كامار-تاج', 'أغاموتو', 'دورمامو', 'الداركهولد', 'واندا', 'سكارليت ويتش', 'أغاثا', 'doctor strange', 'wandavision', 'scarlet witch', 'darkhold'] },
-  { relPath: 'fandoms/marvel_web_nyc.jpg', caption: 'نيويورك — عالم سبايدرمان', tags: ['marvel'], keywords: ['سبايدرمان', 'بيتر باركر', 'كوينز', 'العفريت الأخضر', 'أوكتافيوس', 'ميستيريو', 'النسر', 'فينوم', 'ديرديفيل', 'هيلز كيتشن', 'no way home', 'homecoming', 'far from home', 'spider-man'] },
-  { relPath: 'fandoms/marvel_quantum.jpg', caption: 'عالم الكم والمجرة — مارفل', tags: ['marvel'], keywords: ['آنت-مان', 'سكوت لانغ', 'عالم الكم', 'بيم', 'حراس المجرة', 'ستار لورد', 'بيتر كويل', 'روكيت', 'غروت', 'غامورا', 'نيبيولا', 'يوندو', 'إيغو', 'نووير', 'تاسرفيس', 'غالاكتوس', 'سيلفر سيرفر', 'tva', 'غوس', 'كابتن مارفل', 'quantum', 'guardians', 'groot'] },
-  { relPath: 'fandoms/marvel_shawarma.jpg', caption: 'الأفنجرز — الشاورما والمعارك', tags: ['marvel'], keywords: ['الشاورما', 'المنتقمون', 'الأفنجرز', 'هايدرا', 'جندي الشتاء', 'باكي', 'سوكوفيا', 'فيجن', 'هوك آي', 'بلاك ويدو', 'الأرملة السوداء', 'هالك', 'غاما', 'بروس بانر', 'وولفرين', 'الأدامانتيوم', 'ديدبول', 'إكس-من', 'ماغنيتو', 'دكتور دوم', 'شانغ تشي', 'الحلقات العشر', 'مون نايت', 'زيمو', 'ريد سكال', 'فالكون', 'سام ويلسون', 'shawarma', 'avengers', 'civil war', 'hydra'] },
-  { relPath: 'clues/ironman_mask.jpg', caption: 'خوذة آيرون مان (Iron Man)', tags: ['marvel'], keywords: ['آيرون مان', 'الرجل الحديدي', 'iron man'] },
-  { relPath: 'clues/spiderman_mask.jpg', caption: 'قناع سبايدرمان (Spider-Man)', tags: ['marvel'], keywords: ['سبايدرمان', 'الرجل العنكبوت', 'spider-man', 'spiderman'] },
-  { relPath: 'clues/captain_shield.jpg', caption: 'درع كابتن أمريكا (Vibranium)', tags: ['marvel'], keywords: ['كابتن أمريكا', 'ستيف روجرز', 'captain america'] },
-  { relPath: 'clues/thor_hammer.jpg', caption: 'مطرقة ثور الأسطورية (ميولنير)', tags: ['marvel'], keywords: ['ميولنير', 'مطرقة ثور', 'ثور', 'mjolnir', 'thor'] },
+  // Iconic Landmarks & Local High-Res Clues
+  { relPath: 'clues/eiffel_tower.jpg', caption: 'برج إيفل — باريس', tags: ['place'], keywords: ['برج إيفل', 'إيفل', 'eiffel', 'باريس', 'paris'] },
 
-  // ---- HARRY POTTER (7 bespoke scenes!) ----
-  { relPath: 'fandoms/hp_hogwarts_express.jpg', caption: 'قطار هوغوورتس — الرصيف 9¾', tags: ['hp'], keywords: ['قطار', 'الرصيف', 'كينغز كروس', 'هوغسميد', 'بتربير', 'هاغريد', 'فلافي', 'حجر الفلاسفة', 'نيكولاس فلاميل', 'platform'] },
-  { relPath: 'fandoms/hp_great_hall.jpg', caption: 'القاعة الكبرى في هوغوورتس', tags: ['hp'], keywords: ['هوغوورتس', 'دمبلدور', 'معركة هوغوورتس', 'بيلاتريكس', 'مولي ويزلي', 'نيفيل', 'جيني', 'فريد وجورج', 'منازل', 'ألباس', 'شطرنج', 'الأمير الهجين', 'سناب', 'hogwarts'] },
-  { relPath: 'fandoms/hp_sorting_hat.jpg', caption: 'قبعة التنسيق ومنازل هوغوورتس', tags: ['hp'], keywords: ['قبعة التنسيق', 'غريفندور', 'سليذرين', 'رافنكلو', 'هافلباف', 'مالفوي', 'دراكو', 'أمبريدج', 'جيش دمبلدور', 'غرفة المتطلبات', 'لونا', 'sorting hat', 'gryffindor'] },
-  { relPath: 'fandoms/hp_diagon_alley.jpg', caption: 'حارة دياغون وبنك غرينغوتس', tags: ['hp'], keywords: ['حارة دياغون', 'غرينغوتس', 'الموغلز', 'دوبي', 'أزكابان', 'الدمنتورات', 'سيريوس بلاك', 'غريمولد', 'تنين', 'أبيرفورث', 'ميرتل', 'diagon alley', 'gringotts', 'azkaban', 'dobby'] },
-  { relPath: 'fandoms/hp_wands_shop.jpg', caption: 'عصي أوليفاندر والتعويذات السحرية', tags: ['hp'], keywords: ['عصا', 'أوليفاندر', 'الإلدر', 'تعويذة', 'وينغارديوم', 'لوموس', 'إكسبليارموس', 'أفادا', 'كروشيو', 'إمبيريو', 'سيكتومسيمبرا', 'أوبليفييت', 'هوركروكس', 'الهوركروكسات', 'مقدسات الموت', 'فولدمورت', 'توم ريدل', 'ناغيني', 'كويريل', 'ندبة', 'إكسير', 'فيليكس', 'جرعة', 'ماندريك', 'wand', 'horcrux', 'voldemort'] },
-  { relPath: 'fandoms/hp_patronus_stag.jpg', caption: 'تعويذة الباترونوس والغابة المحرمة', tags: ['hp'], keywords: ['باترونوم', 'باترونوس', 'خريطة النهّابين', 'النهّابين', 'محوّل الزمن', 'بيتيغرو', 'سكابرز', 'لوبين', 'مستذئب', 'بكبيك', 'ثيسترالز', 'باسيليسك', 'حجرة الأسرار', 'أراغوغ', 'الكويدتش', 'السنيتش', 'دورة السحرة', 'سيدريك', 'مودي', 'فوكس', 'عنقاء', 'patronus', 'marauder', 'quidditch', 'snitch'] },
-  { relPath: 'clues/castle.jpg', caption: 'قلعة هوغوورتس الأثرية', tags: ['hp'], keywords: ['قلعة هوغوورتس', 'السحر', 'ساحر'] },
+  // Marvel specific locations & iconic props
+  { relPath: 'fandoms/marvel_wakanda.jpg', caption: 'مملكة واكاندا (Wakanda)', tags: ['marvel'], keywords: ['واكاندا', 'wakanda', 'الفيبرانيوم', 'العشبة القلبية', 'vibranium'] },
+  { relPath: 'fandoms/marvel_asgard.jpg', caption: 'مملكة أسغارد وجسر البايفروست', tags: ['marvel'], keywords: ['أسغارد', 'asgard', 'البايفروست', 'bifrost', 'أودين', 'نيدافيلير', 'إيتري', 'الأورو'] },
+  { relPath: 'fandoms/marvel_infinity_stones.jpg', caption: 'الأحجار الأبدية (Infinity Stones)', tags: ['marvel'], keywords: ['الأحجار الأبدية', 'حجر الروح', 'حجر الزمن', 'حجر الواقع', 'حجر العقل', 'الأيثر', 'التيسراكت', 'فورمير', 'infinity stones', '6 أحجار'] },
+  { relPath: 'fandoms/marvel_sanctum.jpg', caption: 'المعبد السحري — كامار-تاج', tags: ['marvel'], keywords: ['كامار-تاج', 'أغاموتو', 'دورمامو', 'الداركهولد', 'kamar-taj', 'darkhold', 'أغاثا'] },
+  { relPath: 'fandoms/marvel_stark_tower.jpg', caption: 'برج ستارك — تكنولوجيا آيرون مان', tags: ['marvel'], keywords: ['برج ستارك', 'جارفيس', 'فرايدي', 'إيديث', 'فيرونيكا', 'هوارد ستارك', 'بيبر بوتس', 'أوباديا', 'ينسين', 'jarvis', 'friday', 'edith'] },
+  { relPath: 'fandoms/marvel_quantum.jpg', caption: 'عالم الكم (Quantum Realm)', tags: ['marvel'], keywords: ['عالم الكم', 'جزيئات بيم', 'quantum realm', 'tva', 'هيئة تباين الزمن'] },
+  { relPath: 'fandoms/marvel_shawarma.jpg', caption: 'الشاورما — المنتقمون (2012)', tags: ['marvel'], keywords: ['الشاورما', 'shawarma'] },
+  { relPath: 'clues/captain_shield.jpg', caption: 'درع كابتن أمريكا', tags: ['marvel'], keywords: ['درع كابتن أمريكا', 'درعاً دائرياً'] },
+  { relPath: 'clues/thor_hammer.jpg', caption: 'مطرقة ثور (ميولنير)', tags: ['marvel'], keywords: ['ميولنير', 'مطرقة ثور', 'ستورمبريكر', 'mjolnir', 'stormbreaker'] },
 
-  // ---- LORD OF THE RINGS (7 bespoke scenes!) ----
-  { relPath: 'fandoms/lotr_shire.jpg', caption: 'المقاطعة (The Shire) — أرض الهوبيت', tags: ['lotr'], keywords: ['المقاطعة', 'هوبيت', 'فرودو', 'سام', 'بيلبو', 'ميري', 'بيبين', 'shire', 'frodo', 'hobbit', 'bilbo'] },
-  { relPath: 'fandoms/lotr_rivendell.jpg', caption: 'ريفنديل — وادي الإلف', tags: ['lotr'], keywords: ['ريفنديل', 'رفقة الخاتم', 'إلروند', 'آروين', 'ليغولاس', 'غالادريل', 'لوثلورين', 'إلف', 'rivendell', 'fellowship', 'legolas', 'elf'] },
-  { relPath: 'fandoms/lotr_moria.jpg', caption: 'مناجم موريا والبالروغ', tags: ['lotr'], keywords: ['موريا', 'ميلون', 'بالروغ', 'غيملي', 'أقزام', 'غاندالف', 'moria', 'mellon', 'balrog', 'gimli', 'gandalf'] },
-  { relPath: 'fandoms/lotr_helms_deep.jpg', caption: 'قلعة هلمز ديب وروهان', tags: ['lotr'], keywords: ['هلمز ديب', 'روهان', 'ثيودين', 'إيوين', 'البرجين', 'سارومان', 'أيزنغارد', 'إنت', 'أشجار', 'أوروك', 'helm', 'rohan', 'two towers', 'saruman'] },
-  { relPath: 'fandoms/lotr_minas_tirith.jpg', caption: 'ميناس تيريث — المدينة البيضاء', tags: ['lotr'], keywords: ['ميناس تيريث', 'غوندور', 'أراغورن', 'أندوريل', 'نارسيل', 'بورومير', 'فارامير', 'عودة الملك', 'النازغول', 'minas tirith', 'gondor', 'aragorn', 'anduril'] },
-  { relPath: 'fandoms/lotr_mount_doom.jpg', caption: 'جبل الهلاك وموردور', tags: ['lotr'], keywords: ['موردور', 'جبل الهلاك', 'ساورون', 'غولوم', 'سميغول', 'شيلوب', 'البوابة السوداء', 'mordor', 'mount doom', 'sauron', 'gollum'] },
-  { relPath: 'clues/the_one_ring.jpg', caption: 'الخاتم الأوحد (The One Ring)', tags: ['lotr'], keywords: ['الخاتم الأوحد', 'الخاتم', 'سيد الخواتم', 'the one ring', 'lotr'] },
+  // Harry Potter specific locations & iconic objects
+  { relPath: 'real/platform934.jpg', caption: 'الرصيف 9¾ — محطة كينغز كروس', tags: ['hp'], keywords: ['الرصيف', '9¾', 'platform 9'] },
+  { relPath: 'real/kings_cross.jpg', caption: 'محطة كينغز كروس — لندن', tags: ['hp'], keywords: ['كينغز كروس', 'kings cross'] },
+  { relPath: 'fandoms/hp_hogwarts_express.jpg', caption: 'قطار هوغوورتس السريع', tags: ['hp'], keywords: ['قطار هوغوورتس', 'هوغسميد', 'بتربير', 'hogsmeade'] },
+  { relPath: 'fandoms/hp_great_hall.jpg', caption: 'قلعة هوغوورتس والقاعة الكبرى', tags: ['hp'], keywords: ['هوغوورتس', 'hogwarts', 'غرفة المتطلبات', 'جيش دمبلدور'] },
+  { relPath: 'fandoms/hp_sorting_hat.jpg', caption: 'قبعة التنسيق ومنازل هوغوورتس', tags: ['hp'], keywords: ['قبعة التنسيق', 'غريفندور', 'سليذرين', 'رافنكلو', 'هافلباف', 'sorting hat', 'gryffindor', 'slytherin'] },
+  { relPath: 'fandoms/hp_diagon_alley.jpg', caption: 'حارة دياغون وبنك غرينغوتس', tags: ['hp'], keywords: ['حارة دياغون', 'غرينغوتس', 'diagon alley', 'gringotts', 'أزكابان', 'الدمنتورات', 'غريمولد'] },
+  { relPath: 'fandoms/hp_wands_shop.jpg', caption: 'عصي أوليفاندر والتعويذات', tags: ['hp'], keywords: ['أوليفاندر', 'عصا الإلدر', 'وينغارديوم', 'لوموس', 'إكسبليارموس', 'أفادا', 'كروشيو', 'إمبيريو', 'سيكتومسيمبرا', 'أوبليفييت', 'فيليكس', 'جرعة', 'ollivander'] },
+  { relPath: 'fandoms/hp_patronus_stag.jpg', caption: 'تعويذة الباترونوس (Expecto Patronum)', tags: ['hp'], keywords: ['باترونوم', 'باترونوس', 'patronus', 'خريطة النهّابين', 'محوّل الزمن', 'الكويدتش', 'السنيتش', 'quidditch', 'snitch', 'بكبيك', 'فوكس'] },
 
-  // ---- NINJAGO (5 bespoke scenes!) ----
-  { relPath: 'fandoms/ninjago_monastery.jpg', caption: 'دير السبينجيتسو — نينجاغو', tags: ['ninjago'], keywords: ['دير السبينجيتسو', 'المعلم وو', 'سبينجيتسو', 'إيرجيتسو', 'زين', 'كول', 'جاي', 'كاي', 'نيا', 'داريث', 'بيكسال', 'جوليان', 'الإمكانات الكاملة', 'ساموراي', 'monastery', 'spinjitzu', 'wu'] },
-  { relPath: 'fandoms/ninjago_bounty.jpg', caption: 'سفينة القدر (Destiny\'s Bounty)', tags: ['ninjago'], keywords: ['سفينة القدر', 'ديستنيز باونتي', 'ناداخان', 'skybound', 'seabound', 'وجيرا', 'كالمار', 'قراصنة', 'تايرا', 'bounty', 'nadakhan'] },
-  { relPath: 'fandoms/ninjago_weapons.jpg', caption: 'الأسلحة الذهبية الأربعة', tags: ['ninjago'], keywords: ['الأسلحة الذهبية', 'سيف النار', 'نونشاكو', 'منجل', 'شوريكين', 'كروكس', 'أكرونيكس', 'الزمن', 'تشين', 'سكايلور', 'الكريستالي', 'القمم الذهبية', 'golden weapons', 'chen'] },
-  { relPath: 'fandoms/ninjago_dragon.jpg', caption: 'النينجا الأخضر والتنين الذهبي', tags: ['ninjago'], keywords: ['لويد', 'النينجا الأخضر', 'النينجا الذهبي', 'غارمادون', 'الأوفرلورد', 'مورو', 'الأوني', 'أوميغا', 'فيرستبورن', 'آرين', 'سورا', 'ريو', 'dragons rising', 'ميساكو', 'التنين', 'lloyd', 'garmadon', 'morro'] },
-  { relPath: 'fandoms/ninjago_serpentine.jpg', caption: 'قبائل السيربنتين والمعبد القديم', tags: ['ninjago'], keywords: ['سيربنتين', 'السيربنتين', 'بايثور', 'المفترس العظيم', 'أسفيرا', 'أناكوندراي', 'هايبنوبراي', 'هارومي', 'أبناء غارمادون', 'الجمجمة', 'فانجيليس', 'برايم إمباير', 'ساموكاي', 'أكيتا', 'serpentine', 'pythor', 'harumi'] },
+  // Lord of the Rings specific locations & iconic objects
+  { relPath: 'fandoms/lotr_shire.jpg', caption: 'المقاطعة (The Shire — هوبتون)', tags: ['lotr'], keywords: ['المقاطعة', 'the shire', 'هوبتون', 'ميري وبيبين', 'هوبيت'] },
+  { relPath: 'fandoms/lotr_rivendell.jpg', caption: 'ريفنديل (Rivendell)', tags: ['lotr'], keywords: ['ريفنديل', 'rivendell', 'لوثلورين'] },
+  { relPath: 'fandoms/lotr_moria.jpg', caption: 'مناجم موريا (Mines of Moria)', tags: ['lotr'], keywords: ['موريا', 'ميلون', 'moria', 'mellon', 'الميثريل'] },
+  { relPath: 'fandoms/lotr_helms_deep.jpg', caption: 'قلعة هلمز ديب (Helm\'s Deep)', tags: ['lotr'], keywords: ['هلمز ديب', 'helm\'s deep', 'روهان', 'إيدوراس', 'أوروك-هاي'] },
+  { relPath: 'fandoms/lotr_minas_tirith.jpg', caption: 'ميناس تيريث — المدينة البيضاء', tags: ['lotr'], keywords: ['ميناس تيريث', 'minas tirith', 'غوندور', 'منارات غوندور', 'بيلينور', 'أوسغيلياث'] },
+  { relPath: 'fandoms/lotr_mount_doom.jpg', caption: 'جبل الهلاك وموردور (Mount Doom)', tags: ['lotr'], keywords: ['موردور', 'جبل الهلاك', 'mount doom', 'mordor', 'ميناس مورغول'] },
+  { relPath: 'clues/the_one_ring.jpg', caption: 'الخاتم الأوحد (The One Ring)', tags: ['lotr'], keywords: ['الخاتم الأوحد', 'خاتم القوة', 'the one ring', 'نارسيل', 'ستينغ'] },
 
-  // ---- K-POP DEMON HUNTERS (5 bespoke scenes!) ----
-  { relPath: 'fandoms/kpop_huntrx_stage.jpg', caption: 'مسرح فرقة HUNTR/X — K-Pop', tags: ['kpop'], keywords: ['هانتريكس', 'رومي', 'ميرا', 'زوي', 'golden', 'takedown', 'how it\'s done', 'what it sounds like', 'بوبي', 'صن لايت', 'سوني', 'نتفليكس', 'huntr/x', 'rumi', 'mira', 'zoey'] },
-  { relPath: 'fandoms/kpop_honmoon.jpg', caption: 'حاجز الهونمون الذهبي السحري', tags: ['kpop'], keywords: ['هونمون', 'الحاجز', 'free', 'معجبين', 'غناء', 'صوت', 'honmoon', 'sing-along'] },
-  { relPath: 'fandoms/kpop_saja_stage.jpg', caption: 'مسرح فرقة Saja Boys الشياطين', tags: ['kpop'], keywords: ['ساجا بويز', 'جينو', 'آبي', 'رومانس', 'ميستري', 'بيبي', 'غوي-ما', 'your idol', 'soda pop', 'شياطين', 'saja', 'jinu', 'gwi-ma'] },
-  { relPath: 'fandoms/kpop_korean_tiger.jpg', caption: 'ديربي وسوسي — الفن الشعبي الكوري', tags: ['kpop'], keywords: ['ديربي', 'سوسي', 'مينهوا', 'عقعق', 'نمر', 'سيلين', 'هيلر هان', 'ماغي كانغ', 'derpy', 'sussie', 'minhwa', 'celine'] },
-  { relPath: 'fandoms/kpop_energy_sword.jpg', caption: 'أسلحة صائدات الشياطين المتوهجة', tags: ['kpop'], keywords: ['سيف', 'رمح', 'خناجر', 'علامات', 'أنماط', 'نصف شيطانة', 'تضحية', 'sain-geom', 'gok-do'] },
+  // Ninjago specific scenes
+  { relPath: 'fandoms/ninjago_monastery.jpg', caption: 'دير السبينجيتسو — المعلم وو', tags: ['ninjago'], keywords: ['دير السبينجيتسو', 'المعلم وو', 'سبينجيتسو', 'إيرجيتسو', 'spinjitzu', 'master wu'] },
+  { relPath: 'fandoms/ninjago_bounty.jpg', caption: 'سفينة القدر (Destiny\'s Bounty)', tags: ['ninjago'], keywords: ['ديستنيز باونتي', 'سفينة القدر', 'ناداخان', 'skybound', 'seabound', 'وجيرا', 'كالمار'] },
+  { relPath: 'fandoms/ninjago_weapons.jpg', caption: 'الأسلحة الذهبية الأربعة', tags: ['ninjago'], keywords: ['الأسلحة الذهبية', 'سيف النار', 'نونشاكو', 'القمم الذهبية', 'شفرات الزمن', 'كروكس', 'أكرونيكس', 'تشين', 'سكايلور'] },
+  { relPath: 'fandoms/ninjago_dragon.jpg', caption: 'النينجا الأخضر والتنين الذهبي', tags: ['ninjago'], keywords: ['لويد', 'النينجا الأخضر', 'غارمادون', 'الأوفرلورد', 'مورو', 'الأوني', 'فيرستبورن', 'آرين', 'سورا', 'ريو', 'التنين الفائق', 'lloyd', 'garmadon'] },
+  { relPath: 'fandoms/ninjago_serpentine.jpg', caption: 'قبائل السيربنتين — نينجاغو', tags: ['ninjago'], keywords: ['السيربنتين', 'سيربنتين', 'بايثور', 'المفترس العظيم', 'أسفيرا', 'أناكوندراي', 'هارومي', 'ساموكاي', 'فانجيليس'] },
 
-  // ---- THAT'S SO RAVEN (3 bespoke scenes!) ----
-  { relPath: 'fandoms/raven_fashion_studio.jpg', caption: 'استوديو تصميم الأزياء — رايفن', tags: ['raven'], keywords: ['أزياء', 'مصممة', 'دونا كابونا', 'تنكّر', 'فستان', 'ألانا', 'بيانكا', 'تيفاني', 'مسابقة', 'متجر', 'fashion', 'donna'] },
-  { relPath: 'fandoms/raven_chill_grill.jpg', caption: 'مطعم The Chill Grill وثانوية بايسايد', tags: ['raven'], keywords: ['تشيل غريل', 'فيكتور', 'تانيا', 'كوري', 'إيدي', 'تشيلسي', 'بايسايد', 'ستانلي', 'رودريغيز', 'ويليام', 'لاري', 'ليونيل', 'ديفون', 'بويز إن موشن', 'chill grill', 'bayside', 'cory', 'eddie', 'chelsea'] },
-  { relPath: 'fandoms/raven_vision_glow.jpg', caption: 'الرؤية المستقبلية — Oh Snap!', tags: ['raven'], keywords: ['رؤية', 'رؤى', 'المستقبل', 'oh snap', 'فيفيان', 'بوكر', 'نيا', 'raven\'s home', '100 حلقة', 'ديزني', 'visions'] },
+  // K-Pop Demon Hunters specific scenes
+  { relPath: 'fandoms/kpop_huntrx_stage.jpg', caption: 'فرقة HUNTR/X — KPop Demon Hunters', tags: ['kpop'], keywords: ['هانتريكس', 'huntr/x', 'رومي', 'ميرا', 'زوي', 'golden', 'takedown', 'what it sounds like', 'بوبي'] },
+  { relPath: 'fandoms/kpop_honmoon.jpg', caption: 'حاجز الهونمون الذهبي (The Honmoon)', tags: ['kpop'], keywords: ['هونمون', 'honmoon', 'الحاجز السحري'] },
+  { relPath: 'fandoms/kpop_saja_stage.jpg', caption: 'فرقة Saja Boys — KPop Demon Hunters', tags: ['kpop'], keywords: ['ساجا بويز', 'saja boys', 'جينو', 'آبي', 'رومانس', 'ميستري', 'بيبي', 'غوي-ما', 'your idol', 'soda pop'] },
+  { relPath: 'fandoms/kpop_korean_tiger.jpg', caption: 'ديربي وسوسي — الفن الكوري الشعبي', tags: ['kpop'], keywords: ['ديربي', 'سوسي', 'derpy', 'sussie', 'سيلين'] },
+  { relPath: 'fandoms/kpop_energy_sword.jpg', caption: 'أسلحة صائدات الشياطين', tags: ['kpop'], keywords: ['نصف شيطانة', 'علامات شيطانية', 'سيف', 'رمح'] },
 
-  // ---- ZACK & CODY (2 bespoke scenes!) ----
-  { relPath: 'fandoms/zack_tipton_lobby.jpg', caption: 'ردهة فندق تيبتون — Zack & Cody', tags: ['zack'], keywords: ['تيبتون', 'موسبي', 'ردهة', 'الجناح 2330', 'إستيبان', 'آروين', 'موريل', 'كاري', 'إيفانا', '613', 'prndl', 'سبنسر', 'كيرت', 'زاك', 'كودي', 'tipton', 'moseby', 'esteban', 'arwin'] },
-  { relPath: 'fandoms/zack_candy_counter.jpg', caption: 'كشك الحلوى ولندن ومادي — تيبتون', tags: ['zack'], keywords: ['مادي', 'لندن تيبتون', 'ياي مي', 'كشك الحلوى', 'دادلي', 'بيلي', 'وودي', 'ماركوس', 'توتويلر', 'لانس', 'نيا موسبي', 'باولو', 'مايا', 'maddie', 'london tipton', 'yay me', 'bailey', 'woody'] },
+  // That's So Raven specific scenes
+  { relPath: 'fandoms/raven_fashion_studio.jpg', caption: 'تصميم الأزياء — رايفن باكستر', tags: ['raven'], keywords: ['تصميم الأزياء', 'مصممة أزياء', 'دونا كابونا', 'أزياء'] },
+  { relPath: 'fandoms/raven_chill_grill.jpg', caption: 'مطعم The Chill Grill', tags: ['raven'], keywords: ['تشيل غريل', 'chill grill'] },
+  { relPath: 'fandoms/raven_vision_glow.jpg', caption: 'الرؤى المستقبلية — Oh Snap!', tags: ['raven'], keywords: ['رؤية لمحات', 'المستقبل', 'رؤى', 'oh snap', 'أوه سناب'] },
 
-  // ---- CLASSIC LOCAL CLUES (Cartoons, Gaming, Brands, Sports) ----
-  { relPath: 'clues/spongebob.jpg', caption: 'سبونج بوب (SpongeBob)', tags: ['cartoon'], keywords: ['سبونج بوب', 'بسيط', 'شفيق', 'مقرمش', 'spongebob'] },
-  { relPath: 'clues/minion.jpg', caption: 'المينيونز (Minions)', tags: ['cartoon'], keywords: ['مينيون', 'مينيونز', 'minion'] },
-  { relPath: 'clues/pikachu.jpg', caption: 'بيكاتشو (Pikachu)', tags: ['anime', 'cartoon'], keywords: ['بيكاتشو', 'pikachu'] },
-  { relPath: 'clues/pokeball.jpg', caption: 'بوكيمون (Pokémon)', tags: ['anime', 'gaming'], keywords: ['بوكيمون', 'pokemon', 'pokeball'] },
-  { relPath: 'clues/creeper.jpg', caption: 'ماينكرافت — الكريبر (Minecraft)', tags: ['gaming'], keywords: ['ماينكرافت', 'كريبر', 'النيذرايت', 'النذر', 'إندر', 'ستيف', 'minecraft', 'creeper'] },
-  { relPath: 'clues/controller.jpg', caption: 'ألعاب الفيديو والتحكم', tags: ['gaming'], keywords: ['روبلوكس', 'روبوكس', 'فورتنايت', 'أمونغ أس', 'صب واي', 'فيفا', 'روكيت ليغ', 'ببجي', 'gta', 'counter-strike', 'elden ring', 'god of war', 'fortnite', 'roblox', 'pubg', 'among us'] },
+  // Zack & Cody specific scenes
+  { relPath: 'fandoms/zack_tipton_lobby.jpg', caption: 'ردهة فندق تيبتون (The Tipton Hotel)', tags: ['zack'], keywords: ['فندق تيبتون', 'تيبتون', 'ردهة', 'الجناح 2330', 'الجناح 613', 'إستيبان', 'آروين', 'موسبي', 'موريل'] },
+  { relPath: 'fandoms/zack_candy_counter.jpg', caption: 'كشك الحلوى — مادي ولندن', tags: ['zack'], keywords: ['كشك الحلوى', 'مادي فيتزباتريك', 'لندن تيبتون', 'ياي مي'] },
+
+  // Classic Brands, Sports, Puzzles, Market & Food Clues
   { relPath: 'clues/google_g.jpg', caption: 'جوجل (Google)', tags: ['brand'], keywords: ['جوجل', 'غوغل', 'أندرويد', 'كروم', 'google'] },
   { relPath: 'clues/youtube_logo.jpg', caption: 'يوتيوب (YouTube)', tags: ['brand'], keywords: ['يوتيوب', 'youtube'] },
   { relPath: 'clues/ikea_logo.jpg', caption: 'إيكيا (IKEA)', tags: ['brand'], keywords: ['إيكيا', 'ايكيا', 'ikea'] },
-  { relPath: 'clues/mastercard.jpg', caption: 'ماستركارد (Mastercard)', tags: ['brand'], keywords: ['ماستركارد', 'فيزا', 'بطاقة', 'mastercard'] },
-  { relPath: 'clues/olympic_rings.jpg', caption: 'الألعاب الأولمبية', tags: ['sport'], keywords: ['أولمبي', 'أولمبياد', 'الأولمبية', 'ميدالية', 'olympic'] },
-  { relPath: 'clues/rubiks_cube.jpg', caption: 'مكعب روبيك وألعاب الذكاء', tags: ['puzzle'], keywords: ['روبيك', 'مكعب', 'أضلاع', 'سداسي', 'ثلاثي الأبعاد', 'rubik'] },
-  { relPath: 'clues/chess_puzzle.jpg', caption: 'الشطرنج والتفكير الاستراتيجي', tags: ['puzzle', 'sport'], keywords: ['شطرنج', 'الشطرنج', 'لغز', 'النمط', 'التسلسل', 'chess'] },
-  { relPath: 'clues/grocery_cart.jpg', caption: 'رفوف السوبر ماركت', tags: ['market'], keywords: ['سوبر ماركت', 'بنده', 'العثيم', 'الدانوب', 'التميمي', 'بقالة', 'ديمة', 'قودي', 'حلواني', 'باجة', 'العلالي', 'كودرد', 'كينزا', 'ميموريز', 'فيمتو', 'تونو', 'سيزر', 'supermarket'] },
-  { relPath: 'clues/dallah.jpg', caption: 'دلّة القهوة العربية والضيافة الشامية', tags: ['sham'], keywords: ['دلّة', 'دلة', 'فنجان', 'هيل', 'ضيافة', 'مثل شامي', 'شامية'] },
+  { relPath: 'clues/mastercard.jpg', caption: 'ماستركارد (Mastercard)', tags: ['brand'], keywords: ['ماستركارد', 'فيزا', 'mastercard'] },
+  { relPath: 'clues/olympic_rings.jpg', caption: 'الألعاب الأولمبية', tags: ['sport'], keywords: ['أولمبي', 'أولمبياد', 'الأولمبية', 'olympic'] },
+  { relPath: 'clues/rubiks_cube.jpg', caption: 'مكعب روبيك وألعاب الذكاء', tags: ['puzzle'], keywords: ['روبيك', 'مكعب', 'rubik'] },
+  { relPath: 'clues/chess_puzzle.jpg', caption: 'الشطرنج والتفكير الاستراتيجي', tags: ['puzzle', 'sport'], keywords: ['شطرنج', 'الشطرنج', 'chess'] },
+  { relPath: 'clues/grocery_cart.jpg', caption: 'السوبر ماركت السعودي والشامي', tags: ['market'], keywords: ['سوبر ماركت', 'بنده', 'العثيم', 'الدانوب', 'التميمي', 'ديمة', 'قودي', 'حلواني', 'باجة', 'العلالي', 'كودرد', 'كينزا', 'فيمتو', 'غندور', 'سنيورة'] },
   { relPath: 'clues/fanous.jpg', caption: 'فانوس رمضان المضيء', tags: ['islamic'], keywords: ['فانوس', 'رمضانيات', 'رمضان'] },
   { relPath: 'clues/donut.jpg', caption: 'الدونات والحلويات', tags: ['food'], keywords: ['دونات', 'donut', '🍩'] },
-  { relPath: 'clues/pineapple.jpg', caption: 'الأناناس', tags: ['nature'], keywords: ['أناناس', 'الأناناس', 'pineapple', '🍍'] },
-  { relPath: 'clues/ladybug.jpg', caption: 'الدعسوقة (Ladybug)', tags: ['animal', 'cartoon'], keywords: ['دعسوقة', 'الدعسوقة', 'ميراكولوس', 'تيكي', 'مارينيت', 'ladybug', '🐞'] },
+  { relPath: 'clues/pineapple.jpg', caption: 'الأناناس', tags: ['nature', 'food'], keywords: ['أناناس', 'الأناناس', 'pineapple', '🍍'] },
   { relPath: 'clues/basketball.jpg', caption: 'كرة السلة', tags: ['sport'], keywords: ['كرة السلة', 'السلة', 'سلام دانك', 'basketball', '🏀'] },
-  { relPath: 'clues/soccer_ball.jpg', caption: 'كرة القدم', tags: ['football'], keywords: ['كرة القدم', 'هاتريك', 'هدف', 'مرمى', 'الكابتن ماجد', 'football', 'soccer', '⚽'] },
+  { relPath: 'clues/soccer_ball.jpg', caption: 'كرة القدم', tags: ['sport', 'football'], keywords: ['كرة القدم', 'هاتريك', 'هدف', 'مرمى', 'football', 'soccer', '⚽'] },
   { relPath: 'clues/piano_keys.jpg', caption: 'البيانو والمفاتيح الموسيقية', tags: ['music'], keywords: ['بيانو', 'البيانو', 'piano'] },
   { relPath: 'clues/traffic_light.jpg', caption: 'إشارة المرور', tags: ['vehicle'], keywords: ['إشارة المرور', 'إشارات المرور', 'traffic light', '🚦'] },
+  { relPath: 'clues/creeper.jpg', caption: 'ماينكرافت — الكريبر', tags: ['gaming'], keywords: ['ماينكرافت', 'minecraft', 'كريبر', 'إندرمان', 'نيذرايت', 'ستيف وأليكس'] },
 ];
 
 /** Exact SoundKey -> Verified Real Wikimedia/Local Photo for "خمّن الصوت" Answers! */
 const SOUND_KEY_TO_ENTITY: Record<string, { wikiId?: string; localRel?: string; caption: string }> = {
   nokia_tune: { wikiId: 'nokia_phone', caption: 'هاتف نوكيا الكلاسيكي' },
+  gran_vals: { wikiId: 'nokia_phone', caption: 'هاتف نوكيا الكلاسيكي (Gran Vals)' },
   police_siren: { wikiId: 'police_car', caption: 'سيارة الشرطة' },
-  police: { wikiId: 'police_car', caption: 'سيارة الشرطة' },
-  pink_panther: { wikiId: 'leopard', caption: 'النمر الوردي (The Pink Panther)' },
-  jaws_theme: { wikiId: 'shark', caption: 'القرش — فيلم الفك المفترس (Jaws)' },
+  siren: { wikiId: 'ambulance', caption: 'صفارة سيارة إسعاف أو شرطة' },
+  jaws_theme: { wikiId: 'shark', caption: 'القرش — فيلم الفك المفترس' },
   morse_sos: { wikiId: 'morse_key', caption: 'جهاز التلغراف وشفرة مورس SOS' },
-  harry_potter: { localRel: 'fandoms/hp_hogwarts_express.jpg', caption: 'عالم هاري بوتر (Hedwig\'s Theme)' },
+  harry_potter: { localRel: 'fandoms/hp_hogwarts_express.jpg', caption: 'عالم هاري بوتر' },
   ambulance: { wikiId: 'ambulance', caption: 'سيارة الإسعاف' },
-  ambulance_siren: { wikiId: 'ambulance', caption: 'سيارة الإسعاف' },
   heartbeat: { wikiId: 'ecg_heart', caption: 'نبضات القلب' },
-  alarm: { wikiId: 'clock', caption: 'ساعة المنبّه' },
   alarm_clock: { wikiId: 'clock', caption: 'ساعة المنبّه' },
+  clock_alarm: { wikiId: 'clock', caption: 'منبّه الساعة' },
   clock_tick: { wikiId: 'clock', caption: 'تكات الساعة' },
-  doorbell: { wikiId: 'door_obj', caption: 'جرس الباب' },
-  knock: { wikiId: 'door_obj', caption: 'طرق الباب' },
-  whistle: { wikiId: 'whistle_obj', caption: 'صافرة الحكم' },
+  doorbell: { localRel: 'hero-courtyard.jpg', caption: 'جرس الباب' },
+  door_wood_creaks: { localRel: 'hero-courtyard.jpg', caption: 'باب خشبي' },
+  rev_door_wood_knock: { localRel: 'hero-courtyard.jpg', caption: 'طرق على الباب' },
   referee_whistle: { wikiId: 'whistle_obj', caption: 'صافرة حكم المباراة' },
-  phone: { wikiId: 'telephone', caption: 'رنين الهاتف الأرضي' },
   phone_ring: { wikiId: 'telephone', caption: 'رنين الهاتف الأرضي' },
   busy_signal: { wikiId: 'telephone', caption: 'الخط مشغول — الهاتف' },
   car_horn: { wikiId: 'ferrari_real', caption: 'زمور السيارة' },
-  bird: { wikiId: 'parrot', caption: 'تغريد العصافير' },
-  birds: { wikiId: 'parrot', caption: 'زقزقة العصافير' },
-  bird_chirp: { wikiId: 'parrot', caption: 'زقزقة وتغريد العصافير' },
-  cat: { wikiId: 'cat', caption: 'مواء القطة' },
+  engine: { wikiId: 'ferrari_real', caption: 'محرّك سيارة' },
+  bird_chirp: { wikiId: 'parrot', caption: 'تغريد العصافير' },
   cat_meow: { wikiId: 'cat', caption: 'مواء القطة' },
-  dog: { wikiId: 'dog', caption: 'نباح الكلب' },
-  lion: { wikiId: 'lion', caption: 'زئير الأسد' },
-  cow: { wikiId: 'cow', caption: 'خوار البقرة' },
+  rev_cat: { wikiId: 'cat', caption: 'مواء قطة' },
+  rev_dog: { wikiId: 'dog', caption: 'نباح كلب' },
+  rev_cow: { wikiId: 'cow', caption: 'خوار بقرة' },
   rooster: { wikiId: 'rooster', caption: 'صياح الديك' },
-  wolf: { wikiId: 'wolf', caption: 'عواء الذئب' },
-  frog: { wikiId: 'frog', caption: 'نقيق الضفدع' },
-  duck: { wikiId: 'duck', caption: 'صوت البطة' },
-  owl: { wikiId: 'owl', caption: 'صوت البومة' },
-  cricket: { wikiId: 'cricket_bug', caption: 'صرصور الليل' },
-  happy_birthday: { wikiId: 'birthday_cake', caption: 'كعكة عيد الميلاد' },
-  coin: { wikiId: 'coin_gold', caption: 'عملة ألعاب الفيديو الذهبية' },
-  mario_coin: { wikiId: 'coin_gold', caption: 'عملة سوبر ماريو الذهبية' },
-  mario_theme: { wikiId: 'nintendo_switch', caption: 'سوبر ماريو — نينتندو' },
-  super_mario_theme: { wikiId: 'nintendo_switch', caption: 'لحن سوبر ماريو — نينتندو' },
-  mario_jump: { wikiId: 'nintendo_switch', caption: 'قفزة ألعاب الفيديو الكلاسيكية' },
-  retro_jump: { wikiId: 'arcade', caption: 'قفزة ألعاب الفيديو الكلاسيكية (Retro)' },
-  retro_gameover: { wikiId: 'arcade', caption: 'نهاية اللعبة (Game Over)' },
-  game_over: { wikiId: 'arcade', caption: 'نهاية اللعبة (Game Over)' },
-  tetris: { wikiId: 'arcade', caption: 'لعبة تتريس الكلاسيكية' },
-  tetris_theme: { wikiId: 'arcade', caption: 'لحن لعبة تتريس (Tetris)' },
-  twinkle: { wikiId: 'telescope', caption: 'أغنية النجوم (Twinkle Twinkle)' },
-  twinkle_star: { wikiId: 'telescope', caption: 'أغنية النجوم (Twinkle Twinkle Little Star)' },
-  microwave: { wikiId: 'microwave', caption: 'فرن الميكروويف' },
-  microwave_beep: { wikiId: 'microwave', caption: 'جرس فرن الميكروويف' },
-  laser: { wikiId: 'star_wars', caption: 'شعاع الليزر — حرب النجوم' },
-  laser_blaster: { wikiId: 'star_wars', caption: 'شعاع الليزر الفضائي' },
-  darth_vader: { wikiId: 'star_wars', caption: 'دارث فيدر — حرب النجوم' },
-  imperial_march: { wikiId: 'star_wars', caption: 'المسيرة الإمبراطورية — Star Wars' },
-  ufo_spaceship: { wikiId: 'space_rocket', caption: 'مركبة فضائية (UFO)' },
-  boxing_bell: { wikiId: 'boxing_ring', caption: 'جرس حلبة الملاكمة' },
-  train: { wikiId: 'shinkansen', caption: 'صفارة القطار' },
-  train_horn: { wikiId: 'shinkansen', caption: 'بوق القطار' },
-  ship_horn: { wikiId: 'cruise_ship', caption: 'بوق السفينة' },
-  airplane: { wikiId: 'airplane', caption: 'إقلاع الطائرة' },
-  sonar: { wikiId: 'submarine', caption: 'سونار الغواصة تحت الماء' },
-  sonar_ping: { wikiId: 'submarine', caption: 'نبض سونار الغواصة' },
-  beethoven: { wikiId: 'beethoven', caption: 'السيمفونية الخامسة — بيتهوفن' },
-  beethoven_5: { wikiId: 'beethoven', caption: 'السيمفونية الخامسة — بيتهوفن' },
-  fur_elise: { wikiId: 'beethoven', caption: 'مقطوعة فور إليز — بيتهوفن' },
-  wedding: { wikiId: 'wedding_arch', caption: 'موسيقى الزفاف والزفة' },
-  wedding_march: { wikiId: 'wedding_arch', caption: 'موسيقى الزفاف (Wedding March)' },
-  piano: { localRel: 'clues/piano_keys.jpg', caption: 'عزف البيانو' },
-  piano_scale: { localRel: 'clues/piano_keys.jpg', caption: 'السلم الموسيقي على البيانو' },
-  oud: { wikiId: 'oud_inst', caption: 'عزف العود الشرقي' },
-  oriental_hijaz: { wikiId: 'oud_inst', caption: 'مقام الحجاز الشرقي — العود' },
-  darbuka: { wikiId: 'darbuka', caption: 'إيقاع الطبلة' },
-  violin: { wikiId: 'violin_inst', caption: 'عزف الكمان' },
-  mission_impossible: { wikiId: 'camera_obj', caption: 'موسيقى Mission: Impossible' },
-  bell: { wikiId: 'bell_obj', caption: 'رنين الجرس' },
-  church_bells: { wikiId: 'bell_obj', caption: 'أجراس الكنيسة' },
-  thunder: { wikiId: 'lightning_bolt', caption: 'صوت الرعد والبرق' },
-  thunderstorm: { wikiId: 'lightning_bolt', caption: 'رعد وعاصفة' },
-  rain: { wikiId: 'cloud', caption: 'تساقط المطر' },
-  camera: { wikiId: 'camera_obj', caption: 'غالق الكاميرا' },
-  applause: { localRel: 'celebration-bg.jpg', caption: 'تصفيق الجمهور' },
-  clapping: { localRel: 'celebration-bg.jpg', caption: 'تصفيق الجمهور' },
-  // Exact real-recording keys from f28ef787 soundGame.ts:
-  sheep: { localRel: 'real/sheep.jpg', caption: 'خروف' },
+  rev_rooster: { wikiId: 'rooster', caption: 'صياح ديك' },
   hen: { localRel: 'real/chicken.jpg', caption: 'دجاجة' },
+  sheep: { localRel: 'real/sheep.jpg', caption: 'خروف' },
+  frog: { wikiId: 'frog', caption: 'نقيق الضفدع' },
+  cricket: { wikiId: 'cricket_bug', caption: 'صرصور الليل' },
   crickets: { wikiId: 'cricket_bug', caption: 'صرصور الليل' },
   footsteps: { wikiId: 'footprints', caption: 'خطوات المشي' },
-  siren: { wikiId: 'ambulance', caption: 'صفارة سيارة إسعاف أو شرطة' },
+  clapping: { localRel: 'celebration-bg.jpg', caption: 'تصفيق الجمهور' },
+  happy_birthday: { wikiId: 'birthday_cake', caption: 'كعكة عيد الميلاد' },
   helicopter: { wikiId: 'helicopter', caption: 'مروحية (هليكوبتر)' },
-  keyboard_typing: { wikiId: 'keyboard', caption: 'الكتابة على لوحة المفاتيح' },
-  clock_alarm: { wikiId: 'clock', caption: 'منبّه الساعة' },
-  door_wood_creaks: { wikiId: 'door_obj', caption: 'باب خشبي' },
-  rev_door_wood_knock: { wikiId: 'door_obj', caption: 'طرق على الباب' },
-  crackling_fire: { wikiId: 'fire_flame', caption: 'نار مشتعلة بالحطب' },
-  engine: { wikiId: 'ferrari_real', caption: 'محرّك سيارة' },
+  train: { wikiId: 'shinkansen', caption: 'القطار' },
+  train_horn: { wikiId: 'shinkansen', caption: 'بوق القطار' },
+  airplane: { wikiId: 'airplane', caption: 'الطائرة' },
   sea_waves: { wikiId: 'ocean', caption: 'أمواج وشاطئ البحر' },
-  gran_vals: { wikiId: 'nokia_phone', caption: 'نغمة نوكيا (Gran Vals)' },
+  church_bells: { wikiId: 'bell_obj', caption: 'أجراس الكنيسة' },
+  thunderstorm: { wikiId: 'lightning_bolt', caption: 'رعد وعاصفة' },
+  keyboard_typing: { wikiId: 'keyboard', caption: 'لوحة المفاتيح' },
+  crackling_fire: { wikiId: 'fire_flame', caption: 'نار مشتعلة بالحطب' },
   korobeiniki: { wikiId: 'arcade', caption: 'لعبة تتريس (Tetris)' },
+  twinkle_star: { wikiId: 'telescope', caption: 'أغنية النجوم (Twinkle Twinkle)' },
+  wedding_march: { wikiId: 'wedding_arch', caption: 'موسيقى الزفاف' },
   i_piano: { localRel: 'clues/piano_keys.jpg', caption: 'آلة البيانو' },
   i_organ: { localRel: 'clues/piano_keys.jpg', caption: 'آلة الأرغن (الأورغ)' },
   i_guitar: { wikiId: 'guitar_inst', caption: 'آلة الغيتار' },
   i_violin: { wikiId: 'violin_inst', caption: 'آلة الكمان' },
   i_cello: { wikiId: 'violin_bow', caption: 'آلة التشيلو' },
+  i_trumpet: { wikiId: 'snd_trumpet', caption: 'آلة البوق (Trumpet)' },
+  i_sax: { wikiId: 'snd_sax', caption: 'آلة الساكسفون (Saxophone)' },
+  i_flute: { wikiId: 'snd_flute', caption: 'آلة الفلوت (Flute)' },
+  i_harp: { wikiId: 'snd_harp', caption: 'آلة القيثارة (Harp)' },
+  i_xylophone: { wikiId: 'snd_xylophone', caption: 'آلة الإكسيليفون (Xylophone)' },
+  i_clarinet: { wikiId: 'snd_clarinet', caption: 'آلة الكلارينيت (Clarinet)' },
+  i_trombone: { wikiId: 'snd_trombone', caption: 'آلة الترومبون (Trombone)' },
+  crow: { wikiId: 'snd_crow', caption: 'الغراب (Crow)' },
+  rev_crow: { wikiId: 'snd_crow', caption: 'نعيق الغراب' },
+  fireworks: { wikiId: 'snd_fireworks', caption: 'الألعاب النارية' },
+  brushing_teeth: { wikiId: 'snd_toothbrush', caption: 'تنظيف الأسنان بالفرشاة' },
+  vacuum_cleaner: { wikiId: 'snd_vacuum', caption: 'المكنسة الكهربائية' },
+  washing_machine: { wikiId: 'snd_washer', caption: 'غسالة الملابس' },
+  chainsaw: { wikiId: 'snd_chainsaw', caption: 'المنشار الكهربائي' },
+  hand_saw: { wikiId: 'snd_chainsaw', caption: 'المنشار اليدوي' },
+  beethoven_5: { wikiId: 'beethoven', caption: 'السيمفونية الخامسة — بيتهوفن' },
+  fur_elise: { wikiId: 'beethoven', caption: 'إلى إليزا — بيتهوفن' },
   ode_to_joy: { wikiId: 'beethoven', caption: 'نشيد الفرح — بيتهوفن' },
   turkish_march: { wikiId: 'mozart', caption: 'المارش التركي — موتسارت' },
   vivaldi_spring: { wikiId: 'spring_flowers', caption: 'الربيع — الفصول الأربعة لفيفالدي' },
   hijaz_scale: { wikiId: 'oud_inst', caption: 'مقام الحجاز الشرقي' },
-  rev_dog: { wikiId: 'dog', caption: 'نباح كلب' },
-  rev_rooster: { wikiId: 'rooster', caption: 'صياح ديك' },
-  rev_cat: { wikiId: 'cat', caption: 'مواء قطة' },
-  rev_cow: { wikiId: 'cow', caption: 'خوار بقرة' },
 };
 
 /**
- * Multi-photo thematic pools per category so even abstract questions (grammar, idioms, math riddles)
- * rotate across rich varied real photos instead of repeating 1 single generic card!
+ * 100% NEUTRAL, NON-COMPETING CATEGORY BACKDROPS!
+ * STRICT TRIVIA RULE: NEVER place a specific competing movie, character, car brand, company logo,
+ * dish, country landmark, vehicle, animal, sport, or musical instrument in a fallback pool!
+ * That guarantees ZERO wrong answers are ever reflected in a Question or Answer image.
  */
-const CATEGORY_SCENE_POOLS: Record<string, Array<{ wikiId?: string; localRel?: string; caption: string }>> = {
+const NEUTRAL_CATEGORY_POOLS: Record<string, Array<{ wikiId?: string; entId?: string; localRel?: string; caption: string }>> = {
+  'foreign-movies': [
+    { localRel: 'clues/cinema.jpg', caption: 'أفلام ومسلسلات عالمية' },
+    { localRel: 'real/popcorn.jpg', caption: 'ليلة سينما ومسلسلات' },
+  ],
   marvel: [
-    { localRel: 'fandoms/marvel_stark_tower.jpg', caption: 'عالم مارفل — برج ستارك' },
-    { localRel: 'fandoms/marvel_wakanda.jpg', caption: 'عالم مارفل — واكاندا' },
-    { localRel: 'fandoms/marvel_asgard.jpg', caption: 'عالم مارفل — أسغارد' },
-    { localRel: 'fandoms/marvel_infinity_stones.jpg', caption: 'عالم مارفل — الأحجار الأبدية' },
-    { localRel: 'fandoms/marvel_sanctum.jpg', caption: 'عالم مارفل — المعبد السحري' },
-    { localRel: 'fandoms/marvel_web_nyc.jpg', caption: 'عالم مارفل — نيويورك' },
-    { localRel: 'fandoms/marvel_quantum.jpg', caption: 'عالم مارفل — عالم الكم' },
-    { localRel: 'fandoms/marvel_shawarma.jpg', caption: 'عالم مارفل — المنتقمون' },
+    { localRel: 'cats/marvel.jpg', caption: 'عالم مارفل السينمائي (MCU)' },
+    { localRel: 'clues/cinema.jpg', caption: 'أفلام مارفل' },
   ],
   'harry-potter': [
-    { localRel: 'fandoms/hp_hogwarts_express.jpg', caption: 'هاري بوتر — قطار هوغوورتس' },
-    { localRel: 'fandoms/hp_great_hall.jpg', caption: 'هاري بوتر — القاعة الكبرى' },
-    { localRel: 'fandoms/hp_sorting_hat.jpg', caption: 'هاري بوتر — قبعة التنسيق' },
-    { localRel: 'fandoms/hp_diagon_alley.jpg', caption: 'هاري بوتر — حارة دياغون' },
-    { localRel: 'fandoms/hp_wands_shop.jpg', caption: 'هاري بوتر — عصي أوليفاندر' },
-    { localRel: 'fandoms/hp_patronus_stag.jpg', caption: 'هاري بوتر — الغابة السحرية' },
+    { localRel: 'real/old_library.jpg', caption: 'عالم هاري بوتر السحري' },
+    { localRel: 'real/alnwick.jpg', caption: 'عالم السحر — Harry Potter' },
   ],
   lotr: [
-    { localRel: 'fandoms/lotr_shire.jpg', caption: 'سيد الخواتم — المقاطعة' },
-    { localRel: 'fandoms/lotr_rivendell.jpg', caption: 'سيد الخواتم — ريفنديل' },
-    { localRel: 'fandoms/lotr_moria.jpg', caption: 'سيد الخواتم — مناجم موريا' },
-    { localRel: 'fandoms/lotr_helms_deep.jpg', caption: 'سيد الخواتم — هلمز ديب' },
-    { localRel: 'fandoms/lotr_minas_tirith.jpg', caption: 'سيد الخواتم — ميناس تيريث' },
-    { localRel: 'fandoms/lotr_mount_doom.jpg', caption: 'سيد الخواتم — موردور' },
+    { localRel: 'cats/lotr.jpg', caption: 'ثلاثية سيد الخواتم (Lord of the Rings)' },
+    { localRel: 'clues/cinema.jpg', caption: 'الأرض الوسطى — LOTR' },
   ],
   ninjago: [
-    { localRel: 'fandoms/ninjago_monastery.jpg', caption: 'نينجاغو — دير السبينجيتسو' },
-    { localRel: 'fandoms/ninjago_bounty.jpg', caption: 'نينجاغو — سفينة القدر' },
-    { localRel: 'fandoms/ninjago_weapons.jpg', caption: 'نينجاغو — الأسلحة الذهبية' },
-    { localRel: 'fandoms/ninjago_dragon.jpg', caption: 'نينجاغو — التنين الأخضر' },
-    { localRel: 'fandoms/ninjago_serpentine.jpg', caption: 'نينجاغو — معبد السيربنتين' },
+    { entId: 'ninjago_movie', caption: 'عالم LEGO Ninjago' },
+    { localRel: 'real/toy_bricks.jpg', caption: 'نينجاغو — LEGO' },
   ],
   'kpop-demon-hunters': [
-    { localRel: 'fandoms/kpop_huntrx_stage.jpg', caption: 'K-Pop Demon Hunters — المسرح' },
-    { localRel: 'fandoms/kpop_honmoon.jpg', caption: 'K-Pop Demon Hunters — الهونمون' },
-    { localRel: 'fandoms/kpop_saja_stage.jpg', caption: 'K-Pop Demon Hunters — ساجا بويز' },
-    { localRel: 'fandoms/kpop_korean_tiger.jpg', caption: 'K-Pop Demon Hunters — ديربي وسوسي' },
-    { localRel: 'fandoms/kpop_energy_sword.jpg', caption: 'K-Pop Demon Hunters — أسلحة الصائدات' },
+    { entId: 'kpop_poster', caption: 'فيلم KPop Demon Hunters' },
+    { localRel: 'real/concert.jpg', caption: 'مسرح KPop Demon Hunters' },
   ],
   'thats-so-raven': [
-    { localRel: 'fandoms/raven_fashion_studio.jpg', caption: 'That\'s So Raven — عالم الأزياء' },
-    { localRel: 'fandoms/raven_chill_grill.jpg', caption: 'That\'s So Raven — Chill Grill' },
-    { localRel: 'fandoms/raven_vision_glow.jpg', caption: 'That\'s So Raven — الرؤية المستقبلية' },
-    { wikiId: 'golden_gate', caption: 'سان فرانسيسكو — That\'s So Raven' },
+    { entId: 'raven_logo', caption: "مسلسل That's So Raven" },
+    { localRel: 'real/golden_gate.jpg', caption: "سان فرانسيسكو — That's So Raven" },
   ],
   'zack-and-cody': [
-    { localRel: 'fandoms/zack_tipton_lobby.jpg', caption: 'Zack & Cody — فندق تيبتون' },
-    { localRel: 'fandoms/zack_candy_counter.jpg', caption: 'Zack & Cody — كشك الحلوى' },
-    { wikiId: 'cruise_ship', caption: 'Zack & Cody — السفينة S.S. Tipton' },
-    { wikiId: 'boston', caption: 'بوسطن — فندق تيبتون' },
+    { entId: 'zack_show_alt', caption: 'The Suite Life of Zack & Cody' },
+    { localRel: 'real/boston.jpg', caption: 'بوسطن — Zack & Cody' },
+  ],
+  'sham-drama': [
+    { localRel: 'hero-courtyard.jpg', caption: 'الدراما الشامية والعربية' },
+    { localRel: 'cats/sham_drama.jpg', caption: 'نجوم الدراما العربية' },
+  ],
+  'special-bab-al-hara': [
+    { localRel: 'hero-courtyard.jpg', caption: 'أجواء الحارة الشامية' },
+    { localRel: 'cats/sham_drama.jpg', caption: 'ليالي الدراما الشامية' },
+  ],
+  anime: [
+    { localRel: 'cats/anime.jpg', caption: 'عالم الأنمي والمانجا' },
+    { localRel: 'real/torii.jpg', caption: 'أنمي وسبيستون' },
+  ],
+  'kids-spacetoon': [
+    { entId: 'ani_spacetoon', caption: 'قناة شباب المستقبل — سبيستون' },
+    { localRel: 'cats/kids_spacetoon.jpg', caption: 'ذكريات سبيستون' },
+  ],
+  'kids-cartoons': [
+    { localRel: 'cats/kids_cartoons.jpg', caption: 'عالم ديزني والكرتون' },
+    { localRel: 'real/popcorn.jpg', caption: 'أفلام الكرتون' },
+  ],
+  'kids-heroes': [
+    { localRel: 'cats/kids_heroes.jpg', caption: 'أبطال الكرتون والمغامرات' },
+    { localRel: 'cats/kids_cartoons.jpg', caption: 'عالم الأبطال' },
+  ],
+  'video-games': [
+    { localRel: 'clues/controller.jpg', caption: 'عالم ألعاب الفيديو' },
+    { localRel: 'real/retro_pad.jpg', caption: 'ألعاب الفيديو' },
+  ],
+  'kids-gaming': [
+    { localRel: 'cats/kids_gaming.jpg', caption: 'ألعاب الفيديو للأطفال' },
+    { localRel: 'clues/controller.jpg', caption: 'عالم الألعاب' },
+  ],
+  // Non-entertainment categories — STRICTLY neutral (0 competing cars, brands, dishes, countries, animals, instruments!)
+  cars: [
+    { localRel: 'cats/cars.jpg', caption: 'عالم السيارات والمحركات' },
+    { localRel: 'clues/traffic_light.jpg', caption: 'تحدي السيارات' },
+  ],
+  'global-brands': [
+    { localRel: 'cats/brands.jpg', caption: 'الشركات والبراندات العالمية' },
+    { localRel: 'clues/grocery_cart.jpg', caption: 'عالم العلامات التجارية' },
+  ],
+  supermarket: [
+    { localRel: 'clues/grocery_cart.jpg', caption: 'السوبر ماركت السعودي والشامي' },
+    { localRel: 'cats/supermarket.jpg', caption: 'منتجات السوبر ماركت' },
+  ],
+  'food-world': [
+    { localRel: 'cats/food.jpg', caption: 'أكلات الشام والعالم' },
+    { localRel: 'hero-courtyard.jpg', caption: 'المطبخ الشرقي والعالمي' },
+  ],
+  'kids-food': [
+    { localRel: 'cats/kids_food.jpg', caption: 'أكلات وحلويات للأطفال' },
+    { localRel: 'cats/food.jpg', caption: 'أشهى المأكولات' },
+  ],
+  'bilad-al-sham': [
+    { localRel: 'cats/bilad_sham.jpg', caption: 'بلاد الشام — سوريا ولبنان والأردن وفلسطين' },
+    { localRel: 'hero-courtyard.jpg', caption: 'تراث وجمال بلاد الشام' },
+  ],
+  'kids-sham': [
+    { localRel: 'cats/kids_sham.jpg', caption: 'بلاد الشام للأطفال' },
+    { localRel: 'hero-courtyard.jpg', caption: 'بيوت وتراث بلاد الشام' },
+  ],
+  'special-sham-nights': [
+    { localRel: 'hero-courtyard.jpg', caption: 'ليالي الشام الأصيلة' },
+    { localRel: 'cats/bilad_sham.jpg', caption: 'سحر بلاد الشام' },
+  ],
+  geography: [
+    { wikiId: 'map_obj', caption: 'خريطة العالم والجغرافيا' },
+    { wikiId: 'compass_obj', caption: 'بوصلة الاستكشاف' },
+  ],
+  'world-music': [
+    { localRel: 'cats/music.jpg', caption: 'عالم الأغاني والطرب' },
+    { localRel: 'real/concert.jpg', caption: 'أنغام وموسيقى' },
+  ],
+  'sports-misc': [
+    { localRel: 'clues/olympic_rings.jpg', caption: 'الألعاب الأولمبية والرياضات' },
+    { localRel: 'cats/sports.jpg', caption: 'عالم الرياضة' },
+  ],
+  'kids-vehicles': [
+    { localRel: 'cats/kids_vehicles.jpg', caption: 'وسائل المواصلات والمركبات' },
+    { localRel: 'clues/traffic_light.jpg', caption: 'الطرق والمركبات' },
+  ],
+  'kids-animals': [
+    { localRel: 'cats/kids_animals.jpg', caption: 'عالم الحيوان والطبيعة' },
+    { wikiId: 'forest_green', caption: 'الطبيعة والبرية' },
+  ],
+  'kids-garden': [
+    { localRel: 'cats/kids_garden.jpg', caption: 'الطبيعة والغابة والبستان' },
+    { wikiId: 'garden_orchard', caption: 'بستان الطبيعة' },
+  ],
+  'kids-colors': [
+    { wikiId: 'rainbow', caption: 'ألوان قوس قزح' },
+    { localRel: 'cats/kids_colors.jpg', caption: 'عالم الألوان والأشكال' },
   ],
   quran: [
-    { wikiId: 'quran_manuscript', caption: 'المصحف الشريف' },
-    { wikiId: 'kaaba', caption: 'المسجد الحرام — مكة المكرمة' },
-    { wikiId: 'prophets_mosque', caption: 'المسجد النبوي الشريف' },
-    { wikiId: 'al_aqsa', caption: 'المسجد الأقصى المبارك' },
-    { wikiId: 'islamic_calligraphy', caption: 'الخط العربي والقرآن' },
-    { wikiId: 'crescent_moon', caption: 'نور الهلال' },
+    { wikiId: 'quran_manuscript', caption: 'القرآن الكريم' },
+    { wikiId: 'islamic_calligraphy', caption: 'آيات الذكر الحكيم' },
+    { wikiId: 'crescent_moon', caption: 'نور القرآن' },
   ],
   islamic: [
-    { wikiId: 'kaaba', caption: 'مكة المكرمة' },
-    { wikiId: 'prophets_mosque', caption: 'المدينة المنورة' },
-    { wikiId: 'umayyad_mosque', caption: 'الجامع الأموي الكبير' },
-    { wikiId: 'cordoba_mosque', caption: 'الحضارة الأندلسية — قرطبة' },
-    { wikiId: 'qarawiyyin', caption: 'جامع القرويين التاريخي' },
-    { wikiId: 'astrolabe', caption: 'علوم الحضارة الإسلامية' },
+    { wikiId: 'islamic_calligraphy', caption: 'التاريخ والحضارة الإسلامية' },
+    { wikiId: 'crescent_moon', caption: 'قصص الأنبياء والإسلام' },
+    { wikiId: 'quran_manuscript', caption: 'التراث الإسلامي' },
   ],
   'kids-islamic': [
-    { wikiId: 'kaaba', caption: 'الكعبة المشرفة' },
-    { wikiId: 'prophets_mosque', caption: 'المسجد النبوي' },
-    { wikiId: 'quran_manuscript', caption: 'القرآن وقصص الأنبياء' },
-    { wikiId: 'crescent_moon', caption: 'هلال الإسلام' },
+    { wikiId: 'crescent_moon', caption: 'قصص الأنبياء للأطفال' },
+    { wikiId: 'quran_manuscript', caption: 'نور الإسلام' },
+    { wikiId: 'islamic_calligraphy', caption: 'تعاليم الإسلام' },
+  ],
+  'special-quran-1': [
+    { wikiId: 'quran_manuscript', caption: 'الجزء الأول من القرآن الكريم' },
+    { wikiId: 'islamic_calligraphy', caption: 'آيات الجزء الأول' },
+  ],
+  'ramadan-2026': [
+    { localRel: 'clues/fanous.jpg', caption: 'فانوس رمضان المبارك' },
+    { wikiId: 'crescent_moon', caption: 'هلال شهر رمضان' },
   ],
   'arabic-lang': [
-    { wikiId: 'islamic_calligraphy', caption: 'جمال الخط العربي' },
-    { wikiId: 'library', caption: 'كنوز الأدب واللغة' },
+    { wikiId: 'islamic_calligraphy', caption: 'جمال الخط واللغة العربية' },
+    { wikiId: 'library', caption: 'كنوز الأدب العربي' },
     { wikiId: 'dictionary', caption: 'المعجم العربي' },
-    { wikiId: 'pencil_notebook', caption: 'فنون الكتابة العربية' },
   ],
   'nahou-irab': [
     { wikiId: 'islamic_calligraphy', caption: 'النحو والإعراب' },
-    { wikiId: 'dictionary', caption: 'قواعد اللغة العربية' },
-    { wikiId: 'pencil_notebook', caption: 'الإعراب الصحيح' },
+    { wikiId: 'pencil_notebook', caption: 'قواعد اللغة العربية' },
   ],
   'kalimat-arabia': [
-    { wikiId: 'islamic_calligraphy', caption: 'مفردات اللغة العربية' },
     { wikiId: 'dictionary', caption: 'معاني الكلمات العربية' },
-    { wikiId: 'library', caption: 'تراث الكلمة العربية' },
+    { wikiId: 'islamic_calligraphy', caption: 'مفردات اللغة العربية' },
   ],
   'english-lang': [
-    { wikiId: 'shakespeare', caption: 'English Literature' },
-    { wikiId: 'dictionary', caption: 'English Vocabulary & Grammar' },
-    { wikiId: 'big_ben', caption: 'London — English Language' },
-    { wikiId: 'library', caption: 'Classic Library' },
+    { wikiId: 'dictionary', caption: 'English Language & Grammar' },
+    { wikiId: 'library', caption: 'English Literature' },
   ],
   'kalimat-english': [
-    { wikiId: 'dictionary', caption: 'English Words' },
-    { wikiId: 'library', caption: 'English Vocabulary' },
-    { wikiId: 'pencil_notebook', caption: 'Word Challenge' },
+    { wikiId: 'dictionary', caption: 'English Vocabulary' },
+    { wikiId: 'pencil_notebook', caption: 'English Words Challenge' },
   ],
   'brain-teasers-ar': [
-    { localRel: 'clues/chess_puzzle.jpg', caption: 'لغز وتفكير عميق' },
+    { localRel: 'clues/chess_puzzle.jpg', caption: 'ألغاز وتفكير عميق' },
     { localRel: 'clues/rubiks_cube.jpg', caption: 'تحدي الذكاء' },
     { wikiId: 'hourglass', caption: 'فكّر بذكاء' },
-    { wikiId: 'compass_obj', caption: 'اكتشف الحل' },
   ],
   'brain-teasers-en': [
     { localRel: 'clues/rubiks_cube.jpg', caption: 'Brain Teaser Challenge' },
     { localRel: 'clues/chess_puzzle.jpg', caption: 'Logic & Riddles' },
     { wikiId: 'hourglass', caption: 'Think Fast' },
-    { wikiId: 'magnifying_glass', caption: 'Spot the Clue' },
   ],
   'sham-slang': [
-    { localRel: 'hero-courtyard.jpg', caption: 'البيت الدمشقي الأصيل' },
-    { localRel: 'clues/dallah.jpg', caption: 'جلسة القهوة والأمثال الشامية' },
-    { wikiId: 'umayyad_mosque', caption: 'أصالة الشام' },
-    { wikiId: 'raouche', caption: 'لهجات بلاد الشام' },
+    { localRel: 'hero-courtyard.jpg', caption: 'البيت الدمشقي والأمثال الشامية' },
+    { localRel: 'cats/sham_slang.jpg', caption: 'لهجات وأمثال بلاد الشام' },
+  ],
+  'kids-riddles': [
+    { wikiId: 'brain_puzzle', caption: 'فوازير وألغاز للصغار' },
+    { localRel: 'clues/rubiks_cube.jpg', caption: 'تحدي الحزازير' },
+    { wikiId: 'hourglass', caption: 'فكّر بسرعة!' },
   ],
   'kids-reverse': [
     { localRel: 'clues/rubiks_cube.jpg', caption: 'اقلب الحروف!' },
     { wikiId: 'pencil_notebook', caption: 'لعبة الكلمات المعكوسة' },
-    { wikiId: 'magnifying_glass', caption: 'فك الشيفرة السريعة' },
-  ],
-  geography: [
-    { wikiId: 'map_obj', caption: 'خريطة العالم والجغرافيا' },
-    { wikiId: 'compass_obj', caption: 'بوصلة الاستكشاف' },
-    { wikiId: 'mountain_peak', caption: 'تضاريس وجبال العالم' },
-    { wikiId: 'ocean', caption: 'بحار ومحيطات العالم' },
-    { wikiId: 'island_obj', caption: 'جزر ومعالم الأرض' },
-    { wikiId: 'desert', caption: 'صحاري وعجائب الطبيعة' },
-  ],
-  'bilad-al-sham': [
-    { wikiId: 'umayyad_mosque', caption: 'دمشق — بلاد الشام' },
-    { wikiId: 'raouche', caption: 'بيروت — بلاد الشام' },
-    { wikiId: 'petra_real', caption: 'البتراء — بلاد الشام' },
-    { wikiId: 'al_aqsa', caption: 'القدس — بلاد الشام' },
-    { wikiId: 'baalbek', caption: 'بعلبك — آثار الشام' },
-    { wikiId: 'citadel_aleppo', caption: 'قلعة حلب التاريخية' },
-  ],
-  'kids-sham': [
-    { wikiId: 'umayyad_mosque', caption: 'أصالة دمشق والشام' },
-    { wikiId: 'petra_real', caption: 'عجائب البتراء في الأردن' },
-    { wikiId: 'cedars_god', caption: 'أرز لبنان الأخضر' },
-    { wikiId: 'dome_of_rock', caption: 'القدس وفلسطين الجميلة' },
-    { localRel: 'hero-courtyard.jpg', caption: 'بيوت وحارات بلاد الشام' },
-  ],
-  'sham-drama': [
-    { localRel: 'hero-courtyard.jpg', caption: 'الحارة والبيت الشامي' },
-    { wikiId: 'umayyad_mosque', caption: 'أجواء الدراما الدمشقية' },
-    { localRel: 'clues/dallah.jpg', caption: 'جلسة الحارة الشامية' },
-    { wikiId: 'citadel_aleppo', caption: 'عراقة الشام والدراما' },
-    { wikiId: 'camera_obj', caption: 'كواليس الدراما الشامية' },
-  ],
-  'special-bab-al-hara': [
-    { localRel: 'hero-courtyard.jpg', caption: 'أجواء الحارة الشامية' },
-    { wikiId: 'umayyad_mosque', caption: 'دمشق القديمة' },
-    { localRel: 'clues/dallah.jpg', caption: 'مضافة الحارة' },
-    { wikiId: 'hama_norias', caption: 'تراث الشام الأصيل' },
-  ],
-  'special-sham-nights': [
-    { localRel: 'hero-courtyard.jpg', caption: 'ليالي الشام الأصيلة' },
-    { wikiId: 'umayyad_mosque', caption: 'سحر دمشق' },
-    { wikiId: 'raouche', caption: 'كورنيش بيروت' },
-    { wikiId: 'petra_real', caption: 'سحر الأردن' },
-    { wikiId: 'al_aqsa', caption: 'عبق القدس' },
-  ],
-  'special-quran-1': [
-    { wikiId: 'quran_manuscript', caption: 'المصحف الشريف — الجزء الأول' },
-    { wikiId: 'kaaba', caption: 'المسجد الحرام' },
-    { wikiId: 'prophets_mosque', caption: 'المسجد النبوي الشريف' },
-    { wikiId: 'islamic_calligraphy', caption: 'آيات الذكر الحكيم' },
-  ],
-  'ramadan-2026': [
-    { localRel: 'clues/fanous.jpg', caption: 'فانوس رمضان المبارك' },
-    { wikiId: 'crescent_moon', caption: 'هلال شهر رمضان' },
-    { wikiId: 'qatayef', caption: 'حلويات رمضان الشامية' },
-    { wikiId: 'date_palm', caption: 'إفطار رمضان والتمر' },
-    { wikiId: 'umayyad_mosque', caption: 'أجواء ليالي رمضان' },
-  ],
-  'turkish-drama': [
-    { wikiId: 'hagia_sophia', caption: 'إسطنبول — الدراما التركية' },
-    { wikiId: 'topkapi', caption: 'قصور إسطنبول التاريخية' },
-    { wikiId: 'cappadocia', caption: 'جمال تركيا وكبادوكيا' },
-    { wikiId: 'turkish_tea', caption: 'الشاي التركي وأجواء المسلسلات' },
-  ],
-  'foreign-movies': [
-    { wikiId: 'netflix_hq', caption: 'عالم الأفلام والمسلسلات' },
-    { wikiId: 'camera_obj', caption: 'كاميرا السينما وهوليوود' },
-    { wikiId: 'sony_hq', caption: 'استوديوهات السينما العالمية' },
-    { wikiId: 'star_wars', caption: 'ملحمة السينما العالمية' },
-    { wikiId: 'golden_gate', caption: 'مواقع تصوير السينما' },
-  ],
-  anime: [
-    { wikiId: 'tokyo_skytree', caption: 'طوكيو — عاصمة الأنمي' },
-    { wikiId: 'mount_fuji', caption: 'اليابان — عالم الأنمي والمانجا' },
-    { wikiId: 'sword_obj', caption: 'قتالات ومعارك الأنمي' },
-    { wikiId: 'bamboo_forest', caption: 'عالم الأنمي الياباني' },
-    { wikiId: 'lightning_bolt', caption: 'القوى الخارقة في الأنمي' },
-    { wikiId: 'fire_flame', caption: 'روح الحماس في الأنمي' },
-  ],
-  'video-games': [
-    { localRel: 'clues/controller.jpg', caption: 'عالم ألعاب الفيديو' },
-    { wikiId: 'ps5', caption: 'بلايستيشن وألعاب الكونسول' },
-    { wikiId: 'xbox_console', caption: 'أجهزة الجيل الجديد' },
-    { wikiId: 'nintendo_switch', caption: 'عالم نينتندو والألعاب' },
-    { wikiId: 'arcade', caption: 'كلاسيكيات ألعاب الفيديو' },
-    { wikiId: 'coin_gold', caption: 'تحديات ومراحل الألعاب' },
-  ],
-  'kids-gaming': [
-    { localRel: 'clues/controller.jpg', caption: 'ألعاب الأطفال الممتعة' },
-    { wikiId: 'nintendo_switch', caption: 'نينتندو والمغامرات' },
-    { wikiId: 'ps5', caption: 'عالم البلايستيشن' },
-    { wikiId: 'lego_bricks', caption: 'ألعاب البناء والمغامرة' },
-    { wikiId: 'arcade', caption: 'ألعاب التحدي والمرح' },
-  ],
-  'football-world': [
-    { wikiId: 'bernabeu', caption: 'ملاعب كرة القدم الأوروبية' },
-    { wikiId: 'camp_nou', caption: 'ملاعب كرة القدم العالمية' },
-    { wikiId: 'anfield', caption: 'الدوريات الكبرى' },
-    { wikiId: 'old_trafford', caption: 'أعرق أندية العالم' },
-    { wikiId: 'ucl_trophy', caption: 'دوري أبطال أوروبا' },
-    { wikiId: 'san_siro', caption: 'تاريخ الكرة العالمية' },
-  ],
-  'football-legends': [
-    { wikiId: 'ballon_dor', caption: 'جائزة الكرة الذهبية والأساطير' },
-    { wikiId: 'wc_trophy', caption: 'أساطير المونديال' },
-    { wikiId: 'ucl_trophy', caption: 'أبطال الكرة العالمية' },
-    { wikiId: 'wembley', caption: 'ملاعب الأساطير' },
-    { wikiId: 'maracana', caption: 'تاريخ نجوم كرة القدم' },
-    { localRel: 'clues/soccer_ball.jpg', caption: 'نجوم المستديرة' },
-  ],
-  'kids-football': [
-    { localRel: 'clues/soccer_ball.jpg', caption: 'نجوم كرة القدم للأطفال' },
-    { wikiId: 'camp_nou', caption: 'الملاعب العالمية الكبرى' },
-    { wikiId: 'bernabeu', caption: 'عالم الأندية والنجوم' },
-    { wikiId: 'wc_trophy', caption: 'كأس العالم والأبطال' },
-    { wikiId: 'ballon_dor', caption: 'أفضل لاعبي العالم' },
-  ],
-  'worldcup-cat': [
-    { wikiId: 'wc_trophy', caption: 'كأس العالم لكرة القدم' },
-    { wikiId: 'maracana', caption: 'ملاعب المونديال التاريخية' },
-    { wikiId: 'wembley', caption: 'ذكريات كأس العالم' },
-    { localRel: 'clues/soccer_ball.jpg', caption: 'كرة المونديال' },
-  ],
-  'worldcup-legends-2026': [
-    { wikiId: 'wc_trophy', caption: 'كأس العالم 2026' },
-    { wikiId: 'maracana', caption: 'تاريخ المونديال' },
-    { wikiId: 'ballon_dor', caption: 'أساطير كأس العالم' },
-    { localRel: 'clues/soccer_ball.jpg', caption: 'المونديال العالمي' },
-  ],
-  'sports-misc': [
-    { localRel: 'clues/olympic_rings.jpg', caption: 'الألعاب الأولمبية والرياضات' },
-    { localRel: 'clues/basketball.jpg', caption: 'عالم الرياضات المتنوعة' },
-    { wikiId: 'boxing_ring', caption: 'رياضات القوة والتحدي' },
-    { wikiId: 'f1_car', caption: 'رياضة السرعة والسباقات' },
-    { wikiId: 'baseball_bat', caption: 'الرياضات العالمية' },
-  ],
-  'world-music': [
-    { wikiId: 'oud_inst', caption: 'العود والطرب العربي الأصيل' },
-    { wikiId: 'violin_inst', caption: 'الآلات الوترية والموسيقى' },
-    { wikiId: 'guitar_inst', caption: 'الموسيقى العالمية' },
-    { localRel: 'clues/piano_keys.jpg', caption: 'أنغام البيانو والألحان' },
-    { wikiId: 'darbuka', caption: 'الإيقاع الشرقي' },
-    { wikiId: 'spotify_app', caption: 'عالم الأغاني والنجوم' },
-  ],
-  cars: [
-    { wikiId: 'ferrari_real', caption: 'عالم السيارات الرياضية' },
-    { wikiId: 'porsche', caption: 'هندسة السيارات العالمية' },
-    { wikiId: 'mercedes', caption: 'فخامة صناعة السيارات' },
-    { wikiId: 'bmw_car', caption: 'عالم المحركات والسرعة' },
-    { wikiId: 'lamborghini', caption: 'السيارات الخارقة' },
-    { wikiId: 'f1_car', caption: 'سباقات السرعة والمحركات' },
-  ],
-  'kids-vehicles': [
-    { wikiId: 'shinkansen', caption: 'القطارات ووسائل النقل' },
-    { wikiId: 'airplane', caption: 'الطائرات والسفر الجوي' },
-    { wikiId: 'fire_truck', caption: 'سيارات الخدمات والطوارئ' },
-    { wikiId: 'cruise_ship', caption: 'السفن والمواصلات البحرية' },
-    { wikiId: 'bus_red', caption: 'وسائل المواصلات البرية' },
-    { localRel: 'clues/traffic_light.jpg', caption: 'الطرق وإشارات المرور' },
-  ],
-  'global-brands': [
-    { wikiId: 'apple_store', caption: 'أشهر العلامات التجارية العالمية' },
-    { wikiId: 'nike_brand', caption: 'عالم الماركات والشعارات' },
-    { wikiId: 'amazon_hq', caption: 'شركات التكنولوجيا والتجارة' },
-    { wikiId: 'rolex', caption: 'الماركات الفاخرة' },
-    { wikiId: 'cocacola', caption: 'الشعارات العالمية الشهيرة' },
-    { wikiId: 'starbucks', caption: 'علامات عالمية يومية' },
-  ],
-  supermarket: [
-    { localRel: 'clues/grocery_cart.jpg', caption: 'السوبر ماركت السعودي والشامي' },
-    { wikiId: 'nestle_hq', caption: 'منتجات الرفوف اليومية' },
-    { wikiId: 'chocolate', caption: 'الحلويات والمقرمشات' },
-    { wikiId: 'cheese', caption: 'الألبان والأجبان' },
-  ],
-  'food-world': [
-    { wikiId: 'mansaf', caption: 'أشهى أطباق الشرق والعالم' },
-    { wikiId: 'pizza_real', caption: 'المطبخ الإيطالي والعالمي' },
-    { wikiId: 'sushi', caption: 'أطباق المطبخ الآسيوي' },
-    { wikiId: 'baklava', caption: 'الحلويات الشرقية الأصيلة' },
-    { wikiId: 'hummus', caption: 'المقبّلات والمطبخ الشامي' },
-    { wikiId: 'croissant', caption: 'المخبوزات العالمية' },
-  ],
-  'kids-food': [
-    { wikiId: 'pizza_real', caption: 'الأكلات اللذيذة للأطفال' },
-    { wikiId: 'ice_cream', caption: 'الحلويات والمثلجات' },
-    { wikiId: 'strawberry_cake', caption: 'المخبوزات والكيك' },
-    { wikiId: 'french_fries', caption: 'الوجبات السريعة المحبوبة' },
-    { localRel: 'clues/donut.jpg', caption: 'أطيب الحلويات' },
-  ],
-  'kids-animals': [
-    { wikiId: 'savanna', caption: 'مملكة الحيوانات والطبيعة' },
-    { wikiId: 'forest_green', caption: 'غابات وموائل الحيوانات' },
-    { wikiId: 'ocean', caption: 'عالم البحار والكائنات' },
-    { wikiId: 'desert', caption: 'حيوانات الصحراء والطبيعة' },
-    { wikiId: 'bamboo_forest', caption: 'حياة البرية المذهلة' },
-  ],
-  'kids-garden': [
-    { wikiId: 'garden_orchard', caption: 'بستان الفواكه والخضار' },
-    { wikiId: 'spring_flowers', caption: 'حديقة الزهور والطبيعة' },
-    { wikiId: 'forest_green', caption: 'الأشجار والنباتات' },
-    { wikiId: 'autumn_leaves', caption: 'فصول الطبيعة الجميلة' },
-    { localRel: 'clues/pineapple.jpg', caption: 'خيرات البستان' },
-  ],
-  'kids-colors': [
-    { wikiId: 'rainbow', caption: 'ألوان قوس قزح الزاهية' },
-    { wikiId: 'spring_flowers', caption: 'ألوان الزهور والطبيعة' },
-    { wikiId: 'sunset_horizon', caption: 'تدرجات ألوان السماء' },
-    { wikiId: 'autumn_leaves', caption: 'ألوان الطبيعة الدافئة' },
-    { wikiId: 'lego_bricks', caption: 'المكعبات والألوان المرحة' },
-  ],
-  'kids-riddles': [
-    { wikiId: 'brain_puzzle', caption: 'فوازير وألغاز ذكية' },
-    { wikiId: 'magnifying_glass', caption: 'ابحث عن الحل!' },
-    { wikiId: 'hourglass', caption: 'فكّر بسرعة!' },
-    { localRel: 'clues/rubiks_cube.jpg', caption: 'تحدي الفوازير' },
-    { wikiId: 'key_obj', caption: 'مفتاح اللغز' },
   ],
   'kids-emoji': [
     { wikiId: 'brain_puzzle', caption: 'خمّن الإيموجي!' },
-    { wikiId: 'magnifying_glass', caption: 'اقرأ الرموز بذكاء' },
     { wikiId: 'rainbow', caption: 'تحدي الرموز التعبيرية' },
-    { localRel: 'clues/rubiks_cube.jpg', caption: 'لعبة الإيموجي المرحة' },
-  ],
-  'kids-cartoons': [
-    { localRel: 'clues/castle.jpg', caption: 'عالم أفلام الكرتون الساحر' },
-    { wikiId: 'rainbow', caption: 'مغامرات الكرتون المرحة' },
-    { wikiId: 'lego_bricks', caption: 'شخصيات الكرتون المحبوبة' },
-    { wikiId: 'space_rocket', caption: 'عالم الخيال والرسوم المتحركة' },
-  ],
-  'kids-heroes': [
-    { wikiId: 'lightning_bolt', caption: 'عالم الأبطال والمغامرات' },
-    { wikiId: 'space_rocket', caption: 'مهمات الإنقاذ والبطولة' },
-    { localRel: 'clues/castle.jpg', caption: 'أبطال الكرتون الشجعان' },
-    { wikiId: 'fire_flame', caption: 'قوة الأبطال الخارقين' },
-  ],
-  'kids-spacetoon': [
-    { wikiId: 'space_rocket', caption: 'كواكب قناة سبيستون' },
-    { wikiId: 'saturn', caption: 'كواكب المغامرة والأكشن' },
-    { wikiId: 'tokyo_skytree', caption: 'كلاسيكيات الأنمي العربي' },
-    { localRel: 'clues/soccer_ball.jpg', caption: 'ذكريات سبيستون الذهبية' },
   ],
   'ibhas-shway': [
-    { wikiId: 'magnifying_glass', caption: 'ابحث بدقة وتركيز!' },
-    { wikiId: 'brain_puzzle', caption: 'قوة الملاحظة السريعة' },
-    { wikiId: 'telescope', caption: 'اكتشف الرمز المختلف' },
-    { localRel: 'clues/rubiks_cube.jpg', caption: 'تحدي البصر والتركيز' },
+    { wikiId: 'brain_puzzle', caption: 'ابحث بدقة وتركيز!' },
+    { localRel: 'clues/rubiks_cube.jpg', caption: 'قوة الملاحظة السريعة' },
   ],
   'jamad-hayawan': [
-    { wikiId: 'pencil_notebook', caption: 'لعبة إنسان حيوان جماد بلاد' },
-    { wikiId: 'map_obj', caption: 'جولة البلدان والحيوانات' },
-    { wikiId: 'compass_obj', caption: 'سرعة البديهة والحروف' },
-    { wikiId: 'savanna', caption: 'عالم الحيوان والطبيعة' },
-  ],
-  'khammen-sot': [
-    { localRel: 'hero-courtyard.jpg', caption: 'أصوات ومقولات الدراما الشامية' },
-    { wikiId: 'oud_inst', caption: 'عالم الأصوات والموسيقى' },
+    { wikiId: 'pencil_notebook', caption: 'إنسان حيوان جماد نبات' },
+    { wikiId: 'map_obj', caption: 'تحدي الحروف السريع' },
   ],
 };
 
 const WIKI_BY_ID = new Map(WIKI_ENTITY_PHOTOS.map((e) => [e.id, e]));
-const COUNTRY_LANDMARK_BY_ISO = new Map<string, (typeof WIKI_ENTITY_PHOTOS)[number]>();
+const ENT_BY_ID = new Map(ENTERTAINMENT_PHOTOS.map((e) => [e.id, e]));
+
+const COUNTRY_LANDMARK_BY_ISO = new Map<string, EntityPhotoEntry>();
 for (const e of WIKI_ENTITY_PHOTOS) {
   for (const t of e.tags) {
     if (t.startsWith('country_')) {
@@ -652,47 +436,58 @@ for (const e of WIKI_ENTITY_PHOTOS) {
   }
 }
 
-const FANDOM_TAG_BY_CAT: Record<string, string> = {
-  marvel: 'marvel',
-  'harry-potter': 'hp',
-  lotr: 'lotr',
-  ninjago: 'ninjago',
-  'kpop-demon-hunters': 'kpop',
-  'thats-so-raven': 'raven',
-  'zack-and-cody': 'zack',
-};
-
-const PREFERRED_TAG_BY_CAT: Record<string, string[]> = {
-  'bilad-al-sham': ['sham', 'place'],
-  'sham-drama': ['sham', 'drama'],
-  'sham-slang': ['sham'],
-  supermarket: ['market', 'food', 'brand'],
-  'football-world': ['football'],
-  'football-legends': ['football'],
-  'worldcup-cat': ['football', 'place'],
-  'kids-football': ['football'],
-  'sports-misc': ['sport'],
-  'world-music': ['music'],
-  'food-world': ['food', 'nature'],
-  'kids-food': ['food', 'nature'],
+/**
+ * STRICT domain tags per category — eliminates 100% of cross-genre hijacking
+ * (no gorillas in Anime, no cargo trains in Frozen, no wooden doors/Alps in Sham Drama, no fruits in Global Brands!).
+ */
+const STRICT_DOMAIN_TAGS: Record<string, string[]> = {
+  'foreign-movies': ['movie', 'actor'],
+  marvel: ['marvel', 'actor'],
+  'harry-potter': ['hp', 'actor'],
+  lotr: ['lotr', 'actor'],
+  ninjago: ['ninjago'],
+  'kpop-demon-hunters': ['kpop', 'actor'],
+  'thats-so-raven': ['raven', 'actor'],
+  'zack-and-cody': ['zack', 'actor'],
+  'sham-drama': ['sham_drama'],
+  'special-bab-al-hara': ['sham_drama'],
+  anime: ['anime'],
+  'kids-spacetoon': ['anime'],
+  'kids-cartoons': ['cartoon'],
+  'kids-heroes': ['cartoon'],
+  'video-games': ['gaming'],
+  'kids-gaming': ['gaming'],
   cars: ['car'],
   'global-brands': ['brand'],
+  supermarket: ['market', 'brand', 'food'],
+  'food-world': ['food', 'nature'],
+  'kids-food': ['food', 'nature'],
   'kids-animals': ['animal'],
-  'kids-garden': ['nature', 'animal'],
+  'kids-garden': ['nature'],
   'kids-vehicles': ['vehicle', 'car'],
-  'kids-gaming': ['gaming'],
-  'video-games': ['gaming'],
-  anime: ['anime', 'cartoon'],
-  'kids-spacetoon': ['anime', 'cartoon'],
-  'kids-cartoons': ['cartoon', 'animal'],
-  'kids-heroes': ['cartoon', 'animal'],
-  'turkish-drama': ['turkish', 'place'],
-  'foreign-movies': ['movie', 'actor'],
-  quran: ['islamic'],
-  islamic: ['islamic', 'place'],
-  'kids-islamic': ['islamic'],
-  geography: ['place'],
+  'world-music': ['music'],
+  'sports-misc': ['sport'],
+  quran: ['islamic', 'place', 'sham', 'nature', 'animal', 'food'],
+  islamic: ['islamic', 'place', 'sham', 'nature', 'animal', 'food'],
+  'kids-islamic': ['islamic', 'place', 'sham', 'nature', 'animal', 'food'],
+  'special-quran-1': ['islamic', 'place', 'sham', 'nature', 'animal', 'food'],
+  'bilad-al-sham': ['sham', 'place', 'food', 'nature'],
+  'kids-sham': ['sham', 'place', 'food', 'nature'],
+  'special-sham-nights': ['sham', 'place', 'food', 'nature'],
+  geography: ['place', 'sham', 'nature'],
 };
+
+/** Categories that are allowed to match FlagCDN country flags in general text */
+const ALLOW_FLAGS_CATS = new Set([
+  'geography', 'flags', 'kids-flags', 'bilad-al-sham', 'kids-sham', 'special-sham-nights',
+  'food-world', 'kids-food', 'cars', 'global-brands', 'sports-misc', 'world-music', 'supermarket',
+]);
+
+/** Riddles & language games: never match entity words inside the Question (prevents hints/distractions) */
+const NO_QUESTION_WORD_MATCH_CATS = new Set([
+  'brain-teasers-ar', 'brain-teasers-en', 'kids-riddles', 'kids-reverse', 'kids-colors',
+  'arabic-lang', 'english-lang', 'kalimat-arabia', 'kalimat-english', 'nahou-irab', 'sham-slang',
+]);
 
 function safeCatFallbackRel(artKey?: string): string {
   if (!artKey) return 'cats/bilad_sham.jpg';
@@ -723,7 +518,7 @@ function sanitizeQuestionCaption(caption: string, answerText: string): string {
     .toLowerCase()
     .replace(/[()«»"'،,.؟!—\-:]/g, ' ')
     .split(/\s+/)
-    .filter((w) => w.length >= 3 && !['في', 'من', 'على', 'إلى', 'عن', 'أو', 'مع', 'هذا', 'هذه', 'الذي', 'التي', 'رقم', 'مدينة', 'دولة', 'نادي', 'سورة'].includes(w));
+    .filter((w) => w.length >= 3 && !['في', 'من', 'على', 'إلى', 'عن', 'أو', 'مع', 'هذا', 'هذه', 'الذي', 'التي', 'رقم', 'مدينة', 'دولة', 'نادي', 'سورة', 'فيلم', 'مسلسل', 'سلسلة'].includes(w));
   const capLower = caption.toLowerCase();
   const leaks = ansWords.some((w) => capLower.includes(w));
   if (!leaks) return caption;
@@ -748,67 +543,26 @@ function isCountryNameInText(flagEntry: { nameAr: string; keywords: string[] }, 
   return false;
 }
 
-const ISLAMIC_CATS = new Set(['quran', 'islamic', 'kids-islamic', 'special-quran-1']);
-const ISLAMIC_ALLOWED_TAGS = new Set(['islamic', 'place', 'sham', 'nature', 'animal', 'food', 'object', 'vehicle']);
-const NO_QUESTION_WORD_MATCH_CATS = new Set([
-  'brain-teasers-ar', 'brain-teasers-en', 'kids-riddles', 'kids-reverse', 'kids-colors',
-  'arabic-lang', 'english-lang', 'kalimat-arabia', 'kalimat-english', 'nahou-irab', 'sham-slang',
-]);
-
-function collectCandidates(
-  searchText: string,
+function matchEntryList(
+  entries: Array<{ url?: string; relPath?: string; caption: string; tags: string[]; keywords: string[] }>,
+  lower: string,
+  forbidLower: string | null,
   forbiddenText: string | null,
-  catId: string | undefined,
+  allowedTags: string[] | undefined,
   fallbackRel: string,
-  excludeKey?: string
-): Candidate[] {
-  const lower = searchText.toLowerCase();
-  const forbidLower = forbiddenText ? forbiddenText.toLowerCase() : null;
-  const prefTags = catId ? PREFERRED_TAG_BY_CAT[catId] || [] : [];
-  const fandomTag = catId ? FANDOM_TAG_BY_CAT[catId] : undefined;
-  const isIslamicCat = Boolean(catId && ISLAMIC_CATS.has(catId));
-  const out: Candidate[] = [];
+  excludeKey: string | undefined,
+  baseBoost: number,
+  out: Candidate[]
+) {
+  for (const entry of entries) {
+    if (allowedTags && !entry.tags.some((t) => allowedTags.includes(t))) continue;
 
-  // 1. Bespoke local fandom & clue rules
-  for (const rule of BESPOKE_LOCAL_RULES) {
-    if (fandomTag && !rule.tags.includes(fandomTag)) continue;
-    if (isIslamicCat && !rule.tags.some((t) => ISLAMIC_ALLOWED_TAGS.has(t))) continue;
-    let bestKwLen = 0;
-    let matchedPrimary = false;
-    let anyForbidMatch = false;
-    const primaryKw = rule.keywords[0]?.toLowerCase() || '';
-    const primaryInForbid = Boolean(forbidLower && primaryKw && matchKeywordSafe(forbidLower, primaryKw));
-    for (let i = 0; i < rule.keywords.length; i++) {
-      const k = rule.keywords[i].toLowerCase();
-      if (forbidLower && matchKeywordSafe(forbidLower, k)) {
-        anyForbidMatch = true;
-      }
-      if (matchKeywordSafe(lower, k)) {
-        if (i === 0) matchedPrimary = true;
-        if (k.length > bestKwLen) bestKwLen = k.length;
-      }
-    }
-    const spoiled = anyForbidMatch && !(matchedPrimary && !primaryInForbid);
-    if (bestKwLen > 0 && !spoiled) {
-      const idKey = rule.relPath;
-      if (idKey === excludeKey) continue;
-      let score = bestKwLen * 10 + 18;
-      if (fandomTag && rule.tags.includes(fandomTag)) score += 45;
-      if (prefTags.some((t) => rule.tags.includes(t))) score += 20;
-      const cap = forbiddenText ? sanitizeQuestionCaption(rule.caption, forbiddenText) : rule.caption;
-      out.push({ relPath: rule.relPath, caption: cap, score, idKey });
-    }
-  }
-
-  // 2. Verified Wikimedia Commons 483 real-world photos
-  for (const entry of WIKI_ENTITY_PHOTOS) {
-    if (fandomTag && !entry.tags.includes(fandomTag) && !entry.tags.includes('actor')) continue;
-    if (isIslamicCat && !entry.tags.some((t) => ISLAMIC_ALLOWED_TAGS.has(t))) continue;
     let bestKwLen = 0;
     let matchedPrimary = false;
     let anyForbidMatch = false;
     const primaryKw = entry.keywords[0]?.toLowerCase() || '';
     const primaryInForbid = Boolean(forbidLower && primaryKw && matchKeywordSafe(forbidLower, primaryKw));
+
     for (let i = 0; i < entry.keywords.length; i++) {
       const k = entry.keywords[i].toLowerCase();
       if (forbidLower && matchKeywordSafe(forbidLower, k)) {
@@ -819,30 +573,52 @@ function collectCandidates(
         if (k.length > bestKwLen) bestKwLen = k.length;
       }
     }
+
+    // Strict anti-spoiler: if ANY keyword is in the Answer, reject unless it matched Q on its own primary subject
+    // AND that primary subject is NOT in the Answer!
     const spoiled = anyForbidMatch && !(matchedPrimary && !primaryInForbid);
     if (bestKwLen > 0 && !spoiled) {
-      const idKey = entry.url;
-      if (idKey === excludeKey) continue;
-      let score = bestKwLen * 10 + 12;
-      if (fandomTag && entry.tags.includes(fandomTag)) score += 35;
-      if (prefTags.some((t) => entry.tags.includes(t))) score += 25;
+      const idKey = entry.url || entry.relPath || '';
+      if (!idKey || idKey === excludeKey) continue;
+      let score = bestKwLen * 10 + baseBoost;
+      if (matchedPrimary) score += 20;
       const cap = forbiddenText ? sanitizeQuestionCaption(entry.caption, forbiddenText) : entry.caption;
       out.push({
         url: entry.url,
-        relPath: fallbackRel,
+        relPath: entry.relPath || fallbackRel,
         caption: cap,
         score,
         idKey,
       });
     }
   }
+}
 
-  // 3. Real 195+ FlagCDN country flags (when not in a fictional fandom)
-  if (!fandomTag) {
+function collectCandidates(
+  searchText: string,
+  forbiddenText: string | null,
+  catId: string | undefined,
+  fallbackRel: string,
+  excludeKey?: string
+): Candidate[] {
+  const lower = searchText.toLowerCase();
+  const forbidLower = forbiddenText ? forbiddenText.toLowerCase() : null;
+  const allowedTags = catId ? STRICT_DOMAIN_TAGS[catId] : undefined;
+  const out: Candidate[] = [];
+
+  // 1. HIGHEST PRIORITY: 317 Official Movie Posters, Series Posters, Real Characters, Anime, Cartoons, Games & Arab Actors!
+  matchEntryList(ENTERTAINMENT_PHOTOS, lower, forbidLower, forbiddenText, allowedTags, fallbackRel, excludeKey, 55, out);
+
+  // 2. Bespoke local fandom scenes & iconic clues
+  matchEntryList(BESPOKE_LOCAL_RULES, lower, forbidLower, forbiddenText, allowedTags, fallbackRel, excludeKey, 30, out);
+
+  // 3. 477 Verified Wikimedia Commons real-world photos (landmarks, foods, cars, brands, animals, nature, music, Islamic)
+  matchEntryList(WIKI_ENTITY_PHOTOS, lower, forbidLower, forbiddenText, allowedTags, fallbackRel, excludeKey, 15, out);
+
+  // 4. Real 195+ FlagCDN country flags (ONLY in geography/world categories — NEVER hijacking movies/cartoons!)
+  if (!catId || ALLOW_FLAGS_CATS.has(catId)) {
     const flagEntry = findCountryFlagInText(lower);
     if (flagEntry) {
-      // Only block a country flag on the Question screen if the COUNTRY NAME ITSELF is in the Answer
-      // (so "What is the capital of Canada?" safely shows Canada's flag, while "Which country is Toronto in?" blocks it!)
       const flagSpoiled = forbidLower !== null && isCountryNameInText(flagEntry, forbidLower);
       const flagUrl = flagUrlForIso(flagEntry.iso);
       if (!flagSpoiled && flagUrl !== excludeKey) {
@@ -861,18 +637,23 @@ function collectCandidates(
   return out;
 }
 
-function pickFromScenePool(
+function pickFromNeutralPool(
   catId: string | undefined,
   seed: string,
   fallbackRel: string,
   excludeKey?: string
 ): ResolvedMedia | null {
-  if (!catId || !CATEGORY_SCENE_POOLS[catId]) return null;
-  const pool = CATEGORY_SCENE_POOLS[catId];
+  if (!catId || !NEUTRAL_CATEGORY_POOLS[catId]) return null;
+  const pool = NEUTRAL_CATEGORY_POOLS[catId];
   const start = hashStr(seed) % pool.length;
   for (let offset = 0; offset < pool.length; offset++) {
     const item = pool[(start + offset) % pool.length];
-    if (item.wikiId) {
+    if (item.entId) {
+      const e = ENT_BY_ID.get(item.entId);
+      if (e && e.url !== excludeKey) {
+        return { url: e.url, relPath: fallbackRel, caption: item.caption, isSpecific: true };
+      }
+    } else if (item.wikiId) {
       const w = WIKI_BY_ID.get(item.wikiId);
       if (w && w.url !== excludeKey) {
         return { url: w.url, relPath: fallbackRel, caption: item.caption, isSpecific: true };
@@ -886,10 +667,9 @@ function pickFromScenePool(
 
 /**
  * Resolves a realistic, NON-SPOILING photograph for the Question screen.
- * - Flags/Kids-Flags: displays the exact crisp FlagCDN flag (all 195+ countries!).
- * - Khammen Sot: strictly shows non-spoiling studio headphones photo.
- * - All other categories: matches specific non-spoiling Wikimedia / Bespoke Fandom / Flag photo,
- *   rotating across multi-scene thematic pools when abstract (zero single-image monotony!).
+ * - NEVER shows a competing wrong movie/character/car/brand/dish/landmark!
+ * - If the Question names a specific non-spoiling movie/character/subject, shows THAT exact real photo/poster.
+ * - Otherwise shows a 100% neutral category backdrop!
  */
 export function resolveQuestionPhoto(
   question: QuestionItem,
@@ -929,17 +709,17 @@ export function resolveQuestionPhoto(
     }
   }
 
-  const qText = `${question.question} ${question.quoteText || ''} ${question.visualBadge || ''}`;
-  const aText = question.answer;
-
   // Riddles & language games: never match entity words inside the Question (prevents hints/distractions);
-  // instead rotate across our real multi-scene category photo pool!
+  // display a clean neutral thematic photo!
   if (catId && NO_QUESTION_WORD_MATCH_CATS.has(catId)) {
-    const poolPick = pickFromScenePool(catId, `${question.id}:q`, fallbackRel);
+    const poolPick = pickFromNeutralPool(catId, `${question.id}:q`, fallbackRel);
     if (poolPick) return poolPick;
   }
 
-  // Match specific non-spoiling photo explicitly referenced in the Question text!
+  const qText = `${question.question} ${question.quoteText || ''}`;
+  const aText = question.answer;
+
+  // Match ONLY an exact, non-spoiling subject explicitly referenced in the Question text!
   const candidates = collectCandidates(qText, aText, catId, fallbackRel);
   if (candidates.length > 0) {
     const best = candidates[0];
@@ -951,9 +731,8 @@ export function resolveQuestionPhoto(
     };
   }
 
-  // Multi-scene category pool (so Harry Potter, Marvel, LOTR, Ninjago, K-Pop DH, Raven, Zack & Cody,
-  // Quran, Islamic, Languages, Brain Teasers, Sham Slang & Kids Reverse all display rich varied scenes!)
-  const poolPick = pickFromScenePool(catId, `${question.id}:q`, fallbackRel);
+  // Neutral non-competing category backdrop (ZERO wrong answers reflected!)
+  const poolPick = pickFromNeutralPool(catId, `${question.id}:q`, fallbackRel);
   if (poolPick) return poolPick;
 
   return {
@@ -963,12 +742,18 @@ export function resolveQuestionPhoto(
   };
 }
 
+/** True when the Answer is a pure number, year, count, or short quote (so showing the Question's named subject on A makes sense). */
+function isAbstractOrNumericAnswer(answer: string): boolean {
+  const clean = answer.trim();
+  if (/^\d/.test(clean) || /^["«“]/.test(clean)) return true;
+  if (/^(نعم|لا|عام \d|رقم \d|الرقم \d|كل \d|سنة \d|الموسم)/.test(clean)) return true;
+  return false;
+}
+
 /**
- * Resolves an exact, specific realistic photograph for the Answer reveal screen.
- * - Guarantees a photo DIFFERENT from the Question photo (0% same Q/A!).
- * - Flags/Kids-Flags: reveals a real Wikimedia landmark/city photo of that exact country!
- * - Khammen Sot: reveals the exact real Wikimedia photo of the sound source!
- * - All other categories: prioritizes exact entity match on Answer -> Explanation -> Question subject -> Pool!
+ * Resolves an exact, specific realistic photograph / official movie poster / character image for the Answer screen.
+ * - Guarantees Q !== A (0% duplicate Q/A photos).
+ * - NEVER shows a wrong/unrelated movie, character, or competing item as fallback!
  */
 export function resolveAnswerPhoto(
   question: QuestionItem,
@@ -978,7 +763,6 @@ export function resolveAnswerPhoto(
   const catId = category?.id;
   const baseFallback = safeCatFallbackRel(category?.artKey);
   const qRelPath = typeof questionMedia === 'string' ? questionMedia : questionMedia?.relPath;
-  // Guarantee a distinct local offline fallback for Answer so even 100% offline Q !== A!
   const fallbackRel =
     baseFallback === qRelPath
       ? baseFallback === 'celebration-bg.jpg'
@@ -1019,7 +803,7 @@ export function resolveAnswerPhoto(
     }
   }
 
-  // 3. Highest priority: exact entity/flag/fandom match on the ANSWER itself!
+  // 3. HIGHEST PRIORITY: exact character/poster/entity match on the ANSWER itself!
   const answerCandidates = collectCandidates(
     `${question.answer} ${question.explanation || ''}`,
     null,
@@ -1037,42 +821,46 @@ export function resolveAnswerPhoto(
     };
   }
 
-  // 4. For Geography / World Cup / Cars / Brands / Food where answer is a country, also reveal its landmark if flag was on Q!
-  const ansFlag = findCountryFlagInText(question.answer);
-  if (ansFlag) {
-    const flagUrl = flagUrlForIso(ansFlag.iso);
-    if (flagUrl !== excludeKey) {
-      return { url: flagUrl, relPath: fallbackRel, caption: `علم ${ansFlag.nameAr}`, isSpecific: true };
-    }
-    const lmk = COUNTRY_LANDMARK_BY_ISO.get(ansFlag.iso);
-    if (lmk && lmk.url !== excludeKey) {
-      return { url: lmk.url, relPath: fallbackRel, caption: lmk.caption, isSpecific: true };
+  // 4. For Geography / World categories where answer is a country, reveal flag or landmark
+  if (!catId || ALLOW_FLAGS_CATS.has(catId)) {
+    const ansFlag = findCountryFlagInText(question.answer);
+    if (ansFlag) {
+      const flagUrl = flagUrlForIso(ansFlag.iso);
+      if (flagUrl !== excludeKey) {
+        return { url: flagUrl, relPath: fallbackRel, caption: `علم ${ansFlag.nameAr}`, isSpecific: true };
+      }
+      const lmk = COUNTRY_LANDMARK_BY_ISO.get(ansFlag.iso);
+      if (lmk && lmk.url !== excludeKey) {
+        return { url: lmk.url, relPath: fallbackRel, caption: lmk.caption, isSpecific: true };
+      }
     }
   }
 
-  // 5. Next priority: exact match on Question + Answer combined (for numeric/year/abstract answers like "9 أعضاء" or "1991")
-  const combinedCandidates = collectCandidates(
-    `${question.question} ${question.answer} ${question.visualBadge || ''}`,
-    null,
-    catId,
-    fallbackRel,
-    excludeKey
-  );
-  if (combinedCandidates.length > 0) {
-    const best = combinedCandidates[0];
-    return {
-      url: best.url,
-      relPath: best.relPath,
-      caption: best.caption,
-      isSpecific: true,
-    };
+  // 5. If Answer is numeric/year/quote/count (or if Question explicitly names the franchise/show like "في مسلسل X"),
+  // match the Question's own exact subject ONLY when different from Q (e.g. Q showed cinema, A shows Breaking Bad / actor)!
+  if (isAbstractOrNumericAnswer(question.answer) || (catId && ['foreign-movies', 'marvel', 'harry-potter', 'lotr', 'ninjago', 'kpop-demon-hunters', 'thats-so-raven', 'zack-and-cody', 'sham-drama', 'anime', 'kids-cartoons', 'kids-heroes', 'kids-spacetoon', 'video-games', 'kids-gaming'].includes(catId))) {
+    const qSubjectCandidates = collectCandidates(
+      `${question.question} ${question.answer}`,
+      null,
+      catId,
+      fallbackRel,
+      excludeKey
+    );
+    if (qSubjectCandidates.length > 0) {
+      const best = qSubjectCandidates[0];
+      return {
+        url: best.url,
+        relPath: best.relPath,
+        caption: best.caption,
+        isSpecific: true,
+      };
+    }
   }
 
-  // 6. Distinct thematic scene from the category's multi-scene pool
-  const poolPick = pickFromScenePool(catId, `${question.id}:ans`, fallbackRel, excludeKey);
+  // 6. Clean neutral category backdrop (NEVER a random competing entity!)
+  const poolPick = pickFromNeutralPool(catId, `${question.id}:ans`, fallbackRel, excludeKey);
   if (poolPick) return poolPick;
 
-  // 7. Guaranteed distinct local fallback (never identical to Question!)
   if (fallbackRel !== excludeKey) {
     return {
       relPath: fallbackRel,

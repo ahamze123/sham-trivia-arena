@@ -208,8 +208,8 @@ const WORD_REGEX_CACHE = new Map<string, RegExp>();
 export function matchKeywordSafe(textLower: string, kwLower: string): boolean {
   if (!kwLower) return false;
   if (!textLower.includes(kwLower)) return false;
-  // Emojis, multi-word phrases, and long tokens (6+ chars) are safe as direct substrings
-  if (kwLower.length >= 6 || kwLower.includes(' ') || /[\u{1F1E6}-\u{1F1FF}\u{1F300}-\u{1FAFF}]/u.test(kwLower)) {
+  // Emojis and multi-word phrases are safe as direct substrings
+  if (kwLower.includes(' ') || /[\u{1F1E6}-\u{1F1FF}\u{1F300}-\u{1FAFF}]/u.test(kwLower)) {
     return true;
   }
   let rx = WORD_REGEX_CACHE.get(kwLower);

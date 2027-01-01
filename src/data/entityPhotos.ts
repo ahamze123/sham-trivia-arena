@@ -289,22 +289,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ]
   },
   {
-    "id": "eiffel",
-    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/b/ba/Eiffel_Tower_logo.svg/500px-Eiffel_Tower_logo.svg.png",
-    "caption": "برج إيفل — باريس",
-    "tags": [
-      "place",
-      "country_fr"
-    ],
-    "keywords": [
-      "برج إيفل",
-      "إيفل",
-      "باريس",
-      "eiffel",
-      "paris"
-    ]
-  },
-  {
     "id": "pyramids_giza",
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/500px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg",
     "caption": "أهرامات الجيزة — مصر",
@@ -686,20 +670,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ]
   },
   {
-    "id": "petronas",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Petronas_Towers_Logo.svg/500px-Petronas_Towers_Logo.svg.png",
-    "caption": "برجا بتروناس — ماليزيا",
-    "tags": [
-      "place",
-      "country_my"
-    ],
-    "keywords": [
-      "بتروناس",
-      "كوالالمبور",
-      "petronas"
-    ]
-  },
-  {
     "id": "alexandria_lib",
     "url": "https://upload.wikimedia.org/wikipedia/en/thumb/5/5e/Alexandria%27s_Bibliotheca.jpg/500px-Alexandria%27s_Bibliotheca.jpg",
     "caption": "مكتبة الإسكندرية — مصر",
@@ -782,19 +752,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "توبليرون",
       "سويسرا",
       "matterhorn"
-    ]
-  },
-  {
-    "id": "cn_tower",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/CN_Tower_logo.svg/500px-CN_Tower_logo.svg.png",
-    "caption": "برج سي إن — تورونتو",
-    "tags": [
-      "place"
-    ],
-    "keywords": [
-      "تورونتو",
-      "سي إن",
-      "cn tower"
     ]
   },
   {
@@ -5663,25 +5620,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
     ]
   },
   {
-    "id": "snow_winter",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/CargoNet_Di_12_Euro_4000_L%C3%B8nsdal_-_Bolna.jpg/500px-CargoNet_Di_12_Euro_4000_L%C3%B8nsdal_-_Bolna.jpg",
-    "caption": "الثلج والشتاء",
-    "tags": [
-      "object"
-    ],
-    "keywords": [
-      "الثلج",
-      "ثلج",
-      "شتاء",
-      "الشتاء",
-      "أولاف",
-      "إلسا",
-      "فروزن",
-      "snow",
-      "❄️"
-    ]
-  },
-  {
     "id": "spring_flowers",
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Sakura_and_Moss_Pink_-_%E6%A1%9C%28%E3%81%95%E3%81%8F%E3%82%89%29%E3%81%A8%E8%8A%9D%E6%A1%9C%28%E3%81%97%E3%81%B0%E3%81%96%E3%81%8F%E3%82%89%29.jpg/500px-Sakura_and_Moss_Pink_-_%E6%A1%9C%28%E3%81%95%E3%81%8F%E3%82%89%29%E3%81%A8%E8%8A%9D%E6%A1%9C%28%E3%81%97%E3%81%B0%E3%81%96%E3%81%8F%E3%82%89%29.jpg",
     "caption": "فصل الربيع والأزهار",
@@ -5738,22 +5676,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "الزمن",
       "الوقت",
       "hourglass"
-    ]
-  },
-  {
-    "id": "magnifying_glass",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Mag_glass_request.jpg/500px-Mag_glass_request.jpg",
-    "caption": "العدسة المكبرة والتحقيق",
-    "tags": [
-      "object"
-    ],
-    "keywords": [
-      "المحقق",
-      "كونان",
-      "عدسة",
-      "تحقيق",
-      "detective",
-      "🔍"
     ]
   },
   {
@@ -6075,21 +5997,6 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "ستارة",
       "house",
       "curtain"
-    ]
-  },
-  {
-    "id": "door_obj",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/L-door.png/500px-L-door.png",
-    "caption": "الباب (Door)",
-    "tags": [
-      "object"
-    ],
-    "keywords": [
-      "باب",
-      "الباب",
-      "جرس الباب",
-      "طرق الباب",
-      "door"
     ]
   },
   {
@@ -6758,6 +6665,2082 @@ export const WIKI_ENTITY_PHOTOS: EntityPhotoEntry[] = [
       "العقل",
       "ذكاء",
       "brain"
+    ]
+  },
+  {
+    "id": "car_gmc",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/GMC_Car_Dealership_in_Spearfish_-_South_Dakota_%2852204052745%29.jpg/330px-GMC_Car_Dealership_in_Spearfish_-_South_Dakota_%2852204052745%29.jpg",
+    "caption": "جي إم سي (GMC)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "جي إم سي",
+      "gmc"
+    ]
+  },
+  {
+    "id": "car_mazda",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Mazda_logo_2024_%28vertical%29.svg/330px-Mazda_logo_2024_%28vertical%29.svg.png",
+    "caption": "مازدا (Mazda)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "مازدا",
+      "mazda"
+    ]
+  },
+  {
+    "id": "car_mitsubishi",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Mitsubishi_motors_new_logo.svg/330px-Mitsubishi_motors_new_logo.svg.png",
+    "caption": "ميتسوبيشي (Mitsubishi)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "ميتسوبيشي",
+      "mitsubishi"
+    ]
+  },
+  {
+    "id": "car_subaru",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Subaru_logo_%28transparent%29.svg/330px-Subaru_logo_%28transparent%29.svg.png",
+    "caption": "سوبارو (Subaru)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "سوبارو",
+      "subaru"
+    ]
+  },
+  {
+    "id": "car_landrover",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9f/Land_Rover_logo_black.svg/330px-Land_Rover_logo_black.svg.png",
+    "caption": "لاند روفر (Land Rover)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "لاند روفر",
+      "رينج روفر",
+      "land rover"
+    ]
+  },
+  {
+    "id": "car_jaguar",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/CHROMEJAGwebb.jpg/330px-CHROMEJAGwebb.jpg",
+    "caption": "جاكوار (Jaguar)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "جاكوار",
+      "jaguar"
+    ]
+  },
+  {
+    "id": "car_kia",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Kia_buildings_New_Logo.png/330px-Kia_buildings_New_Logo.png",
+    "caption": "كيا (Kia)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "كيا",
+      "kia"
+    ]
+  },
+  {
+    "id": "car_ford",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Ford_World_Headquarters_from_sidewalk%2C_against_sun.jpg/330px-Ford_World_Headquarters_from_sidewalk%2C_against_sun.jpg",
+    "caption": "فورد (Ford)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "فورد",
+      "ford"
+    ]
+  },
+  {
+    "id": "car_alfaromeo",
+    "url": "https://upload.wikimedia.org/wikipedia/en/2/2a/Alfa_Romeo_logo.png",
+    "caption": "ألفا روميو (Alfa Romeo)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "ألفا روميو",
+      "alfa romeo"
+    ]
+  },
+  {
+    "id": "car_maserati",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Maserati_Mod%C3%A8ne_0002.JPG/330px-Maserati_Mod%C3%A8ne_0002.JPG",
+    "caption": "مازيراتي (Maserati)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "مازيراتي",
+      "maserati"
+    ]
+  },
+  {
+    "id": "car_cadillac",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/6/66/Cadillac_logo_BW.svg/330px-Cadillac_logo_BW.svg.png",
+    "caption": "كاديلاك (Cadillac)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "كاديلاك",
+      "cadillac"
+    ]
+  },
+  {
+    "id": "car_peugeot",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/Peugeot_2021_Logo.svg/330px-Peugeot_2021_Logo.svg.png",
+    "caption": "بيجو (Peugeot)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "بيجو",
+      "peugeot"
+    ]
+  },
+  {
+    "id": "car_renault",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/1/11/Renault_HQ.jpg/330px-Renault_HQ.jpg",
+    "caption": "رينو (Renault)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "رينو",
+      "renault"
+    ]
+  },
+  {
+    "id": "car_fiat",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/FiatMirafiori6.jpg/330px-FiatMirafiori6.jpg",
+    "caption": "فيات (Fiat)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "فيات",
+      "fiat"
+    ]
+  },
+  {
+    "id": "car_suzuki",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Suzuki_logo_2025_%28vertical%29.svg/330px-Suzuki_logo_2025_%28vertical%29.svg.png",
+    "caption": "سوزوكي (Suzuki)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "سوزوكي",
+      "suzuki"
+    ]
+  },
+  {
+    "id": "car_skoda",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/%C5%A0koda_nieuw.png/330px-%C5%A0koda_nieuw.png",
+    "caption": "سكودا (Skoda)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "سكودا",
+      "skoda"
+    ]
+  },
+  {
+    "id": "car_mini",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/MINI_logo.svg/330px-MINI_logo.svg.png",
+    "caption": "ميني كوبر (MINI)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "ميني كوبر",
+      "mini cooper"
+    ]
+  },
+  {
+    "id": "car_infiniti",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Infiniti_logo_2023.svg/330px-Infiniti_logo_2023.svg.png",
+    "caption": "إنفينيتي (Infiniti)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "إنفينيتي",
+      "infiniti"
+    ]
+  },
+  {
+    "id": "car_acura",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Acura_logo.svg/330px-Acura_logo.svg.png",
+    "caption": "أكيورا (Acura)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "أكيورا",
+      "acura"
+    ]
+  },
+  {
+    "id": "car_chrysler",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Chrysler_World_Headquarters_and_Technology_Center_%2851378087937%29.jpg/330px-Chrysler_World_Headquarters_and_Technology_Center_%2851378087937%29.jpg",
+    "caption": "كرايسلر (Chrysler)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "كرايسلر",
+      "chrysler"
+    ]
+  },
+  {
+    "id": "car_genesis",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/8/83/Genesis_division_emblem.svg/330px-Genesis_division_emblem.svg.png",
+    "caption": "جينيسيس (Genesis)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "جينيسيس",
+      "genesis"
+    ]
+  },
+  {
+    "id": "car_pagani",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/IMGPAGANI25.png/330px-IMGPAGANI25.png",
+    "caption": "باغاني (Pagani)",
+    "tags": [
+      "car"
+    ],
+    "keywords": [
+      "باغاني",
+      "pagani"
+    ]
+  },
+  {
+    "id": "br_ralphlauren",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Gertrude_Rhinelander_Waldo_House_%2851660337406%29.jpg/330px-Gertrude_Rhinelander_Waldo_House_%2851660337406%29.jpg",
+    "caption": "رالف لورين (Polo Ralph Lauren)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "رالف لورين",
+      "ralph lauren",
+      "polo"
+    ]
+  },
+  {
+    "id": "br_versace",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Berlin_-_Kurf%C3%BCrstendamm_193-194.jpg/330px-Berlin_-_Kurf%C3%BCrstendamm_193-194.jpg",
+    "caption": "فيرساتشي (Versace)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "فيرساتشي",
+      "versace"
+    ]
+  },
+  {
+    "id": "br_prada",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Prada_milano.JPG/330px-Prada_milano.JPG",
+    "caption": "برادا (Prada)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "برادا",
+      "prada"
+    ]
+  },
+  {
+    "id": "br_underarmour",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Under_armour_logo.svg/330px-Under_armour_logo.svg.png",
+    "caption": "أندر آرمور (Under Armour)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "أندر آرمور",
+      "under armour"
+    ]
+  },
+  {
+    "id": "br_converse",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Converse_logo.svg/330px-Converse_logo.svg.png",
+    "caption": "كونفيرس (Converse)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "كونفيرس",
+      "converse"
+    ]
+  },
+  {
+    "id": "br_vans",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Vans_%28brand%29_logo.svg/330px-Vans_%28brand%29_logo.svg.png",
+    "caption": "فانز (Vans)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "فانز",
+      "vans"
+    ]
+  },
+  {
+    "id": "br_baskin",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Baskin-Robbins_logo_2022.svg/330px-Baskin-Robbins_logo_2022.svg.png",
+    "caption": "باسكن روبنز (Baskin-Robbins)",
+    "tags": [
+      "brand",
+      "food"
+    ],
+    "keywords": [
+      "باسكن روبنز",
+      "baskin-robbins"
+    ]
+  },
+  {
+    "id": "br_nikon",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Nikon_Logo.svg/330px-Nikon_Logo.svg.png",
+    "caption": "نيكون (Nikon)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "نيكون",
+      "nikon"
+    ]
+  },
+  {
+    "id": "br_dyson",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/SJPSDay.jpg/330px-SJPSDay.jpg",
+    "caption": "دايسون (Dyson)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "دايسون",
+      "dyson"
+    ]
+  },
+  {
+    "id": "br_uniqlo",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Uniqlo_Ginza_2018.jpg/330px-Uniqlo_Ginza_2018.jpg",
+    "caption": "يونيكلو (Uniqlo)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "يونيكلو",
+      "uniqlo"
+    ]
+  },
+  {
+    "id": "br_hm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/H%26M-Logo.svg/330px-H%26M-Logo.svg.png",
+    "caption": "إتش آند إم (H&M)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "إتش آند إم",
+      "h&m"
+    ]
+  },
+  {
+    "id": "br_hermes",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/e/e4/Herm%C3%A8s.svg/330px-Herm%C3%A8s.svg.png",
+    "caption": "هيرميس (Hermès)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "هيرميس",
+      "hermes"
+    ]
+  },
+  {
+    "id": "br_dior",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Christian_Dior%2C_30_Avenue_Montaigne%2C_Paris_2016.jpg/330px-Christian_Dior%2C_30_Avenue_Montaigne%2C_Paris_2016.jpg",
+    "caption": "ديور (Dior)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "ديور",
+      "dior"
+    ]
+  },
+  {
+    "id": "br_burberry",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Horseferry_House.jpg",
+    "caption": "بربري (Burberry)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "بربري",
+      "burberry"
+    ]
+  },
+  {
+    "id": "br_balenciaga",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Balenciaga_%2854024638524%29.jpg/330px-Balenciaga_%2854024638524%29.jpg",
+    "caption": "بالنسياغا (Balenciaga)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "بالنسياغا",
+      "balenciaga"
+    ]
+  },
+  {
+    "id": "br_tommy",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Tommy_Hilfiger_portrait_2009_-_Tommy_Hilfiger_%28cropped%29.jpg/330px-Tommy_Hilfiger_portrait_2009_-_Tommy_Hilfiger_%28cropped%29.jpg",
+    "caption": "تومي هيلفيغر",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "تومي هيلفيغر",
+      "tommy hilfiger"
+    ]
+  },
+  {
+    "id": "br_calvin",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Calvin_Klein_2011_Shankbone.JPG/330px-Calvin_Klein_2011_Shankbone.JPG",
+    "caption": "كالفن كلاين",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "كالفن كلاين",
+      "calvin klein"
+    ]
+  },
+  {
+    "id": "br_visa",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/300_Toni_Stone_Crossing.jpg/330px-300_Toni_Stone_Crossing.jpg",
+    "caption": "فيزا (Visa)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "فيزا",
+      "visa"
+    ]
+  },
+  {
+    "id": "br_paypal",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/PayPal_San_Jose_Headquarters.jpg/330px-PayPal_San_Jose_Headquarters.jpg",
+    "caption": "باي بال (PayPal)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "باي بال",
+      "paypal"
+    ]
+  },
+  {
+    "id": "br_whatsapp",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/WhatsApp_Logo_green.svg/330px-WhatsApp_Logo_green.svg.png",
+    "caption": "واتساب (WhatsApp)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "واتساب",
+      "whatsapp"
+    ]
+  },
+  {
+    "id": "br_instagram",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Instagram_screenshot_for_Wikipedia_taken_27_October_2026.png/330px-Instagram_screenshot_for_Wikipedia_taken_27_October_2026.png",
+    "caption": "إنستغرام (Instagram)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "إنستغرام",
+      "انستقرام",
+      "instagram"
+    ]
+  },
+  {
+    "id": "br_tiktok",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/6/6d/TikTok.com_Screenshot.png/330px-TikTok.com_Screenshot.png",
+    "caption": "تيك توك (TikTok)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "تيك توك",
+      "tiktok"
+    ]
+  },
+  {
+    "id": "br_intel",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Intel_Headquarters_in_2023.jpg/330px-Intel_Headquarters_in_2023.jpg",
+    "caption": "إنتل (Intel)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "إنتل",
+      "intel"
+    ]
+  },
+  {
+    "id": "br_nvidia",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/2788-2888_San_Tomas_Expwy.jpg/330px-2788-2888_San_Tomas_Expwy.jpg",
+    "caption": "إنفيديا (NVIDIA)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "إنفيديا",
+      "nvidia"
+    ]
+  },
+  {
+    "id": "br_microsoft",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Aerial_Microsoft_West_Campus_August_2009.jpg/330px-Aerial_Microsoft_West_Campus_August_2009.jpg",
+    "caption": "مايكروسوفت (Microsoft)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "مايكروسوفت",
+      "microsoft"
+    ]
+  },
+  {
+    "id": "br_meta",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Meta_HQ_2023.png/330px-Meta_HQ_2023.png",
+    "caption": "ميتا (Meta / Facebook)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "ميتا",
+      "فيسبوك",
+      "facebook",
+      "meta"
+    ]
+  },
+  {
+    "id": "br_fedex",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/N885FD_B777F_Fedex_%287001569004%29.jpg/330px-N885FD_B777F_Fedex_%287001569004%29.jpg",
+    "caption": "فيديكس (FedEx)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "فيديكس",
+      "fedex"
+    ]
+  },
+  {
+    "id": "br_reebok",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/HK_SKD_TSO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_%E5%B0%87%E8%BB%8D%E6%BE%B3%E4%B8%AD%E5%BF%83_Park_Central_shopping_mall_%E6%9C%8D%E8%A3%9D%E5%BA%97_clothing_shop_Reebok_April_2022_Px3.jpg/330px-HK_SKD_TSO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_%E5%B0%87%E8%BB%8D%E6%BE%B3%E4%B8%AD%E5%BF%83_Park_Central_shopping_mall_%E6%9C%8D%E8%A3%9D%E5%BA%97_clothing_shop_Reebok_April_2022_Px3.jpg",
+    "caption": "ريبوك (Reebok)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "ريبوك",
+      "reebok"
+    ]
+  },
+  {
+    "id": "br_newbalance",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/New_Balance_logo.svg/330px-New_Balance_logo.svg.png",
+    "caption": "نيو بالانس (New Balance)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "نيو بالانس",
+      "new balance"
+    ]
+  },
+  {
+    "id": "br_rayban",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Ray-Ban_logo.svg/330px-Ray-Ban_logo.svg.png",
+    "caption": "راي بان (Ray-Ban)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "راي بان",
+      "ray-ban"
+    ]
+  },
+  {
+    "id": "br_omega",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Omega_Logo.svg/330px-Omega_Logo.svg.png",
+    "caption": "أوميغا (Omega)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "أوميغا",
+      "omega"
+    ]
+  },
+  {
+    "id": "br_patek",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c2/Patek_Philippe_SA_logo.svg/330px-Patek_Philippe_SA_logo.svg.png",
+    "caption": "باتيك فيليب (Patek Philippe)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "باتيك فيليب",
+      "patek philippe"
+    ]
+  },
+  {
+    "id": "br_lego_co",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/LEGO_logo.svg/330px-LEGO_logo.svg.png",
+    "caption": "ليغو (LEGO)",
+    "tags": [
+      "brand"
+    ],
+    "keywords": [
+      "ليغو",
+      "lego"
+    ]
+  },
+  {
+    "id": "mkt_almarai",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/d/d7/Almarai_Corporate_Logo.svg/330px-Almarai_Corporate_Logo.svg.png",
+    "caption": "المراعي (Almarai)",
+    "tags": [
+      "market",
+      "brand"
+    ],
+    "keywords": [
+      "المراعي",
+      "almarai"
+    ]
+  },
+  {
+    "id": "mkt_panda",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Panda_Retail_Company_Logo.svg/330px-Panda_Retail_Company_Logo.svg.png",
+    "caption": "أسواق بنده (Panda)",
+    "tags": [
+      "market"
+    ],
+    "keywords": [
+      "بنده",
+      "panda"
+    ]
+  },
+  {
+    "id": "mkt_othaim",
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a7/Abdullah_Al-Othaim_Markets_logo.png",
+    "caption": "أسواق العثيم (Al-Othaim)",
+    "tags": [
+      "market"
+    ],
+    "keywords": [
+      "العثيم",
+      "othaim"
+    ]
+  },
+  {
+    "id": "mkt_vimto",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Vimto_logo_on_grey.svg/330px-Vimto_logo_on_grey.svg.png",
+    "caption": "فيمتو (Vimto)",
+    "tags": [
+      "market",
+      "food"
+    ],
+    "keywords": [
+      "فيمتو",
+      "vimto"
+    ]
+  },
+  {
+    "id": "mkt_gandour",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Logo_Gandour_%28Lebanon%29.png/330px-Logo_Gandour_%28Lebanon%29.png",
+    "caption": "غندور (Gandour — طربوش وأونيكا)",
+    "tags": [
+      "market",
+      "food"
+    ],
+    "keywords": [
+      "غندور",
+      "طربوش",
+      "gandour"
+    ]
+  },
+  {
+    "id": "mkt_lays",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Lay%27s_2025.svg/330px-Lay%27s_2025.svg.png",
+    "caption": "ليز (Lay's)",
+    "tags": [
+      "market",
+      "food"
+    ],
+    "keywords": [
+      "ليز",
+      "lays"
+    ]
+  },
+  {
+    "id": "mkt_doritos",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9a/Doritos_Logo_%282013%29.png/330px-Doritos_Logo_%282013%29.png",
+    "caption": "دوريتوس (Doritos)",
+    "tags": [
+      "market",
+      "food"
+    ],
+    "keywords": [
+      "دوريتوس",
+      "doritos"
+    ]
+  },
+  {
+    "id": "mkt_indomie",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Indomie_Logo.png/330px-Indomie_Logo.png",
+    "caption": "إندومي (Indomie)",
+    "tags": [
+      "market",
+      "food"
+    ],
+    "keywords": [
+      "إندومي",
+      "اندومي",
+      "indomie"
+    ]
+  },
+  {
+    "id": "mkt_kitkat",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Logo_of_the_KitKat.svg/330px-Logo_of_the_KitKat.svg.png",
+    "caption": "كيت كات (KitKat)",
+    "tags": [
+      "market",
+      "food"
+    ],
+    "keywords": [
+      "كيت كات",
+      "kitkat"
+    ]
+  },
+  {
+    "id": "mkt_snickers",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Snickers-broken.png/330px-Snickers-broken.png",
+    "caption": "سنيكرز (Snickers)",
+    "tags": [
+      "market",
+      "food"
+    ],
+    "keywords": [
+      "سنيكرز",
+      "snickers"
+    ]
+  },
+  {
+    "id": "mkt_galaxy",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Galaxy_Bubbles_Topview.jpg/330px-Galaxy_Bubbles_Topview.jpg",
+    "caption": "شوكولاتة جالكسي (Galaxy)",
+    "tags": [
+      "market",
+      "food"
+    ],
+    "keywords": [
+      "جالكسي",
+      "galaxy"
+    ]
+  },
+  {
+    "id": "mkt_nescafe",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Nescaf%C3%A8_instant_coffee%2C_2019-%2801%29.jpg/330px-Nescaf%C3%A8_instant_coffee%2C_2019-%2801%29.jpg",
+    "caption": "نسكافيه (Nescafé)",
+    "tags": [
+      "market",
+      "food"
+    ],
+    "keywords": [
+      "نسكافيه",
+      "nescafe"
+    ]
+  },
+  {
+    "id": "mkt_albaik",
+    "url": "https://upload.wikimedia.org/wikipedia/en/thumb/5/56/Al_Baik_Logo.svg/330px-Al_Baik_Logo.svg.png",
+    "caption": "البيك (Albaik)",
+    "tags": [
+      "market",
+      "food"
+    ],
+    "keywords": [
+      "البيك",
+      "albaik"
+    ]
+  },
+  {
+    "id": "sham_hama",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Hama%2C_Panoramic_view%2C_Syria.jpg/330px-Hama%2C_Panoramic_view%2C_Syria.jpg",
+    "caption": "مدينة حماة — سوريا",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "حماة",
+      "حماه",
+      "hama"
+    ]
+  },
+  {
+    "id": "sham_qurnat",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Qurnat_as_sawda_early_summer.jpg/330px-Qurnat_as_sawda_early_summer.jpg",
+    "caption": "القرنة السوداء — لبنان",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "القرنة السوداء"
+    ]
+  },
+  {
+    "id": "sham_qasioun",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Mount_Qasioun_in_Damascus_in_2004.jpg/330px-Mount_Qasioun_in_Damascus_in_2004.jpg",
+    "caption": "جبل قاسيون — دمشق",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "جبل قاسيون",
+      "قاسيون"
+    ]
+  },
+  {
+    "id": "sham_hamidiyah",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Al-Hamidiyah_Souq_02.jpg/330px-Al-Hamidiyah_Souq_02.jpg",
+    "caption": "سوق الحميدية — دمشق",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "سوق الحميدية",
+      "الحميدية"
+    ]
+  },
+  {
+    "id": "sham_dabke",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Palestinian_girls_dancing_traditional_Dabke.jpg/330px-Palestinian_girls_dancing_traditional_Dabke.jpg",
+    "caption": "الدبكة الشامية التراثية",
+    "tags": [
+      "sham"
+    ],
+    "keywords": [
+      "الدبكة",
+      "دبكة",
+      "dabke"
+    ]
+  },
+  {
+    "id": "sham_rainbow_st",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Rainbow_Road%2C_Amman.jpg/330px-Rainbow_Road%2C_Amman.jpg",
+    "caption": "شارع الرينبو — عمّان",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "شارع الرينبو",
+      "الرينبو"
+    ]
+  },
+  {
+    "id": "sham_amman_citadel",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Amman_Citadel.jpg/330px-Amman_Citadel.jpg",
+    "caption": "جبل القلعة — عمّان",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "جبل القلعة"
+    ]
+  },
+  {
+    "id": "sham_hermon",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Hermonsnow.jpg/330px-Hermonsnow.jpg",
+    "caption": "جبل الشيخ (حرمون)",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "جبل الشيخ",
+      "حرمون"
+    ]
+  },
+  {
+    "id": "sham_barada",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Barada_river_in_Damascus_%28April_2009%29.jpg/330px-Barada_river_in_Damascus_%28April_2009%29.jpg",
+    "caption": "نهر بردى — دمشق",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "نهر بردى",
+      "بردى"
+    ]
+  },
+  {
+    "id": "sham_arwad",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Ruad_large.jpg/330px-Ruad_large.jpg",
+    "caption": "جزيرة أرواد — سوريا",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "جزيرة أرواد",
+      "أرواد"
+    ]
+  },
+  {
+    "id": "sham_baatara",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Baatara_gorge.JPG/330px-Baatara_gorge.JPG",
+    "caption": "بالوع بلعة — لبنان",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "بالوع بلعة"
+    ]
+  },
+  {
+    "id": "sham_iris",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Iris_nigricans_104379460.jpg/330px-Iris_nigricans_104379460.jpg",
+    "caption": "السوسنة السوداء — زهرة الأردن الوطنية",
+    "tags": [
+      "sham",
+      "nature"
+    ],
+    "keywords": [
+      "السوسنة السوداء"
+    ]
+  },
+  {
+    "id": "sham_galilee",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Kinneret_cropped.jpg/330px-Kinneret_cropped.jpg",
+    "caption": "بحيرة طبريا — فلسطين",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "بحيرة طبريا",
+      "طبريا"
+    ]
+  },
+  {
+    "id": "sham_irbid",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Irbid_City_%2817304009505%29.jpg/330px-Irbid_City_%2817304009505%29.jpg",
+    "caption": "مدينة إربد — الأردن",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "إربد",
+      "اربد"
+    ]
+  },
+  {
+    "id": "sham_nablus",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Nablus_2013.jpg/330px-Nablus_2013.jpg",
+    "caption": "مدينة نابلس — فلسطين",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "نابلس",
+      "nablus"
+    ]
+  },
+  {
+    "id": "sham_hebron",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/BTS_Hebron_Tour_280215_24.jpg/330px-BTS_Hebron_Tour_280215_24.jpg",
+    "caption": "مدينة الخليل — فلسطين",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "الخليل",
+      "الحرم الإبراهيمي"
+    ]
+  },
+  {
+    "id": "sham_tripoli",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/SoapkhanTripoliLebanon.jpg/330px-SoapkhanTripoliLebanon.jpg",
+    "caption": "مدينة طرابلس — لبنان",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "طرابلس"
+    ]
+  },
+  {
+    "id": "sham_tyre",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/SubmergedEgyptianHarbour_TyreSour_Lebanon_RomanDeckert04112019.jpg/330px-SubmergedEgyptianHarbour_TyreSour_Lebanon_RomanDeckert04112019.jpg",
+    "caption": "مدينة صور — لبنان",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "مدينة صور",
+      "صور"
+    ]
+  },
+  {
+    "id": "sham_mediterranean",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Mediterranean_Sea_16.61811E_38.99124N.jpg/330px-Mediterranean_Sea_16.61811E_38.99124N.jpg",
+    "caption": "البحر الأبيض المتوسط",
+    "tags": [
+      "sham",
+      "place"
+    ],
+    "keywords": [
+      "البحر الأبيض المتوسط",
+      "المتوسط"
+    ]
+  },
+  {
+    "id": "sham_jod",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Jordanian_currency.jpg/330px-Jordanian_currency.jpg",
+    "caption": "الدينار الأردني",
+    "tags": [
+      "sham"
+    ],
+    "keywords": [
+      "الدينار الأردني"
+    ]
+  },
+  {
+    "id": "fd_avocado",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Persea_americana_fruit_2.JPG/330px-Persea_americana_fruit_2.JPG",
+    "caption": "الأفوكادو (Avocado)",
+    "tags": [
+      "food",
+      "nature"
+    ],
+    "keywords": [
+      "الأفوكادو",
+      "أفوكادو",
+      "avocado"
+    ]
+  },
+  {
+    "id": "fd_lasagna",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Lasagne_-_stonesoup.jpg/330px-Lasagne_-_stonesoup.jpg",
+    "caption": "اللازانيا الإيطالية",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "اللازانيا",
+      "لازانيا",
+      "lasagna"
+    ]
+  },
+  {
+    "id": "fd_butterchicken",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg/330px-Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg",
+    "caption": "الباتر تشيكن (دجاج بالزبدة)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الباتر تشيكن",
+      "دجاج بالزبدة",
+      "butter chicken"
+    ]
+  },
+  {
+    "id": "fd_koshary",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Egyptian_food_Koshary.jpg/330px-Egyptian_food_Koshary.jpg",
+    "caption": "الكشري المصري",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الكشري",
+      "كشري",
+      "koshary"
+    ]
+  },
+  {
+    "id": "fd_masgouf",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Masgouf.jpg/330px-Masgouf.jpg",
+    "caption": "المسكوف العراقي",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "المسكوف",
+      "مسكوف"
+    ]
+  },
+  {
+    "id": "fd_mandi",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Mandi_pit_from_inside.jpg/330px-Mandi_pit_from_inside.jpg",
+    "caption": "المندي",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "المندي",
+      "مندي",
+      "mandi"
+    ]
+  },
+  {
+    "id": "fd_padthai",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Phat_Thai_kung_Chang_Khien_street_stall.jpg/330px-Phat_Thai_kung_Chang_Khien_street_stall.jpg",
+    "caption": "باد تاي (Pad Thai)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "باد تاي",
+      "pad thai"
+    ]
+  },
+  {
+    "id": "fd_kimchi",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Various_kimchi.jpg/330px-Various_kimchi.jpg",
+    "caption": "الكيمتشي الكوري (Kimchi)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الكيمتشي",
+      "كيمتشي",
+      "kimchi"
+    ]
+  },
+  {
+    "id": "fd_dimsum",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Chinese_DimSum_%289023590541%29.jpg/330px-Chinese_DimSum_%289023590541%29.jpg",
+    "caption": "الديم سام (Dim Sum)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الديم سام",
+      "dim sum"
+    ]
+  },
+  {
+    "id": "fd_pho",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Bowl_of_Meatball_pho.jpg/330px-Bowl_of_Meatball_pho.jpg",
+    "caption": "الفو الفيتنامي (Pho)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الفو",
+      "pho"
+    ]
+  },
+  {
+    "id": "fd_popcorn",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Popcorn_-_Studio_-_2011.jpg/330px-Popcorn_-_Studio_-_2011.jpg",
+    "caption": "الفشار (البوب كورن)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الفشار",
+      "البوب كورن",
+      "popcorn"
+    ]
+  },
+  {
+    "id": "fd_pancake",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg/330px-Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
+    "caption": "البانكيك (Pancake)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "البانكيك",
+      "بانكيك",
+      "pancake"
+    ]
+  },
+  {
+    "id": "fd_lokma",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Sam%27dan_lokma_tatlisi.jpg/330px-Sam%27dan_lokma_tatlisi.jpg",
+    "caption": "العوامة / اللقيمات",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "العوامة",
+      "اللقيمات",
+      "عوامة"
+    ]
+  },
+  {
+    "id": "fd_pasta",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/%28Pasta%29_by_David_Adam_Kess_%28pic.2%29.jpg/330px-%28Pasta%29_by_David_Adam_Kess_%28pic.2%29.jpg",
+    "caption": "المعكرونة (الباستا)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "المعكرونة",
+      "الباستا",
+      "باستا",
+      "سباغيتي",
+      "pasta"
+    ]
+  },
+  {
+    "id": "fd_samosa",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Samosas%2C_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_%2801%29.jpg/330px-Samosas%2C_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_%2801%29.jpg",
+    "caption": "السمبوسة",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "السمبوسة",
+      "سمبوسة",
+      "samosa"
+    ]
+  },
+  {
+    "id": "fd_waffle",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Waffles_with_Strawberries.jpg/330px-Waffles_with_Strawberries.jpg",
+    "caption": "الوافل (Waffle)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الوافل",
+      "وافل",
+      "waffle"
+    ]
+  },
+  {
+    "id": "fd_jalebi",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Basavanagudi_Kadalekai_Parishe_%282025%29_Bangalore_%2886%29.jpg/330px-Basavanagudi_Kadalekai_Parishe_%282025%29_Bangalore_%2886%29.jpg",
+    "caption": "المشبك الشرقي",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "المشبك",
+      "مشبك"
+    ]
+  },
+  {
+    "id": "fd_mochi",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Mochi_002.jpg/330px-Mochi_002.jpg",
+    "caption": "الموتشي الياباني (Mochi)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الموتشي",
+      "موتشي",
+      "mochi"
+    ]
+  },
+  {
+    "id": "fd_feijoada",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Feijoada_%C3%A0_transmontada.jpg/330px-Feijoada_%C3%A0_transmontada.jpg",
+    "caption": "الفيجوادا البرازيلية (Feijoada)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الفيجوادا",
+      "feijoada"
+    ]
+  },
+  {
+    "id": "fd_macaron",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/VanillaMacaron.jpg/330px-VanillaMacaron.jpg",
+    "caption": "الماكرون الفرنسي (Macaron)",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الماكرون",
+      "ماكرون",
+      "macaron"
+    ]
+  },
+  {
+    "id": "fd_kabsa",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Machboos_%28cropped%29.JPG/330px-Machboos_%28cropped%29.JPG",
+    "caption": "الكبسة",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "الكبسة",
+      "كبسة",
+      "kabsa"
+    ]
+  },
+  {
+    "id": "fd_lentil",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/EgFoodLentilSoup.jpg/330px-EgFoodLentilSoup.jpg",
+    "caption": "شوربة العدس",
+    "tags": [
+      "food"
+    ],
+    "keywords": [
+      "شوربة العدس",
+      "عدس"
+    ]
+  },
+  {
+    "id": "fd_cocoa",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Cocoa_Pods.JPG/330px-Cocoa_Pods.JPG",
+    "caption": "حبوب الكاكاو",
+    "tags": [
+      "food",
+      "nature"
+    ],
+    "keywords": [
+      "حبوب الكاكاو",
+      "الكاكاو",
+      "كاكاو"
+    ]
+  },
+  {
+    "id": "fd_shishbarak",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/D%C3%BC%C5%9Fb%C9%99r%C9%99_yar%C4%B1mfabrikat%C4%B1_1.jpg/330px-D%C3%BC%C5%9Fb%C9%99r%C9%99_yar%C4%B1mfabrikat%C4%B1_1.jpg",
+    "caption": "الشيش برك الشامي",
+    "tags": [
+      "food",
+      "sham"
+    ],
+    "keywords": [
+      "الشيش برك",
+      "شيش برك"
+    ]
+  },
+  {
+    "id": "mus_wadih",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Wadih_El_Safi.jpg",
+    "caption": "وديع الصافي",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "وديع الصافي"
+    ]
+  },
+  {
+    "id": "mus_sabah",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Sabah_-_1960s_%281%29.jpg",
+    "caption": "الشحرورة صباح",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "صباح",
+      "الشحرورة"
+    ]
+  },
+  {
+    "id": "mus_melhem",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Melhem_Barakat_with_Sabine.jpg/330px-Melhem_Barakat_with_Sabine.jpg",
+    "caption": "ملحم بركات",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "ملحم بركات"
+    ]
+  },
+  {
+    "id": "mus_ragheb",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Ragheb_Alama_2014-05-24_04-03.jpg/330px-Ragheb_Alama_2014-05-24_04-03.jpg",
+    "caption": "راغب علامة",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "راغب علامة"
+    ]
+  },
+  {
+    "id": "mus_nassif_real",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/%D9%86%D8%A7%D8%B5%D9%8A%D9%81_%D8%B2%D9%8A%D8%AA%D9%88%D9%86_07.jpg/330px-%D9%86%D8%A7%D8%B5%D9%8A%D9%81_%D8%B2%D9%8A%D8%AA%D9%88%D9%86_07.jpg",
+    "caption": "ناصيف زيتون",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "ناصيف زيتون"
+    ]
+  },
+  {
+    "id": "mus_assaf",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Mohammed_Assaf.jpg/330px-Mohammed_Assaf.jpg",
+    "caption": "محمد عساف",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "محمد عساف"
+    ]
+  },
+  {
+    "id": "mus_lamjarred",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Saad_Lamjarred_Star_Academy_2015.jpg/330px-Saad_Lamjarred_Star_Academy_2015.jpg",
+    "caption": "سعد لمجرد",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "سعد لمجرد"
+    ]
+  },
+  {
+    "id": "mus_majida",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Majida_in_Abu_Dhabi_2013_%28Cropped%29.jpg",
+    "caption": "ماجدة الرومي",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "ماجدة الرومي"
+    ]
+  },
+  {
+    "id": "mus_marcel",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/%D9%85%D8%A7%D8%B1%D8%B3%D9%8A%D9%84_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%B9%D9%88%D8%AF-2.jpg/330px-%D9%85%D8%A7%D8%B1%D8%B3%D9%8A%D9%84_%D8%B9%D9%84%D9%89_%D8%A7%D9%84%D8%B9%D9%88%D8%AF-2.jpg",
+    "caption": "مارسيل خليفة",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "مارسيل خليفة"
+    ]
+  },
+  {
+    "id": "mus_najwa",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Najwa_Karam%2C_New_Year%27s_Eve_%281%29.jpg/330px-Najwa_Karam%2C_New_Year%27s_Eve_%281%29.jpg",
+    "caption": "نجوى كرم",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "نجوى كرم"
+    ]
+  },
+  {
+    "id": "mus_rihanna",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Rihanna_Fenty_2018.png/330px-Rihanna_Fenty_2018.png",
+    "caption": "ريهانا (Rihanna)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "ريهانا",
+      "rihanna"
+    ]
+  },
+  {
+    "id": "mus_edsheeran",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Ed_Sheeran_2022_%283x4_crop%29.jpg/330px-Ed_Sheeran_2022_%283x4_crop%29.jpg",
+    "caption": "إد شيران (Ed Sheeran)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "إد شيران",
+      "ed sheeran"
+    ]
+  },
+  {
+    "id": "mus_weeknd",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/The_Weeknd_Portrait_by_Brian_Ziff.jpg/330px-The_Weeknd_Portrait_by_Brian_Ziff.jpg",
+    "caption": "ذا ويكند (The Weeknd)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "ذا ويكند",
+      "the weeknd"
+    ]
+  },
+  {
+    "id": "mus_shakira",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg/330px-2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg",
+    "caption": "شاكيرا (Shakira)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "شاكيرا",
+      "shakira"
+    ]
+  },
+  {
+    "id": "mus_billie",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/BillieEilishO2140725-39_-_54665577407_%28cropped%29.jpg/330px-BillieEilishO2140725-39_-_54665577407_%28cropped%29.jpg",
+    "caption": "بيلي إيليش (Billie Eilish)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "بيلي إيليش",
+      "billie eilish"
+    ]
+  },
+  {
+    "id": "mus_coldplay",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/ColdplayWembley120925_%28cropped%29.jpg/330px-ColdplayWembley120925_%28cropped%29.jpg",
+    "caption": "كولدبلاي (Coldplay)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "كولدبلاي",
+      "coldplay"
+    ]
+  },
+  {
+    "id": "sp_padel",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Sanchez-Casal_Paddle_Tennis_Game.jpg/330px-Sanchez-Casal_Paddle_Tennis_Game.jpg",
+    "caption": "رياضة البادل (Padel)",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "البادل",
+      "بادل",
+      "padel"
+    ]
+  },
+  {
+    "id": "sp_khabib",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Khabib_nurmagomedov.jpg/330px-Khabib_nurmagomedov.jpg",
+    "caption": "حبيب نورماغوميدوف",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "حبيب نورماغوميدوف",
+      "نورماغوميدوف"
+    ]
+  },
+  {
+    "id": "sp_schumacher",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Michael_Schumacher%2C_September_2005.jpg/330px-Michael_Schumacher%2C_September_2005.jpg",
+    "caption": "مايكل شوماخر — فورمولا 1",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "شوماخر",
+      "مايكل شوماخر"
+    ]
+  },
+  {
+    "id": "sp_hamilton",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_%2854566928382%29_%28cropped%29.jpg/330px-Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_%2854566928382%29_%28cropped%29.jpg",
+    "caption": "لويس هاميلتون — فورمولا 1",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "لويس هاميلتون",
+      "هاميلتون"
+    ]
+  },
+  {
+    "id": "sp_kobe",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Kobe_Bryant_Dec_2014.jpg/330px-Kobe_Bryant_Dec_2014.jpg",
+    "caption": "كوبي براينت (Kobe Bryant)",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "كوبي براينت",
+      "kobe"
+    ]
+  },
+  {
+    "id": "sp_curry",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Stephen_Curry%2C_Olympic_Games_2024_%28cropped%29.jpg/330px-Stephen_Curry%2C_Olympic_Games_2024_%28cropped%29.jpg",
+    "caption": "ستيفن كاري (Stephen Curry)",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "ستيفن كاري",
+      "stephen curry"
+    ]
+  },
+  {
+    "id": "sp_verstappen",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg/330px-2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg",
+    "caption": "ماكس فيرستابن — فورمولا 1",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "فيرستابن",
+      "verstappen"
+    ]
+  },
+  {
+    "id": "sp_serena",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Serena-Smiling-2020.png/330px-Serena-Smiling-2020.png",
+    "caption": "سيرينا ويليامز",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "سيرينا ويليامز",
+      "serena"
+    ]
+  },
+  {
+    "id": "sp_tyson",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Mike_Tyson_Photo_Op_GalaxyCon_Austin_2023.jpg/330px-Mike_Tyson_Photo_Op_GalaxyCon_Austin_2023.jpg",
+    "caption": "مايك تايسون",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "مايك تايسون",
+      "تايسون"
+    ]
+  },
+  {
+    "id": "sp_tiger",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/President_Donald_Trump_hosts_a_reception_honoring_Black_History_Month_%2854341713089%29_%28cropped%29.jpg/330px-President_Donald_Trump_hosts_a_reception_honoring_Black_History_Month_%2854341713089%29_%28cropped%29.jpg",
+    "caption": "تايغر وودز — الغولف",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "تايغر وودز",
+      "الغولف",
+      "غولف"
+    ]
+  },
+  {
+    "id": "sp_volleyball",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Brasil_vence_a_Fran%C3%A7a_no_v%C3%B4lei_masculino_1037987-15.08.2016_ffz-6369.jpg/330px-Brasil_vence_a_Fran%C3%A7a_no_v%C3%B4lei_masculino_1037987-15.08.2016_ffz-6369.jpg",
+    "caption": "كرة الطائرة",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "كرة الطائرة",
+      "الطائرة",
+      "volleyball"
+    ]
+  },
+  {
+    "id": "sp_tabletennis",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Mondial_Ping_-_Men%27s_Singles_-_Round_4_-_Kenta_Matsudaira-Vladimir_Samsonov_-_57.jpg/330px-Mondial_Ping_-_Men%27s_Singles_-_Round_4_-_Kenta_Matsudaira-Vladimir_Samsonov_-_57.jpg",
+    "caption": "تنس الطاولة",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "تنس الطاولة",
+      "البينغ بونغ"
+    ]
+  },
+  {
+    "id": "sp_swimming",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Depart4x100.jpg/330px-Depart4x100.jpg",
+    "caption": "السباحة الأولمبية",
+    "tags": [
+      "sport"
+    ],
+    "keywords": [
+      "السباحة",
+      "سباحة"
+    ]
+  },
+  {
+    "id": "nat_coconut",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg/330px-Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg",
+    "caption": "جوز الهند (Coconut)",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "جوز الهند",
+      "coconut"
+    ]
+  },
+  {
+    "id": "nat_broccoli",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Broccoli_and_cross_section_edit.jpg/330px-Broccoli_and_cross_section_edit.jpg",
+    "caption": "البروكلي (Broccoli)",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "البروكلي",
+      "بروكلي",
+      "broccoli"
+    ]
+  },
+  {
+    "id": "nat_eggplant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Solanum_melongena_24_08_2012_%281%29.JPG/330px-Solanum_melongena_24_08_2012_%281%29.JPG",
+    "caption": "الباذنجان (Eggplant)",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "الباذنجان",
+      "باذنجان",
+      "eggplant"
+    ]
+  },
+  {
+    "id": "nat_garlic",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Allium_sativum_Woodwill_1793.jpg",
+    "caption": "الثوم (Garlic)",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "الثوم",
+      "ثوم",
+      "garlic"
+    ]
+  },
+  {
+    "id": "nat_berries",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Berberis_thunbergii_berries.jpg/330px-Berberis_thunbergii_berries.jpg",
+    "caption": "التوت والفواكه البرية",
+    "tags": [
+      "nature",
+      "food"
+    ],
+    "keywords": [
+      "توت",
+      "التوت",
+      "فراولة"
+    ]
+  },
+  {
+    "id": "nat_leaf",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Lisc_lipy.jpg/330px-Lisc_lipy.jpg",
+    "caption": "أوراق الشجر والنباتات",
+    "tags": [
+      "nature"
+    ],
+    "keywords": [
+      "الأوراق",
+      "ورقة الشجر"
+    ]
+  },
+  {
+    "id": "nat_seed",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D0%B5_%D1%81%D0%B5%D0%BC%D1%8F%D0%BD.jpg/330px-%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D0%B5_%D1%81%D0%B5%D0%BC%D1%8F%D0%BD.jpg",
+    "caption": "البذرة ونمو النبات",
+    "tags": [
+      "nature"
+    ],
+    "keywords": [
+      "البذرة",
+      "بذرة"
+    ]
+  },
+  {
+    "id": "veh_shuttle",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/STS120LaunchHiRes-edit1.jpg/330px-STS120LaunchHiRes-edit1.jpg",
+    "caption": "المكوك الفضائي",
+    "tags": [
+      "vehicle"
+    ],
+    "keywords": [
+      "المكوك الفضائي",
+      "مكوك فضائي"
+    ]
+  },
+  {
+    "id": "veh_crane",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Crane_machine_slewing_platform.svg/330px-Crane_machine_slewing_platform.svg.png",
+    "caption": "الرافعة (الكرين)",
+    "tags": [
+      "vehicle"
+    ],
+    "keywords": [
+      "الرافعة",
+      "الكرين",
+      "كرين"
+    ]
+  },
+  {
+    "id": "veh_cablecar",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Corona_Cable_Cars%2C_Table_Mountain.jpg/330px-Corona_Cable_Cars%2C_Table_Mountain.jpg",
+    "caption": "التلفريك (العربة المعلقة)",
+    "tags": [
+      "vehicle"
+    ],
+    "keywords": [
+      "التلفريك",
+      "العربة المعلقة"
+    ]
+  },
+  {
+    "id": "veh_scooter",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Kickboards_Jahrhunderthalle_Probe_Zauberfl%C3%B6te_04-09-03.JPG/330px-Kickboards_Jahrhunderthalle_Probe_Zauberfl%C3%B6te_04-09-03.JPG",
+    "caption": "السكوتر (Scooter)",
+    "tags": [
+      "vehicle"
+    ],
+    "keywords": [
+      "السكوتر",
+      "سكوتر"
+    ]
+  },
+  {
+    "id": "veh_truck",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Peterbilt_359_Classic_%281977%29_pic2.JPG/330px-Peterbilt_359_Classic_%281977%29_pic2.JPG",
+    "caption": "الشاحنة الكبيرة",
+    "tags": [
+      "vehicle"
+    ],
+    "keywords": [
+      "الشاحنة الكبيرة",
+      "الشاحنة",
+      "شاحنة"
+    ]
+  },
+  {
+    "id": "veh_crosswalk",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Abbey_Road_Zebra.jpg/330px-Abbey_Road_Zebra.jpg",
+    "caption": "ممر المشاة",
+    "tags": [
+      "vehicle"
+    ],
+    "keywords": [
+      "ممر المشاة"
+    ]
+  },
+  {
+    "id": "veh_seatbelt",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Female_driver_buckling_seatbelt.jpg/330px-Female_driver_buckling_seatbelt.jpg",
+    "caption": "حزام الأمان",
+    "tags": [
+      "vehicle"
+    ],
+    "keywords": [
+      "حزام الأمان"
+    ]
+  },
+  {
+    "id": "snd_crow",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Corvus_corone_-near_Canford_Cliffs%2C_Poole%2C_England-8.jpg/330px-Corvus_corone_-near_Canford_Cliffs%2C_Poole%2C_England-8.jpg",
+    "caption": "الغراب (Crow)",
+    "tags": [
+      "animal"
+    ],
+    "keywords": [
+      "غراب",
+      "الغراب"
+    ]
+  },
+  {
+    "id": "snd_fireworks",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/New_Year%27s_Eve_on_Sydney_Harbour.jpg/330px-New_Year%27s_Eve_on_Sydney_Harbour.jpg",
+    "caption": "الألعاب النارية",
+    "tags": [
+      "object"
+    ],
+    "keywords": [
+      "ألعاب نارية",
+      "الألعاب النارية"
+    ]
+  },
+  {
+    "id": "snd_toothbrush",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Toothbrush_20050716_004.jpg/330px-Toothbrush_20050716_004.jpg",
+    "caption": "فرشاة الأسنان",
+    "tags": [
+      "object"
+    ],
+    "keywords": [
+      "فرشاة الأسنان",
+      "ينظف أسنانه"
+    ]
+  },
+  {
+    "id": "snd_vacuum",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Numatic_Henry_vacuum_cleaner_%283308986870%29_%28cropped%29.jpg/330px-Numatic_Henry_vacuum_cleaner_%283308986870%29_%28cropped%29.jpg",
+    "caption": "المكنسة الكهربائية",
+    "tags": [
+      "object"
+    ],
+    "keywords": [
+      "مكنسة كهربائية",
+      "المكنسة"
+    ]
+  },
+  {
+    "id": "snd_washer",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/LG_%EB%93%9C%EB%9F%BC%EC%84%B8%ED%83%81%EA%B8%B0%EC%99%80_%EC%8B%9D%EA%B8%B0%EC%84%B8%EC%B2%99%EA%B8%B0%2C_%EC%98%81%EA%B5%AD%EC%84%9C_%EB%AC%BC%EC%82%AC%EC%9A%A9_%ED%9A%A8%EC%9C%A8_%EC%B5%9C%EC%9A%B0%EC%88%98_%EC%A0%9C%ED%92%88_%EC%88%98%EC%83%81.jpg/330px-LG_%EB%93%9C%EB%9F%BC%EC%84%B8%ED%83%81%EA%B8%B0%EC%99%80_%EC%8B%9D%EA%B8%B0%EC%84%B8%EC%B2%99%EA%B8%B0%2C_%EC%98%81%EA%B5%AD%EC%84%9C_%EB%AC%BC%EC%82%AC%EC%9A%A9_%ED%9A%A8%EC%9C%A8_%EC%B5%9C%EC%9A%B0%EC%88%98_%EC%A0%9C%ED%92%88_%EC%88%98%EC%83%81.jpg",
+    "caption": "غسالة الملابس",
+    "tags": [
+      "object"
+    ],
+    "keywords": [
+      "غسالة ملابس",
+      "غسالة"
+    ]
+  },
+  {
+    "id": "snd_chainsaw",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Chainsaw.JPG/330px-Chainsaw.JPG",
+    "caption": "المنشار الكهربائي",
+    "tags": [
+      "object"
+    ],
+    "keywords": [
+      "منشار كهربائي",
+      "منشار"
+    ]
+  },
+  {
+    "id": "snd_trumpet",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Yamaha_Trumpet_YTR-8335LA_crop.jpg/330px-Yamaha_Trumpet_YTR-8335LA_crop.jpg",
+    "caption": "البوق (Trumpet)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "بوق",
+      "ترومبيت",
+      "trumpet"
+    ]
+  },
+  {
+    "id": "snd_sax",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Eight_saxophone_sizes_smaller.png/330px-Eight_saxophone_sizes_smaller.png",
+    "caption": "الساكسفون (Saxophone)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "ساكسفون",
+      "saxophone"
+    ]
+  },
+  {
+    "id": "snd_flute",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Shinobue_and_other_flutes-3.jpg/330px-Shinobue_and_other_flutes-3.jpg",
+    "caption": "الفلوت (Flute)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "فلوت",
+      "الناي",
+      "flute"
+    ]
+  },
+  {
+    "id": "snd_harp",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Harp.png/330px-Harp.png",
+    "caption": "القيثارة (Harp)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "هارب",
+      "قيثارة",
+      "harp"
+    ]
+  },
+  {
+    "id": "snd_xylophone",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Xylophone_%28PSF%29.svg/330px-Xylophone_%28PSF%29.svg.png",
+    "caption": "الإكسيليفون (Xylophone)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "إكسيليفون",
+      "xylophone"
+    ]
+  },
+  {
+    "id": "snd_clarinet",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Leitner%2BKraus_410_320.png/330px-Leitner%2BKraus_410_320.png",
+    "caption": "الكلارينيت (Clarinet)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "كلارينيت",
+      "clarinet"
+    ]
+  },
+  {
+    "id": "snd_trombone",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Yamaha_Tenor_trombone_YSL-891Z_%28re-crop%29.jpg/330px-Yamaha_Tenor_trombone_YSL-891Z_%28re-crop%29.jpg",
+    "caption": "الترومبون (Trombone)",
+    "tags": [
+      "music"
+    ],
+    "keywords": [
+      "ترومبون",
+      "trombone"
     ]
   }
 ];
