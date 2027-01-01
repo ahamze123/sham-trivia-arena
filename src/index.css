@@ -96,14 +96,14 @@ button:disabled { cursor: default; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 10px 20px;
-  border-radius: 18px;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 1.125rem;
   background: var(--face);
   color: var(--ink);
   font-weight: 700;
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.25;
   box-shadow: 0 5px 0 var(--edge);
   transition: transform 80ms, box-shadow 80ms;
@@ -115,8 +115,8 @@ button:disabled { cursor: default; }
 .key-blue { --face: var(--blue); --edge: var(--blue-edge); color: #fff; }
 .key-t1 { --face: var(--t1); --edge: var(--t1-edge); color: #fff; }
 .key-t2 { --face: var(--t2); --edge: var(--t2-edge); color: #fff; }
-.key-big { min-height: 64px; font-size: 23px; font-weight: 800; border-radius: 22px; }
-.key-round { width: 48px; min-height: 48px; height: 48px; padding: 0; border-radius: 16px; flex-shrink: 0; }
+.key-big { min-height: 4rem; font-size: 1.4375rem; font-weight: 800; border-radius: 1.375rem; }
+.key-round { width: 3rem; min-height: 3rem; height: 3rem; padding: 0; border-radius: 1rem; flex-shrink: 0; }
 
 .board-tile { min-height: clamp(42px, calc((100dvh - 490px) / 6), 62px) !important; }
 @media (min-width: 1024px) {
@@ -129,17 +129,17 @@ button:disabled { cursor: default; }
 
 .cat-head { height: 56px; margin-bottom: 8px; }
 
-.card { background: var(--card); border-radius: 22px; box-shadow: 0 4px 0 var(--card-edge); }
+.card { background: var(--card); border-radius: 1.375rem; box-shadow: 0 4px 0 var(--card-edge); }
 
 .field {
   width: 100%;
-  min-height: 52px;
-  padding: 8px 16px;
-  border-radius: 16px;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
   border: 2px solid var(--card-edge);
   background: var(--card);
   color: var(--ink);
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 .field:focus { outline: none; border-color: var(--blue); }
@@ -147,15 +147,15 @@ button:disabled { cursor: default; }
 
 .chip {
   flex-shrink: 0;
-  min-height: 44px;
-  padding: 6px 16px;
+  min-height: 2.75rem;
+  padding: 6px 1rem;
   border-radius: 999px;
   background: var(--card);
   color: var(--soft);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
 }
-.chip.level { min-height: 48px; padding-inline: 4px; border: 2px solid var(--card-edge); }
+.chip.level { min-height: 3rem; padding-inline: 4px; border: 2px solid var(--card-edge); }
 .chip[aria-pressed='true'] { background: var(--blue); border-color: var(--blue); color: #fff; }
 
 .lang-switch {
@@ -167,12 +167,12 @@ button:disabled { cursor: default; }
   border: 2px solid var(--card-edge);
 }
 .lang-switch button {
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: 2.375rem;
+  padding: 0 0.875rem;
   border-radius: 999px;
   color: var(--soft);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
 }
 .lang-switch button[aria-pressed='true'] { background: var(--blue); color: #fff; }
 .night .lang-switch { background: rgb(255 255 255 / 0.12); border-color: transparent; }
@@ -187,12 +187,12 @@ button:disabled { cursor: default; }
 
 /* Short phones: keep the whole question on one screen */
 @media (max-height: 700px) {
-  .key { min-height: 46px; padding-block: 6px; }
-  .key-big { min-height: 54px; font-size: 20px; }
-  .cat-head { height: 40px; margin-bottom: 4px; }
-  .q-main { gap: 10px !important; padding-block: 10px !important; }
-  .q-foot { padding-top: 6px !important; }
-  .q-foot > div { gap: 9px !important; }
+  .key { min-height: 2.875rem; padding-block: 0.375rem; }
+  .key-big { min-height: 3.375rem; font-size: 1.25rem; }
+  .cat-head { height: 2.5rem; margin-bottom: 0.25rem; }
+  :where(html:not([data-tv])) .q-main { gap: 0.625rem !important; padding-block: 0.625rem !important; }
+  :where(html:not([data-tv])) .q-foot { padding-top: 0.375rem !important; }
+  :where(html:not([data-tv])) .q-foot > div { gap: 0.5625rem !important; }
 }
 
 /* A phone held sideways: these sizes have to win over the ones above, so they stay in this layer */
@@ -327,3 +327,131 @@ button:disabled { cursor: default; }
   .q-grid { max-width: 27dvh !important; }
   .q-main { gap: 6px !important; padding-block: 6px !important; }
 }
+
+/* ==================== TV MODE ====================
+   For the living room screen, read from the sofa. All sizes follow the page's text size, which follows the
+   height of the screen, so 720p, 1080p and 4K look the same. The screen is 33 of these units tall. */
+html[data-tv] { font-size: min(3vh, 1.7vw); scroll-padding: 12rem 0 7rem; }
+
+/* TVs cut a little off the edges, so nothing important stands there */
+[data-tv] .safe-top { padding-top: 2.4vh; }
+[data-tv] .safe-bottom { padding-bottom: 3vh; }
+[data-tv] .key { min-height: 3.25rem; padding-block: 0.4rem; }
+[data-tv] .key-big { min-height: 3.9rem; font-size: 1.6rem; }
+[data-tv] .key-round { width: 3rem; height: 3rem; min-height: 3rem; }
+
+/* The button that OK will press */
+[data-tv] :focus-visible { outline: 0.32rem solid var(--ink); outline-offset: 0.2rem; }
+[data-tv] .night :focus-visible, [data-tv] .q-head :focus-visible { outline-color: #fff; }
+[data-tv] .key:focus-visible { transform: scale(1.03); }
+[data-tv] .board-tile:focus-visible { outline-color: var(--lamp); transform: scale(1.06); z-index: 1; }
+
+/* Home: the name on one side, the buttons on the other */
+[data-tv] .night { padding-inline: 4vw; }
+[data-tv] .home { flex-direction: row; gap: 3.5rem; max-width: 54rem; padding-block: 0; }
+[data-tv] .home > * { flex: 1; }
+[data-tv] .home h1 { font-size: 5rem; }
+[data-tv][dir='ltr'] .home h1 { font-size: 3.6rem; }
+[data-tv] .home-keys { gap: 1.4rem; }
+[data-tv] .home-keys .key-lamp { min-height: 5.2rem !important; font-size: 2.3rem !important; }
+[data-tv][dir='ltr'] .home-keys .key { font-size: 1.05rem !important; }
+[data-tv][dir='ltr'] .home-keys .key-lamp { font-size: 2.3rem !important; }
+
+/* Sheets */
+[data-tv] .sheet { max-width: 46rem; max-height: 92vh; padding: 1.2rem 1.6rem 1.6rem; border-radius: 1.75rem; }
+[data-tv] .sheet > :first-child { margin-bottom: 0.7rem; }
+[data-tv] .teams-grid, [data-tv] .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1.4rem; }
+[data-tv] .teams-grid > .wide, [data-tv] .menu-grid > .wide { grid-column: 1 / -1; }
+
+/* Board: everything on one screen, from edge to edge */
+[data-tv] .board-app { height: 100vh; }
+[data-tv] .board-head { display: flex; align-items: center; gap: 1.2rem; max-width: none; padding-inline: 3vw; }
+[data-tv] .board-head > :first-child { flex: 5; min-width: 0; gap: 0.9rem; }
+[data-tv] .board-head > :last-child { flex: 4.4; min-width: 0; margin-top: 0; min-height: 3.6rem; }
+[data-tv] .board-head > :first-child > div { padding: 0.25rem 1rem 0.35rem; }
+[data-tv] .board-head > :first-child > div > p:first-child { font-size: 1.25rem; line-height: 1.3; }
+[data-tv] .board-head [data-score] { font-size: 2.2rem; }
+[data-tv] .board-head > :last-child > p { font-size: 1.45rem; }
+[data-tv] .board-head .notice { padding: 0.35rem 0.8rem; font-size: 1.1rem; line-height: 1.25; }
+[data-tv] .board-app > main { display: flex; flex-direction: column; max-width: none; min-height: 0; padding: 1.8vh 3vw 3.4vh; }
+[data-tv] .full-board, [data-tv] .short-board { flex: 1; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+[data-tv] .full-board { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+[data-tv] .full-board > section, [data-tv] .short-board > section { display: flex; flex-direction: column; min-height: 0; padding: 0.4rem 0.8rem 0.9rem; }
+[data-tv] .full-board > section > div, [data-tv] .short-board > section > div { flex: 1; min-height: 0; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.7rem 0.6rem; }
+[data-tv] .cat-head { height: 3.1rem; margin-bottom: 0.2rem; justify-content: center; }
+[data-tv] .cat-head > span { font-size: 1.35rem; line-height: 1.1; }
+[data-tv] .board-tile { min-height: 0 !important; font-size: 2rem !important; }
+[data-tv] .short-board .cat-head { height: 4.4rem; }
+[data-tv] .short-board .cat-head > span { font-size: 1.6rem; }
+[data-tv] .short-board .board-tile { font-size: 2.3rem !important; }
+[data-tv] .special-board { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+[data-tv] .special-board > h2 { font-size: 2rem; }
+[data-tv] .special-board > div { flex: 1; min-height: 0; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+[data-tv] .special-board > div > div { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+[data-tv] .special-board .board-tile { font-size: 2.4rem !important; }
+
+/* Question and answer */
+[data-tv] .q-bar { max-width: none; padding: 0 4vw 1.4vh; gap: 1.2rem; }
+[data-tv] .q-points { padding: 0.2rem 1rem; font-size: 2.3rem; }
+[data-tv] .q-cat { font-size: 1.5rem; line-height: 1.2; }
+[data-tv] .q-team { font-size: 1.2rem; }
+[data-tv] .q-clock { min-width: 7rem; min-height: 3.6rem; font-size: 2.7rem; line-height: 1; }
+[data-tv] .q-time { height: 0.6rem; }
+[data-tv] .q-main { max-width: none; gap: 0.8rem !important; padding: 1.5vh 5vw !important; }
+[data-tv] .q-text, [data-tv] .q-main h1 { font-size: 2.8rem; line-height: 1.3; }
+[data-tv] .q-text.is-medium { font-size: 2.15rem; }
+[data-tv] .q-text.is-long { font-size: 1.75rem; }
+[data-tv] .q-answer { font-size: 3.5rem; }
+[data-tv] .q-answer.is-medium { font-size: 2.6rem; }
+[data-tv] .q-answer.is-long { font-size: 1.9rem; }
+[data-tv] .q-main > p { max-width: 50rem; }
+[data-tv] .q-main > p:not(.q-text) { font-size: 1.35rem; }
+[data-tv] .q-main blockquote { max-width: 44rem; padding: 0.7rem 1rem; font-size: 2.2rem; line-height: 1.5; }
+[data-tv] .q-main blockquote.is-medium { font-size: 1.7rem; }
+[data-tv] .q-main blockquote.is-long { font-size: 1.45rem; }
+[data-tv] .q-main.has-pic { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-content: center; gap: 0 3rem !important; }
+[data-tv] .q-main.has-pic > * { grid-column: 2; margin-block: 0.45rem; justify-self: center; }
+[data-tv] .q-main.has-pic > .q-pic { grid-column: 1; grid-row: 1 / span 12; align-self: center; margin: 0; }
+[data-tv] .q-photo-img { height: min(50vh, 21vw) !important; }
+[data-tv] .q-flag { font-size: 44vh !important; }
+[data-tv] .q-letter { width: 40vh; height: 40vh; font-size: 26vh; }
+[data-tv] .q-pic .pic { width: min(15rem, 42vh) !important; height: min(15rem, 42vh) !important; }
+[data-tv] .q-pic .pic:not(:only-child) { width: 8rem !important; height: 8rem !important; }
+[data-tv] .q-many .pic:not(:only-child) { width: 5.6rem !important; height: 5.6rem !important; }
+[data-tv] .q-photo { max-width: none; }
+[data-tv] .q-photo > div { max-height: 48vh !important; }
+[data-tv] .q-grid { width: 54vh; max-width: 100%; padding: 0.8rem; }
+[data-tv] .q-sound { padding: 1.6rem 2.6rem !important; font-size: 1.7rem; }
+[data-tv] .q-sound .pic { width: 9rem !important; height: 9rem !important; }
+[data-tv] .q-words { max-width: 41rem; gap: 0.55rem; }
+[data-tv] .q-words > div { grid-template-columns: 10rem minmax(0, 1fr); align-items: center; justify-items: start; gap: 1rem; }
+[data-tv] .q-words > div > span { font-size: 1.7rem; }
+[data-tv] .q-words > div > div { justify-content: flex-start; }
+[data-tv] .q-box { height: 3.1rem; max-width: 3.6rem; font-size: 2rem; }
+[data-tv] .q-foot { padding: 1.4vh 5vw 3.4vh; }
+[data-tv] .q-foot > div { display: flex; align-items: center; max-width: none; gap: 1.3rem !important; }
+[data-tv] .q-foot > div > * { flex: 1; min-height: 3.9rem; font-size: 1.45rem; }
+[data-tv] .q-foot > div > div { flex: 1.7; }
+[data-tv] .q-foot > div > div > * { min-height: 3.9rem; font-size: 1.45rem; }
+[data-tv] .q-foot > div > p { flex: 0 0 auto; min-height: 0; font-size: 1.6rem; }
+[data-tv] .q-foot .key-lamp { font-size: 1.7rem; }
+
+/* Result */
+[data-tv] .res { flex-direction: row; gap: 4rem; padding: 3vh 6vw; }
+[data-tv] .res > * { margin-top: 0; }
+[data-tv] .res-top { flex: 5; }
+[data-tv] .res > :last-child { flex: 4; }
+[data-tv] .res-top > img { width: 9.5rem !important; height: 9.5rem !important; }
+[data-tv] .res h1 { font-size: 3.1rem; line-height: 1.2; }
+[data-tv] .res-top > div { max-width: none; }
+[data-tv] .res-top > div p:nth-child(2) { font-size: 3.7rem; line-height: 1.2; }
+/* TVs whose browser cannot size letters by the width of their box */
+@supports not (width: 1cqw) {
+  .q-grid > span { font-size: calc(36vh / var(--cols)) !important; }
+}
+
+/* The same TVs before they had gaps between boxes in a row */
+.no-gap[data-tv] .home > * + * { margin-inline-start: 3.5rem; }
+.no-gap[data-tv] .res > * + * { margin-inline-start: 4rem; }
+.no-gap[data-tv] .q-foot > div > * + * { margin-inline-start: 1.3rem; }
+.no-gap .key > .pic, .no-gap .key > svg { margin-inline-end: 0.5rem; }

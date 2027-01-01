@@ -15,9 +15,10 @@ export const Pic: React.FC<{ e: string; size: number; className?: string; /** ne
 }) => {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [e]);
+  const rem = `${size / 16}rem`;
   if (failed || isFlag(e)) {
     return (
-      <span aria-hidden className={`inline-block leading-none ${className}`} style={{ fontSize: size * 0.86 }}>
+      <span aria-hidden className={`inline-block leading-none ${className}`} style={{ fontSize: `${(size * 0.86) / 16}rem` }}>
         {e}
       </span>
     );
@@ -31,7 +32,7 @@ export const Pic: React.FC<{ e: string; size: number; className?: string; /** ne
       draggable={false}
       onError={() => setFailed(true)}
       className={`pic ${className}`}
-      style={fit ? { width: `min(${size}px, ${fit}dvh)`, height: `min(${size}px, ${fit}dvh)` } : { width: size, height: size }}
+      style={fit ? { width: `min(${rem}, ${fit}dvh)`, height: `min(${rem}, ${fit}dvh)` } : { width: rem, height: rem }}
     />
   );
 };
@@ -52,7 +53,7 @@ export const CategoryPic: React.FC<{ category: { id: string; flagEmoji?: string 
       height={size}
       draggable={false}
       className={`object-cover ${className}`}
-      style={{ width: size, height: size, borderRadius: size * 0.26 }}
+      style={{ width: `${size / 16}rem`, height: `${size / 16}rem`, borderRadius: `${(size * 0.26) / 16}rem` }}
     />
   );
 };
@@ -64,7 +65,7 @@ export const PictureView: React.FC<{ picture: Picture; big?: boolean }> = ({ pic
       <img
         src={picture.src}
         alt={picture.caption}
-        className="mx-auto max-w-full rounded-3xl object-cover"
+        className="q-photo-img mx-auto max-w-full rounded-3xl object-cover"
         // Keeps its shape and gets smaller on short screens, so the buttons stay in view
         style={{ aspectRatio: '16 / 10', height: 'min(27dvh, 45dvh - 145px, (100vw - 2rem) / 1.6, 15rem)' }}
       />
@@ -75,7 +76,7 @@ export const PictureView: React.FC<{ picture: Picture; big?: boolean }> = ({ pic
   }
   if (picture.kind === 'letter') {
     return (
-      <div className="card mx-auto grid place-items-center h-[min(144px,18dvh)] w-[min(144px,18dvh)] text-[min(84px,11dvh)] font-extrabold leading-none text-[var(--blue)]">
+      <div className="q-letter card mx-auto grid place-items-center h-[min(144px,18dvh)] w-[min(144px,18dvh)] text-[min(84px,11dvh)] font-extrabold leading-none text-[var(--blue)]">
         {picture.letter}
       </div>
     );
@@ -83,7 +84,7 @@ export const PictureView: React.FC<{ picture: Picture; big?: boolean }> = ({ pic
   const n = picture.emojis.length;
   const size = n === 1 ? (big ? 150 : 128) : n === 2 ? 104 : n === 3 ? 88 : n <= 5 ? 66 : 52;
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3" dir="ltr">
+    <div className={`${n > 4 ? 'q-many' : ''} flex flex-wrap items-center justify-center gap-3`} dir="ltr">
       {picture.emojis.map((e, i) => (
         <Pic key={i} e={e} size={size} fit={n <= 2 ? 17 : 11} />
       ))}

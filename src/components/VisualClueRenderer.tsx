@@ -51,7 +51,7 @@ export const VisualGridCard: React.FC<{ spec: VisualGridSpec; revealed: boolean 
     <div
       dir="ltr"
       className="q-pic q-grid card grid w-full max-w-md gap-1 p-3 sm:max-w-[min(28rem,40dvh)]"
-      style={{ gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))`, containerType: 'inline-size' }}
+      style={{ gridTemplateColumns: `repeat(${spec.cols}, minmax(0, 1fr))`, containerType: 'inline-size', '--cols': spec.cols } as React.CSSProperties}
     >
       {spec.cells.map((cell, i) => (
         <span
@@ -95,7 +95,7 @@ export const WordBoxes: React.FC<{
               return (
                 <span
                   key={i}
-                  className={`grid h-[min(56px,8dvh)] min-w-0 max-w-12 flex-1 place-items-center rounded-xl font-extrabold uppercase leading-none ${letters.length > 9 ? 'text-[min(22px,4.6dvh)]' : 'text-[min(30px,4.6dvh)]'} ${
+                  className={`q-box grid h-[min(56px,8dvh)] min-w-0 max-w-12 flex-1 place-items-center rounded-xl font-extrabold uppercase leading-none ${letters.length > 9 ? 'text-[min(22px,4.6dvh)]' : 'text-[min(30px,4.6dvh)]'} ${
                     given
                       ? 'bg-[var(--blue)] text-white'
                       : revealed

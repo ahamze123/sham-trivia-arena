@@ -12,6 +12,7 @@ import { soundEngine } from '../utils/sound';
 import { LanguageSwitch, useEnglish } from '../utils/english';
 import { drawResult, shareResult, type ShareResult } from '../utils/share';
 import { useScreenOn } from '../utils/wakeLock';
+import { setTv, useTv } from '../utils/tv';
 
 interface GamePlayViewProps {
   session: ActiveGameSession;
@@ -43,6 +44,8 @@ type Notice = { text: string; team?: 0 | 1 } | null;
 const TEAM_KEY = ['key-t1', 'key-t2'] as const;
 const TEAM_BG = ['bg-[var(--t1)]', 'bg-[var(--t2)]'] as const;
 const other = (t: 0 | 1): 0 | 1 => (t === 0 ? 1 : 0);
+/** How big the words can be on a TV */
+const sizeOf = (text: string, short: number, medium: number) => (text.length <= short ? 'is-short' : text.length <= medium ? 'is-medium' : 'is-long');
 
 export const GamePlayView: React.FC<GamePlayViewProps> = ({
   session,
@@ -57,6 +60,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
   onTournamentComplete,
 }) => {
   useScreenOn();
+  const { tv, can: canTv } = useTv();
   const seconds = session.seconds || 60;
   const { english, textOf, nameOf, tr, teamOf } = useEnglish();
   const [elapsed, setElapsed] = useState(0);
@@ -137,9 +141,10 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
       setPaused(false);
       setStealMode(false);
       setStealLeft(STEAL_SECONDS);
-      setCallState('idle');
-      setCallLeft(60);
     }
+    // A call that was never started must not stay on the answer
+    setCallState('idle');
+    setCallLeft(60);
     return () => soundEngine.stopGuessSound();
   }, [session.activeTileId, question?.id, stage]);
 
@@ -445,7 +450,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     <>
       {sheet === 'menu' && (
         <Sheet title={tr('الخيارات')} onClose={() => setSheet(null)}>
-          <div className="grid gap-3">
+          <div className="menu-grid grid gap-3">
             {([0, 1] as const).map((t) => (
               <div key={t} className="card flex items-center gap-2 p-3">
                 <span className="flex-1 min-w-0 truncate text-lg font-bold">{nm(t)}</span>
@@ -458,10 +463,10 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                 </button>
               </div>
             ))}
-            <button type="button" className="key justify-start" onClick={toggleTurn}>
+            <button type="button" className="wide key justify-start" onClick={toggleTurn}>
               <Pic e="🔄" size={30} /> {tr('الدور على: {team}', { team: nm(session.currentTurn) })}
             </button>
-            <div className="grid grid-cols-3 gap-3">
+            <div className={`wide grid gap-3 ${canTv ? 'grid-cols-4' : 'grid-cols-3'}`}>
               <button type="button" className="key flex-col !gap-1 !px-2 text-base" onClick={onToggleMute}>
                 <Pic e={muted ? '🔇' : '🔊'} size={34} /> {muted ? tr('بلا صوت') : tr('الصوت')}
               </button>
@@ -471,6 +476,11 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               <button type="button" className="key flex-col !gap-1 !px-2 text-base" onClick={toggleFullscreen}>
                 <Pic e="🖥️" size={34} /> {tr('كل الشاشة')}
               </button>
+              {canTv && (
+                <button type="button" aria-pressed={tv} className={`key flex-col !gap-1 !px-2 text-base ${tv ? 'key-blue' : ''}`} onClick={() => { soundEngine.playClick(); setTv(!tv); }}>
+                  <Pic e="📺" size={34} /> {tr('تلفزيون')}
+                </button>
+              )}
             </div>
             <button type="button" className="key justify-start" onClick={() => { soundEngine.playClick(); onExit(); }}>
               <Pic e="🚪" size={30} /> {tr('اطلع وكمّل بعدين')}
@@ -584,6 +594,9 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
     const text = textOf(question);
     const dir = text.ltr ? 'ltr' : 'rtl';
     const pic = showAnswer ? answerPicture(question, category) : questionPicture(question, category);
+    const calling = callState === 'ready' || callState === 'running';
+    // On a TV the picture stands beside the words
+    const sideBySide = Boolean(question.visualChallenge || question.visualGrid || (pic && !calling) || (question.soundKey && !showAnswer));
     const timeUp = left === 0;
     const answering: 0 | 1 = stealMode ? other(turn) : help?.lifeline === 'trap' ? other(help.teamIndex) : turn;
     const helpText = !help
@@ -599,21 +612,21 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               : tr('{team} استعان بصديق', { team: nm(help.teamIndex) });
 
     return (
-      <div className="app flex flex-col" data-theme={theme}>
+      <div className="q-app app flex flex-col" data-theme={theme}>
         {/* points, category, clock */}
         <header className={`q-head ${decider ? 'bg-[var(--blue)]' : TEAM_BG[answering]} text-white safe-top`}>
-          <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 pb-3">
-            <span className="rounded-xl bg-white/20 px-3 py-1 text-2xl font-extrabold tabular-nums">{decider ? <Pic e="⚡" size={30} /> : points}</span>
+          <div className="q-bar mx-auto flex max-w-3xl items-center gap-3 px-4 pb-3">
+            <span className="q-points rounded-xl bg-white/20 px-3 py-1 text-2xl font-extrabold tabular-nums">{decider ? <Pic e="⚡" size={30} /> : points}</span>
             <span className="min-w-0 flex-1 leading-tight">
               <span dir="auto" className={`q-cat font-bold ${english ? 'line-clamp-2 text-left text-base leading-[1.15]' : 'block truncate text-right text-lg'}`}>{shortName(nameOf(category?.id || '', category?.name || ''))}</span>
-              <span className="block truncate text-base opacity-90">{decider ? tr('سؤال حاسم') : nm(answering)}</span>
+              <span className="q-team block truncate text-base opacity-90">{decider ? tr('سؤال حاسم') : nm(answering)}</span>
             </span>
             {!showAnswer && (
               <button
                 type="button"
                 onClick={() => { if (!timeUp) setPaused((p) => !p); }}
                 aria-label={paused ? tr('كمّل الوقت') : tr('وقّف الوقت')}
-                className="flex min-h-11 items-center gap-1.5 rounded-xl bg-white/20 px-3 text-2xl font-extrabold tabular-nums"
+                className="q-clock flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-white/20 px-3 text-2xl font-extrabold tabular-nums"
               >
                 {timeUp ? null : paused ? <Play className="h-5 w-5 fill-current" /> : <Pause className="h-5 w-5 fill-current" />}
                 {left}
@@ -624,7 +637,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
             </button>
           </div>
           {!showAnswer && (
-            <div className="h-1.5 bg-black/20">
+            <div className="q-time h-1.5 bg-black/20">
               <div
                 className="h-full bg-[var(--lamp)] transition-[width] duration-1000 ease-linear"
                 style={{ width: `${(left / (stealMode ? STEAL_SECONDS : seconds)) * 100}%` }}
@@ -633,7 +646,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
           )}
         </header>
 
-        <main className="q-main mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-5 px-4 py-5 text-center">
+        <main className={`q-main ${sideBySide ? 'has-pic' : ''} mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-5 px-4 py-5 text-center`}>
           {noticeBar && <div className="w-full">{noticeBar}</div>}
           {decider && !showAnswer && (
             <p className="rounded-2xl bg-[var(--card)] px-4 py-2 text-lg font-bold">{tr('أول فريق يجاوب صح بيفوز')}</p>
@@ -699,12 +712,12 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
               )}
               {!question.words && <h1
                 dir={dir}
-                className={`text-balance font-bold leading-snug ${text.question.length > 130 ? 'text-xl sm:text-2xl' : text.question.length > 70 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'}`}
+                className={`q-text ${sizeOf(text.question, 70, 130)} text-balance font-bold leading-snug ${text.question.length > 130 ? 'text-xl sm:text-2xl' : text.question.length > 70 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'}`}
               >
                 {text.question}
               </h1>}
               {text.quoteText && (
-                <blockquote dir={dir} className="card w-full max-w-lg p-4 text-2xl font-bold leading-relaxed">
+                <blockquote dir={dir} className={`card ${sizeOf(text.quoteText, 26, 60)} w-full max-w-lg p-4 text-2xl font-bold leading-relaxed`}>
                   {text.quoteText}
                 </blockquote>
               )}
@@ -726,7 +739,7 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
                 </button>
               )}
               {!question.words && <p dir={dir} className="text-lg text-[var(--soft)]">{text.question}</p>}
-              {!question.words && <p dir={dir} className={`text-balance whitespace-pre-line font-extrabold leading-snug ${text.answer.length > 60 ? 'text-2xl sm:text-3xl' : text.answer.length > 28 ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl'}`}>
+              {!question.words && <p dir={dir} className={`q-text q-answer ${sizeOf(text.answer, 22, 50)} text-balance whitespace-pre-line font-extrabold leading-snug ${text.answer.length > 60 ? 'text-2xl sm:text-3xl' : text.answer.length > 28 ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl'}`}>
                 {text.answer}
               </p>}
               {text.explanation && <p dir={dir} className="max-w-lg text-lg text-[var(--soft)]">{text.explanation}</p>}
@@ -893,14 +906,14 @@ export const GamePlayView: React.FC<GamePlayViewProps> = ({
         type="button"
         data-tile={t.tileId}
         onClick={() => openTile(t)}
-        className={`key key-blue !rounded-xl !px-0 !py-1 text-lg tabular-nums board-tile ${tall ? '!text-xl' : ''}`}
+        className={`key key-blue !rounded-xl !px-0 !py-1 text-lg tabular-nums board-tile ${tall && !tv ? '!text-xl' : ''}`}
       >
         {t.points}
       </button>
     );
 
   return (
-    <div className="app flex flex-col" data-theme={theme}>
+    <div className="board-app app flex flex-col" data-theme={theme}>
       <header className="board-head mx-auto w-full max-w-5xl px-3 safe-top">
         <div className="flex items-stretch gap-2.5">
           {([0, 1] as const).map((t) => (

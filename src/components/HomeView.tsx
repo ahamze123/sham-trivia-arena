@@ -2,6 +2,7 @@ import React from 'react';
 import type { ActiveGameSession, AppRoute } from '../types/game';
 import { Pic } from './ui';
 import { LanguageSwitch, useEnglish } from '../utils/english';
+import { setTv, useTv } from '../utils/tv';
 
 export const HomeView: React.FC<{
   lastGame: ActiveGameSession | null;
@@ -15,6 +16,7 @@ export const HomeView: React.FC<{
   onInstall: () => void;
 }> = ({ lastGame, muted, darkMode, onToggleMute, onToggleDarkMode, onGo, onResume, canInstall, onInstall }) => {
   const { tr, english } = useEnglish();
+  const { tv, can: canTv } = useTv();
   return (
     <div className="night flex min-h-[100dvh] flex-col px-5 safe-top safe-bottom">
       <div className="flex items-start justify-between">
@@ -58,7 +60,7 @@ export const HomeView: React.FC<{
                 key={route}
                 type="button"
                 onClick={() => onGo(route)}
-                className={`key !flex-col !gap-1 !py-3 ${english ? '!px-1 !text-[min(17px,4.2vw)]' : '!px-2'}`}
+                className={`key !flex-col !gap-1 !py-3 ${english ? '!px-1 !text-[min(1.0625rem,4.2vw)]' : '!px-2'}`}
                 style={{ '--face': '#2b3f96', '--edge': '#0f1a4b', color: '#fff' } as React.CSSProperties}
               >
                 <Pic e={e} size={58} /> {label}
@@ -72,6 +74,7 @@ export const HomeView: React.FC<{
         <button type="button" className="min-h-12" onClick={() => onGo('rules')}>{tr('كيف نلعب')}</button>
         <button type="button" className="min-h-12" onClick={() => onGo('my-games')}>{tr('ألعابي')}</button>
         <button type="button" className="min-h-12" onClick={() => onGo('creator')}>{tr('أسئلتي')}</button>
+        {canTv && <button type="button" className="min-h-12" aria-pressed={tv} onClick={() => setTv(!tv)}><Pic e="📺" size={26} /> {tv ? tr('أطفئ وضع التلفزيون') : tr('وضع التلفزيون')}</button>}
         {canInstall && <button type="button" className="min-h-12" onClick={onInstall}>{tr('نزّل التطبيق')}</button>}
       </nav>
     </div>

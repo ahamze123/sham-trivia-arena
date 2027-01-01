@@ -16,6 +16,8 @@ export const UI_ENGLISH: Record<string, string> = {
   'اكتم الصوت': 'Turn sound off',
   'الوضع النهاري': 'Light mode',
   'الوضع الليلي': 'Dark mode',
+  'وضع التلفزيون': 'TV mode',
+  'أطفئ وضع التلفزيون': 'Turn TV mode off',
   'اللغة': 'Language',
 
   // Shared
@@ -155,6 +157,7 @@ export const UI_ENGLISH: Record<string, string> = {
   'ليلي': 'Dark',
   'نهاري': 'Light',
   'كل الشاشة': 'Full screen',
+  'تلفزيون': 'TV',
   'المتصفح ما سمح بملء الشاشة': 'This browser doesn’t allow full screen',
   'اطلع وكمّل بعدين': 'Leave and continue later',
   'أنهِ اللعبة': 'End the game',
@@ -247,5 +250,7 @@ export const UI_ENGLISH: Record<string, string> = {
     'You have one minute, or 30 or 90 seconds if you choose. If you get it wrong, the other team has 10 seconds.',
   'اضغطوا «شوف الجواب»، وبعدها مين جاوب صح.': 'Tap “Show the answer”, then who got it right.',
   'لما تخلص اللوحة، الفريق صاحب أكتر نقاط بيفوز.': 'When the board is done, the team with the most points wins.',
+  'على التلفزيون: افتحوا اللعبة من متصفح التلفزيون أو من لابتوب موصول فيه، واضغطوا «وضع التلفزيون». أو اعرضوا شاشة الموبايل على التلفزيون واقلبوه بالعرض.':
+    'On the TV: open the game in the TV’s browser, or on a laptop plugged into it, and press “TV mode”. Or show your phone on the TV and turn it sideways.',
   '. اضغطوها من اللوحة قبل ما تختاروا السؤال.': '. Tap it on the board before you pick a question.',
 };

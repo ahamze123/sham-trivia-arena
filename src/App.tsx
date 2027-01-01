@@ -40,6 +40,7 @@ import {
   toggleFavoriteCategory,
 } from './utils/storage';
 import { soundEngine } from './utils/sound';
+import { useRemote } from './utils/tv';
 import { HomeView } from './components/HomeView';
 import { NewGameView } from './components/NewGameView';
 import { ReadyGamesView } from './components/ReadyGamesView';
@@ -266,6 +267,11 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
   const home = () => go('home');
+  useRemote(() => {
+    if (route === 'home') return;
+    setActiveSession(null);
+    home();
+  });
 
   // The phone's back button goes to the home screen instead of leaving the app
   const pushed = useRef(false);
