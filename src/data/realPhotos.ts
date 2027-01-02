@@ -481,6 +481,7 @@ export const REAL_SETS: Record<string, RealSet> = {
     thumb: 'lotr',
   },
   ninjago: { rules: parse(NINJAGO), pool: pool('real/toy_bricks real/himeji real/golden_temple real/torii'), thumb: 'ninjago' },
+  'lego-dreamzzz': { rules: [], pool: ['fandoms/dreamzzz_team.jpg', 'fandoms/dreamzzz_castle_nocturnia.jpg'], thumb: 'lego-dreamzzz' },
   'kpop-demon-hunters': {
     rules: parse(KPOP),
     pool: pool('real/seoul_tower real/korea_palace real/concert real/microphone'),

@@ -112,7 +112,7 @@ const CATEGORY_EMOJI: Record<string, string> = {
   flags: '🚩', geography: '🌍', 'khammen-sot': '🔊', 'zoom-cat': '🔍', 'lawen-sura': '🎨',
   'waddeh-shway': '👓', 'ibhas-shway': '🎯', 'jamad-hayawan': '✍️', 'arabic-lang': '📖',
   'english-lang': '🔤', 'kalimat-arabia': '✨', 'kalimat-english': '📝', 'nahou-irab': '✏️',
-  lotr: '💍', marvel: '🦸', 'harry-potter': '🧙', 'kpop-demon-hunters': '🎤', ninjago: '🥷',
+  lotr: '💍', marvel: '🦸', 'harry-potter': '🧙', 'kpop-demon-hunters': '🎤', ninjago: '🥷', 'lego-dreamzzz': '⏳',
   // 'world-music' removed per user request
   'thats-so-raven': '🔮', 'zack-and-cody': '🏨', 'foreign-movies': '🎬',
   'logos-hidden': '💎', 'celebs-cartoon': '🌟',

@@ -50,6 +50,7 @@ const NEW_FANDOM_LOCAL_FALLBACK: Record<string, string> = {
   harry_potter: 'real/alnwick.jpg',
   kpop_dh: 'fandoms/kpop_huntrx_stage.jpg',
   ninjago: 'fandoms/ninjago_monastery.jpg',
+  lego_dreamzzz: 'fandoms/dreamzzz_team.jpg',
   raven: 'fandoms/raven_fashion_studio.jpg',
   zack_cody: 'fandoms/zack_tipton_lobby.jpg',
   kids_superkitties: 'fandoms/superkitties_team.jpg',
@@ -146,6 +147,18 @@ const BESPOKE_LOCAL_RULES: LocalPhotoRule[] = [
   { relPath: 'fandoms/zack_candy_counter.jpg', caption: 'كشك الحلوى — فندق تيبتون', tags: ['zack'], keywords: ['كشك الحلوى', 'candy counter'] },
   { relPath: 'real/cruise_ship.jpg', caption: 'السفينة السياحية S.S. Tipton', tags: ['zack'], keywords: ['سفينة سياحية', 'السفينة', 's.s. tipton', 'مدير السفينة'] },
   { relPath: 'real/boston.jpg', caption: 'مدينة بوسطن — ماساتشوستس', tags: ['zack'], keywords: ['بوسطن', 'boston'] },
+
+  // LEGO DREAMZzz — 10 bespoke 3D LEGO CGI visuals (strictly 1-to-1 matched on answers!)
+  { relPath: 'fandoms/dreamzzz_mateo_zblob.jpg', caption: 'ماتيو وزي-بلوب (Mateo & Z-Blob)', tags: ['dreamzzz'], keywords: ['ماتيو', 'mateo', 'زي-بلوب', 'z-blob', 'دوم بلوب', 'doom blob', 'قلم رصاص', 'pencil staff', 'آلي زي-بلوب'] },
+  { relPath: 'fandoms/dreamzzz_izzie_bunchu.jpg', caption: 'إيزي وبونشو (Izzie & Bunchu)', tags: ['dreamzzz'], keywords: ['إيزي', 'izzie', 'بونشو', 'bunchu', 'النروال', 'narwhal', 'عالم الحلوى', 'candy realm'] },
+  { relPath: 'fandoms/dreamzzz_cooper_crex.jpg', caption: 'كوبر والديناصور الآلي C-Rex', tags: ['dreamzzz'], keywords: ['كوبر', 'cooper', 'سي-ريكس', 'c-rex', 'سيارة التمساح', 'crocodile car'] },
+  { relPath: 'fandoms/dreamzzz_zoey_zian.jpg', caption: 'زوي وزيان ودراجة القطة (Zoey & Zian)', tags: ['dreamzzz'], keywords: ['زوي', 'zoey', 'زيان', 'zian', 'دراجة القطة', 'catbike', 'cat motorcycle', 'بو أوكورو', 'beau okoro', 'أغنية والدتها'] },
+  { relPath: 'fandoms/dreamzzz_oz_castillo.jpg', caption: 'السيد أوز والسيدة كاستيلو وألبرت', tags: ['dreamzzz'], keywords: ['السيد أوز', 'mr. oz', 'حافلة الفضاء', 'spacebus', 'ألبرت', 'albert', 'السيدة كاستيلو', 'mrs. castillo', 'سلحفاة عملاقة', 'turtle van'] },
+  { relPath: 'fandoms/dreamzzz_nightmare_king.jpg', caption: 'ملك الكوابيس وسفينة القرش (Nightmare King)', tags: ['dreamzzz'], keywords: ['ملك الكوابيس', 'nightmare king', 'سفينة القرش', 'shark ship', 'غريمسبون', 'grimspawn', 'صائد الليل', 'night hunter', 'حارس الكوابيس', 'grimkeeper', 'سنيك وسنيفل', 'سوزان', 'بيغاسوس', 'pegasus'] },
+  { relPath: 'fandoms/dreamzzz_never_witch.jpg', caption: 'الساحرة الأبدية وغراب منتصف الليل (Never Witch)', tags: ['dreamzzz'], keywords: ['الساحرة الأبدية', 'never witch', 'غراب منتصف الليل', 'midnight raven', 'العالم الغامض', 'murky realm', 'ذكرياتهم', 'memories'] },
+  { relPath: 'fandoms/dreamzzz_castle_nocturnia.jpg', caption: 'قلعة نوكتورنيا والساعة الرملية وساندمان', tags: ['dreamzzz'], keywords: ['قلعة نوكتورنيا', 'castle nocturnia', 'مكتب الليل', 'night bureau', 'مكتب النور', 'bright bureau', 'الساعة الرملية', 'hourglass', 'ساندمان', 'sandman', 'موقد / مصنع الأحلام', 'dream forge', 'دريملينغز', 'dreamlings', 'وايلدوريا', 'wildoria'] },
+  { relPath: 'fandoms/dreamzzz_logan_cyber.jpg', caption: 'لوغان وأستريد والعالم السيبراني (Cyber Realm)', tags: ['dreamzzz'], keywords: ['لوغان', 'logan', 'أستريد', 'astrid', 'العالم السيبراني', 'cyber realm', 'سايبرلينغز', 'cyberlings', 'ذا برين', 'the brain', 'هابي آب', 'happy app', 'دريم سماشر', 'dreamsmasher', 'زيرو', 'zero', 'مخلوق أزرق', 'اللعبة السيبرانية'] },
+  { relPath: 'fandoms/dreamzzz_team.jpg', caption: 'فريق مطاردي الأحلام — LEGO DREAMZzz', tags: ['dreamzzz'], keywords: ['ليغو', 'lego', 'بروكلين', 'brooklyn', 'فرانسيس', 'صناعة الأحلام', 'dream crafting', 'اختبارات مطاردي الأحلام', '2023'] },
 
   // SuperKitties (القطط الخارقة) — 6 bespoke 1-to-1 character & HQ illustrations!
   { relPath: 'fandoms/superkitties_ginny.jpg', caption: 'جيني — قائدة القطط الخارقة (Ginny)', tags: ['superkitties'], keywords: ['جيني', 'ginny', 'المخالب الخارقة', 'power claws'] },
@@ -278,6 +291,10 @@ const NEUTRAL_CATEGORY_POOLS: Record<string, Array<{ wikiId?: string; entId?: st
   ninjago: [
     { entId: 'ninjago_movie', caption: 'عالم LEGO Ninjago' },
     { localRel: 'fandoms/ninjago_monastery.jpg', caption: 'عالم نينجاغو — دير السبينجيتسو' },
+  ],
+  'lego-dreamzzz': [
+    { localRel: 'fandoms/dreamzzz_team.jpg', caption: 'فريق مطاردي الأحلام — LEGO DREAMZzz' },
+    { localRel: 'fandoms/dreamzzz_castle_nocturnia.jpg', caption: 'عالم الأحلام — قلعة نوكتورنيا' },
   ],
   'kpop-demon-hunters': [
     { entId: 'kpop_poster', caption: 'فيلم KPop Demon Hunters' },
@@ -525,6 +542,7 @@ const STRICT_DOMAIN_TAGS: Record<string, string[]> = {
   'harry-potter': ['hp', 'actor'],
   lotr: ['lotr', 'actor'],
   ninjago: ['ninjago'],
+  'lego-dreamzzz': ['dreamzzz'],
   'kpop-demon-hunters': ['kpop', 'actor'],
   'thats-so-raven': ['raven', 'actor'],
   'zack-and-cody': ['zack', 'actor'],
@@ -612,6 +630,7 @@ const NO_QUESTION_WORD_MATCH_CATS = new Set([
   'brain-teasers-ar', 'brain-teasers-en', 'kids-riddles', 'kids-reverse', 'kids-colors',
   'kids-funny-riddles', 'funny-facts', 'funny-situations', 'funny-traps',
   'arabic-lang', 'english-lang', 'kalimat-arabia', 'kalimat-english', 'nahou-irab', 'sham-slang',
+  'lego-dreamzzz',
 ]);
 
 function safeCatFallbackRel(artKey?: string): string {

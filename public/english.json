@@ -63,7 +63,8 @@
     "funny-situations": "Funny Levant & Family Moments",
     "funny-traps": "Hilarious Trick Questions",
     "logos-hidden": "Guess the Logo",
-    "celebs-cartoon": "Cartoon Celebrities"
+    "celebs-cartoon": "Cartoon Celebrities",
+    "lego-dreamzzz": "LEGO DREAMZzz"
   },
   "questions": {
     "bilad-al-sham:bsh-b-1": [
@@ -23204,6 +23205,246 @@
     "brain-teasers-en:bten-diff-9": [
       "Eagle-Eye Challenge! Spot the 2 differences in the Backyard Garden!",
       "1) Wheelbarrow (Red -> Blue)  •  2) Rain boots by the tree stump (Yellow -> Red)"
+    ],
+    "lego-dreamzzz:drz-0": [
+      "Who is the creative, comic-drawing main protagonist of LEGO DREAMZzz?",
+      "Mateo"
+    ],
+    "lego-dreamzzz:drz-1": [
+      "What is the name of Mateo’s energetic and fearless younger sister?",
+      "Izzie"
+    ],
+    "lego-dreamzzz:drz-2": [
+      "What is the name of Mateo’s cute, gooey green slime sidekick brought to life from his sketchbook?",
+      "Z-Blob"
+    ],
+    "lego-dreamzzz:drz-3": [
+      "What is the name of Izzie’s plush rabbit that transforms into a giant battle bunny in the Dream World?",
+      "Bunchu"
+    ],
+    "lego-dreamzzz:drz-4": [
+      "Who is the primary villain of Season 1 of LEGO DREAMZzz?",
+      "The Nightmare King"
+    ],
+    "lego-dreamzzz:drz-5": [
+      "Who is Mateo and Izzie’s school science teacher who secretly moonlights as a Dream Chaser?",
+      "Mr. Oz (Mr. Oswald)"
+    ],
+    "lego-dreamzzz:drz-6": [
+      "What magical object do Dream Chasers use to craft and shape items in the Dream World?",
+      "An Hourglass"
+    ],
+    "lego-dreamzzz:drz-7": [
+      "What is the magical skill of imagining and building items in the Dream World called?",
+      "Dream Crafting"
+    ],
+    "lego-dreamzzz:drz-8": [
+      "What vehicle does Mr. Oz transform his school bus into in the Dream World?",
+      "Mr. Oz’s Spacebus"
+    ],
+    "lego-dreamzzz:drz-9": [
+      "Who is the tech-savvy, perfectionist builder and engineer on the Dream Chasers team?",
+      "Cooper"
+    ],
+    "lego-dreamzzz:drz-10": [
+      "Who is the loud, athletic gamer who calls himself the \"Loganator\"?",
+      "Logan"
+    ],
+    "lego-dreamzzz:drz-11": [
+      "Who is the independent, bow-wielding Dream Chaser accompanied by her flying creature Zian?",
+      "Zoey"
+    ],
+    "lego-dreamzzz:drz-12": [
+      "Which world-famous toy brick company created the DREAMZzz theme and TV series?",
+      "LEGO"
+    ],
+    "lego-dreamzzz:drz-13": [
+      "Who is the main villain of Season 2 of LEGO DREAMZzz?",
+      "The Never Witch"
+    ],
+    "lego-dreamzzz:drz-14": [
+      "What giant animal does Mrs. Castillo’s food truck transform into in the Dream World?",
+      "A giant turtle (Mrs. Castillo’s Turtle Van)"
+    ],
+    "lego-dreamzzz:drz-15": [
+      "What terrifying sea creature is combined with a pirate ship to form the Nightmare King’s flagship?",
+      "A shark (The Nightmare Shark Ship)"
+    ],
+    "lego-dreamzzz:drz-16": [
+      "What are the goblin-like nightmare foot-soldiers serving the Nightmare King called?",
+      "Grimspawn"
+    ],
+    "lego-dreamzzz:drz-17": [
+      "What is the name of Mr. Oz’s clever spacesuit-wearing chimpanzee assistant?",
+      "Albert"
+    ],
+    "lego-dreamzzz:drz-18": [
+      "What is the name of Zoey’s loyal flying cat-owl hybrid companion?",
+      "Zian"
+    ],
+    "lego-dreamzzz:drz-19": [
+      "In which real-world New York borough do Mateo, Izzie, and their friends live?",
+      "Brooklyn"
+    ],
+    "lego-dreamzzz:drz-20": [
+      "What is the name of the secret organization that protects the Dream World from nightmares?",
+      "The Night Bureau"
+    ],
+    "lego-dreamzzz:drz-21": [
+      "What is the grand fortress and central headquarters of the Night Bureau called?",
+      "Castle Nocturnia"
+    ],
+    "lego-dreamzzz:drz-22": [
+      "Who is the mystical guardian of dreams who lives in a tall tower and repairs hourglasses?",
+      "The Sandman"
+    ],
+    "lego-dreamzzz:drz-23": [
+      "What is the name of the massive robotic dinosaur mech built by Cooper?",
+      "C-Rex (Cooper’s Robot Dinosaur)"
+    ],
+    "lego-dreamzzz:drz-24": [
+      "What is the title of the Nightmare King’s ruthless tracker and lieutenant in Season 1?",
+      "The Night Hunter"
+    ],
+    "lego-dreamzzz:drz-25": [
+      "What is the dark, swampy domain where the Never Witch was imprisoned called?",
+      "The Murky Realm"
+    ],
+    "lego-dreamzzz:drz-26": [
+      "What colossal dark bird serves as the Never Witch’s signature lair and companion in Season 2?",
+      "The Midnight Raven"
+    ],
+    "lego-dreamzzz:drz-27": [
+      "What precious thing does the Never Witch steal from dreamers and trap inside glass domes in Season 2?",
+      "Their memories"
+    ],
+    "lego-dreamzzz:drz-28": [
+      "What sea creature does Izzie dream-craft into a flying hot-air balloon?",
+      "A Narwhal (Izzie’s Narwhal Hot-Air Balloon)"
+    ],
+    "lego-dreamzzz:drz-29": [
+      "What quirky form does Logan transform into inside the Dream World?",
+      "A small furry blue goblin-like / panda-style creature"
+    ],
+    "lego-dreamzzz:drz-30": [
+      "Who is the eccentric elderly food-truck owner in Brooklyn who mentors the kids?",
+      "Mrs. Castillo"
+    ],
+    "lego-dreamzzz:drz-31": [
+      "What are the tiny, cute native creatures living across the Dream World called?",
+      "Dreamlings"
+    ],
+    "lego-dreamzzz:drz-32": [
+      "What giant glowing drawing tool does Mateo wield as his signature dream-crafting staff?",
+      "A giant glowing pencil staff"
+    ],
+    "lego-dreamzzz:drz-33": [
+      "Who is the clever, book-smart Dream Chaser who starts as a rival before joining the team?",
+      "Astrid"
+    ],
+    "lego-dreamzzz:drz-34": [
+      "What is the terrifying cage-chested monster used by the Nightmare Army to trap dreamers called?",
+      "Grimkeeper"
+    ],
+    "lego-dreamzzz:drz-35": [
+      "What is the official subtitle of LEGO DREAMZzz Season 1 (2023)?",
+      "Trials of the Dream Chasers"
+    ],
+    "lego-dreamzzz:drz-36": [
+      "What is the official subtitle of LEGO DREAMZzz Season 2 (2024)?",
+      "Night of the Never Witch"
+    ],
+    "lego-dreamzzz:drz-37": [
+      "What is the official subtitle of LEGO DREAMZzz Season 3 (2025)?",
+      "Enter the Cyber Game"
+    ],
+    "lego-dreamzzz:drz-38": [
+      "What is the dark, corrupted evil version of Z-Blob called?",
+      "Doom Blob"
+    ],
+    "lego-dreamzzz:drz-39": [
+      "What sleek animal-hybrid vehicle does Zoey ride in the Dream World?",
+      "A Cat Motorcycle (Catbike)"
+    ],
+    "lego-dreamzzz:drz-40": [
+      "What is the name of the middle school Mateo, Izzie, Cooper, and Logan attend in Brooklyn?",
+      "Francis B. Wooley Middle School"
+    ],
+    "lego-dreamzzz:drz-41": [
+      "What is the shocking twist about the Night Hunter’s true identity and connection to Zoey?",
+      "He is Beau Okoro — Zoey’s estranged father!"
+    ],
+    "lego-dreamzzz:drz-42": [
+      "What legendary site is the core of dream creation and stability that the heroes must protect?",
+      "The Dream Forge"
+    ],
+    "lego-dreamzzz:drz-43": [
+      "Who is the comedic duo of bumbling, mischievous Grimspawn minions?",
+      "Sneak and Snivel"
+    ],
+    "lego-dreamzzz:drz-44": [
+      "What is the name of the creepy multi-armed nightmare minion serving the villains?",
+      "Susan"
+    ],
+    "lego-dreamzzz:drz-45": [
+      "What digital, video-game-themed realm takes center stage in Season 3?",
+      "The Cyber Realm"
+    ],
+    "lego-dreamzzz:drz-46": [
+      "In Season 3, who is the sentient AI mastermind waging war against human creativity?",
+      "The Brain"
+    ],
+    "lego-dreamzzz:drz-47": [
+      "In Season 3, what mind-controlling tech app drains people’s imagination?",
+      "The Happy App"
+    ],
+    "lego-dreamzzz:drz-48": [
+      "In Season 3, what new name does the Night Bureau transition into?",
+      "The Bright Bureau"
+    ],
+    "lego-dreamzzz:drz-49": [
+      "In Season 3, who is marketed as a flashy hero guarding the Dream World while actually serving The Brain?",
+      "Dreamsmasher"
+    ],
+    "lego-dreamzzz:drz-50": [
+      "Name one of the digital cyber-enforcers working for The Brain in Season 3.",
+      "Zero (alongside One and D-Shock)"
+    ],
+    "lego-dreamzzz:drz-51": [
+      "What are the little digital creatures native to the Cyber Realm called?",
+      "Cyberlings"
+    ],
+    "lego-dreamzzz:drz-52": [
+      "What mythical winged creature becomes the Nightmare King’s dark steed in Season 1?",
+      "Pegasus (Pegasus Flying Horse)"
+    ],
+    "lego-dreamzzz:drz-53": [
+      "In Season 1, what giant reptile did Cooper dream-craft his car into?",
+      "A crocodile (Cooper’s Crocodile Car)"
+    ],
+    "lego-dreamzzz:drz-54": [
+      "In what year did the LEGO DREAMZzz animated series premiere?",
+      "2023"
+    ],
+    "lego-dreamzzz:drz-55": [
+      "What sweet confectionery sector is one of the whimsical realms of the Dream World?",
+      "The Candy Realm"
+    ],
+    "lego-dreamzzz:drz-56": [
+      "What personal memory did the Night Hunter hauntingly use against Zoey before revealing who he was?",
+      "Her mother’s lullaby"
+    ],
+    "lego-dreamzzz:drz-57": [
+      "What giant combat build can Mateo transform Z-Blob into during dream battles?",
+      "Z-Blob the Robot (or Mateo’s Knight Battle Mech)"
+    ],
+    "lego-dreamzzz:drz-58": [
+      "What specialized dream sector is home to unique wild dream creatures?",
+      "Wildoria"
+    ],
+    "lego-dreamzzz:drz-59": [
+      "How are iconic vehicles and gadgets created in the Dream World?",
+      "By blending everyday objects with pure imagination through Dream Crafting!"
     ]
   },
   "backwards": {

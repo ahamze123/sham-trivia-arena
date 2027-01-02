@@ -431,3 +431,82 @@ export function generateZackAndCodyQuestions(base: QuestionItem[]): QuestionItem
     ...ZACK_CODY_QS.map(([pts, q, a], i) => makeQ(`znc-${i}`, pts, q, a)),
   ]);
 }
+
+/* ============================================================================
+ * 7. LEGO DREAMZzz (ليغو دريمز — Seasons 1, 2 & 3!) — 60 Bilingual Questions!
+ * ========================================================================== */
+// [points, questionAr, answerAr, questionEn, answerEn]
+export const LEGO_DREAMZZZ_ROWS: Array<[PointValue, string, string, string, string]> = [
+  // ---- Easy 200 (20 questions) ----
+  [200, 'من هو البطل الرئيسي المبدع المحب للرسم في مسلسل "LEGO DREAMZzz" الذي يحوّل رسوماته إلى حقيقة في عالم الأحلام؟', 'ماتيو (Mateo)', 'Who is the creative, comic-drawing main protagonist of LEGO DREAMZzz?', 'Mateo'],
+  [200, 'ما اسم الشقيقة الصغرى النشيطة والشجاعة لماتيو في فريق مطاردي الأحلام؟', 'إيزي (Izzie)', 'What is the name of Mateo’s energetic and fearless younger sister?', 'Izzie'],
+  [200, 'ما اسم المخلوق الأخضر اللزج اللطيف الذي رسمه ماتيو في دفتره وأصبح صديقه الوفي في عالم الأحلام؟', 'زي-بلوب (Z-Blob)', 'What is the name of Mateo’s cute, gooey green slime sidekick brought to life from his sketchbook?', 'Z-Blob'],
+  [200, 'ما اسم الأرنب المحشو المفضل لدى إيزي الذي يتحول إلى أرنب قتالي عملاق في عالم الأحلام؟', 'بونشو (Bunchu)', 'What is the name of Izzie’s plush rabbit that transforms into a giant battle bunny in the Dream World?', 'Bunchu'],
+  [200, 'من هو الشرير الرئيسي في الموسم الأول من LEGO DREAMZzz الذي يسعى للسيطرة على عالم الأحلام؟', 'ملك الكوابيس (The Nightmare King)', 'Who is the primary villain of Season 1 of LEGO DREAMZzz?', 'The Nightmare King'],
+  [200, 'من هو معلم العلوم في مدرسة ماتيو وإيزي والذي يعمل سراً كمطارد أحلام ذكي؟', 'السيد أوز (Mr. Oz / Mr. Oswald)', 'Who is Mateo and Izzie’s school science teacher who secretly moonlights as a Dream Chaser?', 'Mr. Oz (Mr. Oswald)'],
+  [200, 'ما هي الأداة السحرية التي يستخدمها مطاردو الأحلام لصناعة الأشياء وتشكيلها في عالم الأحلام؟', 'الساعة الرملية (Hourglass)', 'What magical object do Dream Chasers use to craft and shape items in the Dream World?', 'An Hourglass'],
+  [200, 'ماذا تُسمى القدرة السحرية على تخيّل وبناء المركبات والمخلوقات من طاقة الأحلام في المسلسل؟', 'صناعة الأحلام (Dream Crafting)', 'What is the magical skill of imagining and building items in the Dream World called?', 'Dream Crafting'],
+  [200, 'إلى ماذا يحوّل السيد أوز حافلته المدرسية عندما يدخل عالم الأحلام؟', 'حافلة الفضاء الصاروخية (Mr. Oz’s Spacebus)', 'What vehicle does Mr. Oz transform his school bus into in the Dream World?', 'Mr. Oz’s Spacebus'],
+  [200, 'من هو الصديق البارع في التكنولوجيا والهندسة وصنع الآلات داخل فريق مطاردي الأحلام؟', 'كوبر (Cooper)', 'Who is the tech-savvy, perfectionist builder and engineer on the Dream Chasers team?', 'Cooper'],
+  [200, 'من هو الصديق الرياضي المحب لألعاب الفيديو والمنافسة الذي يلقّب نفسه بـ "لوغانيتور" (Loganator)؟', 'لوغان (Logan)', 'Who is the loud, athletic gamer who calls himself the "Loganator"?', 'Logan'],
+  [200, 'من هي الفتاة الغامضة والمستقلة التي تتقن الرماية بالقوس وترافق طائرها زيان في عالم الأحلام؟', 'زوي (Zoey)', 'Who is the independent, bow-wielding Dream Chaser accompanied by her flying creature Zian?', 'Zoey'],
+  [200, 'ما اسم الشركة العالمية الشهيرة صاحبة سلسلة ومكعبات "DREAMZzz"؟', 'ليغو (LEGO)', 'Which world-famous toy brick company created the DREAMZzz theme and TV series?', 'LEGO'],
+  [200, 'من هي الشريرة الرئيسية في الموسم الثاني من LEGO DREAMZzz التي تسرق الذكريات بالسحر المظلم؟', 'الساحرة الأبدية (The Never Witch)', 'Who is the main villain of Season 2 of LEGO DREAMZzz?', 'The Never Witch'],
+  [200, 'إلى أي حيوان عملاق تتحول شاحنة الطعام الخاصة بالسيدة كاستيلو في عالم الأحلام؟', 'سلحفاة عملاقة (Turtle Van)', 'What giant animal does Mrs. Castillo’s food truck transform into in the Dream World?', 'A giant turtle (Mrs. Castillo’s Turtle Van)'],
+  [200, 'ما هو شكل سفينة القراصنة العملاقة الطائرة التابعة لملك الكوابيس؟', 'سفينة القرش الكابوسي (Nightmare Shark Ship)', 'What terrifying sea creature is combined with a pirate ship to form the Nightmare King’s flagship?', 'A shark (The Nightmare Shark Ship)'],
+  [200, 'ماذا يُطلق على جنود الكوابيس الصغار الشبيهين بالعفاريت الذين يخدمون ملك الكوابيس؟', 'غريمسبون (Grimspawn)', 'What are the goblin-like nightmare foot-soldiers serving the Nightmare King called?', 'Grimspawn'],
+  [200, 'ما اسم القرد الشمبانزي الرائد الفضائي الذكي الذي يرافق السيد أوز دائماً؟', 'ألبرت (Albert)', 'What is the name of Mr. Oz’s clever spacesuit-wearing chimpanzee assistant?', 'Albert'],
+  [200, 'ما اسم المخلوق الطائر الوفي الذي يشبه مزيجاً من القطة والبومة ويرافق زوي؟', 'زيان (Zian)', 'What is the name of Zoey’s loyal flying cat-owl hybrid companion?', 'Zian'],
+  [200, 'في أي حي شهير بمدينة نيويورك يعيش ماتيو وإيزي وأصدقاؤهما في العالم الحقيقي؟', 'بروكلين (Brooklyn)', 'In which real-world New York borough do Mateo, Izzie, and their friends live?', 'Brooklyn'],
+
+  // ---- Medium 400 (20 questions) ----
+  [400, 'ما اسم المنظمة السرية التي ينضم إليها الأبطال لحماية عالم الأحلام من الكوابيس؟', 'مكتب الليل (The Night Bureau)', 'What is the name of the secret organization that protects the Dream World from nightmares?', 'The Night Bureau'],
+  [400, 'ما اسم القلعة الضخمة التي تُعد المقر الرئيسي لمكتب الليل ومطاردي الأحلام؟', 'قلعة نوكتورنيا (Castle Nocturnia)', 'What is the grand fortress and central headquarters of the Night Bureau called?', 'Castle Nocturnia'],
+  [400, 'من هو الحارس الأسطوري الغامض الذي يعيش في برج مرتفع ويحمي الساعات الرملية والأحلام؟', 'صانع الرمال — ساندمان (The Sandman)', 'Who is the mystical guardian of dreams who lives in a tall tower and repairs hourglasses?', 'The Sandman'],
+  [400, 'ما اسم الديناصور الآلي العملاق الذي يصنعه كوبر في عالم الأحلام لمواجهة الأشرار؟', 'سي-ريكس (C-Rex — Cooper’s Robot Dinosaur)', 'What is the name of the massive robotic dinosaur mech built by Cooper?', 'C-Rex (Cooper’s Robot Dinosaur)'],
+  [400, 'ما لقب الصياد الشرير وذراع ملك الكوابيس اليمنى الذي يطارد الحالمين بأسهم الظل في الموسم الأول؟', 'صائد الليل (The Night Hunter)', 'What is the title of the Nightmare King’s ruthless tracker and lieutenant in Season 1?', 'The Night Hunter'],
+  [400, 'ما اسم العالم المظلم والمستنقعي الذي كانت الساحرة الأبدية مسجونة فيه قبل تحررها؟', 'العالم الغامض / المظلم (The Murky Realm)', 'What is the dark, swampy domain where the Never Witch was imprisoned called?', 'The Murky Realm'],
+  [400, 'ما اسم الطائر الأسود العملاق الذي يرافق الساحرة الأبدية ويشكل حصنها الطائر في الموسم الثاني؟', 'غراب منتصف الليل (The Midnight Raven)', 'What colossal dark bird serves as the Never Witch’s signature lair and companion in Season 2?', 'The Midnight Raven'],
+  [400, 'ما الشيء الثمين الذي تسرقه الساحرة الأبدية من الحالمين وتحبسه داخل قباب زجاجية في الموسم الثاني؟', 'ذكرياتهم (Memories)', 'What precious thing does the Never Witch steal from dreamers and trap inside glass domes in Season 2?', 'Their memories'],
+  [400, 'ما هو الكائن البحري ذو الناب الطويل الذي تحوّله إيزي إلى منطاد هوائي طائر في عالم الأحلام؟', 'حوت النروال (Narwhal Hot-Air Balloon)', 'What sea creature does Izzie dream-craft into a flying hot-air balloon?', 'A Narwhal (Izzie’s Narwhal Hot-Air Balloon)'],
+  [400, 'ما هو الشكل الظريف الذي يتحول إليه "لوغان" عندما يدخل إلى عالم الأحلام؟', 'مخلوق أزرق صغير ذو فرو شبيه بالعفريت/الباندا اللطيف', 'What quirky form does Logan transform into inside the Dream World?', 'A small furry blue goblin-like / panda-style creature'],
+  [400, 'من هي صاحبة شاحنة الطعام المسنّة المرحة في بروكلين التي ترشد الأطفال بحكمتها عن عالم الأحلام؟', 'السيدة كاستيلو (Mrs. Castillo)', 'Who is the eccentric elderly food-truck owner in Brooklyn who mentors the kids?', 'Mrs. Castillo'],
+  [400, 'ماذا تُسمى المخلوقات الصفراء الصغيرة اللطيفة التي تسكن عالم الأحلام وتساعد الأبطال؟', 'دريملينغز (Dreamlings)', 'What are the tiny, cute native creatures living across the Dream World called?', 'Dreamlings'],
+  [400, 'ما هي أداة الرسم العملاقة المتوهجة التي يستخدمها ماتيو كعصا سحرية لصناعة الأحلام؟', 'قلم رصاص عملاق متوهج (Giant Pencil Staff)', 'What giant glowing drawing tool does Mateo wield as his signature dream-crafting staff?', 'A giant glowing pencil staff'],
+  [400, 'من هي الفتاة الذكية المجتهدة في مكتب الليل التي بدأت كمنافسة ثم انضمت لفريق ماتيو وإيزي؟', 'أستريد (Astrid)', 'Who is the clever, book-smart Dream Chaser who starts as a rival before joining the team?', 'Astrid'],
+  [400, 'ما اسم الوحش الكابوسي الضخم الذي يحتوي صدره على قفص لحبس الحالمين داخله؟', 'حارس الكوابيس — غريمكيبر (Grimkeeper)', 'What is the terrifying cage-chested monster used by the Nightmare Army to trap dreamers called?', 'Grimkeeper'],
+  [400, 'ما هو العنوان الفرعي الرسمي للموسم الأول من مسلسل LEGO DREAMZzz (عام 2023)؟', 'اختبارات مطاردي الأحلام (Trials of the Dream Chasers)', 'What is the official subtitle of LEGO DREAMZzz Season 1 (2023)?', 'Trials of the Dream Chasers'],
+  [400, 'ما هو العنوان الفرعي الرسمي للموسم الثاني من مسلسل LEGO DREAMZzz (عام 2024)؟', 'ليلة الساحرة الأبدية (Night of the Never Witch)', 'What is the official subtitle of LEGO DREAMZzz Season 2 (2024)?', 'Night of the Never Witch'],
+  [400, 'ما هو العنوان الفرعي الرسمي للموسم الثالث من مسلسل LEGO DREAMZzz (عام 2025)؟', 'الدخول إلى اللعبة السيبرانية (Enter the Cyber Game)', 'What is the official subtitle of LEGO DREAMZzz Season 3 (2025)?', 'Enter the Cyber Game'],
+  [400, 'ما اسم النسخة الشريرة المظلمة والمشوّهة من "زي-بلوب" التي تواجه ماتيو؟', 'دوم بلوب (Doom Blob)', 'What is the dark, corrupted evil version of Z-Blob called?', 'Doom Blob'],
+  [400, 'ما هي المركبة السريعة المستوحاة من الحيوانات التي تقودها "زوي" في عالم الأحلام؟', 'دراجة القطة النارية (Cat Motorcycle / Catbike)', 'What sleek animal-hybrid vehicle does Zoey ride in the Dream World?', 'A Cat Motorcycle (Catbike)'],
+
+  // ---- Hard 600 (20 questions) ----
+  [600, 'ما هو الاسم الكامل للمدرسة الإعدادية التي يدرس فيها ماتيو وإيزي وكوبر ولوغان في بروكلين؟', 'مدرسة فرانسيس بي. وولي الإعدادية (Francis B. Wooley Middle School)', 'What is the name of the middle school Mateo, Izzie, Cooper, and Logan attend in Brooklyn?', 'Francis B. Wooley Middle School'],
+  [600, 'ما هي المفاجأة الصادمة حول الهوية الحقيقية لـ "صائد الليل" (Night Hunter) وعلاقته بزوي؟', 'اسمه الحقيقي "بو أوكورو" (Beau Okoro) — وهو والد زوي المفقود!', 'What is the shocking twist about the Night Hunter’s true identity and connection to Zoey?', 'He is Beau Okoro — Zoey’s estranged father!'],
+  [600, 'ما اسم الموقع الأسطوري الذي يُعدّ قلب الإبداع ومصدر استقرار الأحلام ويحرسه الأبطال؟', 'موقد / مصنع الأحلام (The Dream Forge)', 'What legendary site is the core of dream creation and stability that the heroes must protect?', 'The Dream Forge'],
+  [600, 'ما اسما الثنائي الكوميدي المشاكس من جنود الغريمسبون اللذين يتشاجران طوال الوقت؟', 'سنيك وسنيفل (Sneak & Snivel)', 'Who is the comedic duo of bumbling, mischievous Grimspawn minions?', 'Sneak and Snivel'],
+  [600, 'ما اسم مخلوق الكوابيس المخيف ذي الأذرع المتعددة ضمن أتباع جيش الكوابيس؟', 'سوزان (Susan)', 'What is the name of the creepy multi-armed nightmare minion serving the villains?', 'Susan'],
+  [600, 'ما اسم العالم الرقمي الشبيه بألعاب الفيديو الذي تدور فيه مغامرات الموسم الثالث؟', 'العالم السيبراني (The Cyber Realm)', 'What digital, video-game-themed realm takes center stage in Season 3?', 'The Cyber Realm'],
+  [600, 'في الموسم الثالث، من هو الذكاء الاصطناعي المتطور والشرير الرئيسي الذي يحارب الإبداع البشري؟', 'العقل — ذا برين (The Brain)', 'In Season 3, who is the sentient AI mastermind waging war against human creativity?', 'The Brain'],
+  [600, 'في الموسم الثالث، ما اسم التطبيق التكنولوجي الخادع الذي يسرق خيال الناس ويسيطر على عقولهم؟', 'تطبيق هابي آب (Happy App)', 'In Season 3, what mind-controlling tech app drains people’s imagination?', 'The Happy App'],
+  [600, 'في الموسم الثالث، إلى أي اسم جديد يتحول "مكتب الليل" (Night Bureau)؟', 'مكتب النور — برايت بيرو (The Bright Bureau)', 'In Season 3, what new name does the Night Bureau transition into?', 'The Bright Bureau'],
+  [600, 'ما اسم الشخصية الغامضة في الموسم الثالث التي تُقدّم للناس كبطل خارق لكنها تعمل لصالح "ذا برين"؟', 'دريم سماشر (Dreamsmasher)', 'In Season 3, who is marketed as a flashy hero guarding the Dream World while actually serving The Brain?', 'Dreamsmasher'],
+  [600, 'اذكر اسم أحد المنفّذين الرقميين الأشرار التابعين لـ "ذا برين" في الموسم الثالث!', 'زيرو (Zero) — ومعه ون (One) ودي-شوك (D-Shock)', 'Name one of the digital cyber-enforcers working for The Brain in Season 3.', 'Zero (alongside One and D-Shock)'],
+  [600, 'ماذا تُسمى المخلوقات الرقمية الصغيرة التي تعيش داخل العالم السيبراني في الموسم الثالث؟', 'سايبرلينغز (Cyberlings)', 'What are the little digital creatures native to the Cyber Realm called?', 'Cyberlings'],
+  [600, 'ما اسم الحصان المجنّح الأسطوري الذي حوّله ملك الكوابيس إلى مطية مظلمة في الموسم الأول؟', 'بيغاسوس (Pegasus Flying Horse)', 'What mythical winged creature becomes the Nightmare King’s dark steed in Season 1?', 'Pegasus (Pegasus Flying Horse)'],
+  [600, 'في الموسم الأول، إلى أي حيوان زاحف حوّل كوبر سيارته في عالم الأحلام لتصبح مركبة قتالية؟', 'سيارة التمساح (Crocodile Car)', 'In Season 1, what giant reptile did Cooper dream-craft his car into?', 'A crocodile (Cooper’s Crocodile Car)'],
+  [600, 'في أي عام عُرض مسلسل LEGO DREAMZzz لأول مرة في العالم؟', 'عام 2023', 'In what year did the LEGO DREAMZzz animated series premiere?', '2023'],
+  [600, 'ما اسم العالم المليء بالحلوى والسكاكر والخيال ضمن عوالم الأحلام في المسلسل؟', 'عالم الحلوى (The Candy Realm)', 'What sweet confectionery sector is one of the whimsical realms of the Dream World?', 'The Candy Realm'],
+  [600, 'بماذا استخدم صائد الليل تذكير زوي بماضيها أثناء مطاردتها قبل كشف هويته الحقيقية؟', 'بتهويـدة / أغنية والدتها القديمة (Her mother’s lullaby)', 'What personal memory did the Night Hunter hauntingly use against Zoey before revealing who he was?', 'Her mother’s lullaby'],
+  [600, 'ما اسم الروبوت/الآلي القتالي الضخم الذي يحوّل فيه ماتيو صديقه "زي-بلوب" ليحارب الكوابيس؟', 'آلي زي-بلوب (Z-Blob Robot / Knight Battle Mech)', 'What giant combat build can Mateo transform Z-Blob into during dream battles?', 'Z-Blob the Robot (or Mateo’s Knight Battle Mech)'],
+  [600, 'ما اسم العالم البري الخاص بالمخلوقات الحالمة الفريدة الذي يحميه مطاردو الأحلام من الفساد؟', 'وايلدوريا (Wildoria)', 'What specialized dream sector is home to unique wild dream creatures?', 'Wildoria'],
+  [600, 'كيف يحصل مطاردو الأحلام على أدواتهم في عالم الأحلام مقارنة بالعالم الحقيقي؟', 'بدمج أشياء يومية عادية مع خيالهم عبر "صناعة الأحلام" (Dream Crafting)!', 'How are iconic vehicles and gadgets created in the Dream World?', 'By blending everyday objects with pure imagination through Dream Crafting!'],
+];
+
+export function generateLegoDreamzzzQuestions(base: QuestionItem[]): QuestionItem[] {
+  return dedupeQuestions([
+    ...base,
+    ...LEGO_DREAMZZZ_ROWS.map(([pts, q, a], i) => makeQ(`drz-${i}`, pts, q, a)),
+  ]);
+}

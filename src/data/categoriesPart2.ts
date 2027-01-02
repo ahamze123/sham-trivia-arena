@@ -98,6 +98,17 @@ export const CATEGORIES_PART_2: CategoryDefinition[] = [
     ],
   },
   {
+    id: 'lego-dreamzzz',
+    name: 'LEGO DREAMZzz (ليغو دريمز)',
+    group: 'أفلام ومسلسلات وفن',
+    description: 'عالم ليغو دريمز (المواسم 1 و2 و3): ماتيو، إيزي، زي-بلوب، بونشو، كوبر، زوي، ملك الكوابيس، والساحرة الأبدية!',
+    country: 'ENTERTAINMENT',
+    flagEmoji: '⏳',
+    artKey: 'lego_dreamzzz',
+    badge: 'جديد ⏳',
+    questions: [],
+  },
+  {
     id: 'thats-so-raven',
     name: "That's So Raven",
     group: 'أفلام ومسلسلات وفن',

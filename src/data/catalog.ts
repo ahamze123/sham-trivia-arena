@@ -19,6 +19,7 @@ import {
 import {
   generateHarryPotterQuestions,
   generateKpopDemonHuntersQuestions,
+  generateLegoDreamzzzQuestions,
   generateNinjagoQuestions,
   generateThatsSoRavenQuestions,
   generateZackAndCodyQuestions,
@@ -162,6 +163,7 @@ function expandCategoryQuestions(cat: CategoryDefinition): CategoryDefinition {
     case 'harry-potter': expanded = generateHarryPotterQuestions(q); break;
     case 'kpop-demon-hunters': expanded = generateKpopDemonHuntersQuestions(q); break;
     case 'ninjago': expanded = generateNinjagoQuestions(q); break;
+    case 'lego-dreamzzz': expanded = generateLegoDreamzzzQuestions(q); break;
     case 'thats-so-raven': expanded = generateThatsSoRavenQuestions(q); break;
     case 'zack-and-cody': expanded = generateZackAndCodyQuestions(q); break;
     case 'foreign-movies': expanded = generateMoviesQuestions(q); break;
