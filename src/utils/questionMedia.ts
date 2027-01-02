@@ -486,7 +486,7 @@ const NEUTRAL_CATEGORY_POOLS: Record<string, Array<{ wikiId?: string; entId?: st
   ],
   'kids-reverse': [
     { localRel: 'clues/rubiks_cube.jpg', caption: 'اقلب الحروف!' },
-    { wikiId: 'pencil_notebook', caption: 'تحدي الكلمات المقلوبة' },
+    { wikiId: 'pencil_notebook', caption: 'تحدي الأحرف المبعثرة' },
   ],
   'kids-emoji': [
     { localRel: 'clues/rubiks_cube.jpg', caption: 'خمّن الإيموجي!' },

@@ -2,18 +2,18 @@ import type { PointValue, QuestionItem } from '../../types/game';
 import { dedupeQuestions, makeQ } from './types';
 
 /* ============================================================================
- * 1. كلمات معكوسة (300 Real Arabic Words -> 50 full games without repeat!)
+ * 1. أحرف مبعثرة (329 Real Arabic Words — Scrambled Letters, NEVER just backwards!)
  * ========================================================================== */
 const REVERSE_EASY_WORDS = [
   'قمر', 'شمس', 'بحر', 'نهر', 'جبل', 'بيت', 'باب', 'نور', 'ورد', 'شجر',
-  'أسد', 'نمر', 'فيل', 'دب', 'قط', 'كلب', 'بطة', 'سمك', 'طير', 'نمل',
+  'أسد', 'نمر', 'فيل', 'باندا', 'قطة', 'كلب', 'بطة', 'سمك', 'طير', 'نمل',
   'كتاب', 'قلم', 'ورق', 'مكتب', 'كرسي', 'سرير', 'سقف', 'أرض', 'سماء', 'غيم',
   'مطر', 'ثلج', 'ريح', 'نار', 'ماء', 'خبز', 'ملح', 'سكر', 'عسل', 'حليب',
   'موز', 'عنب', 'تين', 'بلح', 'تمر', 'توت', 'خوخ', 'جزر', 'خيار', 'بصل',
-  'يد', 'عين', 'أنف', 'فم', 'أذن', 'رأس', 'شعر', 'قلب', 'قدم', 'سن',
-  'أب', 'أم', 'أخ', 'أخت', 'جد', 'جدة', 'خال', 'عم', 'طفل', 'ولد',
+  'ذراع', 'عين', 'أنف', 'لسان', 'أذن', 'رأس', 'شعر', 'قلب', 'قدم', 'أسنان',
+  'والد', 'والدة', 'شقيق', 'أخت', 'عائلة', 'جدة', 'خال', 'أقارب', 'طفل', 'ولد',
   'بنت', 'صديق', 'جار', 'معلم', 'طبيب', 'بطل', 'ملك', 'تاج', 'سيف', 'درع',
-  'كرة', 'لعبة', 'فوز', 'هدف', 'نجم', 'هلال', 'عيد', 'فرح', 'حب', 'خير',
+  'كرة', 'لعبة', 'فوز', 'هدف', 'نجم', 'هلال', 'عيد', 'فرح', 'محبة', 'خير',
   'صبر', 'صدق', 'علم', 'عمل', 'وقت', 'يوم', 'ليل', 'صبح', 'فجر', 'عصر',
   'سيار', 'قطار', 'قارب', 'سفن', 'طرق', 'جسر', 'سوق', 'ملعب', 'مسجد', 'حقل',
 ];
@@ -46,21 +46,94 @@ const REVERSE_HARD_WORDS = [
   'مثلثات', 'مربعات', 'دوائر', 'مستطيل', 'مكعبات', 'أسطوانة', 'مخروط', 'أهرامات', 'معالم', 'حضارات',
 ];
 
-function reverseArabicWord(word: string): string {
-  return Array.from(word).reverse().join(' - ');
+export function scrambleWord(word: string, seedKey: string): string {
+  const letters = Array.from(word.replace(/[\s-]+/g, ''));
+  const n = letters.length;
+  if (n <= 1) return letters.join(' - ');
+
+  const orig = letters.join('');
+  const rev = [...letters].reverse().join('');
+
+  let h = 2166136261;
+  const s = `${seedKey}:${orig}`;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const nextRand = () => {
+    h |= 0;
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+
+  const badPairs = new Set<string>();
+  for (let i = 0; i < n - 1; i++) {
+    badPairs.add(letters[i] + letters[i + 1]);
+    badPairs.add(letters[i + 1] + letters[i]);
+  }
+
+  const candidates: string[][] = [];
+  if (n === 3) {
+    const perms = [
+      [letters[1], letters[2], letters[0]],
+      [letters[2], letters[0], letters[1]],
+      [letters[1], letters[0], letters[2]],
+      [letters[0], letters[2], letters[1]],
+    ];
+    const offset = Math.floor(nextRand() * perms.length);
+    for (let k = 0; k < perms.length; k++) {
+      candidates.push(perms[(offset + k) % perms.length]);
+    }
+  } else {
+    for (let attempt = 0; attempt < 60; attempt++) {
+      const arr = [...letters];
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(nextRand() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      candidates.push(arr);
+    }
+  }
+
+  let best: string[] | null = null;
+  let bestScore = Infinity;
+  for (const arr of candidates) {
+    const cand = arr.join('');
+    if (cand === orig) continue;
+    const isRev = cand === rev;
+    let samePos = 0;
+    let revPos = 0;
+    let adjHits = 0;
+    for (let i = 0; i < n; i++) {
+      if (arr[i] === letters[i]) samePos++;
+      if (arr[i] === letters[n - 1 - i]) revPos++;
+      if (i < n - 1 && badPairs.has(arr[i] + arr[i + 1])) adjHits++;
+    }
+    const score = (isRev ? 1000 : 0) + samePos * 10 + revPos * 6 + adjHits * 4;
+    if (score < bestScore) {
+      bestScore = score;
+      best = arr;
+      if (score === 0) break;
+    }
+  }
+
+  return (best || [...letters].reverse()).join(' - ');
 }
 
 export function generateKidsReverseWords(base: QuestionItem[]): QuestionItem[] {
   const out: QuestionItem[] = [...base];
   const addSet = (words: string[], pts: PointValue, prefix: string) => {
     words.forEach((w, i) => {
+      const id = `${prefix}-${i}`;
       out.push(
         makeQ(
-          `${prefix}-${i}`,
+          id,
           pts,
-          'اقرأ هذه الحروف المقلوبة واكتشف الكلمة الصحيحة:',
+          'رتّب الأحرف المبعثرة واكتشف الكلمة:',
           w,
-          { quoteText: reverseArabicWord(w) }
+          { quoteText: scrambleWord(w, id) }
         )
       );
     });
